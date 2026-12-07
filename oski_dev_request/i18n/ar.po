@@ -1,0 +1,729 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_dev_request
+#: model:mail.template,body_html:oski_dev_request.mail_template_dev_request_notify
+msgid ""
+"<div style=\"font-family:Arial,sans-serif;\">\n"
+"                <p>New request <strong t-out=\"object.name or ''\"/>.</p>\n"
+"                <ul>\n"
+"                    <li>Requester: <t t-out=\"object.requester_name or ''\"/>\n"
+"                        (<t t-out=\"object.company_name or '—'\"/>)</li>\n"
+"                    <li>Email: <t t-out=\"object.email or ''\"/></li>\n"
+"                    <li>Subject: <t t-out=\"object.subject or ''\"/></li>\n"
+"                    <li>Category: <t t-out=\"object.category_id.name or '—'\"/></li>\n"
+"                    <li>Budget: <t t-out=\"object.budget_range or '—'\"/></li>\n"
+"                    <li>Mode: <t t-out=\"object.delivery_mode or ''\"/></li>\n"
+"                    <li>Version: <t t-out=\"object.odoo_version or '—'\"/></li>\n"
+"                </ul>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family:Arial,sans-serif;\">\n"
+"                <p>طلب جديد <strong t-out=\"object.name or ''\"/>.</p>\n"
+"                <ul>\n"
+"                    <li>مقدّم الطلب: <t t-out=\"object.requester_name or ''\"/>\n"
+"                        (<t t-out=\"object.company_name or '—'\"/>)</li>\n"
+"                    <li>البريد الإلكتروني: <t t-out=\"object.email or ''\"/></li>\n"
+"                    <li>الموضوع: <t t-out=\"object.subject or ''\"/></li>\n"
+"                    <li>الفئة: <t t-out=\"object.category_id.name or '—'\"/></li>\n"
+"                    <li>الميزانية: <t t-out=\"object.budget_range or '—'\"/></li>\n"
+"                    <li>طريقة التسليم: <t t-out=\"object.delivery_mode or ''\"/></li>\n"
+"                    <li>الإصدار: <t t-out=\"object.odoo_version or '—'\"/></li>\n"
+"                </ul>\n"
+"            </div>\n"
+"        "
+
+#. module: oski_dev_request
+#: model:mail.template,body_html:oski_dev_request.mail_template_dev_request_ack
+msgid ""
+"<div style=\"font-family:Arial,sans-serif;color:#21112E;\">\n"
+"                <p>Hello <t t-out=\"object.requester_name or ''\"/>,</p>\n"
+"                <p>We have received your development request\n"
+"                    <strong t-out=\"object.name or ''\"/>: \"<t t-out=\"object.subject or ''\"/>\".</p>\n"
+"                <p>Our team is reviewing it and will get back to you shortly.</p>\n"
+"                <p t-if=\"object.delivery_mode == 'exclusive'\">\n"
+"                    You have chosen <strong>exclusive</strong> delivery: the module will not be\n"
+"                    published on the store and the price will be significantly higher than a\n"
+"                    published app.\n"
+"                </p>\n"
+"                <p t-else=\"\">\n"
+"                    The developed module will be published on the OdooSkills store (standard price).\n"
+"                </p>\n"
+"                <p>— The OdooSkills team</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family:Arial,sans-serif;color:#21112E;\">\n"
+"                <p>مرحبًا <t t-out=\"object.requester_name or ''\"/>,</p>\n"
+"                <p>لقد استلمنا طلب التطوير الخاص بك\n"
+"                    <strong t-out=\"object.name or ''\"/>: «<t t-out=\"object.subject or ''\"/>».</p>\n"
+"                <p>يدرسه فريقنا الآن وسيعود إليك قريبًا.</p>\n"
+"                <p t-if=\"object.delivery_mode == 'exclusive'\">\n"
+"                    لقد اخترت التسليم <strong>الحصري</strong>: لن يُنشر الموديول\n"
+"                    في المتجر وسيكون السعر أعلى بكثير من سعر\n"
+"                    تطبيق منشور.\n"
+"                </p>\n"
+"                <p t-else=\"\">\n"
+"                    سيُنشر الموديول المطوَّر في متجر OdooSkills (السعر القياسي).\n"
+"                </p>\n"
+"                <p>— فريق OdooSkills</p>\n"
+"            </div>\n"
+"        "
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid "<option value=\"\">— Choose —</option>"
+msgstr "<option value=\"\">— اختر —</option>"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.catalog_grid_request_card
+msgid "<span class=\"oski-badge oski-badge-custom\">Custom</span>"
+msgstr "<span class=\"oski-badge oski-badge-custom\">حسب الطلب</span>"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid ""
+"<strong>Exclusive to me</strong> — the module stays private,\n"
+"                                            not published on the store. <span class=\"text-danger\">Significantly higher price.</span>"
+msgstr ""
+"<strong>حصري لي</strong> — يبقى الموديول خاصًا،\n"
+"                                            ولا يُنشر في المتجر. <span class=\"text-danger\">سعر أعلى بكثير.</span>"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid ""
+"<strong>Published on the store</strong> — standard price.\n"
+"                                            The module will be published on the OdooSkills store and reusable."
+msgstr ""
+"<strong>منشور في المتجر</strong> — السعر القياسي.\n"
+"                                            سيُنشر الموديول في متجر OdooSkills ويكون قابلًا لإعادة الاستخدام."
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_form
+msgid "Accept"
+msgstr "قبول"
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__state__accepted
+msgid "Accepted"
+msgstr "مقبول"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__assigned_id
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_search
+msgid "Assigned to"
+msgstr "مسنَد إلى"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__attachment_ids
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_form
+msgid "Attachments"
+msgstr "المرفقات"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.thanks_page
+msgid "Back to catalog"
+msgstr "العودة إلى الكتالوج"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__budget_range
+msgid "Budget"
+msgstr "الميزانية"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid "Budget <span class=\"text-danger\">*</span>"
+msgstr "الميزانية <span class=\"text-danger\">*</span>"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.catalog_grid_request_card
+msgid "Can't find it?"
+msgstr "لم تجده؟"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__category_id
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_search
+msgid "Category"
+msgstr "الفئة"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__company_name
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid "Company"
+msgstr "الشركة"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__state__delivered
+msgid "Delivered"
+msgstr "تم التسليم"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__module_id
+msgid "Delivered module"
+msgstr "الموديول المسلَّم"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__delivery_mode
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid "Delivery mode"
+msgstr "طريقة التسليم"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.catalog_grid_request_card
+msgid "Describe your need in two minutes: we review it and reply by email."
+msgstr "صف حاجتك في دقيقتين: ندرسها ونرد عليك عبر البريد الإلكتروني."
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid "Describe your need: our team reviews it and gets back to you."
+msgstr "صف حاجتك: يدرسها فريقنا ويعود إليك."
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__description
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_form
+msgid "Description of the need"
+msgstr "وصف الحاجة"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid "Description of the need <span class=\"text-danger\">*</span>"
+msgstr "وصف الحاجة <span class=\"text-danger\">*</span>"
+
+#. module: oski_dev_request
+#: model:mail.template,name:oski_dev_request.mail_template_dev_request_ack
+msgid "Dev request: acknowledgement"
+msgstr "طلب التطوير: إشعار بالاستلام"
+
+#. module: oski_dev_request
+#: model:mail.template,name:oski_dev_request.mail_template_dev_request_notify
+msgid "Dev request: internal notification"
+msgstr "طلب التطوير: إشعار داخلي"
+
+#. module: oski_dev_request
+#: model:ir.actions.act_window,name:oski_dev_request.oski_dev_request_action
+#: model:ir.ui.menu,name:oski_dev_request.menu_oski_dev_request
+msgid "Dev requests"
+msgstr "طلبات التطوير"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_form
+msgid "Development request"
+msgstr "طلب التطوير"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_list
+msgid "Development requests"
+msgstr "طلبات التطوير"
+
+#. module: oski_dev_request
+#: model_terms:ir.actions.act_window,help:oski_dev_request.oski_dev_request_action
+msgid "Development requests submitted from the site will appear here."
+msgstr "ستظهر هنا طلبات التطوير المقدّمة من الموقع."
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__email
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid "Email <span class=\"text-danger\">*</span>"
+msgstr "البريد الإلكتروني <span class=\"text-danger\">*</span>"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_search
+msgid "Exclusive"
+msgstr "حصري"
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__delivery_mode__exclusive
+msgid "Exclusive to me (significantly higher price)"
+msgstr "حصري لي (سعر أعلى بكثير)"
+
+#. module: oski_dev_request
+#. odoo-python
+#: code:addons/oski_dev_request/controllers/main.py:0
+msgid "File too large: %s (max 10 MB)."
+msgstr "الملف كبير جدًا: %s (الحد الأقصى 10 MB)."
+
+#. module: oski_dev_request
+#. odoo-python
+#: code:addons/oski_dev_request/controllers/main.py:0
+msgid "File type not allowed: %(filename)s. Allowed: %(allowed)s."
+msgstr "نوع الملف غير مسموح به: %(filename)s. المسموح به: %(allowed)s."
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,help:oski_dev_request.field_oski_dev_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome، مثال: fa-tasks"
+
+#. module: oski_dev_request
+#. odoo-python
+#: code:addons/oski_dev_request/controllers/main.py:0
+msgid "Form submitted too fast. Please try again."
+msgstr "أُرسل النموذج بسرعة كبيرة. يُرجى المحاولة مرة أخرى."
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__priority__1
+msgid "High"
+msgstr "مرتفع"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,help:oski_dev_request.field_oski_dev_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "الأيقونة للإشارة إلى نشاط مستثنى."
+
+#. module: oski_dev_request
+#: model:ir.model.fields,help:oski_dev_request.field_oski_dev_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تتطلب انتباهك."
+
+#. module: oski_dev_request
+#: model:ir.model.fields,help:oski_dev_request.field_oski_dev_request__message_has_error
+#: model:ir.model.fields,help:oski_dev_request.field_oski_dev_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid "Leave this empty"
+msgstr "اترك هذا الحقل فارغًا"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_form
+msgid "Mark delivered"
+msgstr "تعيين كمسلَّم"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid "Max 5 files, 10 MB each. Allowed types:"
+msgstr "5 ملفات كحد أقصى، 10 MB لكل ملف. الأنواع المسموح بها:"
+
+#. module: oski_dev_request
+#. odoo-python
+#: code:addons/oski_dev_request/controllers/main.py:0
+msgid "Maximum %d files."
+msgstr "%d ملفات كحد أقصى."
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسائل"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: oski_dev_request
+#: model:ir.model,name:oski_dev_request.model_oski_dev_request
+msgid "Module development request"
+msgstr "طلب تطوير موديول"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__requester_name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid "Name <span class=\"text-danger\">*</span>"
+msgstr "الاسم <span class=\"text-danger\">*</span>"
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__state__new
+msgid "New"
+msgstr "جديد"
+
+#. module: oski_dev_request
+#: model:mail.template,subject:oski_dev_request.mail_template_dev_request_notify
+msgid "New dev request {{ object.name }} — {{ object.subject }}"
+msgstr "طلب تطوير جديد {{ object.name }} — {{ object.subject }}"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "فعالية التقويم للنشاط التالي"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: oski_dev_request
+#: model_terms:ir.actions.act_window,help:oski_dev_request.oski_dev_request_action
+msgid "No request yet"
+msgstr "لا توجد طلبات بعد"
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__priority__0
+msgid "Normal"
+msgstr "عادية"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,help:oski_dev_request.field_oski_dev_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,help:oski_dev_request.field_oski_dev_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_search
+msgid "Open"
+msgstr "مفتوح"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.thanks_page
+msgid "Our team is reviewing it and will get back to you by email."
+msgstr "يدرسه فريقنا الآن وسيعود إليك عبر البريد الإلكتروني."
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__budget_range__gt_5000
+msgid "Over €5,000"
+msgstr "أكثر من 5,000 €"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__phone
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid "Phone"
+msgstr "رقم الهاتف"
+
+#. module: oski_dev_request
+#. odoo-python
+#: code:addons/oski_dev_request/controllers/main.py:0
+msgid "Please fill in all required fields."
+msgstr "يُرجى ملء جميع الحقول المطلوبة."
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__priority
+msgid "Priority"
+msgstr "الأولوية"
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__delivery_mode__store
+msgid "Published on the store (standard price)"
+msgstr "منشور في المتجر (السعر القياسي)"
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__state__quoted
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_form
+msgid "Quote sent"
+msgstr "تم إرسال عرض السعر"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__name
+msgid "Reference"
+msgstr "الرقم المرجعي"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__state__rejected
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_form
+msgid "Request"
+msgstr "الطلب"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid "Request a custom module"
+msgstr "اطلب موديولًا حسب الطلب"
+
+#. module: oski_dev_request
+#: model:website.menu,name:oski_dev_request.menu_request_module
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.catalog_grid_request_card
+msgid "Request a module"
+msgstr "اطلب موديولًا"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.catalog_empty_request_button
+msgid "Request this module"
+msgstr "اطلب هذا الموديول"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__user_id
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_form
+msgid "Requester"
+msgstr "مقدّم الطلب"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية القصيرة"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid "Send the request"
+msgstr "أرسل الطلب"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__state
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,help:oski_dev_request.field_oski_dev_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بناءً على الأنشطة\n"
+"متأخر: تاريخ الاستحقاق قد مضى\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: الأنشطة المستقبلية."
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_search
+msgid "Store"
+msgstr "المتجر"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,help:oski_dev_request.field_oski_dev_request__module_id
+msgid "Store module created in response to this request."
+msgstr "موديول المتجر الذي أُنشئ استجابةً لهذا الطلب."
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__subject
+msgid "Subject"
+msgstr "الموضوع"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid "Subject <span class=\"text-danger\">*</span>"
+msgstr "الموضوع <span class=\"text-danger\">*</span>"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__odoo_version
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.form_page
+msgid "Target Odoo version"
+msgstr "إصدار Odoo المستهدف"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.thanks_page
+msgid "Thank you!"
+msgstr "شكرًا لك!"
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__budget_range__to_discuss
+msgid "To discuss"
+msgstr "للمناقشة"
+
+#. module: oski_dev_request
+#. odoo-python
+#: code:addons/oski_dev_request/controllers/main.py:0
+msgid "Total attachment size too high (max 25 MB)."
+msgstr "الحجم الإجمالي للمرفقات كبير جدًا (الحد الأقصى 25 MB)."
+
+#. module: oski_dev_request
+#: model:ir.model.fields,help:oski_dev_request.field_oski_dev_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط المستثنى في السجل."
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__state__analysis
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.oski_dev_request_view_form
+msgid "Under review"
+msgstr "قيد الدراسة"
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__budget_range__lt_500
+msgid "Under €500"
+msgstr "أقل من 500 €"
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__priority__2
+msgid "Urgent"
+msgstr "عاجل"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,field_description:oski_dev_request.field_oski_dev_request__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني"
+
+#. module: oski_dev_request
+#: model:ir.model.fields,help:oski_dev_request.field_oski_dev_request__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع الإلكتروني"
+
+#. module: oski_dev_request
+#. odoo-python
+#: code:addons/oski_dev_request/controllers/main.py:0
+msgid ""
+"You have already sent %d requests this hour. Please write to us instead at "
+"apps@odooskills.com."
+msgstr ""
+"لقد أرسلت بالفعل %d طلبات خلال هذه الساعة. يُرجى مراسلتنا بدلًا من ذلك على "
+"apps@odooskills.com."
+
+#. module: oski_dev_request
+#: model:mail.template,subject:oski_dev_request.mail_template_dev_request_ack
+msgid "Your development request {{ object.name }}"
+msgstr "طلب التطوير الخاص بك {{ object.name }}"
+
+#. module: oski_dev_request
+#. odoo-python
+#: code:addons/oski_dev_request/controllers/main.py:0
+msgid "Your form has expired. Please reopen it and resend it."
+msgstr "انتهت صلاحية النموذج. يُرجى إعادة فتحه وإرساله من جديد."
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.thanks_page
+msgid "Your request"
+msgstr "طلبك"
+
+#. module: oski_dev_request
+#: model_terms:ir.ui.view,arch_db:oski_dev_request.thanks_page
+msgid "has been recorded."
+msgstr "تم تسجيله."
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__budget_range__b_1500_5000
+msgid "€1,500 – €5,000"
+msgstr "1,500 € – 5,000 €"
+
+#. module: oski_dev_request
+#: model:ir.model.fields.selection,name:oski_dev_request.selection__oski_dev_request__budget_range__b_500_1500
+msgid "€500 – €1,500"
+msgstr "500 € – 1,500 €"

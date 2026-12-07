@@ -1,0 +1,91 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_login_branding
+#: model_terms:ir.ui.view,arch_db:oski_login_branding.res_config_settings_view_form_oski_login
+msgid "Accent Color"
+msgstr "لون التمييز"
+
+#. module: oski_login_branding
+#: model_terms:ir.ui.view,arch_db:oski_login_branding.res_config_settings_view_form_oski_login
+msgid "Background Color"
+msgstr "لون الخلفية"
+
+#. module: oski_login_branding
+#: model_terms:ir.ui.view,arch_db:oski_login_branding.res_config_settings_view_form_oski_login
+msgid "Background color of the login page."
+msgstr "لون خلفية صفحة تسجيل الدخول."
+
+#. module: oski_login_branding
+#: model_terms:ir.ui.view,arch_db:oski_login_branding.res_config_settings_view_form_oski_login
+msgid "Color of the login page buttons and links."
+msgstr "لون أزرار وروابط صفحة تسجيل الدخول."
+
+#. module: oski_login_branding
+#: model:ir.model,name:oski_login_branding.model_res_company
+msgid "Company"
+msgstr "الشركة"
+
+#. module: oski_login_branding
+#: model:ir.model,name:oski_login_branding.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: oski_login_branding
+#: model:ir.model.fields,field_description:oski_login_branding.field_res_company__display_name
+#: model:ir.model.fields,field_description:oski_login_branding.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_login_branding
+#: model:ir.model.fields,field_description:oski_login_branding.field_res_company__id
+#: model:ir.model.fields,field_description:oski_login_branding.field_res_config_settings__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_login_branding
+#: model:ir.model.fields,field_description:oski_login_branding.field_res_config_settings__oski_login_accent_color
+msgid "Login Accent Color"
+msgstr "لون التمييز لتسجيل الدخول"
+
+#. module: oski_login_branding
+#: model:ir.model.fields,field_description:oski_login_branding.field_res_config_settings__oski_login_bg_color
+msgid "Login Background Color"
+msgstr "لون خلفية تسجيل الدخول"
+
+#. module: oski_login_branding
+#: model_terms:ir.ui.view,arch_db:oski_login_branding.res_config_settings_view_form_oski_login
+msgid "Login Page Customization"
+msgstr "تخصيص صفحة تسجيل الدخول"
+
+#. module: oski_login_branding
+#: model:ir.model.fields,field_description:oski_login_branding.field_res_company__oski_login_logo
+msgid "Login Page Logo"
+msgstr "شعار صفحة تسجيل الدخول"
+
+#. module: oski_login_branding
+#: model_terms:ir.ui.view,arch_db:oski_login_branding.res_config_settings_view_form_oski_login
+msgid "Logo"
+msgstr "الشعار"
+
+#. module: oski_login_branding
+#: model:ir.model.fields,help:oski_login_branding.field_res_company__oski_login_logo
+msgid "Logo shown on the login page (replaces the company logo)."
+msgstr "الشعار المعروض في صفحة تسجيل الدخول (يحل محل شعار الشركة)."
+
+#. module: oski_login_branding
+#: model_terms:ir.ui.view,arch_db:oski_login_branding.res_config_settings_view_form_oski_login
+msgid "Set the logo per company"
+msgstr "اضبط الشعار لكل شركة"
+
+#. module: oski_login_branding
+#: model_terms:ir.ui.view,arch_db:oski_login_branding.res_config_settings_view_form_oski_login
+msgid "The logo is set on each company (Settings > Companies)."
+msgstr "يُضبط الشعار في كل شركة (الإعدادات > الشركات)."

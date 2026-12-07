@@ -1,0 +1,329 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_mail_queue_monitor
+#. odoo-python
+#: code:addons/oski_mail_queue_monitor/models/oski_mail_queue_check.py:0
+msgid "%(cause)s: %(count)s"
+msgstr "%(cause)s: %(count)s"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط النشاط"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: oski_mail_queue_monitor
+#: model_terms:ir.ui.view,arch_db:oski_mail_queue_monitor.oski_mail_queue_check_view_search
+msgid "Anomalies"
+msgstr "الحالات الشاذة"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__checked_on
+msgid "Checked On"
+msgstr "تاريخ الفحص"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_mail_queue_monitor
+#: model_terms:ir.ui.view,arch_db:oski_mail_queue_monitor.oski_mail_queue_check_view_search
+msgid "Day"
+msgstr "اليوم"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__note
+#: model_terms:ir.ui.view,arch_db:oski_mail_queue_monitor.oski_mail_queue_check_view_form
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model,name:oski_mail_queue_monitor.model_oski_mail_queue_check
+msgid "Email Queue Check"
+msgstr "فحص طابور البريد الصادر"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.actions.act_window,name:oski_mail_queue_monitor.oski_mail_queue_check_action
+msgid "Email Queue Health"
+msgstr "سلامة طابور البريد الصادر"
+
+#. module: oski_mail_queue_monitor
+#. odoo-python
+#: code:addons/oski_mail_queue_monitor/models/oski_mail_queue_check.py:0
+msgid "Email queue stalled for %.1f h"
+msgstr "طابور البريد الصادر متوقف منذ %.1f ساعة"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.actions.server,name:oski_mail_queue_monitor.ir_cron_oski_mail_queue_check_ir_actions_server
+msgid "Emails: check the outgoing queue"
+msgstr "البريد الإلكتروني: فحص طابور البريد الصادر"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__failed_count
+#: model:ir.model.fields.selection,name:oski_mail_queue_monitor.selection__oski_mail_queue_check__verdict__critical
+#: model_terms:ir.ui.view,arch_db:oski_mail_queue_monitor.oski_mail_queue_check_view_form
+msgid "Failed"
+msgstr "فاشل"
+
+#. module: oski_mail_queue_monitor
+#. odoo-python
+#: code:addons/oski_mail_queue_monitor/models/oski_mail_queue_check.py:0
+msgid "Failed Emails"
+msgstr "رسائل البريد الفاشلة"
+
+#. module: oski_mail_queue_monitor
+#. odoo-python
+#: code:addons/oski_mail_queue_monitor/models/oski_mail_queue_check.py:0
+msgid "Failed emails: %s"
+msgstr "رسائل البريد الفاشلة: %s"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields.selection,name:oski_mail_queue_monitor.selection__oski_mail_queue_check__verdict__ok
+msgid "Healthy"
+msgstr "سليم"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,help:oski_mail_queue_monitor.field_oski_mail_queue_check__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "الأيقونة للإشارة إلى نشاط مستثنى."
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,help:oski_mail_queue_monitor.field_oski_mail_queue_check__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تتطلب انتباهك."
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,help:oski_mail_queue_monitor.field_oski_mail_queue_check__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,help:oski_mail_queue_monitor.field_oski_mail_queue_check__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة Material Symbols، مثل checklist"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسائل"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: oski_mail_queue_monitor
+#: model_terms:ir.actions.act_window,help:oski_mail_queue_monitor.oski_mail_queue_check_action
+msgid "No queue check yet"
+msgstr "لم يُجرَ أي فحص للطابور بعد"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,help:oski_mail_queue_monitor.field_oski_mail_queue_check__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,help:oski_mail_queue_monitor.field_oski_mail_queue_check__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__oldest_pending_hours
+msgid "Oldest Pending (h)"
+msgstr "أقدم رسالة قيد الانتظار (ساعة)"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__pending_count
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#. module: oski_mail_queue_monitor
+#: model_terms:ir.ui.view,arch_db:oski_mail_queue_monitor.oski_mail_queue_check_view_form
+msgid "Queue Check"
+msgstr "فحص الطابور"
+
+#. module: oski_mail_queue_monitor
+#: model_terms:ir.ui.view,arch_db:oski_mail_queue_monitor.oski_mail_queue_check_view_list
+#: model_terms:ir.ui.view,arch_db:oski_mail_queue_monitor.oski_mail_queue_check_view_search
+msgid "Queue Checks"
+msgstr "فحوصات الطابور"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.ui.menu,name:oski_mail_queue_monitor.oski_mail_queue_check_menu
+msgid "Queue Health"
+msgstr "سلامة الطابور"
+
+#. module: oski_mail_queue_monitor
+#: model_terms:ir.ui.view,arch_db:oski_mail_queue_monitor.oski_mail_queue_check_view_form
+msgid "Resend Failed Emails"
+msgstr "إعادة إرسال الرسائل الفاشلة"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields.selection,name:oski_mail_queue_monitor.selection__oski_mail_queue_check__verdict__warning
+msgid "Slowed Down"
+msgstr "متباطئ"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,help:oski_mail_queue_monitor.field_oski_mail_queue_check__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بناءً على الأنشطة\n"
+"متأخر: تاريخ الاستحقاق قد مضى\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: الأنشطة المستقبلية."
+
+#. module: oski_mail_queue_monitor
+#: model_terms:ir.actions.act_window,help:oski_mail_queue_monitor.oski_mail_queue_check_action
+msgid ""
+"The daily scheduled action records the state of the outgoing queue here."
+msgstr "يسجّل الإجراء المجدول اليومي هنا حالة طابور البريد الصادر."
+
+#. module: oski_mail_queue_monitor
+#. odoo-python
+#: code:addons/oski_mail_queue_monitor/models/oski_mail_queue_check.py:0
+msgid "The oldest pending email has been waiting for %.1f h."
+msgstr "أقدم رسالة بريد قيد الانتظار تنتظر منذ %.1f ساعة."
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,help:oski_mail_queue_monitor.field_oski_mail_queue_check__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط المستثنى في السجل."
+
+#. module: oski_mail_queue_monitor
+#. odoo-python
+#: code:addons/oski_mail_queue_monitor/models/oski_mail_queue_check.py:0
+msgid "Unspecified cause"
+msgstr "سبب غير محدد"
+
+#. module: oski_mail_queue_monitor
+#: model:ir.model.fields,field_description:oski_mail_queue_monitor.field_oski_mail_queue_check__verdict
+#: model_terms:ir.ui.view,arch_db:oski_mail_queue_monitor.oski_mail_queue_check_view_search
+msgid "Verdict"
+msgstr "الحكم"

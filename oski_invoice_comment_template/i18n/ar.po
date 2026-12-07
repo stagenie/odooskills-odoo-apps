@@ -1,0 +1,169 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_oski_invoice_comment_template__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: oski_invoice_comment_template
+#: model_terms:ir.ui.view,arch_db:oski_invoice_comment_template.oski_invoice_comment_template_view_search
+msgid "Active Templates"
+msgstr "القوالب النشطة"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields.selection,name:oski_invoice_comment_template.selection__oski_invoice_comment_template__move_types__all
+msgid "All"
+msgstr "الكل"
+
+#. module: oski_invoice_comment_template
+#: model_terms:ir.ui.view,arch_db:oski_invoice_comment_template.oski_invoice_comment_template_view_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: oski_invoice_comment_template
+#: model_terms:ir.actions.act_window,help:oski_invoice_comment_template.oski_invoice_comment_template_action
+msgid "Create a reusable note template"
+msgstr "أنشئ قالب ملاحظات قابلاً لإعادة الاستخدام"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_oski_invoice_comment_template__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_oski_invoice_comment_template__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields.selection,name:oski_invoice_comment_template.selection__account_move__oski_comment_direction__out
+msgid "Customer"
+msgstr "العميل"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields.selection,name:oski_invoice_comment_template.selection__oski_invoice_comment_template__move_types__out
+msgid "Customer Invoices"
+msgstr "فواتير العملاء"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_account_move__display_name
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_oski_invoice_comment_template__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_account_move__id
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_oski_invoice_comment_template__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_account_bank_statement_line__oski_comment_direction
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_account_move__oski_comment_direction
+msgid "Invoice Direction (Notes)"
+msgstr "اتجاه الفاتورة (الملاحظات)"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model,name:oski_invoice_comment_template.model_oski_invoice_comment_template
+msgid "Invoice Note Template"
+msgstr "قالب ملاحظات الفاتورة"
+
+#. module: oski_invoice_comment_template
+#: model_terms:ir.ui.view,arch_db:oski_invoice_comment_template.oski_invoice_comment_template_view_search
+msgid "Invoice Type"
+msgstr "نوع الفاتورة"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_oski_invoice_comment_template__move_types
+msgid "Invoice Types"
+msgstr "أنواع الفواتير"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model,name:oski_invoice_comment_template.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_oski_invoice_comment_template__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_oski_invoice_comment_template__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_oski_invoice_comment_template__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_oski_invoice_comment_template__body
+#: model_terms:ir.ui.view,arch_db:oski_invoice_comment_template.oski_invoice_comment_template_view_form
+msgid "Note"
+msgstr "الملاحظة"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_account_bank_statement_line__oski_comment_template_id
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_account_move__oski_comment_template_id
+#: model_terms:ir.ui.view,arch_db:oski_invoice_comment_template.oski_invoice_comment_template_view_form
+msgid "Note Template"
+msgstr "قالب الملاحظات"
+
+#. module: oski_invoice_comment_template
+#: model:ir.actions.act_window,name:oski_invoice_comment_template.oski_invoice_comment_template_action
+#: model:ir.ui.menu,name:oski_invoice_comment_template.oski_invoice_comment_template_menu
+#: model_terms:ir.ui.view,arch_db:oski_invoice_comment_template.oski_invoice_comment_template_view_list
+#: model_terms:ir.ui.view,arch_db:oski_invoice_comment_template.oski_invoice_comment_template_view_search
+msgid "Note Templates"
+msgstr "قوالب الملاحظات"
+
+#. module: oski_invoice_comment_template
+#. odoo-python
+#: code:addons/oski_invoice_comment_template/models/account_move.py:0
+msgid "Note template “%(template)s” is reserved for %(types)s."
+msgstr "قالب الملاحظات «%(template)s» مخصص لـ %(types)s."
+
+#. module: oski_invoice_comment_template
+#: model_terms:ir.actions.act_window,help:oski_invoice_comment_template.oski_invoice_comment_template_action
+msgid ""
+"Note templates let you quickly insert recurring text into an invoice note, "
+"which is printed on the PDF."
+msgstr ""
+"تتيح قوالب الملاحظات إدراج نص متكرر بسرعة في ملاحظة الفاتورة، والتي تُطبع في"
+" ملف PDF."
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields,field_description:oski_invoice_comment_template.field_oski_invoice_comment_template__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields,help:oski_invoice_comment_template.field_account_bank_statement_line__oski_comment_direction
+#: model:ir.model.fields,help:oski_invoice_comment_template.field_account_move__oski_comment_direction
+msgid "Used to offer only the templates meant for this type of invoice."
+msgstr "يُستخدم لاقتراح القوالب المخصصة لهذا النوع من الفواتير فقط."
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields.selection,name:oski_invoice_comment_template.selection__account_move__oski_comment_direction__in
+msgid "Vendor"
+msgstr "المورد"
+
+#. module: oski_invoice_comment_template
+#: model:ir.model.fields.selection,name:oski_invoice_comment_template.selection__oski_invoice_comment_template__move_types__in
+msgid "Vendor Bills"
+msgstr "فواتير الموردين"
+
+#. module: oski_invoice_comment_template
+#: model_terms:ir.ui.view,arch_db:oski_invoice_comment_template.oski_invoice_comment_template_view_form
+msgid "e.g. Legal Notices"
+msgstr "مثال: الإشعارات القانونية"

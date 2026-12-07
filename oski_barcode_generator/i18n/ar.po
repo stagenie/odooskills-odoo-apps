@@ -1,0 +1,176 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_barcode_generator
+#: model:ir.model.fields.selection,name:oski_barcode_generator.selection__oski_barcode_generator__scope__empty
+msgid "All products without a barcode"
+msgstr "جميع المنتجات التي ليس لها باركود"
+
+#. module: oski_barcode_generator
+#. odoo-python
+#: code:addons/oski_barcode_generator/wizards/oski_barcode_generator.py:0
+msgid "An EAN-13 code never starts with zero."
+msgstr "لا يبدأ رمز EAN-13 بالصفر أبدًا."
+
+#. module: oski_barcode_generator
+#: model:ir.model.fields,field_description:oski_barcode_generator.field_oski_barcode_generator__generated_count
+msgid "Assigned Codes"
+msgstr "الرموز المسندة"
+
+#. module: oski_barcode_generator
+#: model:ir.model.fields,field_description:oski_barcode_generator.field_oski_barcode_generator__limit
+msgid "At Most"
+msgstr "بحد أقصى"
+
+#. module: oski_barcode_generator
+#: model:ir.model,name:oski_barcode_generator.model_oski_barcode_generator
+msgid "Barcode Generation"
+msgstr "إنشاء الباركود"
+
+#. module: oski_barcode_generator
+#. odoo-python
+#: code:addons/oski_barcode_generator/wizards/oski_barcode_generator.py:0
+#: model_terms:ir.ui.view,arch_db:oski_barcode_generator.view_oski_barcode_served_list
+msgid "Barcoded Products"
+msgstr "المنتجات التي أُسند إليها باركود"
+
+#. module: oski_barcode_generator
+#: model:ir.model.fields,field_description:oski_barcode_generator.field_oski_barcode_generator__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_barcode_generator
+#: model:ir.model.fields,field_description:oski_barcode_generator.field_oski_barcode_generator__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_barcode_generator
+#: model_terms:ir.ui.view,arch_db:oski_barcode_generator.view_oski_barcode_generator_form
+msgid "Discard"
+msgstr "إهمال"
+
+#. module: oski_barcode_generator
+#: model:ir.model.fields,field_description:oski_barcode_generator.field_oski_barcode_generator__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_barcode_generator
+#: model_terms:ir.ui.view,arch_db:oski_barcode_generator.view_oski_barcode_generator_form
+msgid "Generate"
+msgstr "إنشاء"
+
+#. module: oski_barcode_generator
+#: model:ir.actions.act_window,name:oski_barcode_generator.action_oski_barcode_generator
+#: model:ir.actions.act_window,name:oski_barcode_generator.action_oski_barcode_generator_products
+#: model:ir.actions.act_window,name:oski_barcode_generator.action_oski_barcode_generator_variants
+#: model_terms:ir.ui.view,arch_db:oski_barcode_generator.view_oski_barcode_generator_form
+msgid "Generate Barcodes"
+msgstr "إنشاء الباركود"
+
+#. module: oski_barcode_generator
+#: model:ir.model.fields,field_description:oski_barcode_generator.field_oski_barcode_generator__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_barcode_generator
+#: model:ir.model.fields,field_description:oski_barcode_generator.field_oski_barcode_generator__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_barcode_generator
+#: model:ir.model.fields,field_description:oski_barcode_generator.field_oski_barcode_generator__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_barcode_generator
+#: model:ir.model.fields,help:oski_barcode_generator.field_oski_barcode_generator__prefix
+msgid ""
+"Leading digits shared by all the generated codes. The 20-29 range is "
+"reserved for internal use."
+msgstr ""
+"الأرقام الأولى المشتركة بين جميع الرموز المُنشأة. النطاق 20-29 محجوز "
+"للاستخدام الداخلي."
+
+#. module: oski_barcode_generator
+#. odoo-python
+#: code:addons/oski_barcode_generator/wizards/oski_barcode_generator.py:0
+msgid "Nothing to do: all the targeted products already have a barcode."
+msgstr "لا شيء للقيام به: جميع المنتجات المستهدفة لديها باركود بالفعل."
+
+#. module: oski_barcode_generator
+#: model:ir.model.fields,field_description:oski_barcode_generator.field_oski_barcode_generator__prefix
+msgid "Prefix"
+msgstr "البادئة"
+
+#. module: oski_barcode_generator
+#: model:ir.model.fields,field_description:oski_barcode_generator.field_oski_barcode_generator__candidate_count
+msgid "Products Concerned"
+msgstr "المنتجات المعنية"
+
+#. module: oski_barcode_generator
+#: model_terms:ir.ui.view,arch_db:oski_barcode_generator.view_oski_barcode_generator_form
+msgid ""
+"Products that already have a barcode are never touched: overwriting a code "
+"would break the labels already printed and the scanners that read them."
+msgstr ""
+"لا تُمَسّ أبدًا المنتجات التي لديها باركود بالفعل: فاستبدال رمز ما سيُفسد "
+"الملصقات المطبوعة سابقًا والماسحات التي تقرؤها."
+
+#. module: oski_barcode_generator
+#: model:ir.model.fields,help:oski_barcode_generator.field_oski_barcode_generator__limit
+msgid "Safeguard: maximum number of codes assigned in one go."
+msgstr "ضمانة: الحد الأقصى لعدد الرموز المسندة دفعة واحدة."
+
+#. module: oski_barcode_generator
+#: model:ir.model.fields,field_description:oski_barcode_generator.field_oski_barcode_generator__scope
+msgid "Scope"
+msgstr "النطاق"
+
+#. module: oski_barcode_generator
+#: model:ir.model.fields.selection,name:oski_barcode_generator.selection__oski_barcode_generator__scope__selected
+msgid "Selection only"
+msgstr "التحديد فقط"
+
+#. module: oski_barcode_generator
+#. odoo-python
+#: code:addons/oski_barcode_generator/wizards/oski_barcode_generator.py:0
+msgid "The prefix can only contain digits."
+msgstr "لا يمكن أن تحتوي البادئة إلا على أرقام."
+
+#. module: oski_barcode_generator
+#. odoo-python
+#: code:addons/oski_barcode_generator/wizards/oski_barcode_generator.py:0
+msgid ""
+"The prefix must be 1 to 7 digits long; beyond that, there would not be "
+"enough room left to number the products."
+msgstr ""
+"يجب أن يتراوح طول البادئة بين 1 و7 أرقام؛ وما زاد على ذلك لن يترك مجالًا "
+"كافيًا لترقيم المنتجات."
+
+#. module: oski_barcode_generator
+#. odoo-python
+#: code:addons/oski_barcode_generator/wizards/oski_barcode_generator.py:0
+msgid ""
+"The range of prefix %(prefix)s is exhausted: no free number is left in it. "
+"Choose another prefix."
+msgstr ""
+"نطاق البادئة %(prefix)s مستنفد: لم يعد فيه أي رقم متاح. اختر بادئة أخرى."
+
+#. module: oski_barcode_generator
+#. odoo-python
+#: code:addons/oski_barcode_generator/wizards/oski_barcode_generator.py:0
+msgid "The “At Most” safeguard must be positive."
+msgstr "يجب أن تكون ضمانة «بحد أقصى» موجبة."
+
+#. module: oski_barcode_generator
+#. odoo-python
+#: code:addons/oski_barcode_generator/wizards/oski_barcode_generator.py:0
+msgid "id"
+msgstr "المعرف"

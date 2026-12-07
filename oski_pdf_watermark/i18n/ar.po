@@ -1,0 +1,254 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_pdf_watermark
+#: model_terms:ir.actions.act_window,help:oski_pdf_watermark.action_oski_report_watermark
+msgid ""
+"A watermark marks the document itself: DRAFT while a quotation is "
+"unconfirmed, COPY on a reprint, CANCELLED on what no longer stands."
+msgstr ""
+"تَسِم العلامة المائية المستند نفسه: «مسودة» ما دام عرض السعر غير مؤكد، "
+"و«نسخة» عند إعادة الطباعة، و«ملغي» على ما لم يعد ساري المفعول."
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__angle
+msgid "Angle"
+msgstr "الزاوية"
+
+#. module: oski_pdf_watermark
+#: model_terms:ir.ui.view,arch_db:oski_pdf_watermark.view_oski_report_watermark_form
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: oski_pdf_watermark
+#: model_terms:ir.ui.view,arch_db:oski_pdf_watermark.view_oski_report_watermark_search
+msgid "Archived Watermarks"
+msgstr "العلامات المائية المؤرشفة"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__color
+msgid "Color"
+msgstr "اللون"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__filter_domain
+msgid "Condition"
+msgstr "الشرط"
+
+#. module: oski_pdf_watermark
+#: model_terms:ir.actions.act_window,help:oski_pdf_watermark.action_oski_report_watermark
+msgid "Create a first watermark"
+msgstr "أنشئ أول علامة مائية"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_pdf_watermark
+#. odoo-python
+#: code:addons/oski_pdf_watermark/models/oski_report_watermark.py:0
+#: model_terms:ir.ui.view,arch_db:oski_pdf_watermark.view_oski_report_watermark_form
+msgid "DRAFT"
+msgstr "مسودة"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,help:oski_pdf_watermark.field_oski_report_watermark__filter_domain
+msgid ""
+"Domain evaluated on the printed record. Empty, the rule applies to every "
+"print of the report."
+msgstr ""
+"نطاق يُقيَّم على السجل المطبوع. إذا كان فارغاً، تُطبَّق القاعدة على كل طباعة"
+" للتقرير."
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,help:oski_pdf_watermark.field_oski_report_watermark__company_id
+msgid "Empty, the rule applies to all companies."
+msgstr "إذا كان فارغاً، تُطبَّق القاعدة على جميع الشركات."
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__model_name
+msgid "Model"
+msgstr "النموذج"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__opacity
+msgid "Opacity"
+msgstr "درجة الشفافية"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__report_id
+#: model_terms:ir.ui.view,arch_db:oski_pdf_watermark.view_oski_report_watermark_search
+msgid "Report"
+msgstr "التقرير"
+
+#. module: oski_pdf_watermark
+#: model:ir.model,name:oski_pdf_watermark.model_ir_actions_report
+msgid "Report Action"
+msgstr "إجراء التقرير"
+
+#. module: oski_pdf_watermark
+#: model:ir.model,name:oski_pdf_watermark.model_oski_report_watermark
+msgid "Report Watermark"
+msgstr "العلامة المائية للتقارير"
+
+#. module: oski_pdf_watermark
+#: model:ir.actions.act_window,name:oski_pdf_watermark.action_oski_report_watermark
+#: model:ir.ui.menu,name:oski_pdf_watermark.menu_oski_report_watermark
+msgid "Report Watermarks"
+msgstr "العلامات المائية للتقارير"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: oski_pdf_watermark
+#: model_terms:ir.ui.view,arch_db:oski_pdf_watermark.view_oski_report_watermark_form
+msgid ""
+"Several rules can target the same report: the first one in the list that "
+"accepts the document wins. When a print groups documents that call for "
+"different watermarks, none is applied — a fixed element repeats on every "
+"page and would wrongly mark the others."
+msgstr ""
+"يمكن لعدة قواعد أن تستهدف التقرير نفسه: تُطبَّق أول قاعدة في القائمة تقبل "
+"المستند. وعندما تجمع عملية طباعة مستندات تستدعي علامات مائية مختلفة، لا "
+"تُطبَّق أي منها — فالعنصر الثابت يتكرر في كل صفحة وسيَسِم المستندات الأخرى "
+"خطأً."
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__font_size
+msgid "Size"
+msgstr "الحجم"
+
+#. module: oski_pdf_watermark
+#. odoo-python
+#: code:addons/oski_pdf_watermark/models/oski_report_watermark.py:0
+msgid "The angle must be between -90 and 90 degrees. Received: %s."
+msgstr "يجب أن تكون الزاوية بين ‎-90 و90 درجة. القيمة المستلمة: %s."
+
+#. module: oski_pdf_watermark
+#. odoo-python
+#: code:addons/oski_pdf_watermark/models/oski_report_watermark.py:0
+msgid "The color must be hexadecimal, for example #B02A37. Received: %s."
+msgstr ""
+"يجب أن يكون اللون بالصيغة الست عشرية، مثلاً #B02A37. القيمة المستلمة: %s."
+
+#. module: oski_pdf_watermark
+#. odoo-python
+#: code:addons/oski_pdf_watermark/models/oski_report_watermark.py:0
+msgid "The condition does not apply to model %(model)s: %(error)s"
+msgstr "لا ينطبق الشرط على النموذج %(model)s: %(error)s"
+
+#. module: oski_pdf_watermark
+#. odoo-python
+#: code:addons/oski_pdf_watermark/models/oski_report_watermark.py:0
+msgid "The condition is not a readable domain: %s"
+msgstr "الشرط ليس نطاقاً مقروءاً: %s"
+
+#. module: oski_pdf_watermark
+#. odoo-python
+#: code:addons/oski_pdf_watermark/models/oski_report_watermark.py:0
+msgid "The condition must be a list, for example [('state', '=', 'draft')]."
+msgstr "يجب أن يكون الشرط قائمة، مثلاً [('state', '=', 'draft')]."
+
+#. module: oski_pdf_watermark
+#. odoo-python
+#: code:addons/oski_pdf_watermark/models/oski_report_watermark.py:0
+msgid ""
+"The opacity must be between 0 and 1 — 0.12 for a discreet watermark. "
+"Received: %s."
+msgstr ""
+"يجب أن تكون درجة الشفافية بين 0 و1 — 0.12 لعلامة مائية خفيفة. القيمة "
+"المستلمة: %s."
+
+#. module: oski_pdf_watermark
+#. odoo-python
+#: code:addons/oski_pdf_watermark/models/oski_report_watermark.py:0
+msgid "The size must be between 10 and 400 points. Received: %s."
+msgstr "يجب أن يكون الحجم بين 10 و400 نقطة. القيمة المستلمة: %s."
+
+#. module: oski_pdf_watermark
+#: model_terms:ir.ui.view,arch_db:oski_pdf_watermark.view_oski_report_watermark_form
+msgid "Unconfirmed quotation"
+msgstr "عرض سعر غير مؤكد"
+
+#. module: oski_pdf_watermark
+#: model_terms:ir.ui.view,arch_db:oski_pdf_watermark.view_oski_report_watermark_form
+msgid "Watermark"
+msgstr "العلامة المائية"
+
+#. module: oski_pdf_watermark
+#: model_terms:ir.ui.view,arch_db:oski_pdf_watermark.view_oski_report_watermark_list
+#: model_terms:ir.ui.view,arch_db:oski_pdf_watermark.view_oski_report_watermark_search
+msgid "Watermarks"
+msgstr "العلامات المائية"
+
+#. module: oski_pdf_watermark
+#: model_terms:ir.ui.view,arch_db:oski_pdf_watermark.view_oski_report_watermark_form
+msgid "What"
+msgstr "ماذا"
+
+#. module: oski_pdf_watermark
+#: model_terms:ir.ui.view,arch_db:oski_pdf_watermark.view_oski_report_watermark_form
+msgid "When"
+msgstr "متى"
+
+#. module: oski_pdf_watermark
+#: model:ir.model.fields,field_description:oski_pdf_watermark.field_oski_report_watermark__text
+msgid "Word"
+msgstr "الكلمة"
+
+#. module: oski_pdf_watermark
+#: model_terms:ir.ui.view,arch_db:oski_pdf_watermark.view_oski_report_watermark_form
+msgid "[('state', '=', 'draft')]"
+msgstr "[('state', '=', 'draft')]"

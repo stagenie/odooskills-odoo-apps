@@ -1,0 +1,2308 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+msgid " Odoo %s on request."
+msgstr " Odoo %s عند الطلب."
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/models/oski_module.py:0
+msgid "%s — an Odoo module by OdooSkills."
+msgstr "%s — موديول Odoo من OdooSkills."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+", and we will\n"
+"                            tell you what is possible."
+msgstr ""
+"، وسنخبركم\n"
+"                            بما هو ممكن."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid ""
+", the sole\n"
+"                        contact address of the store."
+msgstr ""
+"، عنوان الاتصال\n"
+"                        الوحيد للمتجر."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+". Response\n"
+"                        within one month. A resident of the European Union may refer the matter\n"
+"                        to the supervisory authority of their country if they believe the\n"
+"                        response is insufficient."
+msgstr ""
+". يتم الرد\n"
+"                        خلال شهر واحد. يحق للمقيم في الاتحاد الأوروبي رفع الأمر\n"
+"                        إلى السلطة الرقابية في بلده إذا رأى أن\n"
+"                        الرد غير كافٍ."
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_version__attachment_id
+msgid ".zip archive"
+msgstr "أرشيف .zip"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "1. Data controller"
+msgstr "1. المسؤول عن معالجة البيانات"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid "1. Site publisher"
+msgstr "1. ناشر الموقع"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid "10. Amendment of these terms"
+msgstr "10. تعديل هذه الشروط"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid "11. Governing law"
+msgstr "11. القانون الواجب التطبيق"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid "2. Purpose of the site"
+msgstr "2. الغرض من الموقع"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "2. What is collected"
+msgstr "2. ما يتم جمعه"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid "3. Account"
+msgstr "3. الحساب"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "3. Why"
+msgstr "3. لماذا"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid "4. Modules and licenses"
+msgstr "4. الموديولات والتراخيص"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "4. Who else has access"
+msgstr "4. من يمكنه الوصول أيضاً"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.store_404
+msgid "404"
+msgstr "404"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "5. For how long"
+msgstr "5. لأي مدة"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid "5. Intellectual property of the site"
+msgstr "5. الملكية الفكرية للموقع"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid "6. Acceptable use"
+msgstr "6. الاستخدام المقبول"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "6. Where the data is"
+msgstr "6. أين توجد البيانات"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid "7. Availability"
+msgstr "7. التوفر"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "7. Your rights"
+msgstr "7. حقوقك"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "8. Cookies"
+msgstr "8. ملفات تعريف الارتباط"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid "8. External links"
+msgstr "8. الروابط الخارجية"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid "9. Personal data"
+msgstr "9. البيانات الشخصية"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+": every module purchased\n"
+"                            appears there with every Odoo version for which an archive exists.\n"
+"                            A purchase is never lost."
+msgstr ""
+": يظهر فيه كل موديول تم شراؤه\n"
+"                            مع كل إصدار من Odoo يتوفر له أرشيف.\n"
+"                            لا يضيع أي شراء أبداً."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid ""
+"<em>Odoo</em> is a registered trademark of Odoo S.A. This site is neither\n"
+"                        published nor endorsed by Odoo S.A. The modules offered are independent\n"
+"                        works designed to work with the Odoo software. Other trademarks\n"
+"                        mentioned belong to their respective owners."
+msgstr ""
+"<em>Odoo</em> علامة تجارية مسجلة لشركة Odoo S.A. هذا الموقع ليس\n"
+"                        منشوراً من قبل Odoo S.A. ولا معتمداً منها. الموديولات المعروضة أعمال\n"
+"                        مستقلة مصممة للعمل مع برنامج Odoo. العلامات التجارية الأخرى\n"
+"                        المذكورة مملوكة لأصحابها."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_card
+msgid "<span class=\"oski-card-go\" aria-hidden=\"true\">View →</span>"
+msgstr "<span class=\"oski-card-go\" aria-hidden=\"true\">عرض ←</span>"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "<span class=\"oski-cur\">1</span> /"
+msgstr "<span class=\"oski-cur\">1</span> /"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "<span class=\"oski-deps-label\">Requires:</span>"
+msgstr "<span class=\"oski-deps-label\">يتطلب:</span>"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "<span class=\"oski-eyebrow\">OdooSkills marketplace</span>"
+msgstr "<span class=\"oski-eyebrow\">سوق تطبيقات OdooSkills</span>"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "<span class=\"oski-spectrum-label\">Compatibility</span>"
+msgstr "<span class=\"oski-spectrum-label\">التوافق</span>"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.footer_legal_links
+msgid "<span class=\"sep\" aria-hidden=\"true\">·</span>"
+msgstr "<span class=\"sep\" aria-hidden=\"true\">·</span>"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"<strong>Fulfill the order</strong>: deliver the archive, open the\n"
+"                            customer area, issue the invoice."
+msgstr ""
+"<strong>تنفيذ الطلب</strong>: تسليم الأرشيف، وفتح\n"
+"                            مساحة العميل، وإصدار الفاتورة."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"<strong>Inform</strong> about news, only if you have signed up:\n"
+"                            every mailing carries its unsubscribe link."
+msgstr ""
+"<strong>الإعلام</strong> بالمستجدات، فقط إذا كنت قد اشتركت:\n"
+"                            كل رسالة تتضمن رابط إلغاء الاشتراك."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "<strong>Keep the accounts</strong>, a legal obligation."
+msgstr "<strong>مسك الحسابات</strong>، وهو التزام قانوني."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid ""
+"<strong>Odoo &amp; AI Skills LLC</strong><br/>\n"
+"                        8206 Louisiana Blvd NE, Ste A #9881<br/>\n"
+"                        Albuquerque, NM 87113, United States<br/>\n"
+"                        Email:"
+msgstr ""
+"<strong>Odoo &amp; AI Skills LLC</strong><br/>\n"
+"                        8206 Louisiana Blvd NE, Ste A #9881<br/>\n"
+"                        Albuquerque, NM 87113, United States<br/>\n"
+"                        البريد الإلكتروني:"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"<strong>Protect the site</strong>: form anti-spam, security\n"
+"                            logs — legitimate interest."
+msgstr ""
+"<strong>حماية الموقع</strong>: مكافحة البريد المزعج في النماذج، وسجلات\n"
+"                            الأمان — مصلحة مشروعة."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "<strong>Respond</strong> to a module request or a message."
+msgstr "<strong>الرد</strong> على طلب موديول أو على رسالة."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"A <code>.zip</code> archive containing the module folder, ready to\n"
+"                            drop into your installation."
+msgstr ""
+"أرشيف <code>.zip</code> يحتوي على مجلد الموديول، جاهز\n"
+"                            لوضعه في تثبيتك."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "A collection of modules by OdooSkills — for Odoo"
+msgstr "مجموعة موديولات من OdooSkills — لـ Odoo"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid ""
+"A complete report is handled once; a partial report costs three\n"
+"                        back-and-forths."
+msgstr ""
+"البلاغ الكامل يُعالَج مرة واحدة؛ أما البلاغ الناقص فيكلّف ثلاث\n"
+"                        مراسلات ذهاباً وإياباً."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.portal_my_apps
+msgid ""
+"A confirmed order grants the module archive for every Odoo version offered. "
+"The links remain valid."
+msgstr ""
+"يمنح الطلب المؤكد أرشيف الموديول لكل إصدار معروض من Odoo. وتبقى الروابط "
+"صالحة."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid ""
+"A modified module: describe the modification, it changes\n"
+"                            everything."
+msgstr ""
+"موديول معدَّل: صِف التعديل، فهو يغيّر\n"
+"                            كل شيء."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "A module feature doesn't behave as its listing describes."
+msgstr "ميزة في موديول لا تعمل كما تصفها صفحة التطبيق."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "A question about a module's scope before buying it."
+msgstr "سؤال حول نطاق موديول قبل شرائه."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid "A question about this text?"
+msgstr "لديك سؤال حول هذا النص؟"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "A question that isn't here ?"
+msgstr "سؤال غير موجود هنا؟"
+
+#. module: oski_app_store
+#: model:ir.model.constraint,message:oski_app_store.constraint_oski_module_tag_name_uniq
+msgid "A tag with this name already exists."
+msgstr "يوجد وسم بهذا الاسم بالفعل."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"Access, rectification, erasure, restriction, objection and portability\n"
+"                        are exercised by emailing"
+msgstr ""
+"تُمارَس حقوق الوصول والتصحيح والمحو والتقييد والاعتراض وقابلية النقل\n"
+"                        بمراسلة البريد الإلكتروني"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "Account"
+msgstr "الحساب"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"Account and purchases: as long as the account exists — it gives\n"
+"                            access to the downloads already paid for."
+msgstr ""
+"الحساب والمشتريات: طالما الحساب موجود — فهو يتيح\n"
+"                            الوصول إلى التنزيلات المدفوعة مسبقاً."
+
+#. module: oski_app_store
+#: model:oski.module.category,name:oski_app_store.cat_accounting
+msgid "Accounting & Finance"
+msgstr "المحاسبة والمالية"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_tag__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid ""
+"Adapting the module to your processes: that is development.\n"
+"                            The"
+msgstr ""
+"تكييف الموديول مع عملياتك: هذا من قبيل التطوير.\n"
+"                            إن"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "Administering your server or your database."
+msgstr "إدارة الخادم أو قاعدة البيانات الخاصة بك."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "After the purchase"
+msgstr "بعد الشراء"
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+msgid "All"
+msgstr "الكل"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "An incompatibility with a standard Odoo module."
+msgstr "عدم توافق مع موديول قياسي من Odoo."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "An order, invoice or download problem."
+msgstr "مشكلة في الطلب أو الفاتورة أو التنزيل."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid ""
+"Any request about content on this site — error, copyright, personal\n"
+"                        data — is handled at"
+msgstr ""
+"أي طلب يتعلق بمحتوى هذا الموقع — خطأ، حقوق نشر، بيانات\n"
+"                        شخصية — يُعالَج عبر"
+
+#. module: oski_app_store
+#: model:ir.ui.menu,name:oski_app_store.menu_oski_app_store_root
+msgid "App Store"
+msgstr "متجر التطبيقات"
+
+#. module: oski_app_store
+#: model:oski.module.category,name:oski_app_store.cat_assets
+msgid "Assets & Maintenance"
+msgstr "الأصول والصيانة"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__author
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "Author"
+msgstr "المؤلف"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"Both points are set by the terms of sale, which will be published\n"
+"                            and presented at payment before sales open."
+msgstr ""
+"تحدد شروط البيع هاتين النقطتين، وسيتم نشرها\n"
+"                            وعرضها عند الدفع قبل افتتاح المبيعات."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.portal_my_apps
+#: model_terms:ir.ui.view,arch_db:oski_app_store.store_404
+msgid "Browse the catalog"
+msgstr "تصفّح الكتالوج"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "Buy —"
+msgstr "اشترِ —"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Buying"
+msgstr "الشراء"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"Buying, receiving and installing a module from the OdooSkills store: "
+"account, payment, invoice, immediate delivery, Odoo versions covered."
+msgstr ""
+"شراء موديول من متجر OdooSkills واستلامه وتثبيته: الحساب، الدفع، الفاتورة، "
+"التسليم الفوري، إصدارات Odoo المشمولة."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"Buying, receiving, installing. If your question\n"
+"                        isn't here, it belongs at"
+msgstr ""
+"الشراء والاستلام والتثبيت. إذا لم يكن سؤالك\n"
+"                        هنا، فمكانه"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__can_publish
+msgid "Can Publish"
+msgstr "يمكن النشر"
+
+#. module: oski_app_store
+#: model:ir.actions.act_window,name:oski_app_store.oski_module_category_action
+#: model:ir.ui.menu,name:oski_app_store.menu_oski_categories
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_category_view_list
+msgid "Categories"
+msgstr "الفئات"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__category_id
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_search
+msgid "Category"
+msgstr "الفئة"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "Clear all"
+msgstr "مسح الكل"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_tag__color
+msgid "Color"
+msgstr "اللون"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "Coming soon for sale."
+msgstr "متاح للبيع قريباً."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_card
+msgid "Compatibility"
+msgstr "التوافق"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "Compatible Odoo versions"
+msgstr "إصدارات Odoo المتوافقة"
+
+#. module: oski_app_store
+#: model:ir.model,name:oski_app_store.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "Configuring Odoo itself, outside the module concerned."
+msgstr "تهيئة Odoo نفسه، خارج نطاق الموديول المعني."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "Contact us"
+msgstr "اتصل بنا"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.res_config_settings_view_form
+msgid "Counters"
+msgstr "العدادات"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.res_config_settings_view_form
+msgid ""
+"Counters are always recorded. Display them once the store has enough "
+"traffic."
+msgstr ""
+"تُسجَّل العدادات دائماً. اعرضها عندما تكون حركة الزيارات في المتجر كافية."
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__create_uid
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_category__create_uid
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_tag__create_uid
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_version__create_uid
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_odoo_version__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__create_date
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_category__create_date
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_tag__create_date
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_version__create_date
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_odoo_version__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid ""
+"Creating an account is required to purchase a module and to find your\n"
+"                        downloads again. The information provided must be accurate and kept up\n"
+"                        to date. Credentials are personal: their use is the responsibility of\n"
+"                        the account holder, who must report any unauthorized use without\n"
+"                        delay."
+msgstr ""
+"إنشاء حساب ضروري لشراء موديول وللعثور مجدداً على\n"
+"                        تنزيلاتك. يجب أن تكون المعلومات المقدمة دقيقة ومحدَّثة\n"
+"                        باستمرار. بيانات الدخول شخصية: استخدامها مسؤولية\n"
+"                        صاحب الحساب، الذي يجب عليه الإبلاغ عن أي استخدام غير مصرح به دون\n"
+"                        تأخير."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"Credit card and PayPal. Card data is entered on the payment\n"
+"                            provider's end: it never passes through this site."
+msgstr ""
+"البطاقة البنكية وPayPal. تُدخَل بيانات البطاقة لدى مزوّد\n"
+"                            الدفع: ولا تمر أبداً عبر هذا الموقع."
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_odoo_version__is_default
+msgid "Default version"
+msgstr "الإصدار الافتراضي"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__dependency_ids
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_form
+msgid "Dependencies"
+msgstr "التبعيات"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Describe it: the"
+msgstr "صِفها: إن"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__description_html
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_form
+msgid "Description"
+msgstr "الوصف"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "Discussion"
+msgstr "المناقشة"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_ir_http__display_name
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__display_name
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_category__display_name
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_tag__display_name
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_version__display_name
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_odoo_version__display_name
+#: model:ir.model.fields,field_description:oski_app_store.field_product_template__display_name
+#: model:ir.model.fields,field_description:oski_app_store.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__name
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_form
+msgid "Display name"
+msgstr "اسم العرض"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Do I get an invoice ?"
+msgstr "هل أحصل على فاتورة؟"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Do I need to create an account ?"
+msgstr "هل أحتاج إلى إنشاء حساب؟"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Does a 19.0 module work on an 18.0 database ?"
+msgstr "هل يعمل موديول 19.0 على قاعدة بيانات 18.0؟"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.portal_my_home_apps
+msgid "Download purchased modules, all versions"
+msgstr "تنزيل الموديولات المشتراة، بجميع الإصدارات"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__download_count
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_version__download_count
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_card
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "Downloads"
+msgstr "التنزيلات"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid ""
+"Each module is distributed under the license shown on its listing and\n"
+"                        reproduced in its archive. This license determines what is allowed:\n"
+"                        installation, modification, redistribution. The financial terms of a\n"
+"                        purchase (price, invoicing, refund) are covered by the terms of sale\n"
+"                        presented at the time of payment."
+msgstr ""
+"يُوزَّع كل موديول بموجب الترخيص المبيّن في صفحة التطبيق الخاصة به\n"
+"                        والمُدرَج في أرشيفه. يحدد هذا الترخيص ما هو مسموح:\n"
+"                        التثبيت، التعديل، إعادة التوزيع. أما الشروط المالية\n"
+"                        للشراء (السعر، الفوترة، الاسترداد) فتحكمها شروط البيع\n"
+"                        المعروضة عند الدفع."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"Each module's listing shows what it requires. The store modules it\n"
+"                            depends on are clickable there."
+msgstr ""
+"تبيّن صفحة كل موديول ما يتطلبه. وموديولات المتجر التي\n"
+"                            يعتمد عليها قابلة للنقر فيها."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid "Editor-in-chief"
+msgstr "رئيس التحرير"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"Enable developer mode, then\n"
+"                                <em>Apps → Update Apps List</em>."
+msgstr ""
+"فعّل وضع المطوّر، ثم\n"
+"                                <em>التطبيقات ← تحديث قائمة التطبيقات</em>."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "Enlarged screenshot"
+msgstr "لقطة الشاشة مكبَّرة"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid ""
+"Every message gets a response. The guaranteed delay will be announced\n"
+"                        with the terms of sale, before sales open."
+msgstr ""
+"كل رسالة تحصل على رد. وسيُعلَن عن المهلة المضمونة\n"
+"                        مع شروط البيع، قبل افتتاح المبيعات."
+
+#. module: oski_app_store
+#: model:oski.module.tag,name:oski_app_store.tag_demo_exemple
+msgid "Example"
+msgstr "مثال"
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_module__ribbon_date_from
+msgid "First day the ribbon is shown. Empty: shown right away."
+msgstr "أول يوم يُعرض فيه الشريط. فارغ: يُعرض فوراً."
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__is_free
+#: model:oski.module.tag,name:oski_app_store.tag_demo_gratuit
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_card
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_kanban
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_search
+msgid "Free"
+msgstr "مجاني"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+#: model_terms:ir.ui.view,arch_db:oski_app_store.footer_legal_links
+#: model_terms:ir.ui.view,arch_db:oski_app_store.store_404
+msgid "Frequently asked questions"
+msgstr "الأسئلة الشائعة"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "Give Odoo<br/><em>what it's missing.</em>"
+msgstr "امنح Odoo<br/><em>ما ينقصه.</em>"
+
+#. module: oski_app_store
+#: model:ir.model,name:oski_app_store.model_ir_http
+msgid "HTTP Routing"
+msgstr "توجيه HTTP"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: oski_app_store
+#: model:oski.module.category,name:oski_app_store.cat_health
+msgid "Health"
+msgstr "الصحة"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid "Hosting"
+msgstr "الاستضافة"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "How do I install a module ?"
+msgstr "كيف أثبّت موديولاً؟"
+
+#. module: oski_app_store
+#: model:oski.module.category,name:oski_app_store.cat_hr
+msgid "Human Resources"
+msgstr "الموارد البشرية"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_ir_http__id
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__id
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_category__id
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_tag__id
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_version__id
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_odoo_version__id
+#: model:ir.model.fields,field_description:oski_app_store.field_product_template__id
+#: model:ir.model.fields,field_description:oski_app_store.field_res_config_settings__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__image_1920
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_kanban
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_module__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محدداً، فهناك رسائل جديدة تتطلب انتباهك."
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_module__message_has_error
+#: model:ir.model.fields,help:oski_app_store.field_oski_module__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محدداً، فقد حدث خطأ في تسليم بعض الرسائل."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.store_404
+msgid "If the link came from us, let us know at"
+msgstr "إذا كان الرابط صادراً منا، فأخبرنا على"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"Immediately. As soon as the order is confirmed, the module's listing\n"
+"                            switches from \"Buy\" to \"Download\", and a confirmation email points\n"
+"                            you back to your apps."
+msgstr ""
+"فوراً. بمجرد تأكيد الطلب، تتحول صفحة الموديول\n"
+"                            من «اشترِ» إلى «تنزيل»، ويعيدك بريد إلكتروني للتأكيد\n"
+"                            إلى تطبيقاتك."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "In"
+msgstr "في"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"In US dollars. The price shown on the listing is the amount\n"
+"                            invoiced. Your bank may apply its own conversion."
+msgstr ""
+"بالدولار الأمريكي. السعر المعروض في صفحة التطبيق هو المبلغ\n"
+"                            المفوتر. قد يطبّق بنكك سعر التحويل الخاص به."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "In what form ?"
+msgstr "بأي شكل؟"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "In which currency ?"
+msgstr "بأي عملة؟"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Installing"
+msgstr "التثبيت"
+
+#. module: oski_app_store
+#: model:oski.module.category,name:oski_app_store.cat_inventory
+msgid "Inventory & Logistics"
+msgstr "المخزون والخدمات اللوجستية"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "Invoices: the applicable accounting retention period."
+msgstr "الفواتير: مدة الاحتفاظ المحاسبية المعمول بها."
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__is_published
+msgid "Is Published"
+msgstr "منشور"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"It depends on the module: its listing shows the versions for which\n"
+"                            an archive exists, and the catalog lets you filter on them."
+msgstr ""
+"يعتمد ذلك على الموديول: تبيّن صفحته الإصدارات التي يتوفر لها\n"
+"                            أرشيف، ويتيح لك الكتالوج التصفية حسبها."
+
+#. module: oski_app_store
+#: model:ir.model.fields.selection,name:oski_app_store.selection__oski_module__license__lgpl-3
+msgid "LGPL-3"
+msgstr "LGPL-3"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__write_uid
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_category__write_uid
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_tag__write_uid
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_version__write_uid
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_odoo_version__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__write_date
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_category__write_date
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_tag__write_date
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_version__write_date
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_odoo_version__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_module__ribbon_date_to
+msgid "Last day the ribbon is shown (inclusive). Empty: shown until removed."
+msgstr "آخر يوم يُعرض فيه الشريط (ضمناً). فارغ: يُعرض حتى إزالته."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid "Last updated: August 31, 2026."
+msgstr "آخر تحديث: 31 أغسطس 2026."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.footer_legal_links
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid "Legal notice"
+msgstr "الإشعار القانوني"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__license
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "License"
+msgstr "الترخيص"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__product_tmpl_id
+msgid "Linked product"
+msgstr "المنتج المرتبط"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__maintainer
+msgid "Maintainer"
+msgstr "المسؤول عن الصيانة"
+
+#. module: oski_app_store
+#: model:res.groups,name:oski_app_store.group_manager
+msgid "Manager"
+msgstr "المدير"
+
+#. module: oski_app_store
+#: model:oski.module.category,name:oski_app_store.cat_manufacturing
+msgid "Manufacturing & Quality"
+msgstr "التصنيع والجودة"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسائل"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__message_ids
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_res_config_settings__oski_counters_min
+msgid "Minimum value to display a counter"
+msgstr "الحد الأدنى لعرض العداد"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_version__module_id
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_form
+msgid "Module"
+msgstr "الموديول"
+
+#. module: oski_app_store
+#: model:ir.model,name:oski_app_store.model_oski_module_version
+msgid "Module archive for a given Odoo version"
+msgstr "أرشيف الموديول لإصدار معيّن من Odoo"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "Module request"
+msgstr "طلب موديول"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"Module requests and messages: three years after the last\n"
+"                            exchange."
+msgstr ""
+"طلبات الموديولات والرسائل: ثلاث سنوات بعد آخر\n"
+"                            مراسلة."
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_version__module_version
+msgid "Module version"
+msgstr "إصدار الموديول"
+
+#. module: oski_app_store
+#: model:ir.actions.act_window,name:oski_app_store.oski_module_action
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_category__module_ids
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_tag__module_ids
+#: model:ir.ui.menu,name:oski_app_store.menu_oski_modules
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_list
+msgid "Modules"
+msgstr "الموديولات"
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+msgid "Most downloaded"
+msgstr "الأكثر تنزيلاً"
+
+#. module: oski_app_store
+#: model:oski.module.category,name:oski_app_store.cat_multicompany
+msgid "Multi-Company"
+msgstr "تعدد الشركات"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid "Mustapha BENHAMIDA, manager."
+msgstr "Mustapha BENHAMIDA، المدير."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.portal_my_apps
+#: model_terms:ir.ui.view,arch_db:oski_app_store.portal_my_home_apps
+#: model_terms:ir.ui.view,arch_db:oski_app_store.portal_my_home_menu_apps
+msgid "My applications"
+msgstr "تطبيقاتي"
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_category__name
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_tag__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"Necessary cookies (session, cart, language preference) allow the site to\n"
+"                        work. Non-essential cookies are only set after acceptance in the\n"
+"                        banner, revocable at any time."
+msgstr ""
+"تسمح ملفات تعريف الارتباط الضرورية (الجلسة، سلة التسوق، تفضيل اللغة) بعمل\n"
+"                        الموقع. أما ملفات تعريف الارتباط غير الضرورية فلا تُستخدم إلا بعد قبولها في\n"
+"                        الشريط، ويمكن سحب الموافقة في أي وقت."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.portal_my_apps
+msgid "No application purchased yet."
+msgstr "لم يتم شراء أي تطبيق بعد."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "No archive available."
+msgstr "لا يوجد أرشيف متاح."
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+msgid "No module for “%s”."
+msgstr "لا يوجد موديول لـ «%s»."
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+msgid "No module matches these filters."
+msgstr "لا يوجد موديول يطابق عوامل التصفية هذه."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"No. Every major Odoo version changes its interface and its\n"
+"                            conventions: you need the archive for your version. If it doesn't\n"
+"                            exist yet, the listing offers the most recent one available and\n"
+"                            says so."
+msgstr ""
+"لا. كل إصدار رئيسي من Odoo يغيّر واجهته\n"
+"                            وأعرافه: تحتاج إلى الأرشيف الخاص بإصدارك. إذا لم يكن\n"
+"                            متوفراً بعد، تعرض صفحة التطبيق أحدث إصدار متاح\n"
+"                            وتشير إلى ذلك."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "Not available in"
+msgstr "غير متوفر في"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_module__purchase_count
+msgid "Number of distinct customers with a confirmed order for this module."
+msgstr "عدد العملاء المختلفين الذين لديهم طلب مؤكد لهذا الموديول."
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_module__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_module__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي حدث خطأ في تسليمها"
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_module__download_count
+msgid ""
+"Number of times any archive of this module was served, summed across "
+"versions."
+msgstr "عدد مرات تقديم أي أرشيف لهذا الموديول، مجموعاً عبر الإصدارات."
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_module_version__download_count
+msgid "Number of times this archive was served."
+msgstr "عدد مرات تقديم هذا الأرشيف."
+
+#. module: oski_app_store
+#: model:ir.model.fields.selection,name:oski_app_store.selection__oski_module__license__opl-1
+msgid "OPL-1"
+msgstr "OPL-1"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.brand_promotion_affiliate
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "Odoo"
+msgstr "Odoo"
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/models/oski_odoo_version.py:0
+msgid "Odoo %s cannot be both upcoming and on request."
+msgstr "لا يمكن أن يكون Odoo %s قادماً وعند الطلب في آن واحد."
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+msgid "Odoo %s — archives on the way"
+msgstr "Odoo %s — الأرشيفات قيد التحضير"
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+msgid "Odoo %s — on request"
+msgstr "Odoo %s — عند الطلب"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"Odoo &amp; AI Skills LLC, 8206 Louisiana Blvd NE, Ste A #9881,\n"
+"                        Albuquerque, NM 87113, United States —"
+msgstr ""
+"Odoo &amp; AI Skills LLC, 8206 Louisiana Blvd NE, Ste A #9881,\n"
+"                        Albuquerque, NM 87113، الولايات المتحدة —"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"Odoo 20 is out, and our modules are being ported to it one by one.\n"
+"                            It already appears in the selector ; each 20.0 archive shows up on\n"
+"                            its listing as soon as it is ready."
+msgstr ""
+"صدر Odoo 20، ويجري نقل موديولاتنا إليه واحداً تلو الآخر.\n"
+"                            يظهر بالفعل في أداة اختيار الإصدار؛ ويظهر كل أرشيف 20.0 في\n"
+"                            صفحة التطبيق الخاصة به فور جاهزيته."
+
+#. module: oski_app_store
+#: model:ir.ui.menu,name:oski_app_store.oski_app_store_menu_odoo_versions
+msgid "Odoo Versions"
+msgstr "إصدارات Odoo"
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+msgid "Odoo modules"
+msgstr "موديولات Odoo"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_version__odoo_version_id
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "Odoo version"
+msgstr "إصدار Odoo"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_version__odoo_version
+msgid "Odoo version (code)"
+msgstr "إصدار Odoo (الرمز)"
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_odoo_version__is_upcoming
+msgid ""
+"Odoo version not yet released: announced in the catalog and the selector, "
+"but without a downloadable archive."
+msgstr ""
+"إصدار Odoo لم يصدر بعد: مُعلَن عنه في الكتالوج وأداة اختيار الإصدار، ولكن "
+"دون أرشيف قابل للتنزيل."
+
+#. module: oski_app_store
+#: model:ir.model,name:oski_app_store.model_oski_odoo_version
+msgid "Odoo version supported by the store"
+msgstr "إصدار Odoo الذي يدعمه المتجر"
+
+#. module: oski_app_store
+#: model:ir.actions.act_window,name:oski_app_store.oski_odoo_version_action
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Odoo versions"
+msgstr "إصدارات Odoo"
+
+#. module: oski_app_store
+#: model:res.groups.privilege,name:oski_app_store.res_groups_privilege_oski_app_store
+msgid "OdooSkills App Store"
+msgstr "متجر تطبيقات OdooSkills"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.res_config_settings_view_form
+msgid "OdooSkills Store"
+msgstr "متجر OdooSkills"
+
+#. module: oski_app_store
+#: model:ir.model,name:oski_app_store.model_oski_module
+msgid "OdooSkills store module"
+msgstr "موديول متجر OdooSkills"
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_odoo_version__on_request
+msgid ""
+"Older Odoo version no longer followed by default: it stays in the selector, "
+"flagged 'on request', and is left out of the 'for Odoo X and later' "
+"sentence."
+msgstr ""
+"إصدار قديم من Odoo لم يعد مدعوماً افتراضياً: يبقى في أداة الاختيار مع وسم « "
+"عند الطلب »، ويُستبعد من عبارة « لإصدار Odoo X وما بعده »."
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_odoo_version__on_request
+msgid "On request"
+msgstr "عند الطلب"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid ""
+"One address for the whole OdooSkills store: apps@odooskills.com. What's "
+"covered, what isn't, and what to attach to a report."
+msgstr ""
+"عنوان واحد لمتجر OdooSkills بأكمله: apps@odooskills.com. ما تشمله الخدمة وما"
+" لا تشمله، وما يجب إرفاقه بالبلاغ."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid ""
+"One address for the whole store —\n"
+"                        free modules as well as paid ones, a question before purchase as well\n"
+"                        as a failure after installation."
+msgstr ""
+"عنوان واحد للمتجر بأكمله — للموديولات المجانية والمدفوعة على حد سواء، سواء "
+"تعلّق الأمر بسؤال قبل الشراء أو بعطل بعد التثبيت."
+
+#. module: oski_app_store
+#: model:ir.model.constraint,message:oski_app_store.constraint_oski_module_version_version_uniq
+msgid "Only one archive per Odoo version for a given module."
+msgstr "أرشيف واحد فقط لكل إصدار من Odoo للموديول الواحد."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "Only some modules have their"
+msgstr "بعض الموديولات فقط يتوفر لها أرشيف"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"Only technical providers, each for their part:\n"
+"                        <strong>Stripe</strong> and <strong>PayPal</strong> for payment\n"
+"                        collection, <strong>Mailjet</strong> for email delivery,\n"
+"                        <strong>Groupe LWS</strong> for hosting the server (France).\n"
+"                        No resale, no data broker."
+msgstr ""
+"مزودو خدمات تقنيون فقط، كلٌّ في مجاله: <strong>Stripe</strong> و "
+"<strong>PayPal</strong> لتحصيل الدفع، و <strong>Mailjet</strong> لإرسال "
+"البريد الإلكتروني، و <strong>Groupe LWS</strong> لاستضافة الخادم (فرنسا). لا"
+" إعادة بيع، ولا وسيط بيانات."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "Order"
+msgstr "الطلب"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_category__parent_id
+msgid "Parent category"
+msgstr "الفئة الأصلية"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.brand_promotion_affiliate
+msgid "Powered by"
+msgstr "مشغّل بواسطة"
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_card
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_kanban
+msgid "Premium"
+msgstr "مدفوع"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__price
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "Price"
+msgstr "السعر"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.footer_legal_links
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "Privacy policy"
+msgstr "سياسة الخصوصية"
+
+#. module: oski_app_store
+#: model:ir.model,name:oski_app_store.model_product_template
+msgid "Product"
+msgstr "المنتج"
+
+#. module: oski_app_store
+#: model:oski.module.category,name:oski_app_store.cat_productivity
+msgid "Productivity"
+msgstr "الإنتاجية"
+
+#. module: oski_app_store
+#: model:oski.module.category,name:oski_app_store.cat_project
+msgid "Project & Services"
+msgstr "المشاريع والخدمات"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_form
+msgid "Promotion"
+msgstr "العرض الترويجي"
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_module__ribbon_id
+msgid ""
+"Promotional ribbon shown on the catalog card and the module page (e.g. On "
+"sale, Special offer, Black Friday)."
+msgstr ""
+"شريط ترويجي يظهر على بطاقة الكتالوج وصفحة الموديول (مثل: تخفيضات، عرض خاص، "
+"Black Friday)."
+
+#. module: oski_app_store
+#: model:ir.model.fields.selection,name:oski_app_store.selection__oski_module__license__other
+msgid "Proprietary"
+msgstr "مملوك"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.res_config_settings_view_form
+msgid "Public counters"
+msgstr "العدادات العامة"
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_module__screenshot_ids
+msgid "Public gallery images of the module page (public attachments)."
+msgstr "صور المعرض العامة لصفحة الموديول (مرفقات عامة)."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_form
+msgid "Publish on the store"
+msgstr "انشر على المتجر"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_form
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_search
+msgid "Published"
+msgstr "منشور"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid ""
+"Publisher, editor-in-chief and host of the OdooSkills Odoo module store."
+msgstr "الناشر ورئيس التحرير والمستضيف لمتجر موديولات Odoo من OdooSkills."
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__purchase_count
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "Purchases"
+msgstr "المشتريات"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+msgid ""
+"Ready-to-install Odoo modules, free and premium, by OdooSkills — for Odoo %s"
+" and later."
+msgstr ""
+"موديولات Odoo جاهزة للتثبيت، مجانية ومدفوعة، من OdooSkills — لإصدار Odoo %s "
+"وما بعده."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Receiving"
+msgstr "الاستلام"
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+msgid "Recent"
+msgstr "الأحدث"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_version__released_date
+msgid "Release date"
+msgstr "تاريخ الإصدار"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_version__changelog
+msgid "Release notes"
+msgstr "ملاحظات الإصدار"
+
+#. module: oski_app_store
+#: model:oski.module.category,name:oski_app_store.cat_rental
+msgid "Rental"
+msgstr "التأجير"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid "Reporting"
+msgstr "الإبلاغ"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid ""
+"Request a\n"
+"                            module"
+msgstr "اطلب موديولاً"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Request a module"
+msgstr "اطلب موديولاً"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "Reset filters"
+msgstr "إعادة تعيين عوامل التصفية"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "Response time"
+msgstr "مدة الاستجابة"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Restart the Odoo service."
+msgstr "أعد تشغيل خدمة Odoo."
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__ribbon_id
+msgid "Ribbon"
+msgstr "الشريط"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__ribbon_date_from
+msgid "Ribbon from"
+msgstr "الشريط من"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__ribbon_display_id
+msgid "Ribbon shown today"
+msgstr "الشريط المعروض اليوم"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__ribbon_date_to
+msgid "Ribbon until"
+msgstr "الشريط حتى"
+
+#. module: oski_app_store
+#: model:ir.ui.menu,name:oski_app_store.menu_oski_ribbons
+msgid "Ribbons"
+msgstr "الأشرطة"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__is_seo_optimized
+msgid "SEO optimized"
+msgstr "محسّن لمحركات البحث"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية القصيرة"
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_module__price
+msgid "Sale price of the premium module (from the manifest). Empty when free."
+msgstr ""
+"سعر بيع الموديول المدفوع (من ملف البيان). فارغ إذا كان الموديول مجانيًا."
+
+#. module: oski_app_store
+#: model:oski.module.category,name:oski_app_store.cat_sales
+msgid "Sales & CRM"
+msgstr "المبيعات و CRM"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__screenshot_ids
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_form
+msgid "Screenshots"
+msgstr "لقطات الشاشة"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+#: model_terms:ir.ui.view,arch_db:oski_app_store.store_404
+msgid "Search"
+msgstr "بحث"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "Search a module, a feature…"
+msgstr "ابحث عن موديول أو ميزة…"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.store_404
+msgid "Search for a module…"
+msgstr "ابحث عن موديول…"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Search for the module by its name and install it."
+msgstr "ابحث عن الموديول باسمه وثبّته."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "See also"
+msgstr "انظر أيضاً"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__seo_name
+msgid "Seo name"
+msgstr "اسم محسنات محرك البحث"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module_category__sequence
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_odoo_version__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_form
+msgid "Short summary"
+msgstr "ملخص قصير"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_res_config_settings__oski_show_counters
+msgid "Show download and purchase counters"
+msgstr "إظهار عدادات التنزيل والشراء"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "Sign in"
+msgstr "سجّل الدخول"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid "Site content"
+msgstr "محتوى الموقع"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid "Site publisher"
+msgstr "ناشر الموقع"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "Sort"
+msgstr "الترتيب"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_product_product__oski_module_id
+#: model:ir.model.fields,field_description:oski_app_store.field_product_template__oski_module_id
+msgid "Store module"
+msgstr "موديول المتجر"
+
+#. module: oski_app_store
+#: model:ir.model,name:oski_app_store.model_oski_module_category
+msgid "Store module category"
+msgstr "فئة موديولات المتجر"
+
+#. module: oski_app_store
+#: model:ir.model,name:oski_app_store.model_oski_module_tag
+msgid "Store module tag"
+msgstr "وسم موديولات المتجر"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__summary
+msgid "Summary"
+msgstr "الملخص"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.store_404
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "Support"
+msgstr "الدعم"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_tag_view_form
+msgid "Tag"
+msgstr "الوسم"
+
+#. module: oski_app_store
+#: model:ir.actions.act_window,name:oski_app_store.oski_module_tag_action
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__tag_ids
+#: model:ir.ui.menu,name:oski_app_store.menu_oski_tags
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_tag_view_list
+msgid "Tags"
+msgstr "الوسوم"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "Technical"
+msgstr "تقني"
+
+#. module: oski_app_store
+#: model:oski.module.category,name:oski_app_store.cat_technical
+msgid "Technical & Tools"
+msgstr "التقنية والأدوات"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid "Technical logs: twelve months."
+msgstr "السجلات التقنية: اثنا عشر شهراً."
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__technical_name
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "Technical name"
+msgstr "الاسم التقني"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.footer_legal_links
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid "Terms of use"
+msgstr "شروط الاستخدام"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid ""
+"Terms of use of the OdooSkills Odoo module store: account, licenses, "
+"acceptable use, availability."
+msgstr ""
+"شروط استخدام متجر موديولات Odoo من OdooSkills: الحساب، والتراخيص، والاستخدام"
+" المقبول، والتوافر."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid ""
+"Text, visuals and screenshots are the property of the publisher, unless\n"
+"                        stated otherwise. Each module remains governed by the license shown on\n"
+"                        its listing."
+msgstr ""
+"النصوص والمرئيات ولقطات الشاشة ملك للناشر، ما لم يُذكر خلاف ذلك. ويظل كل "
+"موديول خاضعاً للترخيص المبيّن في صفحة التطبيق الخاصة به."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "The <strong>Odoo version</strong> and how it is installed."
+msgstr "<strong>إصدار Odoo</strong> وطريقة تثبيته."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid ""
+"The <strong>full error message</strong> — the server log says\n"
+"                            more than a screenshot."
+msgstr ""
+"<strong>رسالة الخطأ كاملة</strong> — سجل الخادم يقول أكثر مما تقوله لقطة "
+"الشاشة."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "The catalog opens soon."
+msgstr "يُفتتح الكتالوج قريباً."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid ""
+"The data collected (account, order, message) is used to respond to\n"
+"                        requests, deliver the modules and invoice. Any request for access,\n"
+"                        rectification or deletion is made to"
+msgstr ""
+"تُستخدم البيانات المجمَّعة (الحساب، الطلب، الرسالة) للرد على الطلبات وتسليم "
+"الموديولات وإصدار الفواتير. يُوجَّه أي طلب للاطلاع عليها أو تصحيحها أو حذفها"
+" إلى"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid ""
+"The following are forbidden: massive automated extraction of the\n"
+"                        catalog, any attempt at unauthorized access, deliberately putting the\n"
+"                        service at fault, circumventing the access controls on paid archives,\n"
+"                        and redistributing a paid module outside the scope of its license."
+msgstr ""
+"يُحظر ما يلي: الاستخراج الآلي المكثف للكتالوج، وأي محاولة وصول غير مصرّح به،"
+" وتعمّد إيقاع الخدمة في الخلل، والتحايل على ضوابط الوصول إلى الأرشيفات "
+"المدفوعة، وإعادة توزيع موديول مدفوع خارج نطاق ترخيصه."
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_module__website_absolute_url
+msgid "The full absolute URL to access the document through the website."
+msgstr "رابط URL المطلق الكامل للوصول إلى المستند عبر الموقع الإلكتروني."
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_module__website_url
+msgid "The full relative URL to access the document through the website."
+msgstr "رابط URL النسبي الكامل للوصول إلى المستند عبر الموقع الإلكتروني."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"The license is shown on the module's listing and in its archive:\n"
+"                            free modules are under an open-source license, paid modules under\n"
+"                            a proprietary Odoo license."
+msgstr ""
+"يظهر الترخيص في صفحة الموديول وفي أرشيفه: الموديولات المجانية مرخّصة بموجب "
+"ترخيص مفتوح المصدر، والموديولات المدفوعة بموجب ترخيص Odoo مملوك."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.store_404
+msgid ""
+"The link may be old, or the module may have moved.\n"
+"                        The catalog, though, hasn't moved."
+msgstr ""
+"ربما يكون الرابط قديماً، أو ربما انتقل الموديول إلى عنوان آخر. أما الكتالوج "
+"فلم يتغير."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "The module I need doesn't exist."
+msgstr "الموديول الذي أحتاجه غير موجود."
+
+#. module: oski_app_store
+#: model:ir.model.constraint,message:oski_app_store.constraint_oski_module_technical_name_uniq
+msgid "The module technical name must be unique."
+msgstr "يجب أن يكون الاسم التقني للموديول فريداً."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "The module won't install, or misbehaves."
+msgstr "الموديول لا يُثبَّت، أو يعمل بشكل غير سليم."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "The module won't install, or raises an error."
+msgstr "الموديول لا يُثبَّت، أو يُظهر خطأ."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "The module's <strong>technical name</strong> and its version."
+msgstr "<strong>الاسم التقني</strong> للموديول وإصداره."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid ""
+"The modules are being finalized. Come back very soon, or write to us for "
+"early access."
+msgstr ""
+"يجري وضع اللمسات الأخيرة على الموديولات. عُد قريباً جداً، أو راسلنا للحصول "
+"على وصول مبكر."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "The path followed in the interface to reproduce the problem."
+msgstr "المسار المتَّبع في الواجهة لإعادة إنتاج المشكلة."
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/models/oski_module.py:0
+msgid "The ribbon end date must be on or after its start date."
+msgstr "يجب أن يكون تاريخ الانتهاء للشريط مساوياً لتاريخ البدء أو لاحقاً له."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"The server is located in France. The publisher is a US company: its\n"
+"                        officers access it from abroad, and the providers mentioned may\n"
+"                        process some data outside the European Union."
+msgstr ""
+"يقع الخادم في فرنسا. الناشر شركة أمريكية: يصل إليه مسؤولوها من الخارج، وقد "
+"يعالج مزودو الخدمات المذكورون بعض البيانات خارج الاتحاد الأوروبي."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid ""
+"The site <strong>apps.odooskills.com</strong> is published by\n"
+"                        <strong>Odoo &amp; AI Skills LLC</strong>, a company organized under the\n"
+"                        laws of the State of New Mexico (United States). Any question about the\n"
+"                        site or the modules goes to"
+msgstr ""
+"يُنشر موقع <strong>apps.odooskills.com</strong> من قِبل <strong>Odoo &amp; "
+"AI Skills LLC</strong>، وهي شركة مؤسَّسة وفق قوانين ولاية نيو مكسيكو "
+"(الولايات المتحدة). يُوجَّه أي سؤال حول الموقع أو الموديولات إلى"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid ""
+"The site is hosted on a server of <strong>Groupe LWS SARL</strong> (France) "
+"—"
+msgstr ""
+"الموقع مستضاف على خادم تابع لشركة <strong>Groupe LWS SARL</strong> (فرنسا) —"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid ""
+"The site is provided as is. Interruptions may occur for maintenance or\n"
+"                        for an external cause. No uninterrupted availability is guaranteed."
+msgstr ""
+"يُقدَّم الموقع على حالته. قد تحدث انقطاعات بسبب الصيانة أو لسبب خارجي. لا "
+"يُضمن التوافر دون انقطاع."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid ""
+"The site may link to third-party sites, whose content is beyond the\n"
+"                        publisher's control. Visiting them is governed by the terms specific to\n"
+"                        those sites."
+msgstr ""
+"قد يحيل الموقع إلى مواقع تابعة لجهات خارجية لا يتحكم الناشر في محتواها. "
+"وتخضع زيارتها للشروط الخاصة بتلك المواقع."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid ""
+"The site presents a catalog of modules for the Odoo software. Some\n"
+"                        modules are available for free download, others after purchase. Odoo\n"
+"                        is a trademark of Odoo S.A.; this site is not published by Odoo S.A. and\n"
+"                        does not bind that company."
+msgstr ""
+"يعرض الموقع كتالوجاً من الموديولات لبرنامج Odoo. بعض الموديولات متاحة "
+"للتنزيل مجانًا، وبعضها الآخر بعد الشراء. Odoo علامة تجارية مملوكة لشركة Odoo"
+" S.A. ؛ وهذا الموقع لا تنشره Odoo S.A. ولا يُلزم تلك الشركة."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid ""
+"The text, visuals, screenshots and graphic elements of the site are\n"
+"                        protected. Their reproduction beyond a short quotation with a link to\n"
+"                        the source requires prior written consent."
+msgstr ""
+"النصوص والمرئيات ولقطات الشاشة والعناصر الرسومية للموقع محمية. ويتطلب نسخها،"
+" فيما يتجاوز اقتباساً قصيراً مع رابط إلى المصدر، موافقة كتابية مسبقة."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid ""
+"These terms are governed by the law of the State of New Mexico\n"
+"                        (United States). The mandatory provisions protecting the consumer in\n"
+"                        their country of residence remain applicable."
+msgstr ""
+"تخضع هذه الشروط لقانون ولاية نيو مكسيكو (الولايات المتحدة). وتظل الأحكام "
+"الإلزامية التي تحمي المستهلك في بلد إقامته سارية."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid ""
+"These terms may change. The version online at the time of the visit is\n"
+"                        the one that applies; the update date appears at the top of the page."
+msgstr ""
+"قد تتغير هذه الشروط. والنسخة المنشورة وقت الزيارة هي التي تسري؛ ويظهر تاريخ "
+"التحديث أعلى الصفحة."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "They are served on request. Tell us which module you need through the"
+msgstr "تُوفَّر عند الطلب. أخبرنا بالموديول الذي تحتاجه عبر"
+
+#. module: oski_app_store
+#: model:ir.model.constraint,message:oski_app_store.constraint_oski_odoo_version_name_uniq
+msgid "This Odoo version is already registered."
+msgstr "إصدار Odoo هذا مسجَّل بالفعل."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.store_404
+msgid "This page does not exist."
+msgstr "هذه الصفحة غير موجودة."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"This site collects the minimum necessary to deliver a module, issue an\n"
+"                        invoice and answer a message. Nothing is sold or transferred to third\n"
+"                        parties for advertising purposes."
+msgstr ""
+"يجمع هذا الموقع الحد الأدنى اللازم لتسليم موديول وإصدار فاتورة والرد على "
+"رسالة. لا يُباع أي شيء ولا يُنقل إلى أطراف ثالثة لأغراض إعلانية."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid "Trademarks and rights"
+msgstr "العلامات التجارية والحقوق"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Under what license ?"
+msgstr "بموجب أي ترخيص؟"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_form
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_kanban
+msgid "Unpublished"
+msgstr "غير منشور"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"Unzip the archive into a folder declared in\n"
+"                                <code>addons_path</code>."
+msgstr "فك ضغط الأرشيف في مجلد مُعرَّف في <code>addons_path</code>."
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_odoo_version__is_upcoming
+msgid "Upcoming"
+msgstr "قريباً"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Updates and refunds ?"
+msgstr "التحديثات والاسترداد؟"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_odoo_version__name
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "Version"
+msgstr "الإصدار"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__version_line_ids
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_form
+msgid "Versions"
+msgstr "الإصدارات"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__website_published
+msgid "Visible on current website"
+msgstr "مرئي في الموقع الإلكتروني الحالي"
+
+#. module: oski_app_store
+#: model:oski.module.category,name:oski_app_store.cat_website
+msgid "Website & eCommerce"
+msgstr "الموقع الإلكتروني والتجارة الإلكترونية"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__website_absolute_url
+msgid "Website Absolute URL"
+msgstr "رابط URL المطلق للموقع الإلكتروني"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__website_url
+msgid "Website URL"
+msgstr "رابط URL للموقع الإلكتروني"
+
+#. module: oski_app_store
+#: model:ir.model.fields,help:oski_app_store.field_oski_module__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع الإلكتروني"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__website_meta_description
+msgid "Website meta description"
+msgstr "الوصف الدلالي في الموقع الإلكتروني"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__website_meta_keywords
+msgid "Website meta keywords"
+msgstr "الكلمات الدلالية في الموقع الإلكتروني"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__website_meta_title
+msgid "Website meta title"
+msgstr "العنوان الدلالي في الموقع الإلكتروني"
+
+#. module: oski_app_store
+#: model:ir.model.fields,field_description:oski_app_store.field_oski_module__website_meta_og_img
+msgid "Website opengraph image"
+msgstr "صورة opengraph في الموقع الإلكتروني"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "What about Odoo 15, 16 and 17 ?"
+msgstr "ماذا عن Odoo 15 و16 و17؟"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "What about Odoo 20 ?"
+msgstr "ماذا عن Odoo 20؟"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "What about dependencies ?"
+msgstr "ماذا عن التبعيات؟"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "What payment methods ?"
+msgstr "ما طرق الدفع المتاحة؟"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"What the OdooSkills store collects, why, for how long, who accesses it, and "
+"how to exercise your rights."
+msgstr ""
+"ما الذي يجمعه متجر OdooSkills، ولماذا، ولأي مدة، ومن يطّلع عليه، وكيف تمارس "
+"حقوقك."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "What to attach"
+msgstr "ما يجب إرفاقه"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "What you are looking for may not exist yet."
+msgstr "ربما لا يكون ما تبحث عنه موجوداً بعد."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "What you expected, what happened."
+msgstr "ما كنت تتوقعه، وما حدث فعلاً."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "What's covered"
+msgstr "ما تشمله الخدمة"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "What's not covered"
+msgstr "ما لا تشمله الخدمة"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "When do I receive the module ?"
+msgstr "متى أستلم الموديول؟"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Where can I find my purchases later ?"
+msgstr "أين أجد مشترياتي لاحقاً؟"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Which versions are covered ?"
+msgstr "ما الإصدارات المشمولة؟"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "Write to"
+msgstr "راسلنا على"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"Yes, issued automatically when the order is confirmed and available\n"
+"                            in your customer area."
+msgstr "نعم، تصدر تلقائياً عند تأكيد الطلب وتتوفر في حسابك كعميل."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"Yes. The right to download a paid module is attached to the customer\n"
+"                            of the order: without an account, a purchase could not be linked to\n"
+"                            you and you would leave with nothing. The account is created during\n"
+"                            payment, in two fields."
+msgstr ""
+"نعم. يرتبط حق تنزيل الموديول المدفوع بعميل الطلب: فبدون حساب، لا يمكن ربط "
+"عملية الشراء بك وستخرج خالي الوفاض. يُنشأ الحساب أثناء الدفع، في حقلين."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "You own this module —"
+msgstr "أنت تملك هذا الموديول —"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "all your applications"
+msgstr "جميع تطبيقاتك"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid "and"
+msgstr "و"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "and later, free to premium, ready to install."
+msgstr "وما بعده، من المجاني إلى المدفوع، جاهزة للتثبيت."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+#: model_terms:ir.ui.view,arch_db:oski_app_store.footer_legal_links
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+#: model_terms:ir.ui.view,arch_db:oski_app_store.store_404
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+#: model_terms:ir.ui.view,arch_db:oski_app_store.terms_of_use
+msgid "apps@odooskills.com"
+msgstr "apps@odooskills.com"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "archive today ; the others ship in their latest available version."
+msgstr "حتى اليوم؛ أما البقية فتُسلَّم بآخر إصدار متاح لها."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "archives are on the way."
+msgstr "الأرشيفات في الطريق."
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+msgid "archives on the way"
+msgstr "الأرشيفات قيد الإعداد"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"contact details, description of the\n"
+"                            need, budget, attachments you add yourself."
+msgstr ""
+"بيانات الاتصال، ووصف الاحتياج، والميزانية، والمرفقات التي تضيفها بنفسك."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"content of the emails received at\n"
+"                            <code>apps@odooskills.com</code> and of the site's forms."
+msgstr ""
+"محتوى رسائل البريد الإلكتروني الواردة إلى <code>apps@odooskills.com</code> "
+"ومحتوى نماذج الموقع."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"form\n"
+"                            opens a tracked request, budget and version included."
+msgstr "يفتح طلباً متابَعاً، بما في ذلك الميزانية والإصدار."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "form opens a quoted request."
+msgstr "يفتح طلباً مسعَّراً."
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+msgid "free"
+msgstr "مجاني"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "is out: archives on the way, module by module."
+msgstr "صدر: الأرشيفات في الطريق، موديولاً تلو الآخر."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid "lws.fr"
+msgstr "lws.fr"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"modules purchased, amount, date, invoice.\n"
+"                            <strong>Card data never passes through this site</strong>: it is\n"
+"                            entered on the payment provider's end."
+msgstr ""
+"الموديولات المشتراة، والمبلغ، والتاريخ، والفاتورة. <strong>لا تمر بيانات "
+"البطاقة أبداً عبر هذا الموقع</strong>: إذ تُدخَل لدى مزود خدمة الدفع."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"name, email address, encrypted password,\n"
+"                            billing address."
+msgstr ""
+"الاسم، وعنوان البريد الإلكتروني، وكلمة المرور المشفّرة، وعنوان الفوترة."
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+msgid "on request"
+msgstr "عند الطلب"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.catalog_page
+msgid "on request."
+msgstr "عند الطلب."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.oski_module_view_form
+msgid "oski_xxx"
+msgstr "oski_xxx"
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+msgid "premium"
+msgstr "مدفوع"
+
+#. module: oski_app_store
+#. odoo-python
+#: code:addons/oski_app_store/controllers/main.py:0
+msgid "recent"
+msgstr "الأحدث"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "request form"
+msgstr "نموذج الطلب"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.privacy_policy
+msgid ""
+"server logs (IP address, page requested,\n"
+"                            date), session and cart cookies."
+msgstr ""
+"سجلات الخادم (عنوان IP، والصفحة المطلوبة، والتاريخ)، وملفات تعريف الارتباط "
+"الخاصة بالجلسة وسلة التسوق."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid "the frequently asked questions"
+msgstr "الأسئلة الشائعة"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid "the privacy policy"
+msgstr "سياسة الخصوصية"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.legal_notice
+msgid "the terms of use"
+msgstr "شروط الاستخدام"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "to join the discussion."
+msgstr "للانضمام إلى النقاش."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid ""
+"with your Odoo version, the module's name and the full error\n"
+"                            message. It's the same inbox for the whole store."
+msgstr ""
+"مع ذكر إصدار Odoo لديك واسم الموديول ورسالة الخطأ كاملة. إنه صندوق البريد "
+"نفسه للمتجر بأكمله."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.faq_page
+msgid "your customer area"
+msgstr "حسابك كعميل"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.support_page
+msgid ""
+"—\n"
+"                        they already answer the essentials."
+msgstr "— فهي تجيب بالفعل عن الأساسيات."
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "— latest version offered:"
+msgstr "— آخر إصدار متاح:"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "← Back to catalog"
+msgstr "→ العودة إلى الكتالوج"
+
+#. module: oski_app_store
+#: model_terms:ir.ui.view,arch_db:oski_app_store.module_page
+msgid "⬇ Download ("
+msgstr "⬇ تنزيل ("

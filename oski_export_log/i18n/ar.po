@@ -1,0 +1,92 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_export_log
+#: model:ir.model,name:oski_export_log.model_base
+msgid "Base"
+msgstr "الأساس"
+
+#. module: oski_export_log
+#: model:ir.model.fields,field_description:oski_export_log.field_oski_export_log__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_export_log
+#: model:ir.model.fields,field_description:oski_export_log.field_oski_export_log__create_date
+#: model_terms:ir.ui.view,arch_db:oski_export_log.view_oski_export_log_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: oski_export_log
+#: model:ir.model.fields,field_description:oski_export_log.field_oski_export_log__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_export_log
+#: model:ir.actions.act_window,name:oski_export_log.action_oski_export_log
+#: model:ir.model,name:oski_export_log.model_oski_export_log
+#: model:ir.ui.menu,name:oski_export_log.menu_oski_export_log
+#: model_terms:ir.ui.view,arch_db:oski_export_log.view_oski_export_log_list
+#: model_terms:ir.ui.view,arch_db:oski_export_log.view_oski_export_log_search
+msgid "Export Log"
+msgstr "سجل التصدير"
+
+#. module: oski_export_log
+#: model:ir.model.fields,field_description:oski_export_log.field_oski_export_log__user_id
+#: model_terms:ir.ui.view,arch_db:oski_export_log.view_oski_export_log_search
+msgid "Exported By"
+msgstr "صدّره"
+
+#. module: oski_export_log
+#: model:ir.model.fields,field_description:oski_export_log.field_oski_export_log__field_names
+msgid "Exported Fields"
+msgstr "الحقول المصدّرة"
+
+#. module: oski_export_log
+#: model:ir.model.fields,field_description:oski_export_log.field_oski_export_log__record_count
+msgid "Exported Rows"
+msgstr "الأسطر المصدّرة"
+
+#. module: oski_export_log
+#: model:ir.model.fields,field_description:oski_export_log.field_oski_export_log__field_count
+msgid "Field Count"
+msgstr "عدد الحقول"
+
+#. module: oski_export_log
+#: model:ir.model.fields,field_description:oski_export_log.field_oski_export_log__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_export_log
+#: model:ir.model.fields,field_description:oski_export_log.field_oski_export_log__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_export_log
+#: model:ir.model.fields,field_description:oski_export_log.field_oski_export_log__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_export_log
+#: model:ir.model.fields,field_description:oski_export_log.field_oski_export_log__model_name
+#: model_terms:ir.ui.view,arch_db:oski_export_log.view_oski_export_log_search
+#: model_terms:ir.ui.view,arch_db:oski_export_log.view_oski_export_log_list
+msgid "Model"
+msgstr "النموذج"
+
+#. module: oski_export_log
+#: model:ir.model.fields,field_description:oski_export_log.field_oski_export_log__model_label
+msgid "Model Description"
+msgstr "وصف النموذج"
+
+#. module: oski_export_log
+#: model_terms:ir.ui.view,arch_db:oski_export_log.view_oski_export_log_list
+msgid "Total Exported Rows"
+msgstr "إجمالي الأسطر المصدّرة"
