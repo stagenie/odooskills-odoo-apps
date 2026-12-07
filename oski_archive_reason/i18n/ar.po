@@ -1,0 +1,86 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_archive_reason
+#: model_terms:ir.ui.view,arch_db:oski_archive_reason.view_oski_archive_reason_wizard_form
+msgid "Archive"
+msgstr "أرشفة"
+
+#. module: oski_archive_reason
+#. odoo-python
+#: code:addons/oski_archive_reason/models/res_partner.py:0
+#: model:ir.model,name:oski_archive_reason.model_oski_archive_reason_wizard
+#: model_terms:ir.ui.view,arch_db:oski_archive_reason.view_oski_archive_reason_wizard_form
+msgid "Archive Reason"
+msgstr "سبب الأرشفة"
+
+#. module: oski_archive_reason
+#. odoo-python
+#: code:addons/oski_archive_reason/wizards/archive_reason_wizard.py:0
+msgid "Archived — reason: %s"
+msgstr "مؤرشف — السبب: %s"
+
+#. module: oski_archive_reason
+#: model:ir.model,name:oski_archive_reason.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: oski_archive_reason
+#: model:ir.model.fields,field_description:oski_archive_reason.field_oski_archive_reason_wizard__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_archive_reason
+#: model:ir.model.fields,field_description:oski_archive_reason.field_oski_archive_reason_wizard__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_archive_reason
+#: model_terms:ir.ui.view,arch_db:oski_archive_reason.view_oski_archive_reason_wizard_form
+msgid "Discard"
+msgstr "إهمال"
+
+#. module: oski_archive_reason
+#: model:ir.model.fields,field_description:oski_archive_reason.field_oski_archive_reason_wizard__display_name
+#: model:ir.model.fields,field_description:oski_archive_reason.field_res_partner__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_archive_reason
+#: model:ir.model.fields,field_description:oski_archive_reason.field_oski_archive_reason_wizard__id
+#: model:ir.model.fields,field_description:oski_archive_reason.field_res_partner__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_archive_reason
+#: model:ir.model.fields,field_description:oski_archive_reason.field_oski_archive_reason_wizard__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_archive_reason
+#: model:ir.model.fields,field_description:oski_archive_reason.field_oski_archive_reason_wizard__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_archive_reason
+#. odoo-python
+#: code:addons/oski_archive_reason/wizards/archive_reason_wizard.py:0
+msgid "No record to archive."
+msgstr "لا يوجد سجل لأرشفته."
+
+#. module: oski_archive_reason
+#: model:ir.model.fields,field_description:oski_archive_reason.field_oski_archive_reason_wizard__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: oski_archive_reason
+#: model_terms:ir.ui.view,arch_db:oski_archive_reason.view_oski_archive_reason_wizard_form
+msgid "Why archive this record?"
+msgstr "لماذا تؤرشف هذا السجل؟"

@@ -1,0 +1,122 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_module_graph
+#. odoo-python
+#: code:addons/oski_module_graph/wizards/oski_module_graph.py:0
+msgid ""
+"%(count)s modules to draw: beyond %(max)s the graph is no longer readable. "
+"Narrow the selection, or untick Follow Dependencies."
+msgstr ""
+"%(count)s موديولاً للرسم: بعد %(max)s يصبح المخطط غير مقروء. ضيّق التحديد، "
+"أو ألغِ تحديد «تتبّع التبعيات»."
+
+#. module: oski_module_graph
+#: model:ir.model.fields,help:oski_module_graph.field_oski_module_graph__with_dependencies
+msgid ""
+"Adds to the drawing everything the chosen modules depend on, step by step."
+msgstr "يضيف إلى الرسم كل ما تعتمد عليه الموديولات المختارة، خطوة بخطوة."
+
+#. module: oski_module_graph
+#. odoo-python
+#: code:addons/oski_module_graph/wizards/oski_module_graph.py:0
+msgid "Choose at least one module."
+msgstr "اختر موديولاً واحداً على الأقل."
+
+#. module: oski_module_graph
+#: model_terms:ir.ui.view,arch_db:oski_module_graph.oski_module_graph_view_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: oski_module_graph
+#: model:ir.model.fields,field_description:oski_module_graph.field_oski_module_graph__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_module_graph
+#: model:ir.model.fields,field_description:oski_module_graph.field_oski_module_graph__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_module_graph
+#: model:ir.model.fields,field_description:oski_module_graph.field_oski_module_graph__edge_count
+msgid "Dependencies"
+msgstr "التبعيات"
+
+#. module: oski_module_graph
+#. odoo-python
+#: code:addons/oski_module_graph/models/ir_module_module.py:0
+msgid "Dependencies of %s"
+msgstr "تبعيات %s"
+
+#. module: oski_module_graph
+#: model:ir.actions.act_window,name:oski_module_graph.oski_module_graph_action
+#: model:ir.ui.menu,name:oski_module_graph.oski_module_graph_menu
+#: model_terms:ir.ui.view,arch_db:oski_module_graph.ir_module_module_view_form_oski_graph
+#: model_terms:ir.ui.view,arch_db:oski_module_graph.oski_module_graph_view_form
+msgid "Dependency Graph"
+msgstr "مخطط التبعيات"
+
+#. module: oski_module_graph
+#: model:ir.model.fields,field_description:oski_module_graph.field_ir_module_module__display_name
+#: model:ir.model.fields,field_description:oski_module_graph.field_oski_module_graph__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_module_graph
+#: model_terms:ir.ui.view,arch_db:oski_module_graph.oski_module_graph_view_form
+msgid "Draw"
+msgstr "ارسم"
+
+#. module: oski_module_graph
+#: model:ir.model.fields,field_description:oski_module_graph.field_oski_module_graph__with_dependencies
+msgid "Follow Dependencies"
+msgstr "تتبّع التبعيات"
+
+#. module: oski_module_graph
+#: model:ir.model.fields,field_description:oski_module_graph.field_oski_module_graph__svg
+msgid "Graph"
+msgstr "المخطط"
+
+#. module: oski_module_graph
+#: model:ir.model.fields,field_description:oski_module_graph.field_ir_module_module__id
+#: model:ir.model.fields,field_description:oski_module_graph.field_oski_module_graph__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_module_graph
+#: model:ir.model.fields,field_description:oski_module_graph.field_oski_module_graph__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_module_graph
+#: model:ir.model.fields,field_description:oski_module_graph.field_oski_module_graph__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_module_graph
+#: model:ir.model,name:oski_module_graph.model_ir_module_module
+msgid "Module"
+msgstr "الموديول"
+
+#. module: oski_module_graph
+#: model:ir.model,name:oski_module_graph.model_oski_module_graph
+msgid "Module Dependency Graph"
+msgstr "مخطط تبعيات الموديولات"
+
+#. module: oski_module_graph
+#: model:ir.model.fields,field_description:oski_module_graph.field_oski_module_graph__module_ids
+msgid "Modules"
+msgstr "الموديولات"
+
+#. module: oski_module_graph
+#: model:ir.model.fields,field_description:oski_module_graph.field_oski_module_graph__node_count
+msgid "Modules Drawn"
+msgstr "الموديولات المرسومة"

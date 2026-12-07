@@ -1,0 +1,2346 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_account_payment__journal_type
+msgid ""
+"\n"
+"        Select 'Sale' for customer invoices journals.\n"
+"        Select 'Purchase' for vendor bills journals.\n"
+"        Select 'Cash', 'Bank' or 'Credit Card' for journals that are used in customer or vendor payments.\n"
+"        Select 'General' for miscellaneous operations journals.\n"
+"        "
+msgstr ""
+"\n"
+"        اختر 'مبيعات' لدفاتر يومية فواتير العملاء.\n"
+"        اختر 'مشتريات' لدفاتر يومية فواتير الموردين.\n"
+"        اختر 'نقدي' أو 'بنك' أو 'بطاقة ائتمان' لدفاتر اليومية المستخدمة في مدفوعات العملاء أو الموردين.\n"
+"        اختر 'عام' لدفاتر يومية العمليات المتنوعة.\n"
+"        "
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_kanban
+msgid ""
+"<i class=\"fa fa-arrows-h me-1\" title=\"Balance in motion\"/>\n"
+"                                In motion:"
+msgstr ""
+"<i class=\"fa fa-arrows-h me-1\" title=\"الرصيد قيد الحركة\"/>\n"
+"                                قيد الحركة:"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_kanban
+msgid ""
+"<i class=\"fa fa-clock-o me-1\"/>\n"
+"                                Closing in progress"
+msgstr ""
+"<i class=\"fa fa-clock-o me-1\"/>\n"
+"                                الإقفال قيد التنفيذ"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_kanban
+msgid "<i class=\"fa fa-folder-open me-1\"/>Last closing"
+msgstr "<i class=\"fa fa-folder-open me-1\"/>آخر إقفال"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_kanban
+msgid "<i class=\"fa fa-list me-1\"/>Operations"
+msgstr "<i class=\"fa fa-list me-1\"/>العمليات"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_kanban
+msgid "<i class=\"fa fa-lock me-1\" title=\"Safe\" style=\"color: #343a40;\"/>"
+msgstr "<i class=\"fa fa-lock me-1\" title=\"الخزنة\" style=\"color: #343a40;\"/>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_kanban
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_kanban
+msgid "<i class=\"fa fa-map-marker me-1\" title=\"Location\"/>"
+msgstr "<i class=\"fa fa-map-marker me-1\" title=\"الموقع\"/>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_kanban
+msgid "<i class=\"fa fa-money me-1 text-success\" title=\"Cash register\"/>"
+msgstr "<i class=\"fa fa-money me-1 text-success\" title=\"الصندوق\"/>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_kanban
+msgid "<i class=\"fa fa-print me-1\"/>Report"
+msgstr "<i class=\"fa fa-print me-1\"/>التقرير"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_kanban
+msgid "<i class=\"fa fa-user me-1\" title=\"Responsible\"/>"
+msgstr "<i class=\"fa fa-user me-1\" title=\"المسؤول\"/>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_form
+msgid "<span class=\"o_stat_text\">Add Operation</span>"
+msgstr "<span class=\"o_stat_text\">إضافة عملية</span>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_form
+msgid "<span class=\"o_stat_text\">Operations</span>"
+msgstr "<span class=\"o_stat_text\">العمليات</span>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+msgid "<strong>Actual Balance (counted)</strong>"
+msgstr "<strong>الرصيد الفعلي (المعدود)</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+msgid "<strong>Cash Register:</strong>"
+msgstr "<strong>الصندوق:</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+msgid "<strong>Closing No.:</strong>"
+msgstr "<strong>رقم الإقفال:</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "<strong>Created By:</strong>"
+msgstr "<strong>أنشئ بواسطة:</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "<strong>Date:</strong>"
+msgstr "<strong>التاريخ:</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "<strong>Description:</strong>"
+msgstr "<strong>الوصف:</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "<strong>Destination</strong>"
+msgstr "<strong>الوجهة</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+msgid "<strong>Difference</strong>"
+msgstr "<strong>الفرق</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+msgid "<strong>Notes:</strong>"
+msgstr "<strong>الملاحظات:</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "<strong>Source</strong>"
+msgstr "<strong>المصدر</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+msgid "<strong>Starting Balance</strong>"
+msgstr "<strong>الرصيد الافتتاحي</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "<strong>Status:</strong>"
+msgstr "<strong>الحالة:</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+msgid "<strong>Theoretical Balance</strong>"
+msgstr "<strong>الرصيد النظري</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+msgid "<strong>Total In (+)</strong>"
+msgstr "<strong>إجمالي الإدخالات (+)</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+msgid "<strong>Total Out (-)</strong>"
+msgstr "<strong>إجمالي الإخراجات (-)</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "<strong>Type:</strong>"
+msgstr "<strong>النوع:</strong>"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "<strong>Validated By:</strong>"
+msgstr "<strong>تم التصديق بواسطة:</strong>"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_operation_category__credit_account_id
+msgid ""
+"Account credited by the accounting entry. If empty, uses the default account"
+" configured in Treasury Settings."
+msgstr ""
+"الحساب الدائن في القيد المحاسبي. إذا كان فارغًا، يُستخدم الحساب الافتراضي "
+"المهيأ في إعدادات الخزينة."
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_operation_category__debit_account_id
+msgid ""
+"Account debited by the accounting entry. If empty, uses the default account "
+"configured in Treasury Settings."
+msgstr ""
+"الحساب المدين في القيد المحاسبي. إذا كان فارغًا، يُستخدم الحساب الافتراضي "
+"المهيأ في إعدادات الخزينة."
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_operation_category_form
+msgid "Accounting (optional — otherwise the default accounts apply)"
+msgstr "المحاسبة (اختياري — وإلا تُطبَّق الحسابات الافتراضية)"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+msgid ""
+"Accounting entry not created: accounts not configured. Set up the accounts "
+"in Settings > Treasury or on the category."
+msgstr ""
+"لم يُنشأ القيد المحاسبي: الحسابات غير مهيأة. اضبط الحسابات في الإعدادات > "
+"الخزينة أو في الفئة."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+msgid "Accounting entry not created: no treasury journal."
+msgstr "لم يُنشأ القيد المحاسبي: لا يوجد دفتر يومية للخزينة."
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.res_config_settings_view_form_treasury
+msgid ""
+"Accounts used if the category does not define any. Auto-detected from the "
+"chart of accounts, editable."
+msgstr ""
+"الحسابات المستخدمة إذا لم تحدد الفئة أي حساب. تُكتشف تلقائيًا من دليل "
+"الحسابات، وقابلة للتعديل."
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__message_needaction
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__message_needaction
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__message_needaction
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__message_needaction
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__message_needaction
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__active
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__active
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__active
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_safe__state__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__balance_end_real
+msgid "Actual Balance"
+msgstr "الرصيد الفعلي"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_safe_operation__operation_type__adjustment
+#: model:oski.treasury.operation.category,name:oski_treasury.category_ajustement
+msgid "Adjustment"
+msgstr "التعديل"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__adjustment_operation_id
+msgid "Adjustment Operation"
+msgstr "عملية التعديل"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_transfer.py:0
+msgid "All transfer legs must belong to the transfer's company."
+msgstr "يجب أن تنتمي جميع حركات التحويل إلى شركة التحويل."
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__allow_negative_balance
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__allow_negative_balance
+msgid "Allow Negative Balance"
+msgstr "السماح برصيد سالب"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__amount
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__amount
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__amount
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "Amount:"
+msgstr "المبلغ:"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_form
+msgid "Are you sure you want to cancel this operation?"
+msgstr "هل أنت متأكد من أنك تريد إلغاء هذه العملية؟"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_form
+msgid "Are you sure you want to lock this cash register?"
+msgstr "هل أنت متأكد من أنك تريد قفل هذا الصندوق؟"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_form
+msgid "Are you sure you want to lock this safe?"
+msgstr "هل أنت متأكد من أنك تريد قفل هذه الخزنة؟"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__message_attachment_count
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__message_attachment_count
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__message_attachment_count
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__message_attachment_count
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__message_attachment_count
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__attachment_ids
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_form
+msgid "Attachments"
+msgstr "المرفقات"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__user_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__user_ids
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_form
+msgid "Authorized Users"
+msgstr "المستخدمون المصرّح لهم"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__balance_after
+msgid "Balance After"
+msgstr "الرصيد بعد"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "Balance After:"
+msgstr "الرصيد بعد:"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__balance_before
+msgid "Balance Before"
+msgstr "الرصيد قبل"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "Balance Before:"
+msgstr "الرصيد قبل:"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__balance_in_motion
+msgid "Balance In Motion"
+msgstr "الرصيد قيد الحركة"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_form
+msgid "Balance Simulation"
+msgstr "محاكاة الأرصدة"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+msgid "Balance Summary"
+msgstr "ملخص الأرصدة"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_form
+msgid "Balances"
+msgstr "الأرصدة"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_form
+msgid "Balances and Control"
+msgstr "الأرصدة والمراقبة"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_depot_banque
+msgid "Bank Deposit"
+msgstr "الإيداع البنكي"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_bank_fees
+msgid "Bank Fees"
+msgstr "الرسوم البنكية"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_safe_operation__operation_type__bank_in
+msgid "Bank In"
+msgstr "إدخال بنكي"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_bank_interest
+msgid "Bank Interest"
+msgstr "الفوائد البنكية"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_safe_operation__operation_type__bank_out
+msgid "Bank Out"
+msgstr "إخراج بنكي"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__bank_reference
+msgid "Bank Reference"
+msgstr "الرقم المرجعي البنكي"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_retrait_banque
+msgid "Bank Withdrawal"
+msgstr "السحب البنكي"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_cash__control_level__blocking
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_safe__control_level__blocking
+msgid "Blocking"
+msgstr "مانع"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_operation_category__operation_type__both
+msgid "Both"
+msgstr "كلاهما"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__can_reset_to_draft
+msgid "Can Reset To Draft"
+msgstr "يمكن إعادة التعيين كمسودة"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_operation_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_cash_closing__state__cancel
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_cash_operation__state__cancel
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_safe_operation__state__cancel
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_transfer__state__cancel
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_safe_operation.py:0
+msgid "Cannot cancel a done operation."
+msgstr "لا يمكن إلغاء عملية منتهية."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_transfer.py:0
+msgid "Cannot cancel a done transfer."
+msgstr "لا يمكن إلغاء تحويل منتهٍ."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_closing.py:0
+msgid "Cannot cancel a validated closing."
+msgstr "لا يمكن إلغاء إقفال تم التصديق عليه."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+msgid "Cannot cancel an operation in a validated closing."
+msgstr "لا يمكن إلغاء عملية ضمن إقفال تم التصديق عليه."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+msgid "Cannot delete a posted operation. Cancel it first."
+msgstr "لا يمكن حذف عملية مُرحَّلة. ألغِها أولًا."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+msgid ""
+"Cannot delete an operation linked to a transfer. Cancel the transfer first."
+msgstr "لا يمكن حذف عملية مرتبطة بتحويل. ألغِ التحويل أولًا."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+msgid "Cannot delete an operation linked to a validated closing."
+msgstr "لا يمكن حذف عملية مرتبطة بإقفال تم التصديق عليه."
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.res_config_settings_view_form_treasury
+msgid "Cash Account"
+msgstr "حساب الصندوق"
+
+#. module: oski_treasury
+#: model:ir.actions.report,name:oski_treasury.action_report_cash_closing
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_form
+msgid "Cash Closing"
+msgstr "إقفال الصندوق"
+
+#. module: oski_treasury
+#: model:ir.actions.act_window,name:oski_treasury.action_treasury_cash_closing
+#: model:ir.ui.menu,name:oski_treasury.menu_treasury_cash_closing
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_list
+msgid "Cash Closings"
+msgstr "إقفالات الصندوق"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__cash_operation_in_id
+msgid "Cash In Operation"
+msgstr "عملية إدخال نقدي"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__journal_id
+msgid "Cash Journal"
+msgstr "دفتر يومية الصندوق"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_account_payment__treasury_operation_id
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_form
+msgid "Cash Operation"
+msgstr "عملية الصندوق"
+
+#. module: oski_treasury
+#: model:ir.actions.act_window,name:oski_treasury.action_treasury_cash_operation
+#: model:ir.ui.menu,name:oski_treasury.menu_treasury_cash_operation
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_list
+msgid "Cash Operations"
+msgstr "عمليات الصندوق"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__cash_operation_out_id
+msgid "Cash Out Operation"
+msgstr "عملية إخراج نقدي"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_account_payment__cash_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__cash_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__cash_id
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_search
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_search
+msgid "Cash Register"
+msgstr "الصندوق"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_transfer__transfer_type__cash_to_cash
+msgid "Cash Register -> Cash Register"
+msgstr "من صندوق إلى صندوق"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_transfer__transfer_type__cash_to_safe
+msgid "Cash Register -> Safe"
+msgstr "من الصندوق إلى الخزنة"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "Cash Register:"
+msgstr "الصندوق:"
+
+#. module: oski_treasury
+#: model:ir.actions.act_window,name:oski_treasury.action_treasury_cash
+#: model:ir.ui.menu,name:oski_treasury.menu_treasury_cash
+#: model:ir.ui.menu,name:oski_treasury.menu_treasury_cash_shortcut
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_list
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_search
+msgid "Cash Registers"
+msgstr "الصناديق"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/account_payment.py:0
+msgid "Cash operation created: %s"
+msgstr "تم إنشاء عملية الصندوق: %s"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_account_payment__cash_id
+msgid "Cash register automatically determined from the journal"
+msgstr "يُحدَّد الصندوق تلقائيًا من دفتر اليومية"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_form
+msgid "Cash register name"
+msgstr "اسم الصندوق"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+msgid "Cashier"
+msgstr "أمين الصندوق"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__category_id
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_search
+msgid "Category"
+msgstr "الفئة"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_cash__state__closed
+msgid "Closed"
+msgstr "مغلق"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash.py:0
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__closing_id
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_form
+msgid "Closing"
+msgstr "الإقفال"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash.py:0
+msgid "Closing - %s"
+msgstr "الإقفال - %s"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__closing_count
+msgid "Closing Count"
+msgstr "عدد الإقفالات"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__closing_date
+msgid "Closing Date"
+msgstr "تاريخ الإقفال"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__auto_close_days
+msgid "Closing Deadline (days)"
+msgstr "مهلة الإقفال (بالأيام)"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__has_pending_closing
+msgid "Closing In Progress"
+msgstr "الإقفال قيد التنفيذ"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__is_closing_late
+msgid "Closing Late"
+msgstr "الإقفال متأخر"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__closing_number
+msgid "Closing Number"
+msgstr "رقم الإقفال"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_search
+msgid "Closing Overdue"
+msgstr "الإقفال متأخر عن موعده"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__require_closing
+msgid "Closing Required"
+msgstr "الإقفال إلزامي"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_closing.py:0
+msgid "Closing adjustment %s: shortfall of %s"
+msgstr "تعديل الإقفال %s: عجز بمقدار %s"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_closing.py:0
+msgid "Closing adjustment %s: surplus of %s"
+msgstr "تعديل الإقفال %s: فائض بمقدار %s"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__closing_ids
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_search
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_form
+msgid "Closings"
+msgstr "الإقفالات"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash.py:0
+msgid "Closings - %s"
+msgstr "الإقفالات - %s"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__code
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__code
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__code
+msgid "Code"
+msgstr "الرمز"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__color
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__color
+msgid "Color"
+msgstr "اللون"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__company_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__company_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__company_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__company_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__company_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__company_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: oski_treasury
+#: model:ir.model,name:oski_treasury.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات"
+
+#. module: oski_treasury
+#: model:ir.ui.menu,name:oski_treasury.menu_treasury_config
+msgid "Configuration"
+msgstr "التهيئة"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_operation_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_cash_closing__state__confirmed
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_safe_operation__state__confirmed
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_transfer__state__confirm
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_search
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_search
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_form
+msgid "Control"
+msgstr "المراقبة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__control_date
+msgid "Control Date"
+msgstr "تاريخ المراقبة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__control_level
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__control_level
+msgid "Control Level"
+msgstr "مستوى المراقبة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__control_checked
+msgid "Control Performed"
+msgstr "تمت المراقبة"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_search
+msgid "Controlled"
+msgstr "تمت مراقبتها"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__control_user_id
+msgid "Controlled By"
+msgstr "تمت المراقبة بواسطة"
+
+#. module: oski_treasury
+#: model_terms:ir.actions.act_window,help:oski_treasury.action_treasury_cash
+msgid "Create your first cash register"
+msgstr "أنشئ صندوقك الأول"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__user_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__user_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__user_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__user_id
+msgid "Created By"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__create_uid
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__create_uid
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__create_uid
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__create_uid
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__create_uid
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__create_uid
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__create_date
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__create_date
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__create_date
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__create_date
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__create_date
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__create_date
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_res_config_settings__treasury_account_move_enabled
+msgid ""
+"Creates an accounting entry (account.move) when a cash operation is posted. "
+"Operations originating from a payment (account.payment) are linked to their "
+"native entry without duplication."
+msgstr ""
+"يُنشئ قيدًا محاسبيًا (account.move) عند ترحيل عملية صندوق. العمليات الناتجة "
+"عن دفعة (account.payment) تُربط بقيدها الأصلي دون تكرار."
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.res_config_settings_view_form_treasury
+msgid ""
+"Creates an accounting entry when a cash operation is posted. Operations "
+"originating from a payment are linked to the native entry without "
+"duplication."
+msgstr ""
+"يُنشئ قيدًا محاسبيًا عند ترحيل عملية صندوق. العمليات الناتجة عن دفعة تُربط "
+"بالقيد الأصلي دون تكرار."
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__credit_account_id
+msgid "Credit Account"
+msgstr "الحساب الدائن"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__currency_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__currency_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__currency_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__currency_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__currency_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__current_balance
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__current_balance
+msgid "Current Balance"
+msgstr "الرصيد الحالي"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_bank_customer_in
+msgid "Customer Collection (Bank)"
+msgstr "التحصيل من العميل (البنك)"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__is_customer_payment
+#: model:oski.treasury.operation.category,name:oski_treasury.category_pay_client
+msgid "Customer Payment"
+msgstr "دفع العميل"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_remboursement_client
+msgid "Customer Refund"
+msgstr "الاسترداد للعميل"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_bank_refund_customer
+msgid "Customer Refund (Bank)"
+msgstr "الاسترداد للعميل (البنك)"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__date
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__date
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__date
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_search
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_search
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__days_since_closing
+msgid "Days Since Closing"
+msgstr "الأيام منذ الإقفال"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__debit_account_id
+msgid "Debit Account"
+msgstr "الحساب المدين"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.res_config_settings_view_form_treasury
+msgid "Default Accounts"
+msgstr "الحسابات الافتراضية"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_res_config_settings__treasury_cash_account_id
+msgid "Default Cash Account"
+msgstr "حساب الصندوق الافتراضي"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_res_config_settings__treasury_expense_account_id
+msgid "Default Expense Account"
+msgstr "حساب المصروف الافتراضي"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_res_config_settings__treasury_revenue_account_id
+msgid "Default Revenue Account"
+msgstr "حساب الإيرادات الافتراضي"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__description
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__description
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__description
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_operation_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_form
+msgid "Description"
+msgstr "الوصف"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__dest_balance_after
+msgid "Destination Balance After"
+msgstr "رصيد الوجهة بعد"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__dest_balance_before
+msgid "Destination Balance Before"
+msgstr "رصيد الوجهة قبل"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__cash_to_id
+msgid "Destination Cash Register"
+msgstr "صندوق الوجهة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__safe_to_id
+msgid "Destination Safe"
+msgstr "خزنة الوجهة"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_form
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__difference
+msgid "Difference"
+msgstr "الفرق"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+msgid "Director"
+msgstr "المدير العام"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_account_payment__display_name
+#: model:ir.model.fields,field_description:oski_treasury.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__display_name
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__display_name
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__display_name
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__display_name
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__display_name
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__display_name
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__display_name
+#: model:ir.model.fields,field_description:oski_treasury.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:oski_treasury.field_res_users__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_safe_operation__state__done
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_transfer__state__done
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_operation_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_search
+msgid "Done"
+msgstr "منتهي"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_cash_closing__state__draft
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_cash_operation__state__draft
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_safe_operation__state__draft
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_transfer__state__draft
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_search
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_search
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_search
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_closing.py:0
+msgid "Draft Operations"
+msgstr "العمليات في وضع المسودة"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.res_config_settings_view_form_treasury
+msgid "Entries Journal"
+msgstr "دفتر يومية القيود"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.res_config_settings_view_form_treasury
+msgid "Expense Account"
+msgstr "حساب المصروف"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__reference
+msgid "External Reference"
+msgstr "الرقم المرجعي الخارجي"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__message_follower_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__message_follower_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__message_follower_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__message_follower_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__message_follower_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__message_partner_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__message_partner_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__message_partner_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__message_partner_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__message_partner_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__force_transfer
+msgid "Force Transfer"
+msgstr "فرض التحويل"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_form
+msgid "General Information"
+msgstr "معلومات عامة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_res_config_settings__treasury_account_move_enabled
+#: model_terms:ir.ui.view,arch_db:oski_treasury.res_config_settings_view_form_treasury
+msgid "Generate Accounting Entries"
+msgstr "إنشاء القيود المحاسبية"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__has_message
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__has_message
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__has_message
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__has_message
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__has_message
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_res_users__has_treasury_cash
+msgid "Has Treasury Cash"
+msgstr "لديه صندوق في الخزينة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_res_users__has_treasury_safe
+msgid "Has Treasury Safe"
+msgstr "لديه خزنة في الخزينة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_account_payment__id
+#: model:ir.model.fields,field_description:oski_treasury.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__id
+#: model:ir.model.fields,field_description:oski_treasury.field_res_config_settings__id
+#: model:ir.model.fields,field_description:oski_treasury.field_res_users__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "الأيقونة للإشارة إلى نشاط مستثنى."
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash__message_needaction
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash_closing__message_needaction
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash_operation__message_needaction
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_safe__message_needaction
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_safe_operation__message_needaction
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_transfer__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تتطلب انتباهك."
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash__message_has_error
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash__message_has_sms_error
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash_closing__message_has_error
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash_closing__message_has_sms_error
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash_operation__message_has_error
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash_operation__message_has_sms_error
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_safe__message_has_error
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_safe__message_has_sms_error
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_safe_operation__message_has_error
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_safe_operation__message_has_sms_error
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_transfer__message_has_error
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_transfer__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_cash_operation__operation_type__in
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_operation_category__operation_type__in
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_search
+msgid "In"
+msgstr "إدخال"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_form
+msgid "Information"
+msgstr "المعلومات"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_safe_operation__operation_type__initial
+msgid "Initialization"
+msgstr "التهيئة الأولية"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__is_initialized
+msgid "Initialized"
+msgstr "مُهيأ"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_transfer.py:0
+msgid "Insufficient balance in '%s'. Balance: %s, Amount: %s"
+msgstr "رصيد غير كافٍ في «%s». الرصيد: %s، المبلغ: %s"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+msgid "Insufficient balance in cash register '%s'. Balance: %s, Amount: %s"
+msgstr "رصيد غير كافٍ في الصندوق «%s». الرصيد: %s، المبلغ: %s"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_safe_operation.py:0
+msgid "Insufficient balance in safe '%s'."
+msgstr "رصيد غير كافٍ في الخزنة «%s»."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_transfer.py:0
+msgid "Insufficient balance: %s (available: %s)"
+msgstr "رصيد غير كافٍ: %s (المتاح: %s)"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_res_config_settings__treasury_transfer_account_id
+#: model_terms:ir.ui.view,arch_db:oski_treasury.res_config_settings_view_form_treasury
+msgid "Internal Transfer Account"
+msgstr "حساب التحويل الداخلي"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_form
+msgid "Internal notes..."
+msgstr "ملاحظات داخلية..."
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__message_is_follower
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__message_is_follower
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__message_is_follower
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__message_is_follower
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__message_is_follower
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__is_this_month
+msgid "Is This Month"
+msgstr "في هذا الشهر"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__is_this_week
+msgid "Is This Week"
+msgstr "في هذا الأسبوع"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__is_today
+msgid "Is Today"
+msgstr "اليوم"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__move_id
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_account_payment__journal_type
+msgid "Journal Type"
+msgstr "نوع دفتر اليومية"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_res_config_settings__treasury_journal_id
+msgid ""
+"Journal used for the accounting entries of cash operations. If empty, the "
+"cash register's journal is used."
+msgstr ""
+"دفتر اليومية المستخدم للقيود المحاسبية لعمليات الصندوق. إذا كان فارغًا، "
+"يُستخدم دفتر يومية الصندوق."
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__last_closing_balance
+msgid "Last Closing Balance"
+msgstr "رصيد آخر إقفال"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__last_closing_date
+msgid "Last Closing Date"
+msgstr "تاريخ آخر إقفال"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__write_uid
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__write_uid
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__write_uid
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__write_uid
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__write_uid
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__write_uid
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__write_date
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__write_date
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__write_date
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__write_date
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__write_date
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__write_date
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_form
+msgid "Linked Operations"
+msgstr "العمليات المرتبطة"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_closing.py:0
+msgid "Loading is only possible in draft state."
+msgstr "التحميل ممكن فقط في وضع المسودة."
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__location
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__location
+msgid "Location"
+msgstr "الموقع"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_form
+msgid "Lock"
+msgstr "قفل"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_cash__state__locked
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_safe__state__locked
+msgid "Locked"
+msgstr "مقفل"
+
+#. module: oski_treasury
+#: model:res.groups,name:oski_treasury.group_treasury_manager
+msgid "Manager"
+msgstr "المدير"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__is_manual
+msgid "Manual Operation"
+msgstr "عملية يدوية"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__max_amount
+msgid "Maximum Amount"
+msgstr "الحد الأقصى للمبلغ"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__max_capacity
+msgid "Maximum Capacity"
+msgstr "السعة القصوى"
+
+#. module: oski_treasury
+#: model:ir.model,name:oski_treasury.model_ir_ui_menu
+msgid "Menu"
+msgstr "القائمة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__message_has_error
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__message_has_error
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__message_has_error
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__message_has_error
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__message_has_error
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسائل"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__message_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__message_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__message_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__message_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__message_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__min_balance
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__min_balance
+msgid "Minimum Balance"
+msgstr "الحد الأدنى للرصيد"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_frais
+msgid "Miscellaneous Expenses"
+msgstr "مصروفات متنوعة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__name
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__name
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash__balance_in_motion
+msgid ""
+"Net amount of posted operations already attached to an ongoing closing "
+"(draft/confirmed), not yet validated. Indicates the part of the current "
+"balance that will be frozen when the closing is validated."
+msgstr ""
+"صافي مبلغ العمليات المُرحَّلة المرتبطة بالفعل بإقفال جارٍ (مسودة/مؤكد) لم "
+"يتم التصديق عليه بعد. يبيّن الجزء من الرصيد الحالي الذي سيُجمَّد عند التصديق"
+" على الإقفال."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_closing.py:0
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+#: code:addons/oski_treasury/models/treasury_safe_operation.py:0
+#: code:addons/oski_treasury/models/treasury_transfer.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_closing.py:0
+msgid "New Manual Operation"
+msgstr "عملية يدوية جديدة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash.py:0
+msgid "No closing to print for this cash register."
+msgstr "لا يوجد إقفال للطباعة لهذا الصندوق."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/account_payment.py:0
+msgid ""
+"No open cash register found for journal '%s'. The cash operation was not "
+"created."
+msgstr "لم يُعثر على صندوق مفتوح لدفتر اليومية «%s». لم تُنشأ عملية الصندوق."
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_cash__control_level__none
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_safe__control_level__none
+msgid "None"
+msgstr "لا شيء"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_search
+msgid "Not Controlled"
+msgstr "لم تتم مراقبتها"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__notes
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__notes
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__notes
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_form
+msgid "Notes"
+msgstr "الملاحظات"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__message_needaction_counter
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__message_needaction_counter
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__message_needaction_counter
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__message_needaction_counter
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__message_needaction_counter
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__message_has_error_counter
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__message_has_error_counter
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__message_has_error_counter
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__message_has_error_counter
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__message_has_error_counter
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash__message_needaction_counter
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash_closing__message_needaction_counter
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash_operation__message_needaction_counter
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_safe__message_needaction_counter
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_safe_operation__message_needaction_counter
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_transfer__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash__message_has_error_counter
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash_closing__message_has_error_counter
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash_operation__message_has_error_counter
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_safe__message_has_error_counter
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_safe_operation__message_has_error_counter
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_transfer__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__observations
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_form
+msgid "Observations"
+msgstr "الملاحظات"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash.py:0
+msgid "Ongoing Closings - %s"
+msgstr "الإقفالات الجارية - %s"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_safe.py:0
+msgid "Only Safe Administrators may change safe responsibles."
+msgstr "لا يمكن تغيير مسؤولي الخزنة إلا لمسؤولي إدارة الخزنات."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash.py:0
+msgid "Only Treasury Managers may assign cash register users/responsible."
+msgstr "لا يمكن تعيين مستخدمي الصندوق ومسؤوليه إلا لمديري الخزينة."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+msgid "Only cancelled operations can be reset to draft."
+msgstr "لا يمكن إعادة التعيين كمسودة إلا للعمليات الملغاة."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_transfer.py:0
+msgid "Only cancelled transfers can be reset to draft."
+msgstr "لا يمكن إعادة التعيين كمسودة إلا للتحويلات الملغاة."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_closing.py:0
+msgid "Only confirmed closings can be validated."
+msgstr "لا يمكن التصديق إلا على الإقفالات المؤكدة."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_safe_operation.py:0
+msgid "Only confirmed operations can be marked done."
+msgstr "لا يمكن تعليم العمليات كمنتهية إلا إذا كانت مؤكدة."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_transfer.py:0
+msgid "Only confirmed transfers can be marked done."
+msgstr "لا يمكن تعليم التحويلات كمنتهية إلا إذا كانت مؤكدة."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_closing.py:0
+msgid "Only draft closings can be confirmed."
+msgstr "لا يمكن تأكيد الإقفالات إلا إذا كانت في وضع المسودة."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_safe_operation.py:0
+msgid "Only draft operations can be confirmed."
+msgstr "لا يمكن تأكيد العمليات إلا إذا كانت في وضع المسودة."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+msgid "Only draft operations can be posted."
+msgstr "لا يمكن ترحيل العمليات إلا إذا كانت في وضع المسودة."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_transfer.py:0
+msgid "Only draft transfers can be confirmed."
+msgstr "لا يمكن تأكيد التحويلات إلا إذا كانت في وضع المسودة."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+msgid "Only posted operations can be reset to draft."
+msgstr "لا يمكن إعادة التعيين كمسودة إلا للعمليات المُرحَّلة."
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_cash__state__open
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_search
+msgid "Open"
+msgstr "مفتوح"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_kanban
+msgid "Open last closing"
+msgstr "فتح آخر إقفال"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__opening_date
+msgid "Opening Date"
+msgstr "تاريخ الفتح"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_form
+msgid "Operation"
+msgstr "العملية"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+msgid ""
+"Operation %s is no longer in draft: its cash register, type, amount, date "
+"and category can no longer be modified. Cancel it and reset it to draft "
+"first."
+msgstr ""
+"العملية %s لم تعد في وضع المسودة: لم يعد بالإمكان تعديل صندوقها ونوعها "
+"ومبلغها وتاريخها وفئتها. ألغِها ثم أعد تعيينها كمسودة أولًا."
+
+#. module: oski_treasury
+#: model:ir.actions.act_window,name:oski_treasury.action_treasury_operation_category
+#: model:ir.ui.menu,name:oski_treasury.menu_treasury_category
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_operation_category_list
+msgid "Operation Categories"
+msgstr "فئات العمليات"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_operation_category_form
+msgid "Operation Category"
+msgstr "فئة العملية"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__operation_count
+msgid "Operation Count"
+msgstr "عدد العمليات"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+msgid "Operation Details"
+msgstr "تفاصيل العملية"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_form
+msgid "Operation description..."
+msgstr "وصف العملية..."
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__operation_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__operation_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__operation_ids
+#: model:ir.ui.menu,name:oski_treasury.menu_treasury_operations
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_search
+msgid "Operations"
+msgstr "العمليات"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash.py:0
+#: code:addons/oski_treasury/models/treasury_safe.py:0
+msgid "Operations - %s"
+msgstr "العمليات - %s"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_safe_operation__operation_type__other_in
+msgid "Other In"
+msgstr "إدخال آخر"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_safe_operation__operation_type__other_out
+msgid "Other Out"
+msgstr "إخراج آخر"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_cash_operation__operation_type__out
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_operation_category__operation_type__out
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_search
+msgid "Out"
+msgstr "إخراج"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__partner_id
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__payment_id
+msgid "Payment"
+msgstr "الدفع"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/account_payment.py:0
+msgid "Payment %s - %s"
+msgstr "الدفع %s - %s"
+
+#. module: oski_treasury
+#: model:ir.model,name:oski_treasury.model_account_payment
+msgid "Payments"
+msgstr "المدفوعات"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_form
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__pending_manual_operation_count
+msgid "Pending Operations"
+msgstr "العمليات قيد الانتظار"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_form
+msgid "Post"
+msgstr "ترحيل"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_cash_operation__state__posted
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_search
+msgid "Posted"
+msgstr "مُرحَّل"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_form
+msgid "Print Report"
+msgstr "طباعة التقرير"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_kanban
+msgid "Print closing report"
+msgstr "طباعة تقرير الإقفال"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_achat
+msgid "Purchase"
+msgstr "المشتريات"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "Receiver"
+msgstr "المستلِم"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__name
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__name
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__name
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__name
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+msgid "Reference"
+msgstr "الرقم المرجعي"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_form
+msgid "Reload Operations"
+msgstr "إعادة تحميل العمليات"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_form
+msgid "Reset to Draft"
+msgstr "إعادة التعيين كمسودة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__responsible_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__responsible_ids
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_search
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_form
+msgid "Responsible"
+msgstr "المسؤول"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.res_config_settings_view_form_treasury
+msgid "Revenue Account"
+msgstr "حساب الإيرادات"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__message_has_sms_error
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__message_has_sms_error
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__message_has_sms_error
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__message_has_sms_error
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__message_has_sms_error
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية القصيرة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__safe_id
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_form
+msgid "Safe"
+msgstr "الخزنة"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_safe_operation.py:0
+msgid "Safe '%s' is already initialized."
+msgstr "الخزنة «%s» مُهيأة بالفعل."
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_transfer__transfer_type__safe_to_cash
+msgid "Safe -> Cash Register"
+msgstr "من الخزنة إلى الصندوق"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_transfer__transfer_type__safe_to_safe
+msgid "Safe -> Safe"
+msgstr "من خزنة إلى خزنة"
+
+#. module: oski_treasury
+#: model:res.groups,name:oski_treasury.group_treasury_safe_admin
+msgid "Safe Administrator"
+msgstr "مسؤول إدارة الخزنات"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__safe_operation_in_id
+msgid "Safe In Operation"
+msgstr "عملية إدخال إلى الخزنة"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_operation_form
+msgid "Safe Operation"
+msgstr "عملية الخزنة"
+
+#. module: oski_treasury
+#: model:ir.actions.act_window,name:oski_treasury.action_treasury_safe_operation
+#: model:ir.ui.menu,name:oski_treasury.menu_treasury_safe_operation
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_operation_list
+msgid "Safe Operations"
+msgstr "عمليات الخزنة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__safe_operation_out_id
+msgid "Safe Out Operation"
+msgstr "عملية إخراج من الخزنة"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_form
+msgid "Safe name"
+msgstr "اسم الخزنة"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "Safe:"
+msgstr "الخزنة:"
+
+#. module: oski_treasury
+#: model:ir.actions.act_window,name:oski_treasury.action_treasury_safe
+#: model:ir.ui.menu,name:oski_treasury.menu_treasury_safe
+#: model:ir.ui.menu,name:oski_treasury.menu_treasury_safe_shortcut
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_list
+msgid "Safes"
+msgstr "الخزنات"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_vente
+msgid "Sales"
+msgstr "المبيعات"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "Sender"
+msgstr "المُرسِل"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash_closing__closing_number
+msgid "Sequential number for closings of the same day"
+msgstr "الرقم التسلسلي للإقفالات في اليوم نفسه"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_service
+msgid "Service"
+msgstr "الخدمة"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_transfer.py:0
+msgid "Source '%s' is locked: transfer impossible."
+msgstr "المصدر «%s» مقفل: التحويل مستحيل."
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_form
+msgid "Source / Destination"
+msgstr "المصدر / الوجهة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__source_balance_after
+msgid "Source Balance After"
+msgstr "رصيد المصدر بعد"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__source_balance_before
+msgid "Source Balance Before"
+msgstr "رصيد المصدر قبل"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__cash_from_id
+msgid "Source Cash Register"
+msgstr "صندوق المصدر"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__safe_from_id
+msgid "Source Safe"
+msgstr "خزنة المصدر"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__balance_start
+msgid "Starting Balance"
+msgstr "الرصيد الافتتاحي"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash_closing__balance_start
+msgid ""
+"Starting balance = actual balance of the last validated closing of this cash"
+" register (frozen at confirmation). Allows chaining several closings on the "
+"same day."
+msgstr ""
+"الرصيد الافتتاحي = الرصيد الفعلي لآخر إقفال تم التصديق عليه لهذا الصندوق "
+"(يُجمَّد عند التأكيد). يتيح تسلسل عدة إقفالات في اليوم نفسه."
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__state
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__state
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__state
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__state
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__state
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__state
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_search
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_search
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_search
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة على أساس الأنشطة\n"
+"متأخر: تاريخ الاستحقاق قد مضى\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: الأنشطة المستقبلية."
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_fourniture
+msgid "Supplies"
+msgstr "اللوازم"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+#: code:addons/oski_treasury/models/treasury_safe_operation.py:0
+msgid "The amount must be strictly positive."
+msgstr "يجب أن يكون المبلغ موجبًا تمامًا."
+
+#. module: oski_treasury
+#: model:ir.model.constraint,message:oski_treasury.constraint_oski_treasury_cash_code_company_uniq
+msgid "The cash register code must be unique per company."
+msgstr "يجب أن يكون رمز الصندوق فريدًا لكل شركة."
+
+#. module: oski_treasury
+#: model:ir.model.constraint,message:oski_treasury.constraint_oski_treasury_operation_category_code_company_uniq
+msgid "The category code must be unique per company."
+msgstr "يجب أن يكون رمز الفئة فريدًا لكل شركة."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash.py:0
+msgid "The maximum amount cannot be negative."
+msgstr "لا يمكن أن يكون الحد الأقصى للمبلغ سالبًا."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash.py:0
+msgid ""
+"The minimum balance cannot be negative if negative balance is not allowed."
+msgstr ""
+"لا يمكن أن يكون الحد الأدنى للرصيد سالبًا إذا لم يكن الرصيد السالب مسموحًا."
+
+#. module: oski_treasury
+#: model:ir.model.constraint,message:oski_treasury.constraint_oski_treasury_safe_code_company_uniq
+msgid "The safe code must be unique per company."
+msgstr "يجب أن يكون رمز الخزنة فريدًا لكل شركة."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_transfer.py:0
+msgid "The source and destination must be different."
+msgstr "يجب أن يكون المصدر والوجهة مختلفين."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_transfer.py:0
+msgid "The transfer amount must be strictly positive."
+msgstr "يجب أن يكون مبلغ التحويل موجبًا تمامًا."
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__balance_end_theoretical
+msgid "Theoretical Balance"
+msgstr "الرصيد النظري"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_search
+msgid "This Month"
+msgstr "هذا الشهر"
+
+#. module: oski_treasury
+#: model:ir.model.constraint,message:oski_treasury.constraint_oski_treasury_cash_journal_company_uniq
+msgid "This journal is already used by another cash register."
+msgstr "دفتر اليومية هذا مستخدم بالفعل من قِبل صندوق آخر."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+msgid "This operation belongs to validated closing %s."
+msgstr "تنتمي هذه العملية إلى الإقفال %s الذي تم التصديق عليه."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+msgid "This operation is linked to payment %s."
+msgstr "هذه العملية مرتبطة بالدفعة %s."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_cash_operation.py:0
+msgid "This operation is linked to transfer %s."
+msgstr "هذه العملية مرتبطة بالتحويل %s."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/account_payment.py:0
+msgid ""
+"This payment is locked by a confirmed treasury closing. Reset the closing to"
+" draft first."
+msgstr "هذه الدفعة مقفلة بإقفال خزينة مؤكد. أعد تعيين الإقفال كمسودة أولًا."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/account_payment.py:0
+msgid "This payment is locked by a validated treasury closing."
+msgstr "هذه الدفعة مقفلة بإقفال خزينة تم التصديق عليه."
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_search
+msgid "Today"
+msgstr "اليوم"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_list
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_operation_list
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__total_in
+msgid "Total In"
+msgstr "إجمالي الإدخالات"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__total_out
+msgid "Total Out"
+msgstr "إجمالي الإخراجات"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__transfer_id
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__transfer_id
+#: model:oski.treasury.operation.category,name:oski_treasury.category_transfert
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_form
+msgid "Transfer"
+msgstr "التحويل"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_transfer.py:0
+msgid ""
+"Transfer %(name)s: %(src)s (%(src_cur)s) and %(dst)s (%(dst_cur)s) do not "
+"use the same currency."
+msgstr ""
+"التحويل %(name)s: لا يستخدم %(src)s (%(src_cur)s) و %(dst)s (%(dst_cur)s) "
+"العملة نفسها."
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_transfer.py:0
+msgid "Transfer %s from %s"
+msgstr "التحويل %s من %s"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_transfer.py:0
+msgid "Transfer %s to %s"
+msgstr "التحويل %s إلى %s"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/treasury_transfer.py:0
+msgid "Transfer %s: set both the source and the destination."
+msgstr "التحويل %s: حدد المصدر والوجهة كليهما."
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_form
+msgid "Transfer Control"
+msgstr "مراقبة التحويلات"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_bank_transfer_in
+msgid "Transfer Received (Bank)"
+msgstr "تحويل مستلَم (البنك)"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_bank_transfer_out
+msgid "Transfer Sent (Bank)"
+msgstr "تحويل مُرسَل (البنك)"
+
+#. module: oski_treasury
+#: model:ir.actions.report,name:oski_treasury.action_report_transfer
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_transfer
+msgid "Transfer Slip"
+msgstr "إيصال التحويل"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__transfer_type
+msgid "Transfer Type"
+msgstr "نوع التحويل"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_form
+msgid "Transfer description..."
+msgstr "وصف التحويل..."
+
+#. module: oski_treasury
+#: model:ir.actions.act_window,name:oski_treasury.action_treasury_transfer
+#: model:ir.ui.menu,name:oski_treasury.menu_treasury_transfer
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_list
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_search
+msgid "Transfers"
+msgstr "التحويلات"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_res_config_settings__treasury_transfer_account_id
+msgid ""
+"Transit account used as the counterpart for transfer operations (cash "
+"register <-> safe <-> bank)."
+msgstr ""
+"حساب وسيط يُستخدم كطرف مقابل لعمليات التحويل (الصندوق <-> الخزنة <-> البنك)."
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_transport
+msgid "Transport"
+msgstr "النقل"
+
+#. module: oski_treasury
+#: model:ir.ui.menu,name:oski_treasury.menu_treasury_root
+#: model:res.groups.privilege,name:oski_treasury.privilege_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_account_payment_form_inherit_treasury
+msgid "Treasury"
+msgstr "الخزينة"
+
+#. module: oski_treasury
+#: model:ir.model,name:oski_treasury.model_oski_treasury_cash_closing
+msgid "Treasury Cash Closing"
+msgstr "إقفال الصندوق في الخزينة"
+
+#. module: oski_treasury
+#: model:ir.model,name:oski_treasury.model_oski_treasury_cash_operation
+msgid "Treasury Cash Operation"
+msgstr "عملية صندوق الخزينة"
+
+#. module: oski_treasury
+#: model:ir.model,name:oski_treasury.model_oski_treasury_cash
+msgid "Treasury Cash Register"
+msgstr "صندوق الخزينة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_res_config_settings__treasury_journal_id
+msgid "Treasury Entries Journal"
+msgstr "دفتر يومية قيود الخزينة"
+
+#. module: oski_treasury
+#: model:ir.model,name:oski_treasury.model_oski_treasury_operation_category
+msgid "Treasury Operation Category"
+msgstr "فئة عمليات الخزينة"
+
+#. module: oski_treasury
+#: model:ir.model,name:oski_treasury.model_oski_treasury_safe
+msgid "Treasury Safe"
+msgstr "خزنة الخزينة"
+
+#. module: oski_treasury
+#: model:ir.model,name:oski_treasury.model_oski_treasury_safe_operation
+msgid "Treasury Safe Operation"
+msgstr "عملية خزنة الخزينة"
+
+#. module: oski_treasury
+#: model:ir.model,name:oski_treasury.model_oski_treasury_transfer
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_form
+msgid "Treasury Transfer"
+msgstr "تحويل الخزينة"
+
+#. module: oski_treasury
+#. odoo-python
+#: code:addons/oski_treasury/models/account_payment.py:0
+msgid "Treasury category not found. The cash operation was not created."
+msgstr "لم يُعثر على فئة الخزينة. لم تُنشأ عملية الصندوق."
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.res_config_settings_view_form_treasury
+msgid "Treasury — Accounting"
+msgstr "الخزينة — المحاسبة"
+
+#. module: oski_treasury
+#: model:ir.actions.server,name:oski_treasury.ir_cron_treasury_update_days_since_closing_ir_actions_server
+msgid "Treasury: refresh days since closing"
+msgstr "الخزينة: تحديث عدد الأيام منذ الإقفال"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__operation_type
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__operation_type
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__operation_type
+#: model_terms:ir.ui.view,arch_db:oski_treasury.report_cash_closing
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_search
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_search
+msgid "Type"
+msgstr "النوع"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط المستثنى في السجل."
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_form
+msgid "Unlock"
+msgstr "إلغاء القفل"
+
+#. module: oski_treasury
+#: model:ir.model,name:oski_treasury.model_res_users
+#: model:res.groups,name:oski_treasury.group_treasury_user
+msgid "User"
+msgstr "المستخدم"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_safe__user_ids
+msgid ""
+"Users authorized to view this safe (in addition to the responsible users)."
+msgstr ""
+"المستخدمون المصرّح لهم بالاطلاع على هذه الخزنة (بالإضافة إلى المستخدمين "
+"المسؤولين)."
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_form
+msgid "Validate"
+msgstr "تصديق"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_form
+msgid "Validate Pending Operations"
+msgstr "تصديق العمليات قيد الانتظار"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_cash_closing__state__validated
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_search
+msgid "Validated"
+msgstr "تم التصديق"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__validated_by
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__validated_by
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__validated_by
+msgid "Validated By"
+msgstr "تم التصديق بواسطة"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_operation_category__is_vendor_payment
+#: model:oski.treasury.operation.category,name:oski_treasury.category_pay_fournisseur
+msgid "Vendor Payment"
+msgstr "الدفع للمورد"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_bank_supplier_out
+msgid "Vendor Payment (Bank)"
+msgstr "الدفع للمورد (البنك)"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_remboursement_fournisseur
+msgid "Vendor Refund"
+msgstr "الاسترداد من المورد"
+
+#. module: oski_treasury
+#: model:oski.treasury.operation.category,name:oski_treasury.category_bank_refund_supplier
+msgid "Vendor Refund (Bank)"
+msgstr "الاسترداد من المورد (البنك)"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_transfer_form
+msgid "Verification"
+msgstr "التحقق"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_kanban
+msgid "View all operations"
+msgstr "عرض جميع العمليات"
+
+#. module: oski_treasury
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_cash__control_level__warning
+#: model:ir.model.fields.selection,name:oski_treasury.selection__oski_treasury_safe__control_level__warning
+msgid "Warning"
+msgstr "تحذير"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__control_warning
+msgid "Warnings"
+msgstr "التحذيرات"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash__website_message_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_closing__website_message_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__website_message_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe__website_message_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__website_message_ids
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_transfer__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني"
+
+#. module: oski_treasury
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash__website_message_ids
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash_closing__website_message_ids
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_cash_operation__website_message_ids
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_safe__website_message_ids
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_safe_operation__website_message_ids
+#: model:ir.model.fields,help:oski_treasury.field_oski_treasury_transfer__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع الإلكتروني"
+
+#. module: oski_treasury
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_cash_operation__signed_amount
+#: model:ir.model.fields,field_description:oski_treasury.field_oski_treasury_safe_operation__signed_amount
+msgid "Net Amount"
+msgstr "المبلغ الصافي"
+
+#. module: oski_treasury
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_closing_form
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_cash_operation_list
+#: model_terms:ir.ui.view,arch_db:oski_treasury.view_treasury_safe_operation_list
+msgid "Net"
+msgstr "الصافي"

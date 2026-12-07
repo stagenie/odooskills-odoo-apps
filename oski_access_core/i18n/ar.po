@@ -1,0 +1,66 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_access_core
+#: model:ir.model.fields,field_description:oski_access_core.field_oski_access_line_mixin__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_access_core
+#: model:ir.model.fields.selection,name:oski_access_core.selection__oski_access_line_mixin__level__full
+msgid "Full"
+msgstr "كامل"
+
+#. module: oski_access_core
+#: model:ir.module.category,description:oski_access_core.module_category_oski_access
+msgid "Granular access restriction by dimension."
+msgstr "تقييد دقيق للوصول حسب البُعد."
+
+#. module: oski_access_core
+#: model:ir.model.fields,field_description:oski_access_core.field_oski_access_line_mixin__group_id
+msgid "Group"
+msgstr "المجموعة"
+
+#. module: oski_access_core
+#: model:ir.model.fields,field_description:oski_access_core.field_oski_access_line_mixin__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: oski_access_core
+#: model:ir.model.fields,field_description:oski_access_core.field_oski_access_line_mixin__level
+msgid "Level"
+msgstr "المستوى"
+
+#. module: oski_access_core
+#: model:ir.module.category,name:oski_access_core.module_category_oski_access
+#: model:res.groups.privilege,name:oski_access_core.privilege_oski_access
+msgid "Oski Access"
+msgstr "Oski Access"
+
+#. module: oski_access_core
+#: model:ir.model,name:oski_access_core.model_oski_access_line_mixin
+msgid "Oski Access Line (abstract)"
+msgstr "سطر وصول Oski (مجرّد)"
+
+#. module: oski_access_core
+#: model:ir.model.fields.selection,name:oski_access_core.selection__oski_access_line_mixin__level__read
+msgid "Read Only"
+msgstr "للقراءة فقط"
+
+#. module: oski_access_core
+#. odoo-python
+#: code:addons/oski_access_core/models/access_line_mixin.py:0
+msgid "Set either a user or a group (exactly one of the two)."
+msgstr "حدّد إما مستخدمًا أو مجموعة (واحدًا منهما فقط)."
+
+#. module: oski_access_core
+#: model:ir.model.fields,field_description:oski_access_core.field_oski_access_line_mixin__user_id
+msgid "User"
+msgstr "المستخدم"

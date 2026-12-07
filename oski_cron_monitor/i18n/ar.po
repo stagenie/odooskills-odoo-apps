@@ -1,0 +1,170 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_oski_cron_run__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_oski_cron_run__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_cron_monitor
+#: model_terms:ir.ui.view,arch_db:oski_cron_monitor.oski_cron_run_view_search
+msgid "Day"
+msgstr "اليوم"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_ir_cron__display_name
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_oski_cron_run__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_oski_cron_run__duration
+msgid "Duration (s)"
+msgstr "المدة (ث)"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_oski_cron_run__error
+#: model_terms:ir.ui.view,arch_db:oski_cron_monitor.oski_cron_run_view_form
+msgid "Error"
+msgstr "خطأ"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields.selection,name:oski_cron_monitor.selection__ir_cron__oski_last_state__failure
+#: model:ir.model.fields.selection,name:oski_cron_monitor.selection__oski_cron_run__state__failure
+msgid "Failure"
+msgstr "فشل"
+
+#. module: oski_cron_monitor
+#: model_terms:ir.ui.view,arch_db:oski_cron_monitor.oski_cron_run_view_search
+msgid "Failures"
+msgstr "حالات الفشل"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_ir_cron__id
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_oski_cron_run__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_ir_cron__oski_last_duration
+msgid "Last Duration (s)"
+msgstr "آخر مدة (ث)"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_ir_cron__oski_last_state
+msgid "Last Result"
+msgstr "آخر نتيجة"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_ir_cron__oski_last_run_id
+msgid "Last Run"
+msgstr "آخر تشغيل"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_oski_cron_run__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_oski_cron_run__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_cron_monitor
+#: model_terms:ir.actions.act_window,help:oski_cron_monitor.oski_cron_run_action
+msgid "No run recorded yet"
+msgstr "لم يُسجَّل أي تشغيل بعد"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_oski_cron_run__state
+#: model_terms:ir.ui.view,arch_db:oski_cron_monitor.oski_cron_run_view_search
+msgid "Result"
+msgstr "النتيجة"
+
+#. module: oski_cron_monitor
+#: model_terms:ir.ui.view,arch_db:oski_cron_monitor.oski_cron_run_view_form
+msgid "Run"
+msgstr "التشغيل"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_oski_cron_run__user_id
+msgid "Run As"
+msgstr "التشغيل بصفة"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_ir_cron__oski_run_ids
+#: model_terms:ir.ui.view,arch_db:oski_cron_monitor.ir_cron_view_form_oski
+msgid "Runs"
+msgstr "مرات التشغيل"
+
+#. module: oski_cron_monitor
+#: model:ir.model,name:oski_cron_monitor.model_oski_cron_run
+msgid "Scheduled Action Run"
+msgstr "تشغيل إجراء مجدول"
+
+#. module: oski_cron_monitor
+#: model:ir.model,name:oski_cron_monitor.model_ir_cron
+msgid "Scheduled Actions"
+msgstr "الإجراءات المجدولة"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_oski_cron_run__cron_id
+msgid "Scheduled Job"
+msgstr "المهمة المجدولة"
+
+#. module: oski_cron_monitor
+#: model:ir.actions.act_window,name:oski_cron_monitor.oski_cron_run_action
+#: model:ir.ui.menu,name:oski_cron_monitor.oski_cron_run_menu
+#: model_terms:ir.ui.view,arch_db:oski_cron_monitor.oski_cron_run_view_list
+#: model_terms:ir.ui.view,arch_db:oski_cron_monitor.oski_cron_run_view_search
+msgid "Scheduled Runs"
+msgstr "عمليات التشغيل المجدولة"
+
+#. module: oski_cron_monitor
+#: model_terms:ir.actions.act_window,help:oski_cron_monitor.oski_cron_run_action
+msgid "Scheduled actions record every run here, successful or not."
+msgstr "تسجّل الإجراءات المجدولة هنا كل تشغيل، ناجحاً كان أم لا."
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_oski_cron_run__started_at
+msgid "Started On"
+msgstr "بدأ في"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields.selection,name:oski_cron_monitor.selection__ir_cron__oski_last_state__success
+#: model:ir.model.fields.selection,name:oski_cron_monitor.selection__oski_cron_run__state__success
+msgid "Success"
+msgstr "نجاح"
+
+#. module: oski_cron_monitor
+#: model_terms:ir.ui.view,arch_db:oski_cron_monitor.oski_cron_run_view_search
+msgid "Successes"
+msgstr "حالات النجاح"
+
+#. module: oski_cron_monitor
+#: model:ir.model.fields,field_description:oski_cron_monitor.field_oski_cron_run__cron_name
+#: model_terms:ir.ui.view,arch_db:oski_cron_monitor.oski_cron_run_view_search
+msgid "Task"
+msgstr "المهمة"
+
+#. module: oski_cron_monitor
+#: model_terms:ir.ui.view,arch_db:oski_cron_monitor.oski_cron_run_view_search
+msgid "Today"
+msgstr "اليوم"
+
+#. module: oski_cron_monitor
+#: model_terms:ir.ui.view,arch_db:oski_cron_monitor.oski_cron_run_view_list
+msgid "Total Duration"
+msgstr "المدة الإجمالية"

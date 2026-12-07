@@ -1,0 +1,1101 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "%(product)s: %(requested)s requested, %(available)s available"
+msgstr "%(product)s: الكمية المطلوبة %(requested)s، المتاحة %(available)s"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/picking_list.js:0
+msgid "%s found"
+msgstr "تم العثور على %s"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "%s is already validated: no change possible."
+msgstr "%s مُصدَّق بالفعل: لا يمكن إجراء أي تعديل."
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "%s is cancelled: no change possible."
+msgstr "%s ملغي: لا يمكن إجراء أي تعديل."
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid ""
+"%s needs a confirmation: finish the validation from the transfer in "
+"Inventory."
+msgstr "%s يحتاج إلى تأكيد: أكمل التصديق من التحويل في تطبيق المخزون."
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_receipt.js:0
+msgid "%s — complete!"
+msgstr "%s — مكتمل!"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_delivery.js:0
+msgid "%s — insufficient stock"
+msgstr "%s — المخزون غير كافٍ"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_inventory.js:0
+msgid "%s — inventory applied!"
+msgstr "%s — تم تطبيق الجرد!"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_inventory.js:0
+msgid "%s — item not tracked in stock"
+msgstr "%s — صنف غير متتبَّع في المخزون"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_delivery.js:0
+msgid "%s — maximum quantity"
+msgstr "%s — الكمية القصوى"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_delivery.js:0
+msgid "%s — maximum quantity reached"
+msgstr "%s — تم بلوغ الكمية القصوى"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_delivery.js:0
+msgid "%s — not in this delivery"
+msgstr "%s — غير موجود في هذا التسليم"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_receipt.js:0
+msgid "%s — not in this transfer"
+msgstr "%s — غير موجود في هذا التحويل"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_inventory.js:0
+msgid "%s — not tracked in stock"
+msgstr "%s — غير متتبَّع في المخزون"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "-- Destination --"
+msgstr "-- الوجهة --"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "-- Source --"
+msgstr "-- المصدر --"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_oski_barcode_scan_log__action
+msgid "Action"
+msgstr "الإجراء"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Add an item by name, reference or barcode..."
+msgstr "أضف صنفًا بالاسم أو المرجع أو الباركود..."
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Apply"
+msgstr "تطبيق"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Apply inventory ("
+msgstr "تطبيق الجرد ("
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Apply this line"
+msgstr "تطبيق هذا السطر"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Avail."
+msgstr "متاح"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Avail.:"
+msgstr "متاح:"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Available"
+msgstr "متاح"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Back"
+msgstr "رجوع"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_delivery.js:0
+#: code:addons/oski_stock_barcode/static/src/js/barcode_receipt.js:0
+#: code:addons/oski_stock_barcode/static/src/js/barcode_transfer.js:0
+msgid "Backorder created: %s"
+msgstr "تم إنشاء طلب متأخر: %s"
+
+#. module: oski_stock_barcode
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_stock_picking__barcode
+#: model_terms:ir.ui.view,arch_db:oski_stock_barcode.oski_report_delivery_barcode
+#: model_terms:ir.ui.view,arch_db:oski_stock_barcode.oski_view_location_form_barcode
+#: model_terms:ir.ui.view,arch_db:oski_stock_barcode.oski_view_location_tree_barcode
+#: model_terms:ir.ui.view,arch_db:oski_stock_barcode.oski_vpicktree_barcode
+msgid "Barcode"
+msgstr "الباركود"
+
+#. module: oski_stock_barcode
+#: model:ir.actions.report,name:oski_stock_barcode.action_report_location_barcode
+msgid "Barcode Labels"
+msgstr "ملصقات الباركود"
+
+#. module: oski_stock_barcode
+#: model:ir.actions.client,name:oski_stock_barcode.action_barcode_operations
+msgid "Barcode Operations"
+msgstr "عمليات الباركود"
+
+#. module: oski_stock_barcode
+#: model:ir.model,name:oski_stock_barcode.model_oski_barcode_scan_log
+msgid "Barcode Scan Log"
+msgstr "سجل مسح الباركود"
+
+#. module: oski_stock_barcode
+#: model:ir.ui.menu,name:oski_stock_barcode.menu_barcode_root
+msgid "Barcodes"
+msgstr "الباركود"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Counted"
+msgstr "المعدود"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Create Transfer"
+msgstr "إنشاء تحويل"
+
+#. module: oski_stock_barcode
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_oski_barcode_scan_log__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_stock_barcode
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_oski_barcode_scan_log__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "DELIVERY"
+msgstr "التسليم"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Delivered"
+msgstr "تم التوصيل"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Delivered:"
+msgstr "تم التوصيل:"
+
+#. module: oski_stock_barcode
+#: model:ir.model.fields.selection,name:oski_stock_barcode.selection__oski_barcode_scan_log__action__delivery
+msgid "Delivery"
+msgstr "التسليم"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_delivery.js:0
+msgid "Delivery validated!"
+msgstr "تم تصديق التسليم!"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Destination:"
+msgstr "الوجهة:"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Difference"
+msgstr "الفرق"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Difference:"
+msgstr "الفرق:"
+
+#. module: oski_stock_barcode
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_ir_http__display_name
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_oski_barcode_scan_log__display_name
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_stock_picking__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/picking_list.js:0
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_inventory.js:0
+msgid "Error while loading items"
+msgstr "خطأ أثناء تحميل الأصناف"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_inventory.js:0
+msgid "Error while loading locations"
+msgstr "خطأ أثناء تحميل المواقع"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Expected"
+msgstr "المتوقع"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Filter the list..."
+msgstr "تصفية القائمة..."
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "From"
+msgstr "من"
+
+#. module: oski_stock_barcode
+#: model:ir.model,name:oski_stock_barcode.model_ir_http
+msgid "HTTP Routing"
+msgstr "توجيه HTTP"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Home"
+msgstr "الرئيسية"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Hour"
+msgstr "ساعة"
+
+#. module: oski_stock_barcode
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_ir_http__id
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_oski_barcode_scan_log__id
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_stock_picking__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "INVENTORY"
+msgstr "الجرد"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "In Stock"
+msgstr "في المخزون"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Insufficient stock"
+msgstr "المخزون غير كافٍ"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_transfer.js:0
+msgid "Insufficient stock (%s available)"
+msgstr "المخزون غير كافٍ (المتاح %s)"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid ""
+"Insufficient stock for %(product)s: %(requested)s requested, %(available)s "
+"available"
+msgstr ""
+"المخزون غير كافٍ لـ %(product)s: الكمية المطلوبة %(requested)s، المتاحة "
+"%(available)s"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "Insufficient stock:"
+msgstr "المخزون غير كافٍ:"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "Insufficient stock: %(available)s available for %(product)s"
+msgstr "المخزون غير كافٍ: المتاح %(available)s لـ %(product)s"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "Invalid counted quantity"
+msgstr "الكمية المعدودة غير صالحة"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "Invalid quantity"
+msgstr "الكمية غير صالحة"
+
+#. module: oski_stock_barcode
+#: model:ir.model.fields.selection,name:oski_stock_barcode.selection__oski_barcode_scan_log__action__inventory
+msgid "Inventory"
+msgstr "المخزون"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_inventory.js:0
+msgid "Inventory applied (%s items)!"
+msgstr "تم تطبيق الجرد (%s أصناف)!"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_oski_barcode_scan_log__product_id
+msgid "Item"
+msgstr "الصنف"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Item Info"
+msgstr "معلومات الصنف"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "Item not found"
+msgstr "لم يتم العثور على الصنف"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "Item not found in this transfer"
+msgstr "لم يتم العثور على الصنف في هذا التحويل"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Items"
+msgstr "الأصناف"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "LOOKUP"
+msgstr "الاستعلام"
+
+#. module: oski_stock_barcode
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_oski_barcode_scan_log__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_stock_barcode
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_oski_barcode_scan_log__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Latest Moves"
+msgstr "آخر الحركات"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_delivery.js:0
+#: code:addons/oski_stock_barcode/static/src/js/barcode_transfer.js:0
+msgid "Limited to %s (demand reached)"
+msgstr "محدود بـ %s (تم بلوغ الكمية المطلوبة)"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_delivery.js:0
+#: code:addons/oski_stock_barcode/static/src/js/barcode_transfer.js:0
+msgid "Limited to %s (insufficient stock)"
+msgstr "محدود بـ %s (المخزون غير كافٍ)"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Loading data..."
+msgstr "جارٍ تحميل البيانات..."
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_consult.js:0
+#: code:addons/oski_stock_barcode/static/src/js/barcode_session.js:0
+#: code:addons/oski_stock_barcode/static/src/js/picking_list.js:0
+msgid "Loading error"
+msgstr "خطأ في التحميل"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Location"
+msgstr "الموقع"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_inventory.js:0
+msgid "Location %s found"
+msgstr "تم العثور على الموقع %s"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Location Content"
+msgstr "محتوى الموقع"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "Location not found"
+msgstr "لم يتم العثور على الموقع"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Lot"
+msgstr "رقم الدفعة"
+
+#. module: oski_stock_barcode
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_oski_barcode_scan_log__lot_id
+msgid "Lot/Serial No."
+msgstr "رقم الدفعة/الرقم التسلسلي"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "MY SESSION"
+msgstr "جلستي"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Manual"
+msgstr "يدوي"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "My Session"
+msgstr "جلستي"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "Negative counted quantity refused"
+msgstr "الكمية المعدودة السالبة مرفوضة"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "Negative quantity refused"
+msgstr "الكمية السالبة مرفوضة"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "New Search"
+msgstr "بحث جديد"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "New Transfer"
+msgstr "تحويل جديد"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_inventory.js:0
+msgid "No change on this line"
+msgstr "لا يوجد تعديل على هذا السطر"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "No internal transfer operation type found"
+msgstr "لم يتم العثور على نوع عملية للتحويل الداخلي"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_inventory.js:0
+msgid "No item changed"
+msgstr "لم يتم تعديل أي صنف"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "No item in stock"
+msgstr "لا يوجد أي صنف في المخزون"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "No item in stock — scan or search to add one"
+msgstr "لا يوجد أي صنف في المخزون — امسح أو ابحث لإضافة صنف"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "No item to transfer"
+msgstr "لا يوجد أي صنف لتحويله"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "No location found"
+msgstr "لم يتم العثور على أي موقع"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "No pending operation"
+msgstr "لا توجد عملية معلّقة"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "No quantity entered"
+msgstr "لم تُدخَل أي كمية"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "No scan today."
+msgstr "لا يوجد مسح اليوم."
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "No stock for this item"
+msgstr "لا يوجد مخزون لهذا الصنف"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/picking_list.js:0
+msgid "No transfer found: %s"
+msgstr "لم يتم العثور على أي تحويل: %s"
+
+#. module: oski_stock_barcode
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_oski_barcode_scan_log__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "OK"
+msgstr "موافق"
+
+#. module: oski_stock_barcode
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_oski_barcode_scan_log__user_id
+msgid "Operator"
+msgstr "المشغّل"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Partial Delivery (backorder)"
+msgstr "تسليم جزئي (طلب متأخر)"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Partial Receipt (backorder)"
+msgstr "استلام جزئي (طلب متأخر)"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Partial Transfer (backorder)"
+msgstr "تحويل جزئي (طلب متأخر)"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Print"
+msgstr "طباعة"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Print Slip"
+msgstr "طباعة الإيصال"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Product Image"
+msgstr "صورة المنتج"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Qty"
+msgstr "الكمية"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_oski_barcode_scan_log__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "RECEIPT"
+msgstr "الاستلام"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/picking_list.js:0
+msgid "Ready"
+msgstr "جاهز"
+
+#. module: oski_stock_barcode
+#: model:ir.model.fields.selection,name:oski_stock_barcode.selection__oski_barcode_scan_log__action__receipt
+msgid "Receipt"
+msgstr "الاستلام"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_receipt.js:0
+msgid "Receipt validated!"
+msgstr "تم تصديق الاستلام!"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Received"
+msgstr "تم الاستلام"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Remaining"
+msgstr "المتبقي"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Remaining:"
+msgstr "المتبقي:"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Requested"
+msgstr "المطلوب"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Reserved"
+msgstr "محجوز"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "STOCK OPERATIONS"
+msgstr "عمليات المخزون"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Scan"
+msgstr "المسح"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Scan a location barcode"
+msgstr "امسح باركود موقع"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Scan an item or a location"
+msgstr "امسح صنفًا أو موقعًا"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Scan an item to increase its quantity"
+msgstr "امسح صنفًا لزيادة كميته"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Scan an item to transfer"
+msgstr "امسح صنفًا لتحويله"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/scan_banner.js:0
+msgid "Scan an item with the barcode scanner"
+msgstr "امسح صنفًا باستخدام ماسح الباركود"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Scan or search for an item or a location"
+msgstr "امسح أو ابحث عن صنف أو موقع"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Scan the transfer barcode"
+msgstr "امسح باركود التحويل"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/product_search.js:0
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Search by name, reference or barcode..."
+msgstr "ابحث بالاسم أو المرجع أو الباركود..."
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Search by reference, customer, source..."
+msgstr "ابحث بالمرجع أو العميل أو المصدر..."
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Search for a location..."
+msgstr "ابحث عن موقع..."
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Search for an item to transfer..."
+msgstr "ابحث عن صنف لتحويله..."
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Search for an item..."
+msgstr "ابحث عن صنف..."
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Searching..."
+msgstr "جارٍ البحث..."
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_transfer.js:0
+msgid "Select the locations"
+msgstr "اختر المواقع"
+
+#. module: oski_stock_barcode
+#: model:ir.model.fields.selection,name:oski_stock_barcode.selection__oski_barcode_scan_log__action__serial_gen
+msgid "Serial Generation"
+msgstr "إنشاء الأرقام التسلسلية"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "Source and destination locations are identical"
+msgstr "موقعا المصدر والوجهة متطابقان"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Source:"
+msgstr "المصدر:"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "State"
+msgstr "الحالة"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Stock by Location"
+msgstr "المخزون حسب الموقع"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "System"
+msgstr "النظام"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "System:"
+msgstr "النظام:"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "TRANSFER"
+msgstr "التحويل"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "To"
+msgstr "إلى"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Today's Log"
+msgstr "سجل اليوم"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Total Qty"
+msgstr "إجمالي الكمية"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Total:"
+msgstr "الإجمالي:"
+
+#. module: oski_stock_barcode
+#: model:ir.model,name:oski_stock_barcode.model_stock_picking
+#: model:ir.model.fields,field_description:oski_stock_barcode.field_oski_barcode_scan_log__picking_id
+#: model:ir.model.fields.selection,name:oski_stock_barcode.selection__oski_barcode_scan_log__action__transfer
+msgid "Transfer"
+msgstr "التحويل"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_transfer.js:0
+msgid "Transfer %s validated!"
+msgstr "تم تصديق التحويل %s!"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "Transfer not found"
+msgstr "لم يتم العثور على التحويل"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Transferred"
+msgstr "المحوَّل"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Transferred:"
+msgstr "المحوَّل:"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_consult.js:0
+msgid "Unknown item/location: %s"
+msgstr "صنف/موقع غير معروف: %s"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_delivery.js:0
+#: code:addons/oski_stock_barcode/static/src/js/barcode_inventory.js:0
+#: code:addons/oski_stock_barcode/static/src/js/barcode_receipt.js:0
+#: code:addons/oski_stock_barcode/static/src/js/barcode_transfer.js:0
+msgid "Unknown item: %s"
+msgstr "صنف غير معروف: %s"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/barcode_inventory.js:0
+msgid "Unknown location: %s"
+msgstr "موقع غير معروف: %s"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "UoM:"
+msgstr "وحدة القياس:"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Validate Delivery"
+msgstr "تصديق التسليم"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Validate Receipt"
+msgstr "تصديق الاستلام"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "Validate Transfer"
+msgstr "تصديق التحويل"
+
+#. module: oski_stock_barcode
+#: model:ir.model.fields.selection,name:oski_stock_barcode.selection__oski_barcode_scan_log__action__validate
+msgid "Validation"
+msgstr "التصديق"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/js/picking_list.js:0
+msgid "Waiting"
+msgstr "في الانتظار"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid "Zero or negative quantity refused"
+msgstr "الكمية الصفرية أو السالبة مرفوضة"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "avail."
+msgstr "متاح"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "available"
+msgstr "متاح"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "changed"
+msgstr "معدَّل"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "complete"
+msgstr "مكتمل"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "item(s)"
+msgstr "صنف (أصناف)"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "item(s) changed)"
+msgstr "صنف (أصناف) معدَّل)"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "lines"
+msgstr "سطور"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "location(s)"
+msgstr "موقع (مواقع)"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "operation(s)"
+msgstr "عملية (عمليات)"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "unit(s)"
+msgstr "وحدة (وحدات)"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "units)"
+msgstr "وحدات)"
+
+#. module: oski_stock_barcode
+#. odoo-javascript
+#: code:addons/oski_stock_barcode/static/src/xml/barcode_templates.xml:0
+msgid "waiting"
+msgstr "قيد الانتظار"
+
+#. module: oski_stock_barcode
+#. odoo-python
+#: code:addons/oski_stock_barcode/controllers/barcode_controller.py:0
+msgid ""
+"“%(barcode)s” matches several locations (%(locations)s): scan its barcode or"
+" pick it from the list."
+msgstr ""
+"«%(barcode)s» يطابق عدة مواقع (%(locations)s): امسح الباركود الخاص به أو "
+"اختره من القائمة."

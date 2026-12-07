@@ -1,0 +1,183 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_rule__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields.selection,name:oski_delete_guard.selection__oski_delete_rule__mode__log
+msgid "Allow, but log"
+msgstr "السماح مع التسجيل"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_rule__group_ids
+msgid "Allowed Groups"
+msgstr "المجموعات المسموح لها"
+
+#. module: oski_delete_guard
+#: model:ir.model,name:oski_delete_guard.model_base
+msgid "Base"
+msgstr "الأساس"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields.selection,name:oski_delete_guard.selection__oski_delete_rule__mode__block
+msgid "Block, except for allowed groups"
+msgstr "المنع، باستثناء المجموعات المسموح لها"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_log__create_uid
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_rule__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_rule__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_log__create_date
+#: model_terms:ir.ui.view,arch_db:oski_delete_guard.view_oski_delete_log_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_log__user_id
+#: model_terms:ir.ui.view,arch_db:oski_delete_guard.view_oski_delete_log_search
+msgid "Deleted By"
+msgstr "حُذف بواسطة"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_log__res_id
+msgid "Deleted ID"
+msgstr "المعرّف المحذوف"
+
+#. module: oski_delete_guard
+#: model:ir.actions.act_window,name:oski_delete_guard.action_oski_delete_log
+#: model:ir.model,name:oski_delete_guard.model_oski_delete_log
+#: model:ir.ui.menu,name:oski_delete_guard.menu_oski_delete_log
+#: model_terms:ir.ui.view,arch_db:oski_delete_guard.view_oski_delete_log_list
+#: model_terms:ir.ui.view,arch_db:oski_delete_guard.view_oski_delete_log_search
+msgid "Deletion Log"
+msgstr "سجل الحذف"
+
+#. module: oski_delete_guard
+#: model:ir.model,name:oski_delete_guard.model_oski_delete_rule
+#: model_terms:ir.ui.view,arch_db:oski_delete_guard.view_oski_delete_rule_form
+msgid "Deletion Rule"
+msgstr "قاعدة الحذف"
+
+#. module: oski_delete_guard
+#: model:ir.actions.act_window,name:oski_delete_guard.action_oski_delete_rule
+#: model:ir.ui.menu,name:oski_delete_guard.menu_oski_delete_rule
+#: model_terms:ir.ui.view,arch_db:oski_delete_guard.view_oski_delete_rule_list
+msgid "Deletion Rules"
+msgstr "قواعد الحذف"
+
+#. module: oski_delete_guard
+#. odoo-python
+#: code:addons/oski_delete_guard/models/base.py:0
+msgid "Deletion is not allowed on “%s”. Ask an authorized user to do it."
+msgstr "الحذف غير مسموح به على «%s». اطلب ذلك من مستخدم مخوَّل."
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_log__display_name
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_rule__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_log__id
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_rule__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_log__write_uid
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_rule__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_log__write_date
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_rule__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_rule__mode
+msgid "Mode"
+msgstr "الوضع"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_log__model_name
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_rule__model_id
+#: model_terms:ir.ui.view,arch_db:oski_delete_guard.view_oski_delete_log_search
+#: model_terms:ir.ui.view,arch_db:oski_delete_guard.view_oski_delete_log_list
+msgid "Model"
+msgstr "النموذج"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_log__model_label
+msgid "Model Description"
+msgstr "وصف النموذج"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,help:oski_delete_guard.field_oski_delete_rule__model_id
+msgid "Model whose deletions are watched."
+msgstr "النموذج الذي تُراقَب عمليات الحذف فيه."
+
+#. module: oski_delete_guard
+#: model_terms:ir.ui.view,arch_db:oski_delete_guard.view_oski_delete_rule_form
+msgid ""
+"No allowed group means nobody can delete. System operations are never "
+"blocked."
+msgstr ""
+"عدم وجود أي مجموعة مسموح لها يعني أن لا أحد يستطيع الحذف. ولا تُمنع عمليات "
+"النظام أبداً."
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_log__res_name
+msgid "Record"
+msgstr "السجل"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_rule__message
+msgid "Refusal Message"
+msgstr "رسالة الرفض"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,field_description:oski_delete_guard.field_oski_delete_rule__model_name
+msgid "Technical Name"
+msgstr "الاسم التقني"
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,help:oski_delete_guard.field_oski_delete_rule__message
+msgid ""
+"Text shown to the blocked user. Leave empty to use the default message."
+msgstr ""
+"النص المعروض للمستخدم الممنوع. اتركه فارغاً لاستخدام الرسالة الافتراضية."
+
+#. module: oski_delete_guard
+#: model_terms:ir.ui.view,arch_db:oski_delete_guard.view_oski_delete_rule_form
+msgid "This document cannot be deleted: archive it instead."
+msgstr "لا يمكن حذف هذا المستند: أرشفه بدلاً من ذلك."
+
+#. module: oski_delete_guard
+#: model:ir.model.constraint,message:oski_delete_guard.constraint_oski_delete_rule_model_uniq
+msgid "This model already has a deletion rule."
+msgstr "لهذا النموذج قاعدة حذف بالفعل."
+
+#. module: oski_delete_guard
+#: model:ir.model.fields,help:oski_delete_guard.field_oski_delete_rule__group_ids
+msgid "Users who keep the right to delete. Leave empty to block everyone."
+msgstr "المستخدمون الذين يحتفظون بحق الحذف. اتركه فارغاً لمنع الجميع."

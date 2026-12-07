@@ -1,0 +1,229 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_record_audit_log
+#. odoo-python
+#: code:addons/oski_record_audit_log/models/base.py:0
+msgid "%(field)s: %(old)s → %(new)s"
+msgstr "%(field)s: %(old)s ← %(new)s"
+
+#. module: oski_record_audit_log
+#. odoo-python
+#: code:addons/oski_record_audit_log/models/base.py:0
+msgid "%(field)s: %(value)s"
+msgstr "%(field)s: %(value)s"
+
+#. module: oski_record_audit_log
+#. odoo-python
+#: code:addons/oski_record_audit_log/models/base.py:0
+msgid "(empty)"
+msgstr "(فارغ)"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_rule__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_log__user_id
+#: model_terms:ir.ui.view,arch_db:oski_record_audit_log.view_oski_audit_log_search
+msgid "Author"
+msgstr "الكاتب"
+
+#. module: oski_record_audit_log
+#: model:ir.model,name:oski_record_audit_log.model_base
+msgid "Base"
+msgstr "الأساس"
+
+#. module: oski_record_audit_log
+#: model:ir.actions.act_window,name:oski_record_audit_log.action_oski_audit_log
+#: model:ir.model,name:oski_record_audit_log.model_oski_audit_log
+#: model:ir.ui.menu,name:oski_record_audit_log.menu_oski_audit_log
+#: model_terms:ir.ui.view,arch_db:oski_record_audit_log.view_oski_audit_log_list
+#: model_terms:ir.ui.view,arch_db:oski_record_audit_log.view_oski_audit_log_search
+msgid "Change Log"
+msgstr "سجل التغييرات"
+
+#. module: oski_record_audit_log
+#: model:ir.actions.act_window,name:oski_record_audit_log.action_oski_audit_rule
+msgid "Change Logging"
+msgstr "تسجيل التغييرات"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_log__create_uid
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_rule__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_rule__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields.selection,name:oski_record_audit_log.selection__oski_audit_log__operation__create
+msgid "Creation"
+msgstr "إنشاء"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_rule__log_create
+#: model_terms:ir.ui.view,arch_db:oski_record_audit_log.view_oski_audit_log_search
+msgid "Creations"
+msgstr "عمليات الإنشاء"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_log__create_date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields.selection,name:oski_record_audit_log.selection__oski_audit_log__operation__unlink
+msgid "Deletion"
+msgstr "حذف"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_rule__log_unlink
+#: model_terms:ir.ui.view,arch_db:oski_record_audit_log.view_oski_audit_log_search
+msgid "Deletions"
+msgstr "عمليات الحذف"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_log__changes
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_log__display_name
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_rule__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_log__id
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_rule__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_log__write_uid
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_rule__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_log__write_date
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_rule__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_record_audit_log
+#: model:ir.model,name:oski_record_audit_log.model_oski_audit_rule
+#: model_terms:ir.ui.view,arch_db:oski_record_audit_log.view_oski_audit_rule_form
+msgid "Logging Rule"
+msgstr "قاعدة التسجيل"
+
+#. module: oski_record_audit_log
+#: model:ir.ui.menu,name:oski_record_audit_log.menu_oski_audit_rule
+#: model_terms:ir.ui.view,arch_db:oski_record_audit_log.view_oski_audit_rule_list
+msgid "Logging Rules"
+msgstr "قواعد التسجيل"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_log__model_name
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_rule__model_id
+#: model_terms:ir.ui.view,arch_db:oski_record_audit_log.view_oski_audit_log_search
+#: model_terms:ir.ui.view,arch_db:oski_record_audit_log.view_oski_audit_rule_form
+#: model_terms:ir.ui.view,arch_db:oski_record_audit_log.view_oski_audit_log_list
+msgid "Model"
+msgstr "النموذج"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_log__model_label
+msgid "Model Label"
+msgstr "تسمية النموذج"
+
+#. module: oski_record_audit_log
+#. odoo-python
+#: code:addons/oski_record_audit_log/models/base.py:0
+msgid "No"
+msgstr "لا"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_log__operation
+#: model_terms:ir.ui.view,arch_db:oski_record_audit_log.view_oski_audit_log_search
+msgid "Operation"
+msgstr "العملية"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_log__res_name
+msgid "Record"
+msgstr "السجل"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_log__res_id
+msgid "Record ID"
+msgstr "معرف السجل"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,help:oski_record_audit_log.field_oski_audit_rule__field_ids
+msgid ""
+"Restricts update logging to these fields. Leave empty to watch all stored "
+"fields."
+msgstr ""
+"يقصر تسجيل التعديلات على هذه الحقول. اتركه فارغاً لمراقبة جميع الحقول "
+"المخزّنة."
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_rule__model_name
+msgid "Technical Name"
+msgstr "الاسم التقني"
+
+#. module: oski_record_audit_log
+#: model:ir.model.constraint,message:oski_record_audit_log.constraint_oski_audit_rule_model_uniq
+msgid "This model already has a logging rule."
+msgstr "لهذا النموذج قاعدة تسجيل بالفعل."
+
+#. module: oski_record_audit_log
+#: model_terms:ir.ui.view,arch_db:oski_record_audit_log.view_oski_audit_rule_form
+msgid "Tracked Operations"
+msgstr "العمليات المتتبَّعة"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields.selection,name:oski_record_audit_log.selection__oski_audit_log__operation__write
+msgid "Update"
+msgstr "تعديل"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_rule__log_write
+#: model_terms:ir.ui.view,arch_db:oski_record_audit_log.view_oski_audit_log_search
+msgid "Updates"
+msgstr "التعديلات"
+
+#. module: oski_record_audit_log
+#: model:ir.model.fields,field_description:oski_record_audit_log.field_oski_audit_rule__field_ids
+#: model_terms:ir.ui.view,arch_db:oski_record_audit_log.view_oski_audit_rule_form
+msgid "Watched Fields"
+msgstr "الحقول المراقَبة"
+
+#. module: oski_record_audit_log
+#: model_terms:ir.ui.view,arch_db:oski_record_audit_log.view_oski_audit_rule_form
+msgid ""
+"With no field selected, updates to all stored fields are logged. "
+"Attachments, images and linked lists are ignored: their content does not fit"
+" on a log line."
+msgstr ""
+"عند عدم تحديد أي حقل، تُسجَّل التعديلات على جميع الحقول المخزّنة. تُتجاهل "
+"المرفقات والصور والقوائم المرتبطة: فمحتواها لا يتسع في سطر سجل."
+
+#. module: oski_record_audit_log
+#. odoo-python
+#: code:addons/oski_record_audit_log/models/base.py:0
+msgid "Yes"
+msgstr "نعم"

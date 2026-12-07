@@ -1,0 +1,578 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.res_config_settings_view_form_dms
+msgid "0 = unlimited"
+msgstr "0 = غير محدود"
+
+#. module: oski_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_workspace_form
+msgid "Access Rights"
+msgstr "صلاحيات الوصول"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__message_needaction
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__active
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: oski_dms
+#: model:ir.model,name:oski_dms.model_ir_attachment
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__attachment_id
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_file_wizard__attachment_id
+msgid "Attachment"
+msgstr "المرفق"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__message_attachment_count
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: oski_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_file_wizard_form
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_version_wizard_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_tag__parent_id
+msgid "Category"
+msgstr "الفئة"
+
+#. module: oski_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_file_wizard_form
+msgid "Classify"
+msgstr "تصنيف"
+
+#. module: oski_dms
+#: model:ir.model,name:oski_dms.model_oski_dms_file_wizard
+msgid "Classify an Attachment in the DMS"
+msgstr "تصنيف مرفق في نظام إدارة الوثائق"
+
+#. module: oski_dms
+#: model:ir.actions.server,name:oski_dms.action_ir_attachment_file_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_file_wizard_form
+msgid "Classify in DMS"
+msgstr "تصنيف في نظام إدارة الوثائق"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_tag__color
+msgid "Color"
+msgstr "اللون"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__company_id
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: oski_dms
+#: model:ir.model,name:oski_dms.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: oski_dms
+#: model:ir.ui.menu,name:oski_dms.menu_dms_config
+msgid "Configuration"
+msgstr "التهيئة"
+
+#. module: oski_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_version_wizard_form
+msgid "Create Version"
+msgstr "إنشاء الإصدار"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__create_uid
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_file_wizard__create_uid
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_tag__create_uid
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_version_wizard__create_uid
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__create_date
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_file_wizard__create_date
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_tag__create_date
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_version_wizard__create_date
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_document_search
+msgid "Creation Date"
+msgstr "تاريخ الإنشاء"
+
+#. module: oski_dms
+#: model:ir.model,name:oski_dms.model_oski_dms_document
+msgid "DMS Document"
+msgstr "مستند إدارة الوثائق"
+
+#. module: oski_dms
+#: model:ir.model,name:oski_dms.model_oski_dms_tag
+msgid "DMS Tag"
+msgstr "وسم إدارة الوثائق"
+
+#. module: oski_dms
+#: model:ir.model,name:oski_dms.model_oski_dms_workspace
+msgid "DMS Workspace"
+msgstr "مساحة عمل إدارة الوثائق"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_res_config_settings__dms_default_workspace_id
+#: model_terms:ir.ui.view,arch_db:oski_dms.res_config_settings_view_form_dms
+msgid "Default Workspace"
+msgstr "مساحة العمل الافتراضية"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__display_name
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_file_wizard__display_name
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_tag__display_name
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_version_wizard__display_name
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__display_name
+#: model:ir.model.fields,field_description:oski_dms.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_version_wizard__document_id
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_document_form
+msgid "Document"
+msgstr "المستند"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__document_count
+msgid "Document Count"
+msgstr "عدد المستندات"
+
+#. module: oski_dms
+#: model:ir.actions.act_window,name:oski_dms.action_dms_document
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__document_ids
+#: model:ir.module.category,name:oski_dms.module_category_dms
+#: model:ir.ui.menu,name:oski_dms.menu_dms_document
+#: model:ir.ui.menu,name:oski_dms.menu_dms_root
+#: model:res.groups.privilege,name:oski_dms.privilege_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.res_config_settings_view_form_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_document_list
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_document_search
+msgid "Documents"
+msgstr "المستندات"
+
+#. module: oski_dms
+#: model:res.groups,name:oski_dms.group_dms_manager
+msgid "Documents / Manager"
+msgstr "المستندات / المدير"
+
+#. module: oski_dms
+#: model:res.groups,name:oski_dms.group_dms_user
+msgid "Documents / User"
+msgstr "المستندات / المستخدم"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__file
+msgid "File"
+msgstr "الملف"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__file_name
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_version_wizard__file_name
+msgid "File Name"
+msgstr "اسم الملف"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__mimetype
+msgid "File Type"
+msgstr "نوع الملف"
+
+#. module: oski_dms
+#. odoo-python
+#: code:addons/oski_dms/models/dms_document.py:0
+msgid "File too large (max %s MB)."
+msgstr "الملف كبير جدًا (الحد الأقصى %s ميغابايت)."
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__message_follower_ids
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__message_partner_ids
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: oski_dms
+#: model:ir.model.fields,help:oski_dms.field_oski_dms_document__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome، مثال: fa-tasks"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__complete_name
+msgid "Full Name"
+msgstr "الاسم الكامل"
+
+#. module: oski_dms
+#. odoo-python
+#: code:addons/oski_dms/__init__.py:0
+#: model_terms:ir.ui.view,arch_db:oski_dms.res_config_settings_view_form_dms
+msgid "General"
+msgstr "عام"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__has_message
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_ir_attachment__id
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__id
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_file_wizard__id
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_tag__id
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_version_wizard__id
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__id
+#: model:ir.model.fields,field_description:oski_dms.field_res_config_settings__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: oski_dms
+#: model:ir.model.fields,help:oski_dms.field_oski_dms_document__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "الأيقونة للإشارة إلى نشاط مستثنى."
+
+#. module: oski_dms
+#: model:ir.model.fields,help:oski_dms.field_oski_dms_document__message_needaction
+#: model:ir.model.fields,help:oski_dms.field_oski_dms_workspace__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تتطلب انتباهك."
+
+#. module: oski_dms
+#: model:ir.model.fields,help:oski_dms.field_oski_dms_document__message_has_error
+#: model:ir.model.fields,help:oski_dms.field_oski_dms_workspace__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
+
+#. module: oski_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_document_search
+msgid "Images"
+msgstr "الصور"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__message_is_follower
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__write_uid
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_file_wizard__write_uid
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_tag__write_uid
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_version_wizard__write_uid
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__write_date
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_file_wizard__write_date
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_tag__write_date
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_version_wizard__write_date
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__res_model
+msgid "Linked Model"
+msgstr "النموذج المرتبط"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__res_id
+msgid "Linked Record"
+msgstr "السجل المرتبط"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__res_name
+msgid "Linked Record Name"
+msgstr "اسم السجل المرتبط"
+
+#. module: oski_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_document_form
+msgid "Linked To"
+msgstr "مرتبط بـ"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__manage_group_ids
+msgid "Manage Groups"
+msgstr "مجموعات الإدارة"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_res_config_settings__dms_max_upload_mb
+#: model_terms:ir.ui.view,arch_db:oski_dms.res_config_settings_view_form_dms
+msgid "Max Upload Size (MB)"
+msgstr "الحد الأقصى لحجم الرفع (ميغابايت)"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__message_has_error
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسائل"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__message_ids
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: oski_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_document_search
+msgid "My Documents"
+msgstr "مستنداتي"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__name
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_tag__name
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: oski_dms
+#: model:ir.model,name:oski_dms.model_oski_dms_version_wizard
+msgid "New Document Version"
+msgstr "إصدار جديد من المستند"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_version_wizard__file
+msgid "New File"
+msgstr "ملف جديد"
+
+#. module: oski_dms
+#. odoo-python
+#: code:addons/oski_dms/models/dms_document.py:0
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_document_form
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_version_wizard_form
+msgid "New Version"
+msgstr "إصدار جديد"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__version_ids
+msgid "Next Versions"
+msgstr "الإصدارات التالية"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__message_needaction_counter
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__message_has_error_counter
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: oski_dms
+#: model:ir.model.fields,help:oski_dms.field_oski_dms_document__message_needaction_counter
+#: model:ir.model.fields,help:oski_dms.field_oski_dms_workspace__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: oski_dms
+#: model:ir.model.fields,help:oski_dms.field_oski_dms_document__message_has_error_counter
+#: model:ir.model.fields,help:oski_dms.field_oski_dms_workspace__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
+
+#. module: oski_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_document_form
+msgid "Open Linked Record"
+msgstr "فتح السجل المرتبط"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__owner_id
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_document_search
+msgid "Owner"
+msgstr "المالك"
+
+#. module: oski_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_document_search
+msgid "PDF"
+msgstr "PDF"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__parent_path
+msgid "Parent Path"
+msgstr "المسار الرئيسي"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__parent_id
+msgid "Parent Workspace"
+msgstr "مساحة العمل الأم"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__previous_version_id
+msgid "Previous Version"
+msgstr "الإصدار السابق"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__read_group_ids
+msgid "Read Groups"
+msgstr "مجموعات القراءة"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: oski_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_document_form
+msgid "Restore This Version"
+msgstr "استعادة هذا الإصدار"
+
+#. module: oski_dms
+#: model:ir.actions.act_window,name:oski_dms.action_dms_config_settings
+#: model:ir.ui.menu,name:oski_dms.menu_dms_settings
+msgid "Settings"
+msgstr "الإعدادات"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__file_size
+msgid "Size (bytes)"
+msgstr "الحجم (بايت)"
+
+#. module: oski_dms
+#: model:ir.model.fields,help:oski_dms.field_oski_dms_document__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بناءً على الأنشطة\n"
+"متأخر: تاريخ الاستحقاق قد مضى\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: الأنشطة المستقبلية."
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__child_ids
+msgid "Sub-workspaces"
+msgstr "مساحات العمل الفرعية"
+
+#. module: oski_dms
+#: model:ir.actions.act_window,name:oski_dms.action_dms_tag
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__tag_ids
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_file_wizard__tag_ids
+#: model:ir.ui.menu,name:oski_dms.menu_dms_tag
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_tag_list
+msgid "Tags"
+msgstr "الوسوم"
+
+#. module: oski_dms
+#: model:ir.model.constraint,message:oski_dms.constraint_oski_dms_tag_name_uniq
+msgid "This tag already exists."
+msgstr "هذا الوسم موجود بالفعل."
+
+#. module: oski_dms
+#: model:ir.model.fields,help:oski_dms.field_oski_dms_document__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط المستثنى في السجل."
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__version_no
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_document_form
+msgid "Version"
+msgstr "الإصدار"
+
+#. module: oski_dms
+#. odoo-python
+#: code:addons/oski_dms/models/dms_document.py:0
+msgid "Versions"
+msgstr "الإصدارات"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_document__workspace_id
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_file_wizard__workspace_id
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_document_search
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_workspace_form
+msgid "Workspace"
+msgstr "مساحة العمل"
+
+#. module: oski_dms
+#: model_terms:ir.ui.view,arch_db:oski_dms.res_config_settings_view_form_dms
+msgid "Workspace offered by default when classifying"
+msgstr "مساحة العمل المقترحة افتراضيًا عند التصنيف"
+
+#. module: oski_dms
+#: model:ir.actions.act_window,name:oski_dms.action_dms_workspace
+#: model:ir.ui.menu,name:oski_dms.menu_dms_workspace
+#: model_terms:ir.ui.view,arch_db:oski_dms.view_dms_workspace_list
+msgid "Workspaces"
+msgstr "مساحات العمل"
+
+#. module: oski_dms
+#: model:ir.model.fields,field_description:oski_dms.field_oski_dms_workspace__write_group_ids
+msgid "Write Groups"
+msgstr "مجموعات الكتابة"

@@ -1,0 +1,89 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_dev_request_crm
+#. odoo-python
+#: code:addons/oski_dev_request_crm/models/oski_dev_request.py:0
+msgid "Category: %s"
+msgstr "الفئة: %s"
+
+#. module: oski_dev_request_crm
+#. odoo-python
+#: code:addons/oski_dev_request_crm/models/oski_dev_request.py:0
+msgid "Category: not specified"
+msgstr "الفئة: غير محددة"
+
+#. module: oski_dev_request_crm
+#. odoo-python
+#: code:addons/oski_dev_request_crm/models/oski_dev_request.py:0
+msgid "Delivery mode: %s"
+msgstr "طريقة التسليم: %s"
+
+#. module: oski_dev_request_crm
+#. odoo-python
+#: code:addons/oski_dev_request_crm/models/oski_dev_request.py:0
+msgid "Delivery mode: not specified"
+msgstr "طريقة التسليم: غير محددة"
+
+#. module: oski_dev_request_crm
+#: model:ir.model.fields,field_description:oski_dev_request_crm.field_oski_dev_request__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_dev_request_crm
+#: model:ir.model.fields,field_description:oski_dev_request_crm.field_oski_dev_request__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: oski_dev_request_crm
+#: model:ir.model,name:oski_dev_request_crm.model_oski_dev_request
+msgid "Module development request"
+msgstr "طلب تطوير موديول"
+
+#. module: oski_dev_request_crm
+#. odoo-python
+#: code:addons/oski_dev_request_crm/models/oski_dev_request.py:0
+#: model:ir.model.fields,field_description:oski_dev_request_crm.field_oski_dev_request__lead_id
+msgid "Opportunity"
+msgstr "الفرصة"
+
+#. module: oski_dev_request_crm
+#: model:ir.model.fields,help:oski_dev_request_crm.field_oski_dev_request__lead_id
+msgid "Opportunity opened when the request was submitted."
+msgstr "الفرصة المفتوحة عند إرسال الطلب."
+
+#. module: oski_dev_request_crm
+#. odoo-python
+#: code:addons/oski_dev_request_crm/models/oski_dev_request.py:0
+msgid "Stated budget: %s"
+msgstr "الميزانية المعلنة: %s"
+
+#. module: oski_dev_request_crm
+#. odoo-python
+#: code:addons/oski_dev_request_crm/models/oski_dev_request.py:0
+msgid "Stated budget: not specified"
+msgstr "الميزانية المعلنة: غير محددة"
+
+#. module: oski_dev_request_crm
+#. odoo-python
+#: code:addons/oski_dev_request_crm/models/oski_dev_request.py:0
+msgid "Target Odoo version: %s"
+msgstr "إصدار Odoo المستهدف: %s"
+
+#. module: oski_dev_request_crm
+#. odoo-python
+#: code:addons/oski_dev_request_crm/models/oski_dev_request.py:0
+msgid "Target Odoo version: not specified"
+msgstr "إصدار Odoo المستهدف: غير محدد"
+
+#. module: oski_dev_request_crm
+#: model_terms:ir.ui.view,arch_db:oski_dev_request_crm.oski_dev_request_view_form_crm
+msgid "View Opportunity"
+msgstr "عرض الفرصة"

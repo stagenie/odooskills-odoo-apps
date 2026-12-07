@@ -1,0 +1,209 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/js/screen_detail.js:0
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: oski_shop_floor
+#. odoo-python
+#: code:addons/oski_shop_floor/models/mrp_workorder.py:0
+msgid "Cannot finish a work order that is not in progress."
+msgstr "لا يمكن إنهاء أمر عمل ليس قيد التنفيذ."
+
+#. module: oski_shop_floor
+#. odoo-python
+#: code:addons/oski_shop_floor/models/mrp_workorder.py:0
+msgid "Component not found for this work order."
+msgstr "لم يُعثر على المكوّن لأمر العمل هذا."
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/js/screen_detail.js:0
+msgid ""
+"Component tracked by lot or serial number: enter it in the manufacturing "
+"order."
+msgstr "مكوّن يُتتبَّع برقم الدفعة أو الرقم التسلسلي: أدخله في أمر التصنيع."
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/xml/shop_floor_templates.xml:0
+msgid "Components"
+msgstr "المكوّنات"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/js/screen_detail.js:0
+msgid "Consumed quantity is higher than the planned quantity."
+msgstr "الكمية المستهلكة أكبر من الكمية المخططة."
+
+#. module: oski_shop_floor
+#: model:ir.model.fields,field_description:oski_shop_floor.field_mrp_workcenter__display_name
+#: model:ir.model.fields,field_description:oski_shop_floor.field_mrp_workorder__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/js/screen_detail.js:0
+msgid "Error"
+msgstr "خطأ"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/xml/shop_floor_templates.xml:0
+msgid "Finish"
+msgstr "إنهاء"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/js/screen_detail.js:0
+msgid "Finished"
+msgstr "منتهي"
+
+#. module: oski_shop_floor
+#: model:ir.model.fields,field_description:oski_shop_floor.field_mrp_workcenter__id
+#: model:ir.model.fields,field_description:oski_shop_floor.field_mrp_workorder__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/js/screen_detail.js:0
+#: code:addons/oski_shop_floor/static/src/xml/shop_floor_templates.xml:0
+msgid "In Progress"
+msgstr "قيد التنفيذ"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/xml/shop_floor_templates.xml:0
+msgid "No work order on this work center."
+msgstr "لا يوجد أمر عمل في مركز العمل هذا."
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/xml/shop_floor_templates.xml:0
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/xml/shop_floor_templates.xml:0
+msgid "Produced Quantity"
+msgstr "الكمية المنتَجة"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/js/screen_detail.js:0
+msgid "Scan error"
+msgstr "خطأ في المسح"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/xml/shop_floor_templates.xml:0
+msgid "Scan or type a barcode"
+msgstr "امسح الباركود أو اكتبه"
+
+#. module: oski_shop_floor
+#: model:ir.actions.client,name:oski_shop_floor.action_shop_floor
+#: model:ir.ui.menu,name:oski_shop_floor.menu_shop_floor_root
+msgid "Shop Floor"
+msgstr "أرضية المصنع"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/xml/shop_floor_templates.xml:0
+msgid "Start Work"
+msgstr "بدء العمل"
+
+#. module: oski_shop_floor
+#. odoo-python
+#: code:addons/oski_shop_floor/models/mrp_workorder.py:0
+msgid "Start the work order before entering quantities."
+msgstr "ابدأ أمر العمل قبل إدخال الكميات."
+
+#. module: oski_shop_floor
+#. odoo-python
+#: code:addons/oski_shop_floor/models/mrp_workorder.py:0
+msgid "The quantity cannot be negative."
+msgstr "لا يمكن أن تكون الكمية سالبة."
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/js/screen_detail.js:0
+#: code:addons/oski_shop_floor/static/src/xml/shop_floor_templates.xml:0
+msgid "To Do"
+msgstr "قيد الانتظار للتنفيذ"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/js/screen_detail.js:0
+msgid "Unrecognized code: %s"
+msgstr "رمز غير معروف: %s"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/js/screen_detail.js:0
+msgid "Waiting"
+msgstr "في الانتظار"
+
+#. module: oski_shop_floor
+#: model:ir.model,name:oski_shop_floor.model_mrp_workcenter
+msgid "Work Center"
+msgstr "مركز العمل"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/xml/shop_floor_templates.xml:0
+msgid "Work Centers"
+msgstr "مراكز العمل"
+
+#. module: oski_shop_floor
+#: model:ir.model,name:oski_shop_floor.model_mrp_workorder
+msgid "Work Order"
+msgstr "أمر العمل"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/xml/shop_floor_templates.xml:0
+msgid "Work Orders"
+msgstr "أوامر العمل"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/xml/shop_floor_templates.xml:0
+msgid "in progress"
+msgstr "قيد التنفيذ"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/xml/shop_floor_templates.xml:0
+msgid "to do"
+msgstr "للتنفيذ"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/xml/shop_floor_templates.xml:0
+msgid "← Orders"
+msgstr "← الأوامر"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/xml/shop_floor_templates.xml:0
+msgid "← Work Centers"
+msgstr "← مراكز العمل"
+
+#. module: oski_shop_floor
+#. odoo-javascript
+#: code:addons/oski_shop_floor/static/src/js/screen_detail.js:0
+msgid "%s expected"
+msgstr "%s متوقَّع"
