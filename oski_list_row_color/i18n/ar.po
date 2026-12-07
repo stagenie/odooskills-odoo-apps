@@ -1,0 +1,163 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,field_description:oski_list_row_color.field_oski_row_color_rule__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields.selection,name:oski_list_row_color.selection__oski_row_color_rule__decoration__info
+msgid "Blue (info)"
+msgstr "أزرق (معلومة)"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,field_description:oski_list_row_color.field_oski_row_color_rule__decoration
+msgid "Color"
+msgstr "اللون"
+
+#. module: oski_list_row_color
+#: model_terms:ir.ui.view,arch_db:oski_list_row_color.view_oski_row_color_rule_form
+msgid "Color Rule"
+msgstr "قاعدة اللون"
+
+#. module: oski_list_row_color
+#: model_terms:ir.ui.view,arch_db:oski_list_row_color.view_oski_row_color_rule_list
+msgid "Color Rules"
+msgstr "قواعد الألوان"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,field_description:oski_list_row_color.field_oski_row_color_rule__expression
+msgid "Condition"
+msgstr "الشرط"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,field_description:oski_list_row_color.field_oski_row_color_rule__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,field_description:oski_list_row_color.field_oski_row_color_rule__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,field_description:oski_list_row_color.field_oski_row_color_rule__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,field_description:oski_list_row_color.field_oski_row_color_rule__view_id
+msgid "Generated View"
+msgstr "العرض المُولَّد"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields.selection,name:oski_list_row_color.selection__oski_row_color_rule__decoration__success
+msgid "Green (success)"
+msgstr "أخضر (نجاح)"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields.selection,name:oski_list_row_color.selection__oski_row_color_rule__decoration__muted
+msgid "Grey (muted)"
+msgstr "رمادي (باهت)"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,field_description:oski_list_row_color.field_oski_row_color_rule__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,field_description:oski_list_row_color.field_oski_row_color_rule__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,field_description:oski_list_row_color.field_oski_row_color_rule__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_list_row_color
+#: model:ir.model,name:oski_list_row_color.model_oski_row_color_rule
+msgid "List Row Color Rule"
+msgstr "قاعدة لون صفوف القائمة"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,field_description:oski_list_row_color.field_oski_row_color_rule__model_id
+msgid "Model"
+msgstr "النموذج"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,help:oski_list_row_color.field_oski_row_color_rule__model_id
+msgid "Model whose list rows will be colored."
+msgstr "النموذج الذي ستُلوَّن صفوف قوائمه."
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,field_description:oski_list_row_color.field_oski_row_color_rule__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: oski_list_row_color
+#. odoo-python
+#: code:addons/oski_list_row_color/models/oski_row_color_rule.py:0
+msgid "No primary list view found for model “%s”."
+msgstr "لم يُعثر على عرض قائمة أساسي للنموذج «%s»."
+
+#. module: oski_list_row_color
+#: model:ir.model.fields.selection,name:oski_list_row_color.selection__oski_row_color_rule__decoration__warning
+msgid "Orange (warning)"
+msgstr "برتقالي (تحذير)"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields.selection,name:oski_list_row_color.selection__oski_row_color_rule__decoration__primary
+msgid "Primary"
+msgstr "أساسي"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,help:oski_list_row_color.field_oski_row_color_rule__expression
+msgid ""
+"Python expression evaluated for each row, e.g. state == 'done' or "
+"amount_total > 1000."
+msgstr ""
+"تعبير Python يُقيَّم لكل صف، مثل state == 'done' أو amount_total > 1000."
+
+#. module: oski_list_row_color
+#: model:ir.model.fields.selection,name:oski_list_row_color.selection__oski_row_color_rule__decoration__danger
+msgid "Red (danger)"
+msgstr "أحمر (خطر)"
+
+#. module: oski_list_row_color
+#: model:ir.actions.act_window,name:oski_list_row_color.action_oski_row_color_rule
+#: model:ir.ui.menu,name:oski_list_row_color.menu_oski_row_color_rule
+msgid "Row Colors"
+msgstr "ألوان الصفوف"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,field_description:oski_list_row_color.field_oski_row_color_rule__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: oski_list_row_color
+#: model:ir.model.fields,field_description:oski_list_row_color.field_oski_row_color_rule__model_name
+msgid "Technical Name"
+msgstr "الاسم التقني"
+
+#. module: oski_list_row_color
+#: model_terms:ir.ui.view,arch_db:oski_list_row_color.view_oski_row_color_rule_form
+msgid ""
+"The condition is a Python expression evaluated for each row (same rules as "
+"Odoo's <code>decoration-*</code> attributes)."
+msgstr ""
+"الشرط تعبير Python يُقيَّم لكل صف (بالقواعد نفسها التي تحكم سمات "
+"<code>decoration-*</code> في Odoo)."
+
+#. module: oski_list_row_color
+#: model_terms:ir.ui.view,arch_db:oski_list_row_color.view_oski_row_color_rule_form
+msgid "state == 'done'"
+msgstr "state == 'done'"

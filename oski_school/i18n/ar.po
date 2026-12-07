@@ -1,0 +1,1722 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/period.py:0
+msgid ""
+"%(count)s confirmed or active enrollments of %(period)s have no result yet. "
+"Run the promotion wizard first."
+msgstr ""
+"%(count)s من التسجيلات المؤكدة أو النشطة في %(period)s لا نتيجة لها بعد. "
+"شغّل معالج الانتقال إلى المستوى الأعلى أولًا."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/enrollment.py:0
+msgid ""
+"%(student)s already has an open enrollment in %(program)s for %(period)s."
+msgstr "لدى %(student)s تسجيل مفتوح بالفعل في %(program)s للفترة %(period)s."
+
+#. module: oski_school
+#: model:ir.actions.report,print_report_name:oski_school.action_report_enrollment_certificate
+msgid "'Certificate - %s' % object.student_id.name"
+msgstr "'شهادة - %s' % object.student_id.name"
+
+#. module: oski_school
+#: model:ir.actions.report,print_report_name:oski_school.action_report_class_list
+msgid "'Class list - %s' % object.name"
+msgstr "'قائمة القسم الدراسي - %s' % object.name"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.report_enrollment_certificate_document
+msgid "(registration number"
+msgstr "(رقم التسجيل"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.report_enrollment_certificate_document
+msgid ""
+")\n"
+"                            is enrolled in"
+msgstr ""
+")\n"
+"                            مسجَّل في"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.report_enrollment_certificate_document
+msgid ""
+",\n"
+"                            for the period"
+msgstr ""
+",\n"
+"                            للفترة الدراسية"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.report_enrollment_certificate_document
+msgid ""
+",\n"
+"                            level"
+msgstr ""
+",\n"
+"                            المستوى الدراسي"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.report_enrollment_certificate_document
+msgid ", born on"
+msgstr "، المولود(ة) في"
+
+#. module: oski_school
+#: model:ir.model.fields,help:oski_school.field_oski_school_class__capacity
+msgid "0 = unlimited"
+msgstr "0 = غير محدود"
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/enrollment.py:0
+msgid "A certificate is issued for active or completed enrollments only."
+msgstr "لا تُصدَر الشهادة إلا للتسجيلات النشطة أو المكتملة."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/period.py:0
+msgid "A closed period cannot be reopened."
+msgstr "لا يمكن إعادة فتح فترة دراسية مقفلة."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/student.py:0
+msgid "A student has a single paying guardian."
+msgstr "للتلميذ ولي أمر دافع واحد فقط."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/student.py:0
+msgid "A student has a single primary guardian."
+msgstr "للتلميذ ولي أمر رئيسي واحد فقط."
+
+#. module: oski_school
+#: model:ir.model.constraint,message:oski_school.constraint_oski_school_class_subject_class_subject_uniq
+msgid "A subject appears once per class."
+msgstr "تظهر المادة مرة واحدة فقط في كل قسم دراسي."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/period.py:0
+msgid "A term must stay inside its period."
+msgstr "يجب أن يبقى الفصل الدراسي ضمن حدود فترته الدراسية."
+
+#. module: oski_school
+#: model:ir.model.fields,help:oski_school.field_oski_school_class__suffix
+msgid "A, B, Morning…"
+msgstr "أ، ب، صباحي…"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_level__cefr_code__a1
+msgid "A1"
+msgstr "A1"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_level__cefr_code__a2
+msgid "A2"
+msgstr "A2"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__message_needaction
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__message_needaction
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__message_needaction
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__message_needaction
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_enrollment_form
+msgid "Activate"
+msgstr "تفعيل"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__active
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_room__active
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_subject__active
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__active
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_enrollment__state__active
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_student__state__active
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_enrollment_search
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_student_search
+msgid "Active"
+msgstr "نشط"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__activity_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__activity_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__activity_exception_decoration
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__activity_exception_decoration
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__activity_state
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__activity_state
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__activity_type_icon
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__activity_type_icon
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_student__state__alumni
+msgid "Alumni"
+msgstr "متخرج"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_promotion_wizard_form
+msgid "Apply"
+msgstr "تطبيق"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_promotion_wizard_form
+msgid "Apply these decisions? New enrollments will be created."
+msgstr "هل تريد تطبيق هذه القرارات؟ سيتم إنشاء تسجيلات جديدة."
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__message_attachment_count
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__message_attachment_count
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__message_attachment_count
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__message_attachment_count
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_level__cefr_code__b1
+msgid "B1"
+msgstr "B1"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_level__cefr_code__b2
+msgid "B2"
+msgstr "B2"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__billing_partner_id
+msgid "Billing Partner"
+msgstr "شريك الفوترة"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__birth_date
+msgid "Birth Date"
+msgstr "تاريخ الميلاد"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.report_class_list
+msgid "Birth date"
+msgstr "تاريخ الميلاد"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_program__promotion_mode__credits
+msgid "By credits"
+msgstr "حسب الأرصدة"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_level__cefr_code__c1
+msgid "C1"
+msgstr "C1"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_level__cefr_code__c2
+msgid "C2"
+msgstr "C2"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__subject_ids
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_teacher_form
+msgid "Can teach"
+msgstr "يمكنه التدريس"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_enrollment_form
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_enrollment_withdraw_wizard_form
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_promotion_wizard_form
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_structure_duplicate_wizard_form
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_term_generate_wizard_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__capacity
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_room__capacity
+msgid "Capacity"
+msgstr "السعة"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__cefr_code
+msgid "Cefr Code"
+msgstr "رمز CEFR"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_enrollment_form
+msgid "Certificate"
+msgstr "الشهادة"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_class
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class_subject__class_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__class_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard_line__class_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__current_class_id
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_enrollment_search
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_student_search
+msgid "Class"
+msgstr "القسم الدراسي"
+
+#. module: oski_school
+#: model:ir.actions.report,name:oski_school.action_report_class_list
+msgid "Class list"
+msgstr "قائمة القسم الدراسي"
+
+#. module: oski_school
+#: model:ir.actions.act_window,name:oski_school.action_school_class
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard__class_ids
+#: model:ir.ui.menu,name:oski_school.menu_school_structure_classes
+msgid "Classes"
+msgstr "الأقسام الدراسية"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_class_form
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_period_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_period_form
+msgid "Close this period? Active enrollments become completed."
+msgstr "هل تريد إقفال هذه الفترة الدراسية؟ ستصبح التسجيلات النشطة مكتملة."
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_class__state__closed
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_period__state__closed
+msgid "Closed"
+msgstr "مغلق"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__code
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_period__code
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__code
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_room__code
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_structure_duplicate_wizard__code
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_subject__code
+msgid "Code"
+msgstr "الرمز"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class_subject__coefficient
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_subject__coefficient
+msgid "Coefficient"
+msgstr "المعامل"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__company_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class_subject__company_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__company_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_guardian__company_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__company_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_period__company_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__company_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_room__company_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__company_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__company_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_enrollment__state__completed
+msgid "Completed"
+msgstr "مكتمل"
+
+#. module: oski_school
+#: model:ir.ui.menu,name:oski_school.menu_school_config
+msgid "Configuration"
+msgstr "التهيئة"
+
+#. module: oski_school
+#: model:res.groups,comment:oski_school.group_school_manager
+msgid "Configures periods, programs and runs the promotion."
+msgstr ""
+"يهيّئ الفترات الدراسية والبرامج الدراسية ويُطلق الانتقال إلى المستوى الأعلى."
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_enrollment_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_enrollment__state__confirmed
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_student_form
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_teacher_form
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_structure_duplicate_wizard__copy_classes
+msgid "Copy Classes"
+msgstr "نسخ الأقسام الدراسية"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_structure_duplicate_wizard__copy_terms
+msgid "Copy Terms"
+msgstr "نسخ الفصول الدراسية"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term_generate_wizard__count
+msgid "Count"
+msgstr "العدد"
+
+#. module: oski_school
+#: model_terms:ir.actions.act_window,help:oski_school.action_school_period
+msgid "Create your first school year, semester or session."
+msgstr "أنشئ أول سنة دراسية أو سداسي أو دورة."
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class_subject__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment_withdraw_wizard__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_guardian__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_period__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard_line__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_room__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_structure_duplicate_wizard__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_subject__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term__create_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term_generate_wizard__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class_subject__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment_withdraw_wizard__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_guardian__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_period__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard_line__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_room__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_structure_duplicate_wizard__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_subject__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term__create_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term_generate_wizard__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_subject__credits
+msgid "Credits"
+msgstr "الأرصدة"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__credits_required
+msgid "Credits Required"
+msgstr "الأرصدة المطلوبة"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__current_enrollment_id
+msgid "Current Enrollment"
+msgstr "التسجيل الحالي"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__cycle_type
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__cycle_type
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__cycle_type
+msgid "Cycle Type"
+msgstr "نوع الطور"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_period__date_end
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_structure_duplicate_wizard__date_end
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term__date_end
+msgid "Date End"
+msgstr "تاريخ الانتهاء"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_period__date_start
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_structure_duplicate_wizard__date_start
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term__date_start
+msgid "Date Start"
+msgstr "تاريخ البدء"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard_line__decision
+msgid "Decision"
+msgstr "القرار"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_enrollment_form
+msgid "Delete this draft enrollment?"
+msgstr "هل تريد حذف هذا التسجيل المسودة؟"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__description
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_program_form
+msgid "Description"
+msgstr "الوصف"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class_subject__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment_withdraw_wizard__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_guardian__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_period__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard_line__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_room__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_structure_duplicate_wizard__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_subject__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term__display_name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term_generate_wizard__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_class__state__draft
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_enrollment__state__draft
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_period__state__draft
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_enrollment_search
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_structure_duplicate_wizard_form
+msgid "Duplicate"
+msgstr "إنشاء نسخة مطابقة"
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/period.py:0
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_period_form
+msgid "Duplicate structure"
+msgstr "استنساخ الهيكل"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_structure_duplicate_wizard
+msgid "Duplicate the structure into a new period"
+msgstr "استنساخ الهيكل إلى فترة دراسية جديدة"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_guardian__email
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__email
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__email
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__employee_code
+msgid "Employee Code"
+msgstr "الرقم الوظيفي"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_enrollment
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment_withdraw_wizard__enrollment_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__enrollment_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard_line__enrollment_id
+msgid "Enrollment"
+msgstr "التسجيل"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__enrollment_count
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__enrollment_count
+msgid "Enrollment Count"
+msgstr "عدد التسجيلات"
+
+#. module: oski_school
+#: model:ir.actions.report,name:oski_school.action_report_enrollment_certificate
+#: model_terms:ir.ui.view,arch_db:oski_school.report_enrollment_certificate_document
+msgid "Enrollment certificate"
+msgstr "شهادة التسجيل"
+
+#. module: oski_school
+#: model:ir.actions.act_window,name:oski_school.action_school_enrollment
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__enrollment_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__enrollment_ids
+#: model:ir.ui.menu,name:oski_school.menu_school_enrollments
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_student_form
+msgid "Enrollments"
+msgstr "التسجيلات"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_guardian__relation__father
+msgid "Father"
+msgstr "الأب"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_student__gender__female
+msgid "Female"
+msgstr "أنثى"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__message_follower_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__message_follower_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__message_follower_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__message_follower_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__message_partner_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__message_partner_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__message_partner_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__message_partner_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: oski_school
+#: model:ir.model.fields,help:oski_school.field_oski_school_enrollment__activity_type_icon
+#: model:ir.model.fields,help:oski_school.field_oski_school_student__activity_type_icon
+#: model:ir.model.fields,help:oski_school.field_oski_school_teacher__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome، مثال: fa-tasks"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__gender
+msgid "Gender"
+msgstr "الجنس"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_term_generate_wizard_form
+msgid "Generate"
+msgstr "إنشاء"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_term_generate_wizard
+msgid "Generate Terms"
+msgstr "إنشاء الفصول الدراسية"
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/period.py:0
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_period_form
+msgid "Generate terms"
+msgstr "إنشاء الفصول الدراسية"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_guardian
+msgid "Guardian"
+msgstr "ولي الأمر"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__guardian_required
+msgid "Guardian Required"
+msgstr "ولي الأمر مطلوب"
+
+#. module: oski_school
+#: model:ir.actions.act_window,name:oski_school.action_school_guardian
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__guardian_ids
+#: model:ir.ui.menu,name:oski_school.menu_school_students_guardians
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_student_form
+msgid "Guardians"
+msgstr "أولياء الأمور"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__has_message
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__has_message
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__has_message
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__has_message
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_guardian__has_portal_access
+msgid "Has Portal Access"
+msgstr "لديه وصول إلى البوابة"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_program__cycle_type__high
+msgid "High school"
+msgstr "الثانوي"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_program__cycle_type__higher
+msgid "Higher education"
+msgstr "التعليم العالي"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__homeroom_teacher_id
+msgid "Homeroom teacher"
+msgstr "أستاذ القسم"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class_subject__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment_withdraw_wizard__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_guardian__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_period__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard_line__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_room__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_structure_duplicate_wizard__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_subject__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term__id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term_generate_wizard__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__id_number
+msgid "ID number"
+msgstr "رقم الهوية"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__activity_exception_icon
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__activity_exception_icon
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: oski_school
+#: model:ir.model.fields,help:oski_school.field_oski_school_enrollment__activity_exception_icon
+#: model:ir.model.fields,help:oski_school.field_oski_school_student__activity_exception_icon
+#: model:ir.model.fields,help:oski_school.field_oski_school_teacher__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "الأيقونة للإشارة إلى نشاط مستثنى."
+
+#. module: oski_school
+#: model:ir.model.fields,help:oski_school.field_oski_school_class__message_needaction
+#: model:ir.model.fields,help:oski_school.field_oski_school_enrollment__message_needaction
+#: model:ir.model.fields,help:oski_school.field_oski_school_program__message_needaction
+#: model:ir.model.fields,help:oski_school.field_oski_school_student__message_needaction
+#: model:ir.model.fields,help:oski_school.field_oski_school_teacher__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تتطلب انتباهك."
+
+#. module: oski_school
+#: model:ir.model.fields,help:oski_school.field_oski_school_class__message_has_error
+#: model:ir.model.fields,help:oski_school.field_oski_school_enrollment__message_has_error
+#: model:ir.model.fields,help:oski_school.field_oski_school_program__message_has_error
+#: model:ir.model.fields,help:oski_school.field_oski_school_student__message_has_error
+#: model:ir.model.fields,help:oski_school.field_oski_school_teacher__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__image_1920
+msgid "Image"
+msgstr "الصورة"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__image_128
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__image_128
+msgid "Image 128"
+msgstr "الصورة 128"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__image_1920
+msgid "Image 1920"
+msgstr "الصورة 1920"
+
+#. module: oski_school
+#: model:ir.model.fields,help:oski_school.field_oski_school_teacher__user_id
+msgid "Internal user given the Teacher group."
+msgstr "مستخدم داخلي مُنح مجموعة المعلمين."
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_period__is_current
+msgid "Is Current"
+msgstr "الفترة الحالية"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__message_is_follower
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__message_is_follower
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__message_is_follower
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__message_is_follower
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.report_enrollment_certificate_document
+msgid "Issued on"
+msgstr "تاريخ الإصدار"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term_generate_wizard__label
+msgid "Label"
+msgstr "التسمية"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_program__cycle_type__language
+msgid "Language school"
+msgstr "مدرسة لغات"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class_subject__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment_withdraw_wizard__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_guardian__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_period__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard_line__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_room__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_structure_duplicate_wizard__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_subject__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term__write_uid
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term_generate_wizard__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class_subject__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment_withdraw_wizard__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_guardian__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_period__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard_line__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_room__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_structure_duplicate_wizard__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_subject__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term__write_date
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term_generate_wizard__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_enrollment__result__left
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_promotion_wizard_line__decision__left
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_student__state__left
+msgid "Left"
+msgstr "غادر"
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/wizard/promotion_wizard.py:0
+msgid "Left at year end"
+msgstr "غادر في نهاية السنة"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_guardian__relation__legal
+msgid "Legal guardian"
+msgstr "ولي الأمر القانوني"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__level_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__level_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard_line__level_id
+msgid "Level"
+msgstr "المستوى الدراسي"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__level_count
+msgid "Level Count"
+msgstr "عدد المستويات الدراسية"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__level_ids
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_program_form
+msgid "Levels"
+msgstr "المستويات الدراسية"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard__line_ids
+msgid "Line"
+msgstr "السطر"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard__line_count
+msgid "Line Count"
+msgstr "عدد البنود"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_student__gender__male
+msgid "Male"
+msgstr "ذكر"
+
+#. module: oski_school
+#: model:res.groups,name:oski_school.group_school_manager
+msgid "Manager"
+msgstr "المدير"
+
+#. module: oski_school
+#: model:res.groups,comment:oski_school.group_school_officer
+msgid "Manages students, guardians and enrollments."
+msgstr "يدير التلاميذ وأولياء الأمور والتسجيلات."
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_program__promotion_mode__manual
+msgid "Manual"
+msgstr "يدوي"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__manual_next_level
+msgid "Manual Next Level"
+msgstr "المستوى التالي اليدوي"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__message_has_error
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__message_has_error
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__message_has_error
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__message_has_error
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسائل"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__message_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__message_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__message_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__message_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_program_form
+msgid "Middle School"
+msgstr "المتوسط"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_program__cycle_type__middle
+msgid "Middle school"
+msgstr "المتوسط"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_guardian__relation__mother
+msgid "Mother"
+msgstr "الأم"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__my_activity_date_deadline
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__my_activity_date_deadline
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_period__name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_room__name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_structure_duplicate_wizard__name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_subject__name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__name
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__nationality_id
+msgid "Nationality"
+msgstr "الجنسية"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__activity_date_deadline
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__activity_date_deadline
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__activity_summary
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__activity_summary
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__activity_type_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__activity_type_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__next_enrollment_id
+msgid "Next Enrollment"
+msgstr "التسجيل التالي"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__next_level_id
+msgid "Next Level"
+msgstr "المستوى التالي"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_program__promotion_mode__level
+msgid "Next level"
+msgstr "المستوى التالي"
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/wizard/promotion_wizard.py:0
+msgid "No decision for %s."
+msgstr "لا يوجد قرار بشأن %s."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/wizard/promotion_wizard.py:0
+msgid "No target class for %s."
+msgstr "لا يوجد قسم دراسي مستهدف لـ %s."
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_enrollment__result__none
+msgid "Not decided"
+msgstr "لم يُتَّخذ قرار"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_student_form
+msgid "Notes"
+msgstr "الملاحظات"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__message_needaction_counter
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__message_needaction_counter
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__message_needaction_counter
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__message_needaction_counter
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__message_has_error_counter
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__message_has_error_counter
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__message_has_error_counter
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__message_has_error_counter
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: oski_school
+#: model:ir.model.fields,help:oski_school.field_oski_school_class__message_needaction_counter
+#: model:ir.model.fields,help:oski_school.field_oski_school_enrollment__message_needaction_counter
+#: model:ir.model.fields,help:oski_school.field_oski_school_program__message_needaction_counter
+#: model:ir.model.fields,help:oski_school.field_oski_school_student__message_needaction_counter
+#: model:ir.model.fields,help:oski_school.field_oski_school_teacher__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: oski_school
+#: model:ir.model.fields,help:oski_school.field_oski_school_class__message_has_error_counter
+#: model:ir.model.fields,help:oski_school.field_oski_school_enrollment__message_has_error_counter
+#: model:ir.model.fields,help:oski_school.field_oski_school_program__message_has_error_counter
+#: model:ir.model.fields,help:oski_school.field_oski_school_student__message_has_error_counter
+#: model:ir.model.fields,help:oski_school.field_oski_school_teacher__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
+
+#. module: oski_school
+#: model:res.groups,name:oski_school.group_school_officer
+msgid "Officer"
+msgstr "الموظف الإداري"
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/enrollment.py:0
+msgid "Only confirmed enrollments can be activated."
+msgstr "لا يمكن تفعيل إلا التسجيلات المؤكدة."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/enrollment.py:0
+msgid "Only confirmed or active enrollments can be withdrawn."
+msgstr "لا يمكن تسجيل الانسحاب إلا للتسجيلات المؤكدة أو النشطة."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/enrollment.py:0
+msgid "Only draft enrollments can be cancelled. Withdraw instead."
+msgstr "لا يمكن إلغاء إلا التسجيلات المسودة. سجّل الانسحاب بدلًا من ذلك."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/enrollment.py:0
+msgid "Only draft enrollments can be confirmed."
+msgstr "لا يمكن تأكيد إلا التسجيلات المسودة."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/enrollment.py:0
+msgid "Only draft enrollments can be deleted. Withdraw instead."
+msgstr "لا يمكن حذف إلا التسجيلات المسودة. سجّل الانسحاب بدلًا من ذلك."
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_class__state__open
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_period__state__open
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_class_form
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_class_search
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_period_form
+msgid "Open"
+msgstr "مفتوح"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_guardian__relation__other
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_student__gender__other
+msgid "Other"
+msgstr "أخرى"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_enrollment_form
+msgid "Outcome"
+msgstr "النتيجة"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_guardian__partner_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__partner_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__partner_id
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_guardian__is_billing
+msgid "Pays the fees"
+msgstr "يدفع الرسوم"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__period_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class_subject__period_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__period_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard__period_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_structure_duplicate_wizard__period_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term__period_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term_generate_wizard__period_id
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_class_search
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_enrollment_search
+msgid "Period"
+msgstr "الفترة الدراسية"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_period__period_type
+msgid "Period Type"
+msgstr "نوع الفترة الدراسية"
+
+#. module: oski_school
+#: model:ir.actions.act_window,name:oski_school.action_school_period
+#: model:ir.ui.menu,name:oski_school.menu_school_structure_periods
+msgid "Periods"
+msgstr "الفترات الدراسية"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_guardian__phone
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__phone
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__phone
+#: model_terms:ir.ui.view,arch_db:oski_school.report_class_list
+msgid "Phone"
+msgstr "رقم الهاتف"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__previous_enrollment_id
+msgid "Previous Enrollment"
+msgstr "التسجيل السابق"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_program__cycle_type__primary
+msgid "Primary"
+msgstr "الابتدائي"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__primary_guardian_id
+msgid "Primary Guardian"
+msgstr "ولي الأمر الرئيسي"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_guardian__is_primary
+msgid "Primary contact"
+msgstr "جهة الاتصال الرئيسية"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.report_class_list
+msgid "Primary guardian"
+msgstr "ولي الأمر الرئيسي"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__program_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__program_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__program_id
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_class_search
+msgid "Program"
+msgstr "البرنامج الدراسي"
+
+#. module: oski_school
+#: model:ir.actions.act_window,name:oski_school.action_school_program
+#: model:ir.ui.menu,name:oski_school.menu_school_structure_programs
+msgid "Programs"
+msgstr "البرامج الدراسية"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_enrollment__result__promoted
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_promotion_wizard_line__decision__promoted
+msgid "Promoted"
+msgstr "انتقل إلى المستوى الأعلى"
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/wizard/promotion_wizard.py:0
+msgid "Promotion"
+msgstr "الانتقال إلى المستوى الأعلى"
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/wizard/promotion_wizard.py:0
+msgid "Promotion %(period)s: %(decision)s%(target)s"
+msgstr "الانتقال إلى المستوى الأعلى %(period)s: %(decision)s%(target)s"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__promotion_mode
+msgid "Promotion Mode"
+msgstr "طريقة الانتقال"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_promotion_wizard_line
+msgid "Promotion line"
+msgstr "بند الانتقال"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_student__state__prospect
+msgid "Prospect"
+msgstr "مرشح محتمل"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_student_search
+msgid "Prospects"
+msgstr "المرشحون المحتملون"
+
+#. module: oski_school
+#: model:res.groups,comment:oski_school.group_school_teacher
+msgid "Reads the structure and the students of their own classes."
+msgstr "يطّلع على الهيكل وعلى تلاميذ أقسامه الدراسية فقط."
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment_withdraw_wizard__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.report_class_list
+msgid "Registration"
+msgstr "التسجيل"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__registration_number
+msgid "Registration Number"
+msgstr "رقم التسجيل"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_guardian__relation
+msgid "Relation"
+msgstr "صلة القرابة"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_promotion_wizard_form
+msgid "Reload proposal"
+msgstr "إعادة تحميل الاقتراح"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_enrollment__result__repeated
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_promotion_wizard_line__decision__repeated
+msgid "Repeated"
+msgstr "معيد"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__activity_user_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__activity_user_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__result
+msgid "Result"
+msgstr "النتيجة"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__room_id
+msgid "Room"
+msgstr "القاعة"
+
+#. module: oski_school
+#: model:ir.actions.act_window,name:oski_school.action_school_room
+#: model:ir.ui.menu,name:oski_school.menu_school_config_rooms
+msgid "Rooms"
+msgstr "القاعات"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_period_form
+msgid "Run promotion"
+msgstr "إطلاق الانتقال إلى المستوى الأعلى"
+
+#. module: oski_school
+#: model:ir.module.category,name:oski_school.module_category_school
+#: model:ir.ui.menu,name:oski_school.menu_school_root
+msgid "School"
+msgstr "المدرسة"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_level
+msgid "School Level"
+msgstr "المستوى الدراسي"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_period
+msgid "School Period"
+msgstr "الفترة الدراسية"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_program
+msgid "School Program"
+msgstr "البرنامج الدراسي"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_room
+msgid "School Room"
+msgstr "القاعة"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_subject
+msgid "School Subject"
+msgstr "المادة"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_term
+msgid "School Term"
+msgstr "الفصل الدراسي"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_period__period_type__year
+msgid "School year"
+msgstr "السنة الدراسية"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__seats_available
+msgid "Seats Available"
+msgstr "المقاعد المتاحة"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_period__period_type__semester
+msgid "Semester"
+msgstr "سداسي"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__sequence
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_term__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_period__period_type__session
+msgid "Session"
+msgstr "دورة"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__state
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__state
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_period__state
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_student__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_enrollment_search
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_student_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: oski_school
+#: model:ir.model.fields,help:oski_school.field_oski_school_enrollment__activity_state
+#: model:ir.model.fields,help:oski_school.field_oski_school_student__activity_state
+#: model:ir.model.fields,help:oski_school.field_oski_school_teacher__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بناءً على الأنشطة\n"
+"متأخر: تاريخ الاستحقاق قد مضى\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: الأنشطة المستقبلية."
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.report_enrollment_certificate_document
+msgid "Status:"
+msgstr "الحالة:"
+
+#. module: oski_school
+#: model:ir.ui.menu,name:oski_school.menu_school_structure
+msgid "Structure"
+msgstr "الهيكل"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_student
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__student_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_guardian__student_id
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard_line__student_id
+#: model_terms:ir.ui.view,arch_db:oski_school.report_class_list
+msgid "Student"
+msgstr "التلميذ"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__student_count
+msgid "Student Count"
+msgstr "عدد التلاميذ"
+
+#. module: oski_school
+#: model:ir.actions.act_window,name:oski_school.action_school_student
+#: model:ir.ui.menu,name:oski_school.menu_school_students
+#: model:ir.ui.menu,name:oski_school.menu_school_students_students
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_class_form
+msgid "Students"
+msgstr "التلاميذ"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class_subject__subject_id
+msgid "Subject"
+msgstr "المادة"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_class_subject
+msgid "Subject taught in a class"
+msgstr "مادة تُدرَّس في قسم دراسي"
+
+#. module: oski_school
+#: model:ir.actions.act_window,name:oski_school.action_school_subject
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__subject_line_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_level__subject_ids
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__subject_ids
+#: model:ir.ui.menu,name:oski_school.menu_school_config_subjects
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_program_form
+msgid "Subjects"
+msgstr "المواد"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_class_form
+msgid "Subjects & teachers"
+msgstr "المواد والمعلمون"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class__suffix
+msgid "Suffix"
+msgstr "اللاحقة"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard_line__target_class_id
+msgid "Target Class"
+msgstr "القسم الدراسي المستهدف"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard__target_period_id
+msgid "Target Period"
+msgstr "الفترة الدراسية المستهدفة"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_teacher
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_class_subject__teacher_id
+#: model:res.groups,name:oski_school.group_school_teacher
+msgid "Teacher"
+msgstr "المعلم"
+
+#. module: oski_school
+#: model:ir.actions.act_window,name:oski_school.action_school_teacher
+#: model:ir.ui.menu,name:oski_school.menu_school_structure_teachers
+msgid "Teachers"
+msgstr "المعلمون"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__class_subject_ids
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_teacher_form
+msgid "Teaches"
+msgstr "يدرّس"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_period__term_ids
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_period_form
+msgid "Terms"
+msgstr "الفصول الدراسية"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.report_enrollment_certificate_document
+msgid "The Director"
+msgstr "المدير"
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/enrollment.py:0
+msgid "The class %s is closed: no enrollment can be confirmed in it."
+msgstr "القسم الدراسي %s مقفل: لا يمكن تأكيد أي تسجيل فيه."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/enrollment.py:0
+msgid "The class %s is full."
+msgstr "القسم الدراسي %s ممتلئ."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/school_class.py:0
+msgid "The class, its period and its program must belong to the same company."
+msgstr ""
+"يجب أن ينتمي القسم الدراسي وفترته الدراسية وبرنامجه الدراسي إلى الشركة "
+"نفسها."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/program.py:0
+msgid "The coefficient must be positive."
+msgstr "يجب أن يكون المعامل موجبًا."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/program.py:0
+msgid "The cycle type of %s is locked: students are already enrolled."
+msgstr "نوع الطور في %s مقفل: هناك تلاميذ مسجَّلون فيه بالفعل."
+
+#. module: oski_school
+#: model:ir.model.constraint,message:oski_school.constraint_oski_school_level_code_program_uniq
+msgid "The level code must be unique inside a program."
+msgstr "يجب أن يكون رمز المستوى الدراسي فريدًا داخل البرنامج الدراسي."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/wizard/term_generate_wizard.py:0
+msgid "The number of terms must be at least 1."
+msgstr "يجب ألا يقل عدد الفصول الدراسية عن 1."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/wizard/promotion_wizard.py:0
+msgid "The period %s is closed."
+msgstr "الفترة الدراسية %s مقفلة."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/enrollment.py:0
+msgid "The period %s is not open."
+msgstr "الفترة الدراسية %s غير مفتوحة."
+
+#. module: oski_school
+#: model:ir.model.constraint,message:oski_school.constraint_oski_school_period_code_company_uniq
+msgid "The period code must be unique per company."
+msgstr "يجب أن يكون رمز الفترة الدراسية فريدًا لكل شركة."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/enrollment.py:0
+msgid "The program %s requires a primary guardian on the student."
+msgstr "يتطلب البرنامج الدراسي %s وجود ولي أمر رئيسي للتلميذ."
+
+#. module: oski_school
+#: model:ir.model.constraint,message:oski_school.constraint_oski_school_program_code_company_uniq
+msgid "The program code must be unique per company."
+msgstr "يجب أن يكون رمز البرنامج الدراسي فريدًا لكل شركة."
+
+#. module: oski_school
+#: model:ir.model.constraint,message:oski_school.constraint_oski_school_room_code_company_uniq
+msgid "The room code must be unique per company."
+msgstr "يجب أن يكون رمز القاعة فريدًا لكل شركة."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/period.py:0
+msgid "The start date must be before the end date."
+msgstr "يجب أن يكون تاريخ البدء قبل تاريخ الانتهاء."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/enrollment.py:0
+msgid ""
+"The student and the class of %s can no longer be changed: the enrollment is "
+"no longer a draft. Withdraw it and create a new one."
+msgstr ""
+"لم يعد بالإمكان تغيير التلميذ والقسم الدراسي في %s: لم يعد التسجيل مسودة. "
+"سجّل الانسحاب منه وأنشئ تسجيلًا جديدًا."
+
+#. module: oski_school
+#: model:ir.model.constraint,message:oski_school.constraint_oski_school_subject_code_uniq
+msgid "The subject code must be unique."
+msgstr "يجب أن يكون رمز المادة فريدًا."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/period.py:0
+msgid "The term start date must be before its end date."
+msgstr "يجب أن يكون تاريخ بدء الفصل الدراسي قبل تاريخ انتهائه."
+
+#. module: oski_school
+#: model:ir.model.constraint,message:oski_school.constraint_oski_school_guardian_student_partner_uniq
+msgid "This contact is already a guardian of this student."
+msgstr "جهة الاتصال هذه ولي أمر لهذا التلميذ بالفعل."
+
+#. module: oski_school
+#: model:ir.model.constraint,message:oski_school.constraint_oski_school_student_partner_uniq
+msgid "This contact is already a student."
+msgstr "جهة الاتصال هذه تلميذ بالفعل."
+
+#. module: oski_school
+#: model:ir.model.constraint,message:oski_school.constraint_oski_school_teacher_partner_uniq
+msgid "This contact is already a teacher."
+msgstr "جهة الاتصال هذه معلم بالفعل."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/wizard/term_generate_wizard.py:0
+msgid "This period already has terms."
+msgstr "لهذه الفترة الدراسية فصول دراسية بالفعل."
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_program__image_128
+msgid "Thumbnail"
+msgstr "الصورة المصغرة"
+
+#. module: oski_school
+#: model:ir.model.fields,help:oski_school.field_oski_school_level__manual_next_level
+msgid "Tick to set the next level by hand instead of following the sequence."
+msgstr "حدّد هذا الخيار لتعيين المستوى التالي يدويًا بدلًا من اتباع التسلسل."
+
+#. module: oski_school
+#: model:ir.model.fields,help:oski_school.field_oski_school_enrollment__activity_exception_decoration
+#: model:ir.model.fields,help:oski_school.field_oski_school_student__activity_exception_decoration
+#: model:ir.model.fields,help:oski_school.field_oski_school_teacher__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط المستثنى في السجل."
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_teacher__user_id
+msgid "User"
+msgstr "المستخدم"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_program__cycle_type__vocational
+msgid "Vocational training"
+msgstr "التكوين المهني"
+
+#. module: oski_school
+#: model:ir.model.fields,help:oski_school.field_oski_school_student__billing_partner_id
+msgid "Who receives the invoices: the billing guardian, else the student."
+msgstr "من يستلم الفواتير: ولي الأمر الدافع، وإلا فالتلميذ."
+
+#. module: oski_school
+#. odoo-python
+#: code:addons/oski_school/models/enrollment.py:0
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_enrollment_form
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_enrollment_withdraw_wizard_form
+msgid "Withdraw"
+msgstr "تسجيل الانسحاب"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_enrollment_withdraw_wizard
+msgid "Withdraw an enrollment"
+msgstr "تسجيل الانسحاب من تسجيل"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_enrollment__withdrawal_reason
+msgid "Withdrawal Reason"
+msgstr "سبب الانسحاب"
+
+#. module: oski_school
+#: model:ir.model.fields.selection,name:oski_school.selection__oski_school_enrollment__state__withdrawn
+msgid "Withdrawn"
+msgstr "منسحب"
+
+#. module: oski_school
+#: model:ir.model.fields,field_description:oski_school.field_oski_school_promotion_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "المعالج"
+
+#. module: oski_school
+#: model:ir.model,name:oski_school.model_oski_school_promotion_wizard
+msgid "Year-end promotion"
+msgstr "الانتقال إلى المستوى الأعلى في نهاية السنة"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.report_enrollment_certificate_document
+msgid "certifies that"
+msgstr "يشهد بأن"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_program_kanban
+msgid "enrollments"
+msgstr "تسجيلات"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.view_school_program_kanban
+msgid "levels ·"
+msgstr "مستويات دراسية ·"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.report_enrollment_certificate_document
+msgid "of the program"
+msgstr "من البرنامج الدراسي"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.report_class_list
+msgid "students"
+msgstr "تلاميذ"
+
+#. module: oski_school
+#: model_terms:ir.ui.view,arch_db:oski_school.report_class_list
+msgid "· Homeroom:"
+msgstr "· أستاذ القسم:"

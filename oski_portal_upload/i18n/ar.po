@@ -1,0 +1,286 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.view_oski_portal_document_request_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields.selection,name:oski_portal_upload.selection__oski_portal_document_request__state__cancelled
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__partner_id
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.view_oski_portal_document_request_search
+msgid "Customer"
+msgstr "العميل"
+
+#. module: oski_portal_upload
+#: model:ir.model,name:oski_portal_upload.model_oski_portal_document_request
+msgid "Customer Document Request"
+msgstr "مستند مطلوب من العميل"
+
+#. module: oski_portal_upload
+#: model:ir.ui.menu,name:oski_portal_upload.menu_oski_portal_upload_root
+msgid "Customer Documents"
+msgstr "مستندات العميل"
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.view_oski_portal_document_request_search
+msgid "Deadline"
+msgstr "الموعد النهائي"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__note
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.view_oski_portal_document_request_form
+msgid "Details shown to the customer"
+msgstr "التفاصيل المعروضة للعميل"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.portal_document_requests
+msgid "Document received, thank you."
+msgstr "تم استلام المستند، شكراً لك."
+
+#. module: oski_portal_upload
+#. odoo-python
+#: code:addons/oski_portal_upload/models/oski_portal_document_request.py:0
+msgid "Document uploaded from the portal: %(request)s — %(filename)s"
+msgstr "مستند مرفوع من البوابة: %(request)s — %(filename)s"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__deadline
+msgid "Expected By"
+msgstr "متوقع بحلول"
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.portal_document_requests
+msgid "Expected Documents"
+msgstr "المستندات المتوقعة"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.view_oski_portal_document_request_search
+msgid "Late"
+msgstr "متأخر"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__res_model
+msgid "Model"
+msgstr "النموذج"
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.portal_document_requests
+msgid "No file was chosen."
+msgstr "لم يتم اختيار أي ملف."
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.view_oski_portal_document_request_form
+msgid "Open Record"
+msgstr "فتح السجل"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields.selection,name:oski_portal_upload.selection__oski_portal_document_request__state__pending
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.view_oski_portal_document_request_search
+msgid "Pending Documents"
+msgstr "المستندات قيد الانتظار"
+
+#. module: oski_portal_upload
+#: model:ir.model,name:oski_portal_upload.model_portal_mixin
+msgid "Portal Mixin"
+msgstr "Mixin البوابة"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields.selection,name:oski_portal_upload.selection__oski_portal_document_request__state__received
+msgid "Received"
+msgstr "تم الاستلام"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__attachment_id
+msgid "Received Document"
+msgstr "المستند المستلم"
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.view_oski_portal_document_request_search
+msgid "Received Documents"
+msgstr "المستندات المستلمة"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__received_on
+msgid "Received On"
+msgstr "تاريخ الاستلام"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__resource_ref
+msgid "Record"
+msgstr "السجل"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__res_id
+msgid "Record ID"
+msgstr "معرف السجل"
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.view_oski_portal_document_request_form
+msgid "Reopen"
+msgstr "إعادة الفتح"
+
+#. module: oski_portal_upload
+#: model_terms:ir.actions.act_window,help:oski_portal_upload.action_oski_portal_document_request
+msgid "Request a first document"
+msgstr "اطلب أول مستند"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__name
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.view_oski_portal_document_request_form
+msgid "Requested Document"
+msgstr "المستند المطلوب"
+
+#. module: oski_portal_upload
+#: model:ir.actions.act_window,name:oski_portal_upload.action_oski_portal_document_request
+#: model:ir.ui.menu,name:oski_portal_upload.menu_oski_portal_document_request
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.view_oski_portal_document_request_list
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.view_oski_portal_document_request_search
+msgid "Requested Documents"
+msgstr "المستندات المطلوبة"
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.view_oski_portal_document_request_form
+msgid "Signed purchase order"
+msgstr "أمر شراء موقّع"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,field_description:oski_portal_upload.field_oski_portal_document_request__state
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.view_oski_portal_document_request_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,help:oski_portal_upload.field_oski_portal_document_request__note
+msgid "Text shown to the customer under the document name."
+msgstr "نص يُعرض للعميل تحت اسم المستند."
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,help:oski_portal_upload.field_oski_portal_document_request__partner_id
+msgid ""
+"The contact the document is requested from. Other contacts of the same "
+"company can upload it too."
+msgstr ""
+"جهة الاتصال المطلوب منها المستند. ويمكن لجهات الاتصال الأخرى في الشركة نفسها"
+" رفعه أيضاً."
+
+#. module: oski_portal_upload
+#: model_terms:ir.actions.act_window,help:oski_portal_upload.action_oski_portal_document_request
+msgid ""
+"The document appears on the portal page of the target record. The customer "
+"uploads it from there, and you find it attached to the record, announced in "
+"its chatter."
+msgstr ""
+"يظهر المستند في صفحة البوابة الخاصة بالسجل المستهدف. يرفعه العميل من هناك، "
+"وتجده مرفقاً بالسجل، مع إشعار به في سجل المحادثة الخاص به."
+
+#. module: oski_portal_upload
+#: model:ir.model.fields,help:oski_portal_upload.field_oski_portal_document_request__resource_ref
+msgid "The portal record on which the customer will upload the document."
+msgstr "سجل البوابة الذي سيرفع عليه العميل المستند."
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.view_oski_portal_document_request_form
+msgid "The signed and dated order, cover page included."
+msgstr "الأمر الموقّع والمؤرّخ، بما في ذلك صفحة الغلاف."
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.portal_document_requests
+msgid "The uploaded document joins your file and we are notified right away."
+msgstr "ينضم المستند المرفوع إلى ملفك ونتلقى إشعاراً به فوراً."
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.portal_document_requests
+msgid "This document has already been received or is no longer expected."
+msgstr "تم استلام هذا المستند بالفعل أو لم يعد متوقعاً."
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.portal_document_requests
+msgid "This file is too large to be uploaded here."
+msgstr "هذا الملف أكبر من أن يُرفع هنا."
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.portal_document_requests
+msgid "This file type is not accepted. Expected formats:"
+msgstr "نوع الملف هذا غير مقبول. الصيغ المتوقعة:"
+
+#. module: oski_portal_upload
+#. odoo-python
+#: code:addons/oski_portal_upload/models/oski_portal_document_request.py:0
+msgid "This record no longer exists."
+msgstr "هذا السجل لم يعد موجوداً."
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.portal_document_requests
+msgid "Upload"
+msgstr "رفع"
+
+#. module: oski_portal_upload
+#: model_terms:ir.ui.view,arch_db:oski_portal_upload.portal_document_requests
+msgid "expected by"
+msgstr "متوقع بحلول"
+
+#. module: oski_portal_upload
+#. odoo-python
+#: code:addons/oski_portal_upload/models/oski_portal_document_request.py:0
+msgid ""
+"“%s” has already been received: cancel the request rather than reopening it,"
+" the upload history must remain readable."
+msgstr ""
+"تم استلام «%s» بالفعل: ألغِ الطلب بدلاً من إعادة فتحه، إذ يجب أن يبقى سجل "
+"الرفع مقروءاً."

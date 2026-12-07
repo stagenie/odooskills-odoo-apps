@@ -1,0 +1,101 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_user_login_log
+#: model:ir.model.fields,field_description:oski_user_login_log.field_oski_login_log__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_user_login_log
+#: model:ir.model.fields,field_description:oski_user_login_log.field_oski_login_log__create_date
+#: model_terms:ir.ui.view,arch_db:oski_user_login_log.view_oski_login_log_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: oski_user_login_log
+#: model:ir.model.fields,field_description:oski_user_login_log.field_oski_login_log__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_user_login_log
+#: model:ir.model.fields,help:oski_user_login_log.field_oski_login_log__user_id
+msgid "Empty when the login entered matches no account."
+msgstr "فارغ عندما لا يطابق اسم الدخول المُدخَل أي حساب."
+
+#. module: oski_user_login_log
+#: model:ir.model.fields.selection,name:oski_user_login_log.selection__oski_login_log__result__failure
+msgid "Failure"
+msgstr "فشل"
+
+#. module: oski_user_login_log
+#: model_terms:ir.ui.view,arch_db:oski_user_login_log.view_oski_login_log_search
+msgid "Failures"
+msgstr "حالات الفشل"
+
+#. module: oski_user_login_log
+#: model:ir.model.fields,field_description:oski_user_login_log.field_oski_login_log__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_user_login_log
+#: model:ir.model.fields,field_description:oski_user_login_log.field_oski_login_log__ip_address
+#: model_terms:ir.ui.view,arch_db:oski_user_login_log.view_oski_login_log_search
+msgid "IP Address"
+msgstr "عنوان IP"
+
+#. module: oski_user_login_log
+#: model:ir.model.fields,field_description:oski_user_login_log.field_oski_login_log__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_user_login_log
+#: model:ir.model.fields,field_description:oski_user_login_log.field_oski_login_log__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_user_login_log
+#: model_terms:ir.ui.view,arch_db:oski_user_login_log.view_oski_login_log_search
+msgid "Login"
+msgstr "اسم الدخول"
+
+#. module: oski_user_login_log
+#: model:ir.model.fields,field_description:oski_user_login_log.field_oski_login_log__login
+msgid "Login Entered"
+msgstr "اسم الدخول المُدخَل"
+
+#. module: oski_user_login_log
+#: model:ir.actions.act_window,name:oski_user_login_log.action_oski_login_log
+#: model:ir.model,name:oski_user_login_log.model_oski_login_log
+#: model:ir.ui.menu,name:oski_user_login_log.menu_oski_login_log
+#: model_terms:ir.ui.view,arch_db:oski_user_login_log.view_oski_login_log_list
+#: model_terms:ir.ui.view,arch_db:oski_user_login_log.view_oski_login_log_search
+msgid "Login Log"
+msgstr "سجل تسجيل الدخول"
+
+#. module: oski_user_login_log
+#: model:ir.model.fields,field_description:oski_user_login_log.field_oski_login_log__result
+msgid "Result"
+msgstr "النتيجة"
+
+#. module: oski_user_login_log
+#: model:ir.model.fields.selection,name:oski_user_login_log.selection__oski_login_log__result__success
+msgid "Success"
+msgstr "نجاح"
+
+#. module: oski_user_login_log
+#: model_terms:ir.ui.view,arch_db:oski_user_login_log.view_oski_login_log_search
+msgid "Successes"
+msgstr "حالات النجاح"
+
+#. module: oski_user_login_log
+#: model:ir.model,name:oski_user_login_log.model_res_users
+#: model:ir.model.fields,field_description:oski_user_login_log.field_oski_login_log__user_id
+msgid "User"
+msgstr "المستخدم"

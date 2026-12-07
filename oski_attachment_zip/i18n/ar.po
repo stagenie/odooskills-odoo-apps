@@ -1,0 +1,123 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_attachment_zip
+#. odoo-python
+#: code:addons/oski_attachment_zip/models/ir_attachment.py:0
+msgid "%(model)s - %(count)s records.zip"
+msgstr "%(model)s - %(count)s سجلات.zip"
+
+#. module: oski_attachment_zip
+#: model:ir.model.fields,help:oski_attachment_zip.field_ir_model__oski_zip_enabled
+msgid ""
+"Adds the “Download attachments (ZIP)” entry to the Actions menu of this "
+"model's records and lists."
+msgstr ""
+"يضيف الإدخال «تنزيل المرفقات (ZIP)» إلى قائمة الإجراءات في سجلات هذا النموذج"
+" وقوائمه."
+
+#. module: oski_attachment_zip
+#: model:ir.model,name:oski_attachment_zip.model_ir_attachment
+msgid "Attachment"
+msgstr "المرفق"
+
+#. module: oski_attachment_zip
+#: model:ir.actions.act_window,name:oski_attachment_zip.action_oski_zip_models
+msgid "Bulk Attachment Download"
+msgstr "التنزيل الجماعي للمرفقات"
+
+#. module: oski_attachment_zip
+#: model:ir.model.fields,field_description:oski_attachment_zip.field_ir_model__oski_zip_enabled
+#: model_terms:ir.ui.view,arch_db:oski_attachment_zip.view_oski_zip_model_list
+msgid "Bulk Download"
+msgstr "التنزيل الجماعي"
+
+#. module: oski_attachment_zip
+#: model:ir.ui.menu,name:oski_attachment_zip.menu_oski_zip_models
+msgid "Bulk Download (ZIP)"
+msgstr "التنزيل الجماعي (ZIP)"
+
+#. module: oski_attachment_zip
+#. odoo-python
+#: code:addons/oski_attachment_zip/models/ir_attachment.py:0
+msgid "Bulk download stops at %(max)s records; %(count)s are selected."
+msgstr "يتوقف التنزيل الجماعي عند %(max)s سجل؛ وقد حُدد %(count)s."
+
+#. module: oski_attachment_zip
+#: model:ir.model.fields,field_description:oski_attachment_zip.field_ir_model__oski_zip_available
+msgid "Can Hold Attachments"
+msgstr "يمكن أن يحمل مرفقات"
+
+#. module: oski_attachment_zip
+#: model_terms:ir.actions.act_window,help:oski_attachment_zip.action_oski_zip_models
+msgid "Choose the models"
+msgstr "اختر النماذج المعنية"
+
+#. module: oski_attachment_zip
+#: model:ir.model.fields,field_description:oski_attachment_zip.field_ir_model__oski_zip_action_id
+msgid "Created Action"
+msgstr "الإجراء المُنشأ"
+
+#. module: oski_attachment_zip
+#: model_terms:ir.ui.view,arch_db:oski_attachment_zip.view_oski_zip_model_search
+msgid "Download Enabled"
+msgstr "التنزيل مفعّل"
+
+#. module: oski_attachment_zip
+#. odoo-python
+#: code:addons/oski_attachment_zip/models/ir_model.py:0
+msgid "Download attachments (ZIP)"
+msgstr "تنزيل المرفقات (ZIP)"
+
+#. module: oski_attachment_zip
+#: model:ir.model.fields,help:oski_attachment_zip.field_ir_model__oski_zip_available
+msgid ""
+"False for abstract models and wizards: they have neither table nor record, "
+"hence never any attachment."
+msgstr ""
+"خطأ للنماذج المجردة والمعالجات: ليس لها جدول ولا سجلات، وبالتالي لا مرفقات "
+"أبداً."
+
+#. module: oski_attachment_zip
+#: model:ir.model,name:oski_attachment_zip.model_ir_model
+#: model_terms:ir.ui.view,arch_db:oski_attachment_zip.view_oski_zip_model_search
+msgid "Models"
+msgstr "النماذج"
+
+#. module: oski_attachment_zip
+#. odoo-python
+#: code:addons/oski_attachment_zip/models/ir_attachment.py:0
+msgid "No record selected."
+msgstr "لم يُحدد أي سجل."
+
+#. module: oski_attachment_zip
+#. odoo-python
+#: code:addons/oski_attachment_zip/models/ir_attachment.py:0
+msgid ""
+"The archive would weigh %(size)s MB, above the %(limit)s MB limit. Reduce "
+"the selection."
+msgstr ""
+"سيبلغ حجم الأرشيف %(size)s ميغابايت، وهو أكبر من الحد البالغ %(limit)s "
+"ميغابايت. قلّل التحديد."
+
+#. module: oski_attachment_zip
+#. odoo-python
+#: code:addons/oski_attachment_zip/models/ir_attachment.py:0
+msgid "These records carry no downloadable attachment."
+msgstr "لا تحمل هذه السجلات أي مرفق قابل للتنزيل."
+
+#. module: oski_attachment_zip
+#: model_terms:ir.actions.act_window,help:oski_attachment_zip.action_oski_zip_models
+msgid ""
+"Ticking a model adds the “Download attachments (ZIP)” entry to the Actions "
+"menu of its records and lists. Unticking removes it."
+msgstr ""
+"تحديد نموذج يضيف الإدخال «تنزيل المرفقات (ZIP)» إلى قائمة الإجراءات في "
+"سجلاته وقوائمه. وإلغاء التحديد يزيله."

@@ -1,0 +1,43 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_menu_visibility
+#: model:ir.model.fields,field_description:oski_menu_visibility.field_res_users__oski_hidden_menu_ids
+#: model_terms:ir.ui.view,arch_db:oski_menu_visibility.view_users_form_oski_hidden_menus
+msgid "Hidden Menus"
+msgstr "القوائم المخفية"
+
+#. module: oski_menu_visibility
+#: model:ir.model,name:oski_menu_visibility.model_ir_ui_menu
+msgid "Menu"
+msgstr "القائمة"
+
+#. module: oski_menu_visibility
+#: model:ir.model.fields,help:oski_menu_visibility.field_res_users__oski_hidden_menu_ids
+msgid ""
+"Menus removed from this user's screen. Hiding a menu also hides everything "
+"it contains."
+msgstr ""
+"القوائم المزالة من شاشة هذا المستخدم. إخفاء قائمة يخفي أيضاً كل ما تحتويه."
+
+#. module: oski_menu_visibility
+#: model_terms:ir.ui.view,arch_db:oski_menu_visibility.view_users_form_oski_hidden_menus
+msgid ""
+"These menus disappear from this user's screen, and from theirs only. Hiding "
+"a menu also hides everything it contains. This setting tidies the screen; it"
+" does not replace access rights."
+msgstr ""
+"تختفي هذه القوائم من شاشة هذا المستخدم، ومن شاشته وحده. إخفاء قائمة يخفي "
+"أيضاً كل ما تحتويه. هذا الإعداد يرتّب الشاشة؛ ولا يحل محل صلاحيات الوصول."
+
+#. module: oski_menu_visibility
+#: model:ir.model,name:oski_menu_visibility.model_res_users
+msgid "User"
+msgstr "المستخدم"

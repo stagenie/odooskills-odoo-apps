@@ -1,0 +1,188 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__new_value
+msgid "After"
+msgstr "بعد"
+
+#. module: oski_product_price_history
+#: model_terms:ir.actions.act_window,help:oski_product_price_history.action_oski_price_history
+msgid ""
+"As soon as a sales price or a cost changes, the line is recorded here: the "
+"old value, the new one, the difference, the date and the author."
+msgstr ""
+"بمجرد تغيّر سعر بيع أو تكلفة، يُسجَّل السطر هنا: القيمة القديمة، والجديدة، "
+"والفرق، والتاريخ، والكاتب."
+
+#. module: oski_product_price_history
+#: model_terms:ir.ui.view,arch_db:oski_product_price_history.view_oski_price_history_search
+msgid "Author"
+msgstr "الكاتب"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__old_value
+msgid "Before"
+msgstr "قبل"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__user_id
+msgid "Changed By"
+msgstr "تم التغيير بواسطة"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__changed_on
+msgid "Changed On"
+msgstr "تاريخ التغيير"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields.selection,name:oski_product_price_history.selection__oski_product_price_history__field_name__standard_price
+#: model_terms:ir.ui.view,arch_db:oski_product_price_history.view_oski_price_history_search
+msgid "Cost"
+msgstr "التكلفة"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: oski_product_price_history
+#: model_terms:ir.ui.view,arch_db:oski_product_price_history.view_oski_price_history_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: oski_product_price_history
+#: model_terms:ir.ui.view,arch_db:oski_product_price_history.view_oski_price_history_search
+msgid "Decreases"
+msgstr "الانخفاضات"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__variation
+msgid "Difference"
+msgstr "الفرق"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__variation_percent
+msgid "Difference (%)"
+msgstr "الفرق (%)"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,help:oski_product_price_history.field_oski_product_price_history__product_id
+msgid "Filled in for the cost, which is kept per variant."
+msgstr "يُملأ للتكلفة، التي تُحفظ لكل متغير."
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: oski_product_price_history
+#: model_terms:ir.ui.view,arch_db:oski_product_price_history.view_oski_price_history_search
+msgid "Increases"
+msgstr "الارتفاعات"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:oski_product_price_history.view_oski_price_history_search
+msgid "Item"
+msgstr "العنصر"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_product_price_history
+#: model_terms:ir.actions.act_window,help:oski_product_price_history.action_oski_price_history
+msgid "No price has changed yet"
+msgstr "لم يتغير أي سعر بعد"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__field_name
+#: model_terms:ir.ui.view,arch_db:oski_product_price_history.view_oski_price_history_search
+#: model_terms:ir.ui.view,arch_db:oski_product_price_history.view_product_template_form_oski_history
+msgid "Price"
+msgstr "السعر"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_product_product__oski_price_history_count
+#: model:ir.model.fields,field_description:oski_product_price_history.field_product_template__oski_price_history_count
+msgid "Price Changes"
+msgstr "تغييرات الأسعار"
+
+#. module: oski_product_price_history
+#. odoo-python
+#: code:addons/oski_product_price_history/models/product_template.py:0
+#: model:ir.actions.act_window,name:oski_product_price_history.action_oski_price_history
+#: model:ir.model,name:oski_product_price_history.model_oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_product_product__oski_price_history_ids
+#: model:ir.model.fields,field_description:oski_product_price_history.field_product_template__oski_price_history_ids
+#: model:ir.ui.menu,name:oski_product_price_history.menu_oski_price_history
+#: model_terms:ir.ui.view,arch_db:oski_product_price_history.view_oski_price_history_graph
+#: model_terms:ir.ui.view,arch_db:oski_product_price_history.view_oski_price_history_list
+#: model_terms:ir.ui.view,arch_db:oski_product_price_history.view_oski_price_history_search
+msgid "Price History"
+msgstr "سجل الأسعار"
+
+#. module: oski_product_price_history
+#: model:ir.model,name:oski_product_price_history.model_product_template
+msgid "Product"
+msgstr "المنتج"
+
+#. module: oski_product_price_history
+#: model:ir.ui.menu,name:oski_product_price_history.menu_oski_price_root
+msgid "Product Prices"
+msgstr "أسعار المنتجات"
+
+#. module: oski_product_price_history
+#: model:ir.model,name:oski_product_price_history.model_product_product
+msgid "Product Variant"
+msgstr "متغير المنتج"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields.selection,name:oski_product_price_history.selection__oski_product_price_history__field_name__list_price
+#: model_terms:ir.ui.view,arch_db:oski_product_price_history.view_oski_price_history_search
+msgid "Sales Price"
+msgstr "سعر البيع"
+
+#. module: oski_product_price_history
+#: model_terms:ir.ui.view,arch_db:oski_product_price_history.view_oski_price_history_search
+msgid "This Year"
+msgstr "هذا العام"
+
+#. module: oski_product_price_history
+#: model:ir.model.fields,field_description:oski_product_price_history.field_oski_product_price_history__product_id
+msgid "Variant"
+msgstr "المتغير"

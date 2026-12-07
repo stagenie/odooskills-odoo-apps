@@ -1,0 +1,553 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,help:oski_helpdesk.field_helpdesk_team__alias_defaults
+msgid ""
+"A Python dictionary that will be evaluated to provide default values when "
+"creating new records for this alias."
+msgstr ""
+"قاموس Python الذي سيتم تقييمه لتوفير القيم الافتراضية عند إنشاء سجلات جديدة "
+"لهذا اللقب."
+
+#. module: oski_helpdesk
+#: model:ir.model.constraint,message:oski_helpdesk.constraint_helpdesk_tag_unique_name
+msgid "A tag with the same name already exists."
+msgstr "توجد علامة تصنيف بنفس الاسم بالفعل."
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__message_needaction
+msgid "Action Needed"
+msgstr "يتطلب اتخاذ إجراء"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__alias_id
+msgid "Alias"
+msgstr "اللقب"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__alias_domain_id
+msgid "Alias Domain"
+msgstr "نطاق اللقب"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__alias_domain
+msgid "Alias Domain Name"
+msgstr "اسم نطاق اللقب"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__alias_name
+msgid "Alias Name"
+msgstr "اسم اللقب"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__user_id
+msgid "Assigned to"
+msgstr "مسنَد إلى"
+
+#. module: oski_helpdesk
+#: model_terms:ir.ui.view,arch_db:oski_helpdesk.helpdesk_ticket_view_search
+msgid "Assignee"
+msgstr "المُسنَد إليه"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__assignment_method
+msgid "Assignment Method"
+msgstr "طريقة الإسناد"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields.selection,name:oski_helpdesk.selection__helpdesk_team__assignment_method__balanced
+msgid "Balanced (by workload)"
+msgstr "متوازنة (حسب عبء العمل)"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields.selection,name:oski_helpdesk.selection__helpdesk_ticket__kanban_state__blocked
+msgid "Blocked"
+msgstr "موقوف"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_stage__is_close
+msgid "Closing Stage"
+msgstr "مرحلة الإغلاق"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_tag__color
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__color
+msgid "Color"
+msgstr "اللون"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__company_id
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: oski_helpdesk
+#: model:ir.ui.menu,name:oski_helpdesk.menu_helpdesk_config
+msgid "Configuration"
+msgstr "التهيئة"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_stage__create_uid
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_tag__create_uid
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__create_uid
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_stage__create_date
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_tag__create_date
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__create_date
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__partner_id
+msgid "Customer"
+msgstr "العميل"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__alias_defaults
+msgid "Default Values"
+msgstr "القيم الافتراضية"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__description
+#: model_terms:ir.ui.view,arch_db:oski_helpdesk.helpdesk_ticket_view_form
+msgid "Description"
+msgstr "الوصف"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_stage__display_name
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_tag__display_name
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__display_name
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__partner_email
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__alias_email
+msgid "Email Alias"
+msgstr "لقب البريد الإلكتروني"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,help:oski_helpdesk.field_helpdesk_team__alias_domain
+msgid "Email domain e.g. 'example.com' in 'odoo@example.com'"
+msgstr "نطاق البريد الإلكتروني، مثلًا: 'example.com' في 'odoo@example.com'"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_stage__fold
+msgid "Folded in Kanban"
+msgstr "مطوي في عرض كانبان"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,help:oski_helpdesk.field_helpdesk_ticket__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome، مثلًا: fa-tasks"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: oski_helpdesk
+#: model:ir.module.category,name:oski_helpdesk.module_category_helpdesk
+#: model:ir.ui.menu,name:oski_helpdesk.menu_helpdesk_root
+msgid "Helpdesk"
+msgstr "مكتب المساعدة"
+
+#. module: oski_helpdesk
+#: model:res.groups,name:oski_helpdesk.group_helpdesk_manager
+msgid "Helpdesk / Manager"
+msgstr "مكتب المساعدة / المدير"
+
+#. module: oski_helpdesk
+#: model:res.groups,name:oski_helpdesk.group_helpdesk_user
+msgid "Helpdesk / User"
+msgstr "مكتب المساعدة / المستخدم"
+
+#. module: oski_helpdesk
+#: model:ir.model,name:oski_helpdesk.model_helpdesk_stage
+msgid "Helpdesk Stage"
+msgstr "مرحلة مكتب المساعدة"
+
+#. module: oski_helpdesk
+#: model:ir.model,name:oski_helpdesk.model_helpdesk_tag
+msgid "Helpdesk Tag"
+msgstr "علامة تصنيف مكتب المساعدة"
+
+#. module: oski_helpdesk
+#: model:ir.model,name:oski_helpdesk.model_helpdesk_team
+msgid "Helpdesk Team"
+msgstr "فريق مكتب المساعدة"
+
+#. module: oski_helpdesk
+#: model:ir.model,name:oski_helpdesk.model_helpdesk_ticket
+msgid "Helpdesk Ticket"
+msgstr "تذكرة مكتب المساعدة"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields.selection,name:oski_helpdesk.selection__helpdesk_ticket__priority__2
+msgid "High"
+msgstr "عالية"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_stage__id
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_tag__id
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__id
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,help:oski_helpdesk.field_helpdesk_ticket__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "الأيقونة للإشارة إلى نشاط مستثنى."
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,help:oski_helpdesk.field_helpdesk_ticket__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تتطلب انتباهك."
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,help:oski_helpdesk.field_helpdesk_ticket__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فبعض الرسائل بها خطأ في التسليم."
+
+#. module: oski_helpdesk
+#: model:helpdesk.stage,name:oski_helpdesk.stage_in_progress
+#: model:ir.model.fields.selection,name:oski_helpdesk.selection__helpdesk_ticket__kanban_state__normal
+msgid "In Progress"
+msgstr "قيد التنفيذ"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_stage__write_uid
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_tag__write_uid
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__write_uid
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_stage__write_date
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_tag__write_date
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__write_date
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields.selection,name:oski_helpdesk.selection__helpdesk_ticket__priority__0
+msgid "Low"
+msgstr "منخفضة"
+
+#. module: oski_helpdesk
+#: model:ir.module.category,description:oski_helpdesk.module_category_helpdesk
+msgid "Manage helpdesk tickets."
+msgstr "إدارة تذاكر مكتب المساعدة."
+
+#. module: oski_helpdesk
+#: model:ir.model.fields.selection,name:oski_helpdesk.selection__helpdesk_team__assignment_method__manual
+msgid "Manual"
+msgstr "يدوي"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__member_ids
+#: model_terms:ir.ui.view,arch_db:oski_helpdesk.helpdesk_team_view_form
+msgid "Members"
+msgstr "الأعضاء"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسائل"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: oski_helpdesk
+#: model_terms:ir.ui.view,arch_db:oski_helpdesk.helpdesk_ticket_view_search
+msgid "My Tickets"
+msgstr "تذاكري"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_stage__name
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_tag__name
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: oski_helpdesk
+#: model:helpdesk.stage,name:oski_helpdesk.stage_new
+msgid "New"
+msgstr "جديد"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: oski_helpdesk
+#. odoo-python
+#: code:addons/oski_helpdesk/models/helpdesk_ticket.py:0
+msgid "No Subject"
+msgstr "بلا موضوع"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields.selection,name:oski_helpdesk.selection__helpdesk_ticket__priority__1
+msgid "Normal"
+msgstr "عادية"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__number
+msgid "Number"
+msgstr "الرقم"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,help:oski_helpdesk.field_helpdesk_ticket__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,help:oski_helpdesk.field_helpdesk_ticket__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
+
+#. module: oski_helpdesk
+#: model:helpdesk.stage,name:oski_helpdesk.stage_waiting
+msgid "On Hold"
+msgstr "قيد الانتظار"
+
+#. module: oski_helpdesk
+#: model_terms:ir.ui.view,arch_db:oski_helpdesk.helpdesk_ticket_view_search
+msgid "Open"
+msgstr "مفتوحة"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__priority
+#: model_terms:ir.ui.view,arch_db:oski_helpdesk.helpdesk_ticket_view_search
+msgid "Priority"
+msgstr "الأولوية"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields.selection,name:oski_helpdesk.selection__helpdesk_ticket__kanban_state__done
+msgid "Ready"
+msgstr "جاهز"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_stage__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: oski_helpdesk
+#: model:helpdesk.stage,name:oski_helpdesk.stage_done
+msgid "Solved"
+msgstr "محلولة"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__stage_id
+#: model_terms:ir.ui.view,arch_db:oski_helpdesk.helpdesk_ticket_view_search
+msgid "Stage"
+msgstr "المرحلة"
+
+#. module: oski_helpdesk
+#: model:ir.actions.act_window,name:oski_helpdesk.helpdesk_stage_action
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__stage_ids
+#: model:ir.ui.menu,name:oski_helpdesk.menu_helpdesk_stages
+#: model_terms:ir.ui.view,arch_db:oski_helpdesk.helpdesk_team_view_form
+msgid "Stages"
+msgstr "المراحل"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__kanban_state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,help:oski_helpdesk.field_helpdesk_ticket__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بناءً على الأنشطة\n"
+"متأخر: تاريخ الاستحقاق قد مضى\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__name
+msgid "Subject"
+msgstr "الموضوع"
+
+#. module: oski_helpdesk
+#: model:ir.actions.act_window,name:oski_helpdesk.helpdesk_tag_action
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__tag_ids
+#: model:ir.ui.menu,name:oski_helpdesk.menu_helpdesk_tags
+msgid "Tags"
+msgstr "علامات التصنيف"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_ticket__team_id
+#: model_terms:ir.ui.view,arch_db:oski_helpdesk.helpdesk_ticket_view_search
+msgid "Team"
+msgstr "الفريق"
+
+#. module: oski_helpdesk
+#: model_terms:ir.ui.view,arch_db:oski_helpdesk.helpdesk_team_view_form
+msgid "Team name"
+msgstr "اسم الفريق"
+
+#. module: oski_helpdesk
+#: model:ir.actions.act_window,name:oski_helpdesk.helpdesk_team_action
+#: model:ir.ui.menu,name:oski_helpdesk.menu_helpdesk_teams
+msgid "Teams"
+msgstr "الفرق"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,help:oski_helpdesk.field_helpdesk_team__alias_name
+msgid ""
+"The name of the email alias, e.g. 'jobs' if you want to catch emails for "
+"<jobs@example.odoo.com>"
+msgstr ""
+"اسم لقب البريد الإلكتروني، مثلًا: 'jobs' إذا كنت ترغب في التقاط رسائل البريد"
+" الإلكتروني لـ <jobs@example.odoo.com>"
+
+#. module: oski_helpdesk
+#: model_terms:ir.ui.view,arch_db:oski_helpdesk.helpdesk_ticket_view_form
+msgid "Ticket subject"
+msgstr "موضوع التذكرة"
+
+#. module: oski_helpdesk
+#: model:ir.actions.act_window,name:oski_helpdesk.helpdesk_ticket_action
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__ticket_count
+#: model:ir.ui.menu,name:oski_helpdesk.menu_helpdesk_tickets
+msgid "Tickets"
+msgstr "التذاكر"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,help:oski_helpdesk.field_helpdesk_stage__is_close
+msgid "Tickets in this stage are considered solved."
+msgstr "تُعتبر التذاكر في هذه المرحلة محلولة."
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,help:oski_helpdesk.field_helpdesk_ticket__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط المستثنى في السجل."
+
+#. module: oski_helpdesk
+#: model_terms:ir.ui.view,arch_db:oski_helpdesk.helpdesk_ticket_view_search
+msgid "Unassigned"
+msgstr "غير مسندة"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields.selection,name:oski_helpdesk.selection__helpdesk_ticket__priority__3
+msgid "Urgent"
+msgstr "عاجل"
+
+#. module: oski_helpdesk
+#: model:ir.model.fields,field_description:oski_helpdesk.field_helpdesk_team__use_alias
+msgid "Use Email Alias"
+msgstr "استخدام لقب البريد الإلكتروني"
+
+#. module: oski_helpdesk
+#: model_terms:ir.ui.view,arch_db:oski_helpdesk.helpdesk_team_view_form
+msgid "e.g. support"
+msgstr "مثلًا: support"
