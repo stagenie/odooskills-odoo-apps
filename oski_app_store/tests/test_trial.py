@@ -307,6 +307,18 @@ class TestTrial(HttpCase):
         self.assertTrue(self.service.calls[0]["payload"]["buy_url"].startswith(
             "https://apps.odooskills.com/fr/apps/"))
 
+    def test_create_trial_in_arabic_sends_english_lang(self):
+        # Les bases d'essai n'existent qu'en anglais/français : le service refuse
+        # ar_001 (HTTP 400). Le visiteur arabe reçoit une base anglaise ; la
+        # langue de l'essai reste ar_001 pour le courriel de fin d'essai.
+        ar = self.env["res.lang"]._activate_lang("ar_001")
+        self.env["website"].get_current_website().write({"language_ids": [(4, ar.id)]})
+        resp = self._submit(lang="/ar")
+        self.assertEqual(resp.status_code, 303)
+        trial = self._trials()
+        self.assertEqual(trial.lang, "ar_001")
+        self.assertEqual(self.service.calls[0]["payload"]["lang"], "en")
+
     def test_robots_rejected(self):
         self.assertEqual(self._submit(honeypot="http://spam.example").status_code, 400)
         self.assertEqual(self._submit(age=0).status_code, 400)   # envoyé trop vite

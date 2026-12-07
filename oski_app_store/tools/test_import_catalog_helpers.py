@@ -38,3 +38,7 @@ def test_rewrite_shots():
     assert h["rewrite_shots"]('<img src="unknown.png">', shot_by_file) == '<img src="unknown.png">'
     assert h["rewrite_shots"]("", shot_by_file) == ""
     assert h["rewrite_shots"]('<img src="a.png">', {}) == '<img src="a.png">'
+
+def test_store_langs_maps_arabic():
+    h = _helpers()
+    assert dict(h["STORE_LANGS"]) == {"fr": "fr_FR", "ar": "ar_001"}

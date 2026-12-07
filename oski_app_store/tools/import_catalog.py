@@ -97,6 +97,10 @@ def version_vals(manifest, nn, rec_id, ov_id, att_id):
             "module_version": manifest.get("version", "%s.1.0.0" % nn), "attachment_id": att_id}
 
 
+# i18n/store_<suffix>.json -> langue Odoo de la fiche traduite
+STORE_LANGS = (("fr", "fr_FR"), ("ar", "ar_001"))
+
+
 def fr_translations(payload):
     return {k: payload[k] for k in ("name", "summary", "description_html") if payload.get(k)}
 
@@ -238,19 +242,24 @@ for sub, default_license in APPS:
                 if new_html != description_html:
                     rec.write({"description_html": new_html})
 
-                fr_file = os.path.join(mdir, "i18n", "store_fr.json")
-                if os.path.isfile(fr_file):
-                    import json
-                    with open(fr_file, encoding="utf-8") as fh:
-                        fr_payload = json.load(fh)
-                    for field, value in fr_translations(fr_payload).items():
+                # Fiches traduites : i18n/store_<suffix>.json, une langue Odoo chacune.
+                # Une langue inactive sur le store est sautée (rien n'est publié avant
+                # son activation).
+                import json
+                for suffix, lang in STORE_LANGS:
+                    tr_file = os.path.join(mdir, "i18n", "store_%s.json" % suffix)
+                    if not os.path.isfile(tr_file) or not env["res.lang"]._lang_get(lang):
+                        continue
+                    with open(tr_file, encoding="utf-8") as fh:
+                        tr_payload = json.load(fh)
+                    for field, value in fr_translations(tr_payload).items():
                         if field == "description_html":
                             value = rewrite_shots(value, shot_by_file)
                         rec.update_field_translations(
                             field,
-                            {"en_US": rec.with_context(lang="en_US")[field] or "", "fr_FR": value},
+                            {"en_US": rec.with_context(lang="en_US")[field] or "", lang: value},
                         )
-                    print("  FR listing set (store_fr.json)")
+                    print("  %s listing set (store_%s.json)" % (lang, suffix))
 
             zip_path = "/tmp/oski_%s_%s.zip" % (tech, VERSION)
             build_module_zip(mdir, zip_path)
