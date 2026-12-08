@@ -537,12 +537,12 @@ class OskiAppStore(http.Controller):
             end_label = babel_format_date(end.date(), format="long", locale=locale)
         if end_label:
             note = _(
-                "Launch price — %(percent)s%% off until %(date)s",
+                "Year-end offer — %(percent)s%% off until %(date)s",
                 percent=percent_label,
                 date=end_label,
             )
         else:
-            note = _("Launch price — %(percent)s%% off", percent=percent_label)
+            note = _("Year-end offer — %(percent)s%% off", percent=percent_label)
         return {
             "list_price": list_price,
             "price": price,

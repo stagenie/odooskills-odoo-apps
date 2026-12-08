@@ -546,7 +546,7 @@ class TestTrial(HttpCase):
             })],
         })
         trial = self._ready_trial()
-        self.assertIn("Launch price:", trial.pricing_note)
+        self.assertIn("Year-end offer:", trial.pricing_note)
         self.assertIn("(30% off) until December 31, 2099", trial.pricing_note)
 
     # -- ré-essai après la fin d'un essai ---------------------------------------------

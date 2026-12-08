@@ -1395,26 +1395,26 @@ msgstr "عرض الإطلاق"
 #. module: oski_app_store
 #. odoo-python
 #: code:addons/oski_app_store/controllers/main.py:0
-msgid "Launch price — %(percent)s%% off"
-msgstr "سعر الإطلاق — خصم %(percent)s%%"
+msgid "Year-end offer — %(percent)s%% off"
+msgstr "عرض نهاية العام — خصم %(percent)s%%"
 
 #. module: oski_app_store
 #. odoo-python
 #: code:addons/oski_app_store/controllers/main.py:0
-msgid "Launch price — %(percent)s%% off until %(date)s"
-msgstr "سعر الإطلاق — خصم %(percent)s%% حتى %(date)s"
+msgid "Year-end offer — %(percent)s%% off until %(date)s"
+msgstr "عرض نهاية العام — خصم %(percent)s%% حتى %(date)s"
 
 #. module: oski_app_store
 #. odoo-python
 #: code:addons/oski_app_store/models/oski_module_trial.py:0
-msgid "Launch price: %(amount)s (%(percent)s%% off) until %(date)s."
-msgstr "سعر الإطلاق: %(amount)s (خصم %(percent)s%%) حتى %(date)s."
+msgid "Year-end offer: %(amount)s (%(percent)s%% off) until %(date)s."
+msgstr "عرض نهاية العام: %(amount)s (خصم %(percent)s%%) حتى %(date)s."
 
 #. module: oski_app_store
 #. odoo-python
 #: code:addons/oski_app_store/models/oski_module_trial.py:0
-msgid "Launch price: %(amount)s (%(percent)s%% off)."
-msgstr "سعر الإطلاق: %(amount)s (خصم %(percent)s%%)."
+msgid "Year-end offer: %(amount)s (%(percent)s%% off)."
+msgstr "عرض نهاية العام: %(amount)s (خصم %(percent)s%%)."
 
 #. module: oski_app_store
 #: model_terms:ir.ui.view,arch_db:oski_app_store.trial_form_page
