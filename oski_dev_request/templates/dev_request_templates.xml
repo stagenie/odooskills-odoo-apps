@@ -21,8 +21,7 @@
 
                                 <!-- Honeypot field: invisible and out of tab order for a
                                      human, irresistible to a bot that fills in everything. -->
-                                <div style="position:absolute;left:-9999px;top:-9999px;"
-                                     aria-hidden="true">
+                                <div class="visually-hidden" aria-hidden="true">
                                     <label t-attf-for="#{honeypot_field}">Leave this empty</label>
                                     <input type="text" t-att-name="honeypot_field"
                                            t-att-id="honeypot_field" tabindex="-1"
