@@ -1,6 +1,6 @@
 {
     "name": "OdooSkills — Development Request",
-    "version": "19.0.4.0.2",
+    "version": "19.0.4.0.3",
     "category": "Website",
     "summary": "Gather custom module requests in a structured pipeline — no more specs lost in emails.",
     "description": """

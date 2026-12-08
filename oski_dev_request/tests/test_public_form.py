@@ -76,6 +76,10 @@ class TestPublicDevRequestForm(HttpCase):
         self.assertIn('name="website"', body)
         self.assertIn("aria-hidden", body)
 
+    def test_honeypot_has_no_offscreen_offset(self):
+        # left:-9999px opened a wide horizontal scroll on Arabic (RTL) pages
+        self.assertNotIn("-9999px", self.url_open(FORM_URL).text)
+
     def test_public_submission_creates_a_request(self):
         self._no_delay()
         csrf = self._open_form()
