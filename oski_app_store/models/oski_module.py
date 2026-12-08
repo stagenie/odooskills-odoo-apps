@@ -367,24 +367,40 @@ class OskiModule(models.Model):
         return res
 
     _FR_SHOT_SUFFIXES = ("_fr.png", "_fr.jpg", "_fr.jpeg")
+    _AR_SHOT_SUFFIXES = ("_ar.png", "_ar.jpg", "_ar.jpeg")
 
     def _screenshots_for_lang(self, lang):
         """Captures de la galerie dans la langue de la page.
 
         Convention des dépôts : `screenshot_NN_x.png` = interface anglaise
         (référencée par index.html), `screenshot_NN_x_fr.png` = interface
-        française (référencée par store_fr.json). L'importeur rattache les
-        deux séries ; la galerie n'en montre qu'une. Un module sans série
-        française garde ses captures sur la page française.
+        française (store_fr.json), `screenshot_NN_x_ar.png` = interface arabe
+        (store_ar.json). L'importeur rattache toutes les séries ; la galerie
+        n'en montre qu'une. Un module sans série française garde ses captures
+        anglaises sur la page française. En arabe, le repli se fait capture
+        par capture : `x_ar.png` si elle existe, sinon `x.png`.
         """
         self.ensure_one()
         shots = self.sudo().screenshot_ids.sorted("name")
-        is_fr = shots.filtered(
-            lambda a: (a.name or "").lower().endswith(self._FR_SHOT_SUFFIXES)
-        )
-        others = shots - is_fr
-        if (lang or "").startswith("fr") and is_fr:
+
+        def has(suffixes):
+            return shots.filtered(lambda a: (a.name or "").lower().endswith(suffixes))
+
+        is_fr, is_ar = has(self._FR_SHOT_SUFFIXES), has(self._AR_SHOT_SUFFIXES)
+        others = shots - is_fr - is_ar
+        lang = lang or ""
+        if lang.startswith("fr") and is_fr:
             return is_fr
+        if lang.startswith("ar") and is_ar:
+            by_stem = {}
+            for a in is_ar:
+                name = (a.name or "").lower()
+                stem, ext = name.rsplit(".", 1)
+                by_stem[stem[:-3] + "." + ext] = a
+            ar = self.env["ir.attachment"]
+            for a in others:
+                ar |= by_stem.get((a.name or "").lower(), a)
+            return ar or is_ar
         return others or shots
 
     def _sync_screenshots_public(self):

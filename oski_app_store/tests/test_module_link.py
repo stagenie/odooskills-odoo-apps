@@ -86,3 +86,37 @@ class TestScreenshotsByLang(HttpCase):
             "is_published": True, "screenshot_ids": [(6, 0, [en1.id])],
         })
         self.assertEqual(module._screenshots_for_lang("fr_FR"), en1)
+
+    def test_arabic_gallery_shot_by_shot(self):
+        """Page arabe : la capture _ar si elle existe, sinon l'anglaise ; EN et FR ignorent les _ar."""
+        en1 = self._shot("oski_lang_ar/screenshot_01_list.png")
+        en2 = self._shot("oski_lang_ar/screenshot_02_form.png")
+        fr1 = self._shot("oski_lang_ar/screenshot_01_list_fr.png")
+        fr2 = self._shot("oski_lang_ar/screenshot_02_form_fr.png")
+        ar1 = self._shot("oski_lang_ar/screenshot_01_list_ar.png")
+        module = self.env["oski.module"].create({
+            "name": "Lang AR", "technical_name": "oski_lang_ar", "is_published": True,
+            "screenshot_ids": [(6, 0, [en1.id, en2.id, fr1.id, fr2.id, ar1.id])],
+        })
+        self.assertEqual(module._screenshots_for_lang("ar_001").ids, [ar1.id, en2.id])
+        self.assertEqual(module._screenshots_for_lang("en_US").ids, [en1.id, en2.id])
+        self.assertEqual(module._screenshots_for_lang("fr_FR").ids, [fr1.id, fr2.id])
+
+    def test_arabic_page_without_arabic_series(self):
+        en1 = self._shot("oski_lang_ar_none/screenshot_01_list.png")
+        fr1 = self._shot("oski_lang_ar_none/screenshot_01_list_fr.png")
+        module = self.env["oski.module"].create({
+            "name": "Lang AR none", "technical_name": "oski_lang_ar_none", "is_published": True,
+            "screenshot_ids": [(6, 0, [en1.id, fr1.id])],
+        })
+        self.assertEqual(module._screenshots_for_lang("ar_001"), en1)
+
+    def test_french_page_ignores_arabic_series(self):
+        en1 = self._shot("oski_lang_ar_fr/screenshot_01_list.png")
+        ar1 = self._shot("oski_lang_ar_fr/screenshot_01_list_ar.png")
+        module = self.env["oski.module"].create({
+            "name": "Lang AR FR", "technical_name": "oski_lang_ar_fr", "is_published": True,
+            "screenshot_ids": [(6, 0, [en1.id, ar1.id])],
+        })
+        self.assertEqual(module._screenshots_for_lang("fr_FR"), en1)
+        self.assertEqual(module._screenshots_for_lang("en_US"), en1)
