@@ -483,9 +483,9 @@ class OskiModuleTrial(models.Model):
         payload = {
             "module": trial.module_id.technical_name,
             "version": trial.odoo_version,
-            # Bases d'essai en anglais / français seulement : le service refuse toute autre langue
-            # (ar_001 → 400 « lang : fr ou en »). trial.lang garde la langue du visiteur (courriel de fin).
-            "lang": trial.lang if (trial.lang or "")[:2] in ("fr", "en") else "en",
+            # Bases d'essai en anglais / français / arabe (service ≥ lot T1, gabarits fr_FR + ar_001) ;
+            # toute autre langue → anglais (le service la refuserait : 400).
+            "lang": trial.lang if (trial.lang or "")[:2] in ("fr", "en", "ar") else "en",
             "email": trial.email,
             "store_trial_id": str(trial.id),
             "buy_url": trial.buy_url or DEFAULT_STORE_URL + "/apps",

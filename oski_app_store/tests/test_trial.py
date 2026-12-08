@@ -307,16 +307,25 @@ class TestTrial(HttpCase):
         self.assertTrue(self.service.calls[0]["payload"]["buy_url"].startswith(
             "https://apps.odooskills.com/fr/apps/"))
 
-    def test_create_trial_in_arabic_sends_english_lang(self):
-        # Les bases d'essai n'existent qu'en anglais/français : le service refuse
-        # ar_001 (HTTP 400). Le visiteur arabe reçoit une base anglaise ; la
-        # langue de l'essai reste ar_001 pour le courriel de fin d'essai.
+    def test_create_trial_in_arabic_sends_arabic_lang(self):
+        # Le service d'essai charge ar_001 dans ses bases (lot T1) : le visiteur
+        # arabe reçoit une base arabe et un lien d'achat vers la fiche /ar.
         ar = self.env["res.lang"]._activate_lang("ar_001")
         self.env["website"].get_current_website().write({"language_ids": [(4, ar.id)]})
         resp = self._submit(lang="/ar")
         self.assertEqual(resp.status_code, 303)
         trial = self._trials()
         self.assertEqual(trial.lang, "ar_001")
+        payload = self.service.calls[0]["payload"]
+        self.assertEqual(payload["lang"], "ar_001")
+        self.assertTrue(payload["buy_url"].startswith("https://apps.odooskills.com/ar/apps/"), payload["buy_url"])
+
+    def test_other_language_falls_back_to_english(self):
+        de = self.env["res.lang"]._activate_lang("de_DE")
+        self.env["website"].get_current_website().write({"language_ids": [(4, de.id)]})
+        resp = self._submit(lang="/de")
+        self.assertEqual(resp.status_code, 303)
+        self.assertEqual(self._trials().lang, "de_DE")
         self.assertEqual(self.service.calls[0]["payload"]["lang"], "en")
 
     def test_robots_rejected(self):
