@@ -3,7 +3,7 @@
     'version': '18.0.1.0.2',
     'category': 'Inventory/Stock',
     'summary': "Touch barcode scanning interface for stock operations: receipt, delivery, inventory count, transfer, lookup",
-    'description': """Mobile-first touch barcode scanning app for Odoo 19 CE.
+    'description': """Mobile-first touch barcode scanning app for Odoo 18 CE.
 Five dedicated screens — receipt, delivery, internal inventory count, transfer and
 lookup — with scan or manual entry, audio and vibration feedback,
 backorder handling, location labels and barcode on the delivery slip.
