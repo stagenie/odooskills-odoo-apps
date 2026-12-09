@@ -117,7 +117,7 @@ msgstr ""
 
 #. module: oski_shop_floor
 #: model:ir.actions.client,name:oski_shop_floor.action_shop_floor model:ir.ui.menu,name:oski_shop_floor.menu_shop_floor_root
-msgid "Shop Floor"
+msgid "Work Order Tablet"
 msgstr ""
 
 #. module: oski_shop_floor
