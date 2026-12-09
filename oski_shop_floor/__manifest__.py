@@ -1,6 +1,6 @@
 {
-    'name': "Shop Floor",
-    'version': '20.0.1.0.2',
+    'name': "Work Order Tablet",
+    'version': '20.0.1.0.3',
     'category': 'Manufacturing',
     'summary': "Touch-friendly, responsive shop floor execution for work orders — built to be used at the work center.",
     'description': """
