@@ -215,12 +215,12 @@ class OskiModuleTrial(models.Model):
                 rule.date_end.date(), format="long", locale=babel_locale_parse(lang)
             )
             return _(
-                "Year-end offer: %(amount)s (%(percent)s%% off) until %(date)s.",
+                "Special price: %(amount)s (%(percent)s%% off), offer valid until %(date)s.",
                 amount=amount,
                 percent=percent,
                 date=date_label,
             )
-        return _("Year-end offer: %(amount)s (%(percent)s%% off).", amount=amount, percent=percent)
+        return _("Special price: %(amount)s (%(percent)s%% off).", amount=amount, percent=percent)
 
     # ------------------------------------------------------------------
     # Paramètres

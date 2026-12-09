@@ -1285,25 +1285,25 @@ msgstr ""
 #. module: oski_app_store
 #. odoo-python
 #: code:addons/oski_app_store/controllers/main.py:0
-msgid "Year-end offer — %(percent)s%% off"
+msgid "%(percent)s%% off"
 msgstr ""
 
 #. module: oski_app_store
 #. odoo-python
 #: code:addons/oski_app_store/controllers/main.py:0
-msgid "Year-end offer — %(percent)s%% off until %(date)s"
+msgid "%(percent)s%% off — offer valid until %(date)s"
 msgstr ""
 
 #. module: oski_app_store
 #. odoo-python
 #: code:addons/oski_app_store/models/oski_module_trial.py:0
-msgid "Year-end offer: %(amount)s (%(percent)s%% off) until %(date)s."
+msgid "Special price: %(amount)s (%(percent)s%% off), offer valid until %(date)s."
 msgstr ""
 
 #. module: oski_app_store
 #. odoo-python
 #: code:addons/oski_app_store/models/oski_module_trial.py:0
-msgid "Year-end offer: %(amount)s (%(percent)s%% off)."
+msgid "Special price: %(amount)s (%(percent)s%% off)."
 msgstr ""
 
 #. module: oski_app_store

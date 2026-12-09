@@ -74,7 +74,7 @@ class TestLaunchPrice(HttpCase):
         self.assertIn("<del", body)
         self.assertIn("100.00", body)
         self.assertIn("70.00", body)
-        self.assertIn("Year-end offer — 30% off until December 31, 2026", body)
+        self.assertIn("30% off — offer valid until December 31, 2026", body)
 
     @freeze_time(BEFORE_END, tick=True)
     def test_page_launch_price_in_french(self):
@@ -82,14 +82,14 @@ class TestLaunchPrice(HttpCase):
         activate_french(self.env)
         self.authenticate(None, None)
         body = html.unescape(self.url_open("/fr" + self.module.website_url).text)
-        self.assertIn("Offre de fin d'année — −30 % jusqu'au 31 décembre 2026", body)
+        self.assertIn("−30 % — offre valable jusqu'au 31 décembre 2026", body)
 
     @freeze_time(BEFORE_END, tick=True)
     def test_page_unchanged_without_pricelist(self):
         self.authenticate(None, None)
         body = self.url_open(self.module.website_url).text
         self.assertNotIn("oski-price-offer", body)
-        self.assertNotIn("Year-end offer", body)
+        self.assertNotIn("offer valid until", body)
         self.assertIn("oski-btn-buy", body)
         self.assertIn("100.00", body)
 
@@ -110,7 +110,7 @@ class TestLaunchPrice(HttpCase):
         self.authenticate(None, None)
         body = self.url_open(self.module.website_url).text
         self.assertNotIn("oski-price-offer", body)
-        self.assertNotIn("Year-end offer", body)
+        self.assertNotIn("offer valid until", body)
         self.url_open("/apps/buy/%s" % self.module.id, data={"csrf_token": http.Request.csrf_token(self)})
         line = self._cart_line()
         self.assertAlmostEqual(line.price_subtotal, 100.0)
