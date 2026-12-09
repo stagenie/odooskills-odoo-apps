@@ -2,12 +2,12 @@
     'name': "Shop Floor",
     'version': '18.0.1.0.2',
     'category': 'Manufacturing',
-    'summary': "Touch-friendly, responsive shop floor execution for work orders — the Shop Floor experience in Community.",
+    'summary': "Touch-friendly, responsive shop floor execution for work orders — built to be used at the work center.",
     'description': """
 Responsive shop floor execution interface (PC, tablet, phone) to run
 Odoo Community work orders by touch and by scan: work center selection,
 start/pause/finish of an order, timer, produced quantity and component
-consumption. No Enterprise license required.
+consumption. Requires only the standard Manufacturing app.
 """,
     'author': 'OdooSkills',
     'website': 'https://apps.odooskills.com',
