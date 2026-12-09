@@ -2,7 +2,7 @@
     "name": "Subscriptions",
     "version": "20.0.1.0.1",
     "category": "Sales/Subscriptions",
-    "summary": "Manage your subscriptions and invoice each customer automatically at the right pace — without Enterprise.",
+    "summary": "Manage your subscriptions and invoice each customer automatically at the right pace.",
     "author": "OdooSkills",
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",

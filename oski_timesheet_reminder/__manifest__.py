@@ -4,7 +4,7 @@
     "category": "Services/Timesheets",
     "summary": "The table of missing timesheet hours, week by week, and the reminder that goes with it.",
     "description": """
-Odoo Community sends no reminders: an empty timesheet stays empty, and the
+Without a reminder, an empty timesheet stays empty, and the
 project manager notices at invoicing time, when nobody remembers anymore
 what they did three weeks earlier.
 
