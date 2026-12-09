@@ -3,7 +3,7 @@
     'version': '20.0.1.0.0',
     'category': 'Productivity/Knowledge',
     'summary': "Hierarchical knowledge base: article tree, rich editor, shared/private spaces, favorites, trash, search",
-    'description': "Notion-style knowledge base for Odoo 19 CE: unlimited hierarchical articles written in Odoo's native HTML editor, shared workspace and private space, ordered favorites, trash, sidebar navigation.",
+    'description': "Notion-style knowledge base for Odoo 20 CE: unlimited hierarchical articles written in Odoo's native HTML editor, shared workspace and private space, ordered favorites, trash, sidebar navigation.",
     'author': 'OdooSkills',
     'website': 'https://apps.odooskills.com',
     'support': 'apps@odooskills.com',

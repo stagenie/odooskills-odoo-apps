@@ -3,7 +3,7 @@
     'version': '20.0.1.0.1',
     'category': 'Productivity/Documents',
     'summary': "Electronic document management: workspaces, versioning, links to business records, per-workspace access rights",
-    'description': "Odoo 19 DMS: organize your attachments and files in isolated workspaces, with versioning, preview, links to business records and per-workspace access rights.",
+    'description': "Odoo 20 DMS: organize your attachments and files in isolated workspaces, with versioning, preview, links to business records and per-workspace access rights.",
     'author': 'OdooSkills',
     'website': 'https://apps.odooskills.com',
     'support': 'apps@odooskills.com',
