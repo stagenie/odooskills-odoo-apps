@@ -104,8 +104,8 @@ msgstr "امسح الباركود أو اكتبه"
 #. module: oski_shop_floor
 #: model:ir.actions.client,name:oski_shop_floor.action_shop_floor
 #: model:ir.ui.menu,name:oski_shop_floor.menu_shop_floor_root
-msgid "Shop Floor"
-msgstr "أرضية المصنع"
+msgid "Work Order Tablet"
+msgstr "لوحة أوامر العمل"
 
 #. module: oski_shop_floor
 #. odoo-javascript
