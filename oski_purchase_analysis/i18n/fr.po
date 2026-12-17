@@ -1,0 +1,681 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_purchase_analysis
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 10:25+0000\n"
+"PO-Revision-Date: 2026-12-17 10:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_backlog__billed_not_received_amount
+msgid "(Billed - received) x untaxed unit price, in company currency."
+msgstr "(Facturé - reçu) x prix unitaire hors taxes, en devise de la société."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_backlog__to_receive_amount
+msgid "(Ordered - received) x untaxed unit price, in company currency."
+msgstr ""
+"(Commandé - reçu) x prix unitaire hors taxes, en devise de la société."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_backlog__received_not_billed_amount
+msgid "(Received - billed) x untaxed unit price, in company currency."
+msgstr "(Reçu - facturé) x prix unitaire hors taxes, en devise de la société."
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "0-30 Days"
+msgstr "0-30 jours"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_backlog__age_bucket__0-30
+msgid "0-30 days"
+msgstr "0-30 jours"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "31-60 Days"
+msgstr "31-60 jours"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_backlog__age_bucket__31-60
+msgid "31-60 days"
+msgstr "31-60 jours"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "61-90 Days"
+msgstr "61-90 jours"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_backlog__age_bucket__61-90
+msgid "61-90 days"
+msgstr "61-90 jours"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_abc__abc_class__a
+msgid "A"
+msgstr "A"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_res_company__oski_purchase_period_months
+#: model:ir.model.fields,help:oski_purchase_analysis.field_res_config_settings__oski_purchase_period_months
+msgid ""
+"ABC classes, price variance and vendor dependency use the purchase orders "
+"confirmed in the last N months."
+msgstr ""
+"Les classes ABC, l'écart de prix et la dépendance fournisseur utilisent les "
+"commandes fournisseur confirmées des N derniers mois."
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_search
+msgid "Above Average"
+msgstr "Au-dessus de la moyenne"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__age_bucket
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "Age"
+msgstr "Ancienneté"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__age_days
+msgid "Age (days)"
+msgstr "Ancienneté (jours)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_abc__abc_class__b
+msgid "B"
+msgstr "B"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__qty_billed
+msgid "Billed (Posted)"
+msgstr "Facturé (comptabilisé)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__billed_not_received_amount
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "Billed Not Received"
+msgstr "Facturé non reçu"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__user_id
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "Buyer"
+msgstr "Acheteur"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_abc__abc_class__c
+msgid "C"
+msgstr "C"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__abc_class
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+msgid "Class"
+msgstr "Classe"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+msgid "Class A"
+msgstr "Classe A"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+msgid "Class B"
+msgstr "Classe B"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+msgid "Class C"
+msgstr "Classe C"
+
+#. module: oski_purchase_analysis
+#: model:ir.model,name:oski_purchase_analysis.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__company_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__company_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__company_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__company_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__company_id
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_search
+msgid "Company"
+msgstr "Société"
+
+#. module: oski_purchase_analysis
+#: model:ir.model,name:oski_purchase_analysis.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__date_approve
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__date_approve
+msgid "Confirmation Date"
+msgstr "Date de confirmation"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__cumulative_share
+msgid "Cumulative Share (%)"
+msgstr "Part cumulée (%)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__currency_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__currency_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__currency_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__date_done
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_search
+msgid "Date Received"
+msgstr "Date de réception"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__days_late
+msgid "Days Late"
+msgstr "Jours de retard"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__dimension
+msgid "Dimension"
+msgstr "Dimension"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__display_name
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__display_name
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__display_name
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__display_name
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__display_name
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_company__display_name
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_price_variance_action
+msgid ""
+"Each confirmed purchase line with its untaxed price per reference unit of the\n"
+"               product, in company currency, compared with the previous purchase of the same\n"
+"               product and with the average price over the period."
+msgstr ""
+"Chaque ligne d'achat confirmée avec son prix hors taxes par unité de "
+"référence du produit, en devise de la société, comparé à l'achat précédent "
+"du même produit et au prix moyen de la période."
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_lateness_action
+msgid ""
+"Each validated receipt from a vendor, compared with the expected arrival date\n"
+"               of its purchase line. A line received in several receipts gives one row per\n"
+"               receipt."
+msgstr ""
+"Chaque réception fournisseur validée, comparée à la date d'arrivée prévue de"
+" sa ligne d'achat. Une ligne reçue en plusieurs réceptions donne une ligne "
+"par réception."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__date_planned
+msgid "Expected Arrival"
+msgstr "Arrivée prévue"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_company__id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_res_company__oski_purchase_abc_b
+#: model:ir.model.fields,help:oski_purchase_analysis.field_res_config_settings__oski_purchase_abc_b
+msgid ""
+"Items whose cumulative share of purchases is at most this value (and above "
+"A) are class B."
+msgstr ""
+"Les éléments dont la part cumulée des achats est au plus cette valeur (et "
+"au-dessus de A) sont en classe B."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_res_company__oski_purchase_abc_a
+#: model:ir.model.fields,help:oski_purchase_analysis.field_res_config_settings__oski_purchase_abc_a
+msgid ""
+"Items whose cumulative share of purchases is at most this value are class A."
+msgstr ""
+"Les éléments dont la part cumulée des achats est au plus cette valeur sont "
+"en classe A."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__is_late
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_search
+msgid "Late"
+msgstr "En retard"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__late_quantity
+msgid "Late Quantity"
+msgstr "Quantité en retard"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_backlog_action
+msgid ""
+"Lines of confirmed purchase orders that are still to receive, received but not\n"
+"               billed, or billed but not received, by age of the order. Amounts are untaxed,\n"
+"               in company currency."
+msgstr ""
+"Lignes de commandes fournisseur confirmées encore à recevoir, reçues mais "
+"non facturées, ou facturées mais non reçues, par ancienneté de la commande. "
+"Montants hors taxes, en devise de la société."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__top_partner_id
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_search
+msgid "Main Vendor"
+msgstr "Fournisseur principal"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_search
+msgid "Main Vendor 80% or More"
+msgstr "Fournisseur principal à 80 % ou plus"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__top_amount
+msgid "Main Vendor Purchases"
+msgstr "Achats au fournisseur principal"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__top_share
+msgid "Main Vendor Share (%)"
+msgstr "Part du fournisseur principal (%)"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_search
+msgid "Month"
+msgstr "Mois"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_search
+msgid "Month Received"
+msgstr "Mois de réception"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_abc_action
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_dependency_action
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_price_variance_action
+msgid "No confirmed purchases in the period"
+msgstr "Aucun achat confirmé sur la période"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_lateness_action
+msgid "No receipt validated yet"
+msgstr "Aucune réception validée pour le moment"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_search
+msgid "On Time"
+msgstr "À l'heure"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__product_qty
+msgid "Ordered"
+msgstr "Commandé"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_price_variance__quantity
+msgid "Ordered quantity converted to the reference unit of the product."
+msgstr "Quantité commandée convertie dans l'unité de référence du produit."
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_backlog_action
+msgid "Orders, receipts and bills all match"
+msgstr "Commandes, réceptions et factures concordent"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "Over 90 Days"
+msgstr "Plus de 90 jours"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_backlog__age_bucket__90+
+msgid "Over 90 days"
+msgstr "Plus de 90 jours"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_dependency_action
+msgid ""
+"Per product category: the vendor with the largest share of untaxed purchases\n"
+"               over the period, its share and the number of vendors used."
+msgstr ""
+"Par catégorie de produits : le fournisseur qui a la plus grande part des "
+"achats hors taxes sur la période, sa part et le nombre de fournisseurs "
+"utilisés."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__period_avg_price
+msgid "Period Average Unit Price"
+msgstr "Prix unitaire moyen de la période"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.res_config_settings_view_form
+msgid ""
+"Period of the ABC, price variance and vendor dependency analyses, and "
+"cumulative share thresholds of classes A and B"
+msgstr ""
+"Période des analyses ABC, écart de prix et dépendance fournisseur, et seuils"
+" de part cumulée des classes A et B"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__previous_price
+msgid "Previous Unit Price"
+msgstr "Prix unitaire précédent"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_search
+msgid "Price Decrease"
+msgstr "Baisse de prix"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_search
+msgid "Price Increase"
+msgstr "Hausse de prix"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__product_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__product_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__product_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__product_id
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_abc__dimension__product
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_search
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_search
+msgid "Product"
+msgstr "Produit"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__categ_id
+msgid "Product Category"
+msgstr "Catégorie de produits"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+msgid "Products"
+msgstr "Produits"
+
+#. module: oski_purchase_analysis
+#: model:ir.actions.act_window,name:oski_purchase_analysis.oski_purchase_abc_action
+#: model:ir.model,name:oski_purchase_analysis.model_oski_purchase_abc
+#: model:ir.ui.menu,name:oski_purchase_analysis.menu_oski_purchase_analysis_abc
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_pivot
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+msgid "Purchase ABC Analysis"
+msgstr "Analyse ABC des achats"
+
+#. module: oski_purchase_analysis
+#. odoo-python
+#: code:addons/oski_purchase_analysis/models/res_company.py:0
+msgid "Purchase ABC thresholds must satisfy 0 < A < B <= 100."
+msgstr "Les seuils ABC des achats doivent respecter 0 < A < B <= 100."
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.res_config_settings_view_form
+msgid "Purchase Analyses"
+msgstr "Analyses des achats"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.res_config_settings_view_form
+msgid "Purchase Analysis Pack"
+msgstr "Pack d'analyse des achats"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_company__oski_purchase_period_months
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_config_settings__oski_purchase_period_months
+msgid "Purchase Analysis Period (months)"
+msgstr "Période d'analyse des achats (mois)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_company__oski_purchase_abc_a
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_config_settings__oski_purchase_abc_a
+msgid "Purchase Class A Threshold (%)"
+msgstr "Seuil de la classe A des achats (%)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_company__oski_purchase_abc_b
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_config_settings__oski_purchase_abc_b
+msgid "Purchase Class B Threshold (%)"
+msgstr "Seuil de la classe B des achats (%)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__order_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__order_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__order_id
+msgid "Purchase Order"
+msgstr "Bon de commande fournisseur"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__purchase_line_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__purchase_line_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__purchase_line_id
+msgid "Purchase Order Line"
+msgstr "Ligne de bon de commande"
+
+#. module: oski_purchase_analysis
+#: model:ir.actions.act_window,name:oski_purchase_analysis.oski_purchase_price_variance_action
+#: model:ir.model,name:oski_purchase_analysis.model_oski_purchase_price_variance
+#: model:ir.ui.menu,name:oski_purchase_analysis.menu_oski_purchase_analysis_price_variance
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_pivot
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_search
+msgid "Purchase Price Variance"
+msgstr "Écart de prix d'achat"
+
+#. module: oski_purchase_analysis
+#: model:ir.actions.act_window,name:oski_purchase_analysis.oski_purchase_backlog_action
+#: model:ir.model,name:oski_purchase_analysis.model_oski_purchase_backlog
+#: model:ir.ui.menu,name:oski_purchase_analysis.menu_oski_purchase_analysis_backlog
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_pivot
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "Purchase Three-Way Backlog"
+msgstr "Rapprochement commande, réception, facture"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__quantity
+msgid "Quantity (Reference Unit)"
+msgstr "Quantité (unité de référence)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_lateness__quantity
+msgid "Quantity of the receipt in the reference unit of the product."
+msgstr "Quantité de la réception dans l'unité de référence du produit."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_backlog__qty_billed
+msgid ""
+"Quantity on posted vendor bills minus posted refunds. Draft bills are "
+"ignored."
+msgstr ""
+"Quantité des factures fournisseurs comptabilisées moins les avoirs "
+"comptabilisés. Les factures en brouillon sont ignorées."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_price_variance__period_avg_price
+msgid "Quantity-weighted average unit price of the product over the period."
+msgstr ""
+"Prix unitaire moyen du produit sur la période, pondéré par les quantités."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__picking_id
+msgid "Receipt"
+msgstr "Réception"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__qty_received
+msgid "Received"
+msgstr "Reçu"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__received_not_billed_amount
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "Received Not Billed"
+msgstr "Reçu non facturé"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__quantity
+msgid "Received Quantity"
+msgstr "Quantité reçue"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__uom_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__uom_id
+msgid "Reference Unit"
+msgstr "Unité de référence"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__share
+msgid "Share (%)"
+msgstr "Part (%)"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_search
+msgid "Single Vendor"
+msgstr "Fournisseur unique"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__move_id
+msgid "Stock Move"
+msgstr "Mouvement de stock"
+
+#. module: oski_purchase_analysis
+#. odoo-python
+#: code:addons/oski_purchase_analysis/models/res_company.py:0
+msgid "The purchase analysis period must be at least one month."
+msgstr "La période d'analyse des achats doit être d'au moins un mois."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__to_receive_amount
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "To Receive"
+msgstr "À recevoir"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_list
+msgid "Total"
+msgstr "Total"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__product_uom_id
+msgid "Unit"
+msgstr "Unité"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__unit_price
+msgid "Unit Price (Reference Unit)"
+msgstr "Prix unitaire (unité de référence)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_price_variance__previous_price
+msgid "Unit price of the previous confirmed purchase of the same product."
+msgstr "Prix unitaire du précédent achat confirmé du même produit."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__amount
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__amount
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__amount
+msgid "Untaxed Purchases"
+msgstr "Achats hors taxes"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_price_variance__unit_price
+msgid ""
+"Untaxed line amount in company currency divided by the quantity in the "
+"reference unit of the product."
+msgstr ""
+"Montant hors taxes de la ligne en devise de la société, divisé par la "
+"quantité dans l'unité de référence du produit."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__variance_avg_pct
+msgid "Variance vs Average (%)"
+msgstr "Écart / moyenne (%)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__variance_pct
+msgid "Variance vs Previous (%)"
+msgstr "Écart / précédent (%)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__partner_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__partner_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__partner_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__partner_id
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_abc__dimension__vendor
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_search
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_search
+msgid "Vendor"
+msgstr "Fournisseur"
+
+#. module: oski_purchase_analysis
+#: model:ir.actions.act_window,name:oski_purchase_analysis.oski_purchase_dependency_action
+#: model:ir.model,name:oski_purchase_analysis.model_oski_purchase_dependency
+#: model:ir.ui.menu,name:oski_purchase_analysis.menu_oski_purchase_analysis_dependency
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_pivot
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_search
+msgid "Vendor Dependency"
+msgstr "Dépendance fournisseur"
+
+#. module: oski_purchase_analysis
+#: model:ir.actions.act_window,name:oski_purchase_analysis.oski_purchase_lateness_action
+#: model:ir.model,name:oski_purchase_analysis.model_oski_purchase_lateness
+#: model:ir.ui.menu,name:oski_purchase_analysis.menu_oski_purchase_analysis_lateness
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_pivot
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_search
+msgid "Vendor Lateness"
+msgstr "Retards fournisseurs"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__vendor_count
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+msgid "Vendors"
+msgstr "Fournisseurs"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_abc_action
+msgid ""
+"Vendors and products are ranked by untaxed purchases of confirmed orders over\n"
+"               the period set in the Purchase settings, then split into classes A, B and C."
+msgstr ""
+"Fournisseurs et produits sont classés selon les achats hors taxes des "
+"commandes confirmées sur la période définie dans les paramètres des Achats, "
+"puis répartis en classes A, B et C."

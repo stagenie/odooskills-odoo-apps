@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94D82D"/>
+      <stop offset="100%" stop-color="#5C940D"/>
+    </linearGradient>
+  </defs>
+  <rect width="140" height="140" rx="26" fill="url(#bg)"/>
+  <g transform="translate(70 70) scale(0.74) translate(-70 -70)"><rect x="22" y="14" width="96" height="114" rx="10" fill="#ffffff"/>
+  <text x="44" y="53" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="700" fill="#5C940D">1</text><rect x="60" y="40" width="44" height="9" rx="4.5" fill="#5C940D" opacity=".55"/>
+  <text x="44" y="83" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="700" fill="#5C940D">2</text><rect x="60" y="70" width="44" height="9" rx="4.5" fill="#5C940D" opacity=".55"/>
+  <text x="44" y="113" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="700" fill="#5C940D">3</text><rect x="60" y="100" width="44" height="9" rx="4.5" fill="#5C940D" opacity=".55"/></g>
+</svg>

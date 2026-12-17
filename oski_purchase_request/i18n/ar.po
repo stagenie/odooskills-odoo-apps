@@ -1,0 +1,727 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_purchase_request
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 10:25+0000\n"
+"PO-Revision-Date: 2026-12-17 10:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "%(action)s is not possible for %(names)s in this status."
+msgstr "%(action)s: غير ممكن لـ %(names)s في هذه الحالة."
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Add at least one line to %s before submitting it."
+msgstr "أضف بندًا واحدًا على الأقل إلى %s قبل إرساله."
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__approval_date
+msgid "Approval Date"
+msgstr "تاريخ الموافقة"
+
+#. module: oski_purchase_request
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_form
+msgid "Approve"
+msgstr "موافقة"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Approve purchase request %s"
+msgstr "الموافقة على طلب الشراء %s"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+#: model:ir.model.fields.selection,name:oski_purchase_request.selection__oski_purchase_request__state__approved
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_search
+msgid "Approved"
+msgstr "تمت الموافقة"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__approver_id
+#: model:res.groups,name:oski_purchase_request.group_request_approver
+msgid "Approver"
+msgstr "المعتمِد"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Approving"
+msgstr "الموافقة"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: oski_purchase_request
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Cancel RFQ %s first: it still holds lines of this request."
+msgstr "ألغِ طلب عرض السعر %s أولًا: ما زال يتضمن بنودًا من هذا الطلب."
+
+#. module: oski_purchase_request
+#: model:ir.model.fields.selection,name:oski_purchase_request.selection__oski_purchase_request__state__cancelled
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Cancelling"
+msgstr "الإلغاء"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Choose Vendors"
+msgstr "اختيار الموردين"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/wizard/oski_purchase_request_rfq.py:0
+msgid "Choose a vendor for: %s"
+msgstr "اختر موردًا لـ: %s"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__company_id
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__company_id
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: oski_purchase_request
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_rfq_view_form
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_form
+msgid "Create RFQs"
+msgstr "إنشاء طلبات عروض الأسعار"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__create_uid
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__create_uid
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_refuse__create_uid
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq__create_uid
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__create_date
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__create_date
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_refuse__create_date
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq__create_date
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Creating requests for quotation"
+msgstr "إنشاء طلبات عروض الأسعار"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__is_approver
+msgid "Current User Approves"
+msgstr "المستخدم الحالي معتمِد"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__name
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__name
+msgid "Description"
+msgstr "الوصف"
+
+#. module: oski_purchase_request
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_refuse_view_form
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_rfq_view_form
+msgid "Discard"
+msgstr "إهمال"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__display_name
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__display_name
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_refuse__display_name
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq__display_name
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__display_name
+#: model:ir.model.fields,field_description:oski_purchase_request.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:oski_purchase_request.field_purchase_order_line__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields.selection,name:oski_purchase_request.selection__oski_purchase_request__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Everything requested is already ordered."
+msgstr "تم طلب كل ما هو مطلوب بالفعل."
+
+#. module: oski_purchase_request
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_refuse_view_form
+msgid "Explain the refusal to the requester"
+msgstr "اشرح سبب الرفض لمقدّم الطلب"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__message_follower_ids
+msgid "Followers"
+msgstr "المتابعين"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعين (الشركاء)"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,help:oski_purchase_request.field_oski_purchase_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة من Font awesome مثال: fa-tasks"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__id
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__id
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_refuse__id
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq__id
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__id
+#: model:ir.model.fields,field_description:oski_purchase_request.field_purchase_order__id
+#: model:ir.model.fields,field_description:oski_purchase_request.field_purchase_order_line__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,help:oski_purchase_request.field_oski_purchase_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,help:oski_purchase_request.field_oski_purchase_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك رؤيتها."
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,help:oski_purchase_request.field_oski_purchase_request__message_has_error
+#: model:ir.model.fields,help:oski_purchase_request.field_oski_purchase_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: oski_purchase_request
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_form
+msgid "Items"
+msgstr "العناصر"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__write_uid
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__write_uid
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_refuse__write_uid
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq__write_uid
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__write_date
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__write_date
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_refuse__write_date
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq__write_date
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq__line_ids
+msgid "Lines without Vendor"
+msgstr "بنود بلا مورد"
+
+#. module: oski_purchase_request
+#: model_terms:ir.actions.act_window,help:oski_purchase_request.action_oski_purchase_request
+msgid ""
+"List what you need; an approver validates it and the purchase team turns it "
+"into requests for quotation."
+msgstr ""
+"اذكر ما تحتاج إليه؛ يعتمده المعتمِد ثم يحوّله فريق الشراء إلى طلبات عروض "
+"أسعار."
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسائل"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطاتي"
+
+#. module: oski_purchase_request
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_search
+msgid "My Requests"
+msgstr "طلباتي"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,help:oski_purchase_request.field_oski_purchase_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,help:oski_purchase_request.field_oski_purchase_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid ""
+"Only approvers can change the status of a purchase request; use the buttons."
+msgstr "لا يغيّر حالة طلب الشراء إلا المعتمِدون؛ استخدم الأزرار."
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request_line.py:0
+msgid "Only approvers can move a line to another purchase request."
+msgstr "لا ينقل بندًا إلى طلب شراء آخر إلا المعتمِدون."
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Only approvers can set the status of a purchase request."
+msgstr "لا يحدد حالة طلب الشراء إلا المعتمِدون."
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Only draft or cancelled purchase requests can be deleted."
+msgstr "لا يمكن حذف إلا طلبات الشراء في حالة مسودة أو الملغاة."
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Only purchase request approvers can do this."
+msgstr "لا يستطيع ذلك إلا معتمِدو طلبات الشراء."
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Only purchase users can create requests for quotation."
+msgstr "لا ينشئ طلبات عروض الأسعار إلا مستخدمو الشراء."
+
+#. module: oski_purchase_request
+#: model:ir.model.fields.selection,name:oski_purchase_request.selection__oski_purchase_request__state__ordered
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_search
+msgid "Ordered"
+msgstr "تم الطلب"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__qty_ordered
+msgid "Ordered Quantity"
+msgstr "الكمية المطلوبة"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Pick a product on line %s: purchase orders need a product."
+msgstr "اختر منتجًا في البند %s: تتطلب أوامر الشراء منتجًا."
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__product_id
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__product_id
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_search
+msgid "Product"
+msgstr "المنتج"
+
+#. module: oski_purchase_request
+#: model:ir.model,name:oski_purchase_request.model_purchase_order
+msgid "Purchase Order"
+msgstr "أمر شراء"
+
+#. module: oski_purchase_request
+#: model:ir.model,name:oski_purchase_request.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "بند أمر الشراء"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__purchase_line_ids
+msgid "Purchase Order Lines"
+msgstr "بنود أمر الشراء"
+
+#. module: oski_purchase_request
+#: model:ir.model,name:oski_purchase_request.model_oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__request_id
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__request_id
+msgid "Purchase Request"
+msgstr "طلب شراء"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_purchase_order__oski_request_count
+msgid "Purchase Request Count"
+msgstr "عدد طلبات الشراء"
+
+#. module: oski_purchase_request
+#: model:ir.model,name:oski_purchase_request.model_oski_purchase_request_line
+#: model:ir.model.fields,field_description:oski_purchase_request.field_purchase_order_line__oski_request_line_id
+msgid "Purchase Request Line"
+msgstr "بند طلب الشراء"
+
+#. module: oski_purchase_request
+#: model:ir.model,name:oski_purchase_request.model_oski_purchase_request_rfq
+msgid "Purchase Request: choose vendors"
+msgstr "طلب شراء: اختيار الموردين"
+
+#. module: oski_purchase_request
+#: model:ir.model,name:oski_purchase_request.model_oski_purchase_request_refuse
+msgid "Purchase Request: refuse"
+msgstr "طلب شراء: الرفض"
+
+#. module: oski_purchase_request
+#: model:ir.model,name:oski_purchase_request.model_oski_purchase_request_rfq_line
+msgid "Purchase Request: vendor of a line"
+msgstr "طلب شراء: مورد البند"
+
+#. module: oski_purchase_request
+#: model:ir.actions.act_window,name:oski_purchase_request.action_oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_refuse__request_ids
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq__request_ids
+#: model:ir.model.fields,field_description:oski_purchase_request.field_purchase_order__oski_request_ids
+#: model:ir.ui.menu,name:oski_purchase_request.menu_oski_purchase_request_list
+#: model:ir.ui.menu,name:oski_purchase_request.menu_oski_purchase_request_purchase
+#: model:ir.ui.menu,name:oski_purchase_request.menu_oski_purchase_request_root
+#: model:res.groups.privilege,name:oski_purchase_request.res_groups_privilege_purchase_request
+msgid "Purchase Requests"
+msgstr "طلبات الشراء"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__product_qty
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__product_qty
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,help:oski_purchase_request.field_oski_purchase_request_line__qty_ordered
+msgid ""
+"Quantity on requests for quotation and purchase orders that are not "
+"cancelled, in the unit of this line."
+msgstr ""
+"الكمية في طلبات عروض الأسعار وأوامر الشراء غير الملغاة، بوحدة هذا البند."
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__purchase_order_count
+msgid "RFQ Count"
+msgstr "عدد طلبات عروض الأسعار"
+
+#. module: oski_purchase_request
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_form
+msgid "RFQs"
+msgstr "طلبات عروض الأسعار"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__reason
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_form
+msgid "Reason"
+msgstr "السبب"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__name
+msgid "Reference"
+msgstr "الرقم المرجعي"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__refuse_reason
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_refuse__reason
+msgid "Refusal Reason"
+msgstr "سبب الرفض"
+
+#. module: oski_purchase_request
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_refuse_view_form
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_form
+msgid "Refuse"
+msgstr "رفض"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Refuse Purchase Request"
+msgstr "رفض طلب الشراء"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields.selection,name:oski_purchase_request.selection__oski_purchase_request__state__refused
+msgid "Refused"
+msgstr "مرفوض"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Refused: %s"
+msgstr "مرفوض: %s"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Refusing"
+msgstr "الرفض"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__qty_remaining
+msgid "Remaining Quantity"
+msgstr "الكمية المتبقية"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__request_line_id
+msgid "Request Line"
+msgstr "بند الطلب"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__request_state
+msgid "Request Status"
+msgstr "حالة الطلب"
+
+#. module: oski_purchase_request
+#: model_terms:ir.actions.act_window,help:oski_purchase_request.action_oski_purchase_request
+msgid "Request a purchase"
+msgstr "اطلب شراءً"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__line_ids
+msgid "Requested Items"
+msgstr "العناصر المطلوبة"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__requested_by_id
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_search
+msgid "Requested by"
+msgstr "مقدّم الطلب"
+
+#. module: oski_purchase_request
+#: model:res.groups,name:oski_purchase_request.group_request_user
+msgid "Requester"
+msgstr "مقدّم الطلب"
+
+#. module: oski_purchase_request
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.purchase_order_form_inherit_oski_request
+msgid "Requests"
+msgstr "الطلبات"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__purchase_order_ids
+msgid "Requests for Quotation"
+msgstr "طلبات عروض الأسعار"
+
+#. module: oski_purchase_request
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_form
+msgid "Reset to Draft"
+msgstr "إعادة التعيين كمسودة"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Resetting to draft"
+msgstr "الإعادة إلى مسودة"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية القصيرة"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__sequence
+msgid "Sequence"
+msgstr "تسلسل"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__state
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,help:oski_purchase_request.field_oski_purchase_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الأنشطة المعتمدة على الحالة\n"
+"المتأخرة: تاريخ الاستحقاق مر\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"المخطط: الأنشطة المستقبلية."
+
+#. module: oski_purchase_request
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_form
+msgid "Submit"
+msgstr "إرسال"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields.selection,name:oski_purchase_request.selection__oski_purchase_request__state__submitted
+msgid "Submitted"
+msgstr "مُرسَل"
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Submitting"
+msgstr "الإرسال"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,help:oski_purchase_request.field_oski_purchase_request_line__partner_id
+msgid ""
+"Suggested from the first vendor of the product; change it before creating "
+"the RFQ."
+msgstr "مقترح من أول مورد للمنتج؛ غيّره قبل إنشاء طلب عرض السعر."
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid ""
+"The lines of a submitted purchase request can only be changed by an "
+"approver."
+msgstr "لا يغيّر بنود طلب الشراء المُرسَل إلا معتمِد."
+
+#. module: oski_purchase_request
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_rfq_view_form
+msgid ""
+"These lines have no vendor. Choose one for each line to create the requests "
+"for quotation."
+msgstr "هذه البنود بلا مورد. اختر موردًا لكل بند لإنشاء طلبات عروض الأسعار."
+
+#. module: oski_purchase_request
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_search
+msgid "To Approve"
+msgstr "بانتظار الموافقة"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,help:oski_purchase_request.field_oski_purchase_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط المستثنى في السجل."
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__product_uom_id
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__product_uom_id
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__partner_id
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__partner_id
+msgid "Vendor"
+msgstr "المورد"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__date_wanted
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__date_wanted
+msgid "Wanted Date"
+msgstr "التاريخ المطلوب"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع الإلكتروني"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,help:oski_purchase_request.field_oski_purchase_request__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع الإلكتروني"
+
+#. module: oski_purchase_request
+#: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_view_form
+msgid "Why is this purchase needed?"
+msgstr "لماذا يلزم هذا الشراء؟"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__wizard_id
+msgid "Wizard"
+msgstr "المعالج"

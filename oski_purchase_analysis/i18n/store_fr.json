@@ -1,0 +1,4 @@
+{
+ "name": "Pack d'analyse des achats",
+ "summary": "Analyses d'achats en lecture seule : classes ABC, écarts de prix, retards fournisseurs, rapprochement commande-réception-facture et dépendance fournisseur."
+}
