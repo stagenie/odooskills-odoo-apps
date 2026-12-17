@@ -14,6 +14,7 @@ class ResPartner(models.Model):
         search="_search_oski_ref_duplicate",
     )
 
+    @api.depends_context("uid", "allowed_company_ids")
     def _compute_oski_ref_duplicate(self):
         duplicates = self._oski_duplicate_refs()
         for partner in self:
@@ -21,7 +22,10 @@ class ResPartner(models.Model):
 
     @api.model
     def _oski_duplicate_refs(self):
-        groups = self.sudo().with_context(active_test=False)._read_group(
+        """Codes used by more than one partner, among the partners the current
+        user may read (record rules apply: partners of other companies are
+        neither counted nor shown)."""
+        groups = self.with_context(active_test=False)._read_group(
             [("ref", "!=", False)], ["ref"], having=[("__count", ">", 1)])
         return {ref for (ref,) in groups}
 

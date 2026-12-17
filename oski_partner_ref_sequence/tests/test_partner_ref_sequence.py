@@ -127,3 +127,33 @@ class TestPartnerRefSequence(TransactionCase):
             allowed_company_ids=[company_b.id, company_a.id]).create(
             {"name": "OPR A partner", "is_company": True, "company_id": company_a.id})
         self.assertRegex(p.ref, r"^C\d{5}$")
+
+    def test_duplicate_filter_other_company_not_counted(self):
+        # A twin code in a company the user cannot access is neither counted nor shown.
+        company_a = self.env.company
+        company_b = self.env["res.company"].create({"name": "OPR Company D"})
+        x_a = self.Partner.create(
+            {"name": "OPR X A", "is_company": True, "ref": "XCO-1", "company_id": company_a.id})
+        self.Partner.create(
+            {"name": "OPR X B", "is_company": True, "ref": "XCO-1", "company_id": company_b.id})
+        # the superuser sees both companies: XCO-1 is a duplicate there
+        self.assertTrue(x_a.oski_ref_duplicate)
+        user_a = new_test_user(
+            self.env, login="opr_dup_a", groups="base.group_user",
+            company_id=company_a.id, company_ids=[Command.set(company_a.ids)])
+        P = self.Partner.with_user(user_a)
+        self.assertNotIn(x_a, P.search([("oski_ref_duplicate", "=", True)]))
+        self.assertFalse(P.browse(x_a.id).oski_ref_duplicate)
+
+    def test_assign_action_for_contact_managers(self):
+        action = self.env.ref("oski_partner_ref_sequence.action_oski_assign_partner_ref")
+        self.assertIn(self.env.ref("base.group_partner_manager"), action.groups_id)
+        plain = new_test_user(self.env, login="opr_act_plain", groups="base.group_user")
+        manager = new_test_user(
+            self.env, login="opr_act_mgr", groups="base.group_user,base.group_partner_manager")
+        Actions = self.env["ir.actions.actions"]
+
+        def bound(user):
+            return [a["id"] for a in Actions.with_user(user).get_bindings("res.partner").get("action", ())]
+        self.assertNotIn(action.id, bound(plain))
+        self.assertIn(action.id, bound(manager))
