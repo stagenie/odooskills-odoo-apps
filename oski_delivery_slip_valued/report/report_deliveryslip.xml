@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Price columns on the three product tables of stock.report_delivery_document:
+         move table (not done), move-line templates (done), backorder table. -->
+    <template id="report_delivery_document_valued" inherit_id="stock.report_delivery_document">
+        <!-- 1. Move table (slip not done) -->
+        <xpath expr="//table[@name='stock_move_table']//th[@name='th_sm_quantity']" position="after">
+            <t t-if="o.oski_is_valued">
+                <th name="th_sm_price" class="text-end"><strong>Unit Price</strong></th>
+                <th name="th_sm_discount" class="text-end"><strong>Disc.%</strong></th>
+                <th name="th_sm_subtotal" class="text-end"><strong>Subtotal</strong></th>
+            </t>
+        </xpath>
+        <xpath expr="//table[@name='stock_move_table']//tr[@t-foreach='lines']/td[last()]" position="after">
+            <t t-if="o.oski_is_valued">
+                <t t-if="move.sale_line_id">
+                    <td class="text-end" name="td_sm_price"><span t-out="move.oski_price_unit" t-options="{'widget': 'monetary', 'display_currency': move.oski_currency_id}"/></td>
+                    <td class="text-end" name="td_sm_discount"><span t-out="move.oski_discount" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                    <td class="text-end" name="td_sm_subtotal"><span t-out="move.oski_subtotal" t-options="{'widget': 'monetary', 'display_currency': move.oski_currency_id}"/></td>
+                </t>
+                <t t-else="">
+                    <td name="td_sm_price"/><td name="td_sm_discount"/><td name="td_sm_subtotal"/>
+                </t>
+            </t>
+        </xpath>
+        <!-- 2. Move-line table (slip done): header -->
+        <xpath expr="//table[@name='stock_move_line_table']//th[@name='th_sml_quantity']" position="after">
+            <t t-if="o.oski_is_valued">
+                <th name="th_sml_price" class="text-end">Unit Price</th>
+                <th name="th_sml_discount" class="text-end">Disc.%</th>
+                <th name="th_sml_subtotal" class="text-end">Subtotal</th>
+            </t>
+        </xpath>
+        <!-- Totals, placed before the backorders block (the stamp / signature anchor is untouched) -->
+        <xpath expr="//t[@t-set='backorders']" position="before">
+            <div t-if="o.oski_is_valued and o.move_ids.filtered('sale_line_id')"
+                 class="oski_valued_totals row justify-content-end mt-3" name="oski_valued_totals">
+                <div class="col-5">
+                    <table class="table table-sm table-borderless">
+                        <tr name="oski_total_untaxed">
+                            <td>Untaxed Amount</td>
+                            <td class="text-end"><span t-out="o.oski_amount_untaxed" t-options="{'widget': 'monetary', 'display_currency': o.oski_currency_id}"/></td>
+                        </tr>
+                        <tr name="oski_total_tax">
+                            <td>Taxes</td>
+                            <td class="text-end"><span t-out="o.oski_amount_tax" t-options="{'widget': 'monetary', 'display_currency': o.oski_currency_id}"/></td>
+                        </tr>
+                        <tr name="oski_total_total" class="border-top">
+                            <td><strong>Total</strong></td>
+                            <td class="text-end"><strong t-out="o.oski_amount_total" t-options="{'widget': 'monetary', 'display_currency': o.oski_currency_id}"/></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </xpath>
+        <!-- 3. Backorder table: price of the remaining quantity -->
+        <xpath expr="//table[@name='stock_backorder_table']//th[@name='th_sb_quantity']" position="after">
+            <t t-if="o.oski_is_valued">
+                <th name="th_sb_price" class="text-end"><strong>Unit Price</strong></th>
+                <th name="th_sb_subtotal" class="text-end"><strong>Subtotal</strong></th>
+            </t>
+        </xpath>
+        <xpath expr="//table[@name='stock_backorder_table']//tr[@t-foreach]/td[last()]" position="after">
+            <t t-if="o.oski_is_valued">
+                <t t-if="bo_line.sale_line_id">
+                    <t t-set="bo_sub" t-value="bo_line._oski_amounts(bo_line.product_uom_qty)[0]"/>
+                    <td class="text-end" name="td_sb_price"><span t-out="bo_line.oski_price_unit" t-options="{'widget': 'monetary', 'display_currency': bo_line.oski_currency_id}"/></td>
+                    <td class="text-end" name="td_sb_subtotal"><span t-out="bo_sub" t-options="{'widget': 'monetary', 'display_currency': bo_line.oski_currency_id}"/></td>
+                </t>
+                <t t-else="">
+                    <td name="td_sb_price"/><td name="td_sb_subtotal"/>
+                </t>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="stock_report_delivery_aggregated_valued"
+              inherit_id="stock.stock_report_delivery_aggregated_move_lines">
+        <xpath expr="//td[@name='move_line_aggregated_quantity']" position="after">
+            <t t-if="o.oski_is_valued">
+                <t t-set="oski_v" t-value="o._oski_aggregate_values(line)"/>
+                <t t-if="oski_v">
+                    <td class="text-end" name="td_sml_price"><span t-if="oski_v['price_unit'] is not None" t-out="oski_v['price_unit']" t-options="{'widget': 'monetary', 'display_currency': oski_v['currency']}"/></td>
+                    <td class="text-end" name="td_sml_discount"><span t-if="oski_v['discount'] is not None" t-out="oski_v['discount']" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                    <td class="text-end" name="td_sml_subtotal"><span t-out="oski_v['subtotal']" t-options="{'widget': 'monetary', 'display_currency': oski_v['currency']}"/></td>
+                </t>
+                <t t-else="">
+                    <td name="td_sml_price"/><td name="td_sml_discount"/><td name="td_sml_subtotal"/>
+                </t>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="stock_report_delivery_has_serial_valued"
+              inherit_id="stock.stock_report_delivery_has_serial_move_line">
+        <xpath expr="//td[@name='move_line_lot_quantity']" position="after">
+            <t t-if="o.oski_is_valued">
+                <t t-set="oski_v" t-value="move_line.move_id._oski_row_values(move_line.product_uom_id._compute_quantity(move_line.quantity, move_line.move_id.product_uom))"/>
+                <t t-if="oski_v">
+                    <td class="text-end" name="td_sml_price"><span t-if="oski_v['price_unit'] is not None" t-out="oski_v['price_unit']" t-options="{'widget': 'monetary', 'display_currency': oski_v['currency']}"/></td>
+                    <td class="text-end" name="td_sml_discount"><span t-if="oski_v['discount'] is not None" t-out="oski_v['discount']" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                    <td class="text-end" name="td_sml_subtotal"><span t-out="oski_v['subtotal']" t-options="{'widget': 'monetary', 'display_currency': oski_v['currency']}"/></td>
+                </t>
+                <t t-else="">
+                    <td name="td_sml_price"/><td name="td_sml_discount"/><td name="td_sml_subtotal"/>
+                </t>
+            </t>
+        </xpath>
+    </template>
+</odoo>
