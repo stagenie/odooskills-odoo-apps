@@ -1,14 +1,20 @@
 # -*- coding: utf-8 -*-
 import builtins
+import json
 import os
 import shutil
 import stat
 import tempfile
+import time
+import zipfile
 from unittest.mock import patch
 
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests.common import TransactionCase, new_test_user, tagged
 from odoo.tools import mute_logger
+from odoo.tools.misc import find_pg_tool
+
+from odoo.addons.oski_backup_auto.models.oski_backup_config import OskiBackupConfig
 
 LOGGER = "odoo.addons.oski_backup_auto.models.oski_backup_config"
 
@@ -199,3 +205,68 @@ class TestOskiBackup(TransactionCase):
             self.env["oski.backup.log"].with_user(user).search([])
         with self.assertRaises(AccessError):
             self.env["oski.backup.config"].with_user(user).create({"name": "x", "folder": "/tmp"})
+
+    @mute_logger(LOGGER)
+    def test_dump_failure_not_kept(self):
+        good = [self._touch("%s_202601%02d_000000.dump" % (self.dbname, day)) for day in range(1, 4)]
+        config = self._config(keep_count=1)
+
+        def failing_command(this, backup_format, part_path=None):
+            # A real pg_dump run that exits nonzero (unknown database).
+            return [find_pg_tool("pg_dump"), "--no-owner", "--format=c", "--file", part_path,
+                    "oski_backup_no_such_database_xyz"]
+
+        mails_before = self.env["mail.mail"].sudo().search([])
+        with patch.object(OskiBackupConfig, "_oski_pg_dump_command", failing_command):
+            log = config._oski_run_backup()
+        self.assertEqual(log.state, "failed")
+        self.assertIn("pg_dump", log.message)
+        self.assertIn("oski_backup_no_such_database_xyz", log.message)
+        # No new file, no .part, and rotation did not run on the old good backups.
+        self.assertEqual(sorted(os.listdir(self.folder)), sorted(os.path.basename(g) for g in good))
+        self.assertEqual(len(self.env["mail.mail"].sudo().search([]) - mails_before), 1)
+
+    def test_zip_layout(self):
+        self.env["ir.attachment"].create({"name": "oski_backup_probe.txt", "raw": b"oski backup probe"})
+        config = self._config(backup_format="zip")
+        started = time.time()
+        log = config._oski_run_backup()
+        self.assertLess(time.time() - started, 60)
+        self.assertEqual(log.state, "done", log.message)
+        self.assertTrue(log.filename.endswith(".zip"))
+        path = os.path.join(self.folder, log.filename)
+        self.assertTrue(zipfile.is_zipfile(path))
+        with zipfile.ZipFile(path) as zf:
+            names = zf.namelist()
+            self.assertEqual(names[0], "dump.sql")
+            self.assertIn("manifest.json", names)
+            self.assertTrue([n for n in names if n.startswith("filestore/")])
+            manifest = json.loads(zf.read("manifest.json"))
+            self.assertEqual(manifest["db_name"], self.dbname)
+            self.assertEqual(set(manifest), {"odoo_dump", "db_name", "version", "version_info",
+                                             "major_version", "pg_version", "modules"})
+            self.assertIn("oski_backup_auto", manifest["modules"])
+            with zf.open("dump.sql") as fh:
+                head = fh.read(4096)
+            self.assertIn(b"PostgreSQL database dump", head)
+            self.assertIsNone(zf.testzip())
+
+    def test_stale_part_removed(self):
+        stale = self._touch("%s_20260101_000000.dump.part" % self.dbname)
+        old = time.time() - 25 * 3600
+        os.utime(stale, (old, old))
+        fresh = self._touch("%s_20260102_000000.zip.part" % self.dbname)
+        foreign = self._touch("otherdb_20260101_000000.dump.part")
+        os.utime(foreign, (old, old))
+        config = self._config()
+        config._oski_rotate()
+        self.assertFalse(os.path.exists(stale))
+        self.assertTrue(os.path.exists(fresh))
+        self.assertTrue(os.path.exists(foreign))
+
+    def test_cron_noupdate(self):
+        imd = self.env["ir.model.data"].search([
+            ("module", "=", "oski_backup_auto"), ("name", "=", "oski_ir_cron_backup"),
+        ])
+        self.assertEqual(len(imd), 1)
+        self.assertTrue(imd.noupdate)

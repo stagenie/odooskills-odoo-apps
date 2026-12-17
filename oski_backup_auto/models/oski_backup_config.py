@@ -1,17 +1,32 @@
 # -*- coding: utf-8 -*-
+import json
 import logging
 import os
 import posixpath
 import re
+import shutil
+import subprocess
+import tempfile
+import time
+import zipfile
 
+import odoo.release
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
-from odoo.service import db as db_service
+from odoo.tools import config as odoo_config
 from odoo.tools.mail import plaintext2html
+from odoo.tools.misc import exec_pg_environ, find_pg_tool
 
 _logger = logging.getLogger(__name__)
 
 EXTENSIONS = {"zip": "zip", "dump": "dump"}
+CHUNK = 1024 * 1024
+STDERR_MAX = 2000
+STALE_PART_SECONDS = 24 * 3600
+
+
+class PgDumpError(Exception):
+    """pg_dump exited with a nonzero code."""
 
 
 def _has_parent_reference(path):
@@ -80,7 +95,7 @@ class OskiBackupConfig(models.Model):
             if config.keep_count < 1:
                 raise ValidationError(_("At least one backup must be kept."))
 
-    @api.constrains("sftp_port")
+    @api.constrains("sftp_port", "sftp_enabled")
     def _check_sftp_port(self):
         for config in self:
             if config.sftp_enabled and not 0 < config.sftp_port < 65536:
@@ -161,10 +176,10 @@ class OskiBackupConfig(models.Model):
             fd = os.open(part, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
             try:
                 with os.fdopen(fd, "wb") as stream:
-                    # dump_db is guarded by list_db (database manager screen); this
-                    # call is already restricted to administrators and the cron.
-                    dump = getattr(db_service.dump_db, "__wrapped__", db_service.dump_db)
-                    dump(dbname, stream, self.backup_format)
+                    if self.backup_format == "zip":
+                        self._oski_write_zip(stream, part)
+                    else:
+                        self._oski_write_dump(stream, part)
                 size = os.path.getsize(part)
                 if not size:
                     raise OSError(_("The dump is empty (pg_dump failed?)."))
@@ -199,16 +214,105 @@ class OskiBackupConfig(models.Model):
             self._oski_send_failure_mail(log)
         return log
 
+    # ------------------------------------------------------------------
+    # Dump writers (pg_dump with list arguments, never a shell)
+    # ------------------------------------------------------------------
+    def _oski_pg_dump_command(self, backup_format, part_path=None):
+        """pg_dump command line. ``dump``: custom format written to part_path;
+        ``zip``: plain SQL on stdout."""
+        cmd = [find_pg_tool("pg_dump"), "--no-owner"]
+        if backup_format == "dump":
+            cmd += ["--format=c", "--file", part_path]
+        else:
+            cmd += ["--format=p"]
+        return cmd + [self.env.cr.dbname]
+
+    def _oski_pg_error(self, returncode, stderr):
+        text = (stderr or b"").decode("utf-8", "replace").strip()
+        if len(text) > STDERR_MAX:
+            text = text[:STDERR_MAX] + "..."
+        return PgDumpError(_("pg_dump exited with code %(code)s: %(stderr)s", code=returncode, stderr=text))
+
+    def _oski_write_dump(self, stream, part_path):
+        """Custom-format dump; pg_dump writes the .part file itself."""
+        result = subprocess.run(
+            self._oski_pg_dump_command("dump", part_path),
+            env=exec_pg_environ(), stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
+        )
+        if result.returncode != 0:
+            raise self._oski_pg_error(result.returncode, result.stderr)
+
+    def _oski_backup_manifest(self):
+        """Same keys as the core database manager manifest.json."""
+        cr = self.env.cr
+        server_version = cr.connection.server_version
+        cr.execute("SELECT name, latest_version FROM ir_module_module WHERE state = 'installed'")
+        return {
+            "odoo_dump": "1",
+            "db_name": cr.dbname,
+            "version": odoo.release.version,
+            "version_info": odoo.release.version_info,
+            "major_version": odoo.release.major_version,
+            "pg_version": "%d.%d" % divmod(server_version / 100, 100),
+            "modules": dict(cr.fetchall()),
+        }
+
+    def _oski_write_zip(self, stream, part_path):
+        """Zip readable by the database manager restore: dump.sql (plain SQL),
+        manifest.json, filestore/. Everything streamed, nothing held in memory."""
+        dbname = self.env.cr.dbname
+        with zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED, allowZip64=True) as zf:
+            with tempfile.TemporaryFile() as stderr:
+                proc = subprocess.Popen(
+                    self._oski_pg_dump_command("zip"),
+                    env=exec_pg_environ(), stdin=subprocess.DEVNULL,
+                    stdout=subprocess.PIPE, stderr=stderr,
+                )
+                try:
+                    with zf.open("dump.sql", "w", force_zip64=True) as entry:
+                        shutil.copyfileobj(proc.stdout, entry, CHUNK)
+                finally:
+                    proc.stdout.close()
+                    returncode = proc.wait()
+                if returncode != 0:
+                    stderr.seek(0)
+                    raise self._oski_pg_error(returncode, stderr.read(STDERR_MAX * 2))
+            zf.writestr("manifest.json", json.dumps(self._oski_backup_manifest(), indent=4))
+            filestore = odoo_config.filestore(dbname)
+            if os.path.isdir(filestore):
+                for dirpath, dirnames, filenames in os.walk(filestore):
+                    dirnames[:] = sorted(d for d in dirnames if not os.path.islink(os.path.join(dirpath, d)))
+                    for fname in sorted(filenames):
+                        fpath = os.path.join(dirpath, fname)
+                        if os.path.islink(fpath) or not os.path.isfile(fpath):
+                            continue
+                        arcname = posixpath.join(
+                            "filestore", *os.path.relpath(fpath, filestore).split(os.sep))
+                        zf.write(fpath, arcname)
+
+    # ------------------------------------------------------------------
+    # Rotation
+    # ------------------------------------------------------------------
     def _oski_rotate(self):
-        """Delete the backups of this database beyond keep_count. Returns the deleted names."""
+        """Delete the backups of this database beyond keep_count, and this
+        database's .part files older than 24 h. Returns the deleted names."""
         self.ensure_one()
         pattern = self._oski_file_pattern()
+        part_pattern = re.compile(pattern.pattern[:-1] + r"\.part$")
+        deleted = []
+        limit = time.time() - STALE_PART_SECONDS
+        for name in os.listdir(self.folder):
+            path = os.path.join(self.folder, name)
+            if (part_pattern.match(name) and os.path.isfile(path) and not os.path.islink(path)
+                    and os.path.getmtime(path) < limit):
+                os.remove(path)
+                deleted.append(name)
         names = sorted(
             (name for name in os.listdir(self.folder)
              if pattern.match(name) and os.path.isfile(os.path.join(self.folder, name))),
             reverse=True,
         )
-        deleted = []
         for name in names[self.keep_count:]:
             os.remove(os.path.join(self.folder, name))
             deleted.append(name)

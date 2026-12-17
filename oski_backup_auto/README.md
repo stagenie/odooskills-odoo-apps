@@ -10,21 +10,26 @@ copy to an SFTP server. Administrators only.
 
 - Backup configurations in *Settings > Technical > Backups* (developer mode,
   Settings administrators only).
-- Two formats: **Database + files (zip)** (same content as the database
-  manager backup, filestore included) or **Database only (dump)**
-  (PostgreSQL custom format, `pg_restore`).
+- Two formats: **Database + files (zip)** (same layout as the database
+  manager backup: `dump.sql`, `manifest.json`, `filestore/`) or **Database
+  only (dump)** (PostgreSQL custom format, `pg_restore`). The module runs
+  `pg_dump` itself and checks its exit code: a failed or interrupted dump is
+  logged as failed, never kept as a backup.
+- Works whatever the `list_db` setting, because it does not use the web
+  database manager.
 - File name `<database>_<YYYYMMDD_HHMMSS>.<zip|dump>` (UTC time). The file is
   first written as `.part`, then renamed; a failed run leaves no partial file.
   Backup files are created with mode `600`.
 - Rotation: only the `keep_count` newest files named
-  `<database>_<YYYYMMDD_HHMMSS>.zip|dump` are kept. No other file of the folder
-  is ever deleted.
+  `<database>_<YYYYMMDD_HHMMSS>.zip|dump` are kept; leftover
+  `<database>_<YYYYMMDD_HHMMSS>.zip|dump.part` files older than 24 hours
+  (interrupted runs) are removed. No other file of the folder is ever deleted.
 - Log of every run: date, state, file, size, SFTP state, message.
 - Failure mail (plain text) to the alert email, otherwise the company email.
 - Optional SFTP copy (requires the `paramiko` Python library). Unknown server
   keys are refused unless *Trust unknown host key* is ticked.
 - Daily scheduled action, active as soon as one configuration is active,
-  inactive when none is. *Back up now* button on each configuration.
+  inactive when none is. Its settings (time, interval) survive module updates. *Back up now* button on each configuration.
 
 ## Configuration
 
@@ -45,14 +50,11 @@ copy to an SFTP server. Administrators only.
   runs `pg_dump`; it needs an on-premise or VPS installation.
 - **No restore**: restore a zip with the database manager (`/web/database/manager`)
   or `odoo-bin db load`, a dump with `pg_restore`.
-- The backup is taken by the Odoo process: the zip format copies the filestore
-  to a temporary folder first, so plan free disk space of about twice the
-  filestore size.
-- The module runs the core dump function even when `list_db = False` (the
-  database manager screen stays disabled); access is restricted to Settings
-  administrators and the scheduled action.
-- SFTP: password authentication only; no rotation on the SFTP server (manage
-  it on the server side).
+- The zip is streamed straight into the backup folder (no temporary copy of
+  the filestore); plan free space for the backups kept.
+- SFTP: password authentication only; the upload is renamed with the OpenSSH
+  `posix-rename` extension (OpenSSH servers); no rotation on the SFTP server
+  (manage it on the server side).
 - The scheduled action runs inside an Odoo worker: very large databases may
   exceed `limit_time_real_cron`; raise it or use the dump format.
 - One database: the module backs up the database it is installed in.
