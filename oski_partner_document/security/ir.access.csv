@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+rule_document_user_read,Partner Document: internal user reads all,oski.partner.document,base.group_user,r,
+rule_document_user_write,Partner Document: internal user edits own,oski.partner.document,base.group_user,cu,"[('user_id', '=', user.id)]"
+rule_document_manager,Partner Document: contact manager all,oski.partner.document,base.group_partner_manager,crud,
+rule_document_company,Partner Document: multi-company,oski.partner.document,,crud,"[('company_id', 'in', company_ids)]"
+access_oski_partner_document_type_user,oski.partner.document.type user,oski.partner.document.type,base.group_user,r,
+access_oski_partner_document_type_manager,oski.partner.document.type contact manager,oski.partner.document.type,base.group_partner_manager,crud,
