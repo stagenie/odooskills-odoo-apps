@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="purchase_order_form_oski_line_number" model="ir.ui.view">
+        <field name="name">purchase.order.form.oski.line.number</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Odoo 20: product and description share one column -->
+            <xpath expr="//field[@name='order_line']/list/column[@name='product_and_description']" position="before">
+                <field name="oski_line_number" readonly="1" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
