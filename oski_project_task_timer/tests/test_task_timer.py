@@ -264,3 +264,18 @@ class TestTaskTimer(TransactionCase):
         self.assertEqual(len(activity), 1)
         self.assertIn("00:10", activity.note)
         self.assertFalse(self._lines(self.task_2))
+
+    def test_auto_stop_activity_in_owner_language(self):
+        """The cron runs as superuser in English: the activity follows its owner's language."""
+        self.env["res.lang"]._activate_lang("fr_FR")
+        self.user_a.sudo().lang = "fr_FR"
+        with freeze_time("2026-12-01 08:00:00"):
+            self._task(self.task_1, self.user_a).action_oski_timer_start()
+        with freeze_time("2026-12-02 14:00:00"):
+            self.Timer.with_context(lang="en_US")._oski_cron_auto_stop()
+        activity = self.task_1.sudo().activity_ids.filtered(lambda a: a.user_id == self.user_a)
+        self.assertEqual(len(activity), 1)
+        self.assertEqual(activity.summary, "Minuteur oublié arrêté")
+        self.assertIn("a été arrêté automatiquement", activity.note)
+        self.assertIn("Aucune ligne de feuille de temps", activity.note)
+        self.assertNotIn("Forgotten", activity.summary)

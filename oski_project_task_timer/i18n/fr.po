@@ -1,0 +1,575 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_project_task_timer
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 13:17+0000\n"
+"PO-Revision-Date: 2026-12-17 13:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields.selection,name:oski_project_task_timer.selection__res_company__oski_timer_step__1
+msgid "1 minute"
+msgstr "1 minute"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields.selection,name:oski_project_task_timer.selection__res_company__oski_timer_step__15
+msgid "15 minutes"
+msgstr "15 minutes"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields.selection,name:oski_project_task_timer.selection__res_company__oski_timer_step__5
+msgid "5 minutes"
+msgstr "5 minutes"
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.res_config_settings_view_form_oski_task_timer
+msgid "<span>Round up to</span>"
+msgstr "<span>Arrondir au supérieur à</span>"
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.res_config_settings_view_form_oski_task_timer
+msgid "<span>Stop forgotten timers after</span>"
+msgstr "<span>Arrêter les minuteurs oubliés après</span>"
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.res_config_settings_view_form_oski_task_timer
+msgid "<span>hours</span>"
+msgstr "<span>heures</span>"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,help:oski_project_task_timer.field_res_company__oski_timer_step
+#: model:ir.model.fields,help:oski_project_task_timer.field_res_config_settings__oski_timer_step
+msgid ""
+"A stopped timer is rounded up to this step before it becomes a timesheet "
+"line."
+msgstr ""
+"Un minuteur arrêté est arrondi au supérieur à ce pas avant de devenir une "
+"ligne de feuille de temps."
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/project_task.py:0
+msgid "A timer needs a task that belongs to a project."
+msgstr "Un minuteur nécessite une tâche rattachée à un projet."
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,help:oski_project_task_timer.field_res_company__oski_timer_max_hours
+#: model:ir.model.fields,help:oski_project_task_timer.field_res_config_settings__oski_timer_max_hours
+msgid ""
+"A timer running longer than this is stopped automatically, without any "
+"timesheet line; its owner receives an activity."
+msgstr ""
+"Un minuteur qui tourne plus longtemps est arrêté automatiquement, sans ligne"
+" de feuille de temps ; son propriétaire reçoit une activité."
+
+#. module: oski_project_task_timer
+#: model:ir.model.constraint,message:oski_project_task_timer.constraint_oski_task_timer_oski_one_open_timer_per_task
+msgid "A user has only one open timer per task."
+msgstr "Un utilisateur n'a qu'un minuteur ouvert par tâche."
+
+#. module: oski_project_task_timer
+#: model:ir.model.constraint,message:oski_project_task_timer.constraint_oski_task_timer_oski_one_running_timer_per_user
+msgid "A user has only one running timer at a time."
+msgstr "Un utilisateur n'a qu'un minuteur en cours à la fois."
+
+#. module: oski_project_task_timer
+#: model:ir.model,name:oski_project_task_timer.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: oski_project_task_timer
+#: model:ir.model,name:oski_project_task_timer.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__create_uid
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer_stop__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__create_date
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer_stop__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.oski_task_timer_stop_view_form
+msgid "Discard Timer"
+msgstr "Abandonner le minuteur"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__display_name
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer_stop__display_name
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_project_task__display_name
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_res_company__display_name
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.oski_task_timer_view_list
+msgid "Elapsed (s)"
+msgstr "Écoulé (s)"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__elapsed_seconds
+msgid "Elapsed Seconds"
+msgstr "Secondes écoulées"
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/oski_task_timer.py:0
+msgid "Forgotten timer stopped"
+msgstr "Minuteur oublié arrêté"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__id
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer_stop__id
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_project_task__id
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_res_company__id
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.oski_task_timer_stop_view_form
+msgid "Keep Paused"
+msgstr "Laisser en pause"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__write_uid
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer_stop__write_uid
+msgid "Last Updated by"
+msgstr "Mis à jour par"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__write_date
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer_stop__write_date
+msgid "Last Updated on"
+msgstr "Mis à jour le"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer_stop__oski_elapsed
+msgid "Measured Time"
+msgstr "Temps mesuré"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,help:oski_project_task_timer.field_oski_task_timer_stop__oski_duration
+msgid ""
+"Measured time rounded up to the step set in the Timesheets settings. You may"
+" correct it before recording."
+msgstr ""
+"Temps mesuré arrondi au supérieur au pas défini dans les paramètres des "
+"Feuilles de temps. Vous pouvez le corriger avant de l'enregistrer."
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_project_task__oski_timer_elapsed
+msgid "My Timer Seconds"
+msgstr "Secondes de mon minuteur"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_project_task__oski_timer_state
+msgid "My Timer Status"
+msgstr "Statut de mon minuteur"
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.oski_task_timer_view_search
+msgid "My Timers"
+msgstr "Mes minuteurs"
+
+#. module: oski_project_task_timer
+#. odoo-javascript
+#: code:addons/oski_project_task_timer/static/src/timer_badge/timer_badge.js:0
+msgid "My timer is paused"
+msgstr "Mon minuteur est en pause"
+
+#. module: oski_project_task_timer
+#. odoo-javascript
+#: code:addons/oski_project_task_timer/static/src/timer_badge/timer_badge.js:0
+msgid "My timer is running"
+msgstr "Mon minuteur tourne"
+
+#. module: oski_project_task_timer
+#: model_terms:ir.actions.act_window,help:oski_project_task_timer.oski_task_timer_action
+msgid "No timer yet"
+msgstr "Aucun minuteur pour le moment"
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/oski_task_timer.py:0
+msgid ""
+"No timesheet line was created: record the time you really spent from the "
+"Timesheets tab."
+msgstr ""
+"Aucune ligne de feuille de temps n'a été créée : saisissez le temps "
+"réellement passé depuis l'onglet Feuilles de temps."
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/wizard/oski_task_timer_stop.py:0
+msgid "Nothing to record: the duration is zero. Discard the timer instead."
+msgstr ""
+"Rien à enregistrer : la durée est nulle. Abandonnez plutôt le minuteur."
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.oski_task_timer_view_search
+msgid "Open Timers"
+msgstr "Minuteurs ouverts"
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.view_task_form2_oski_timer
+msgid "Pause"
+msgstr "Pause"
+
+#. module: oski_project_task_timer
+#. odoo-javascript
+#: code:addons/oski_project_task_timer/static/src/timer_badge/timer_badge.xml:0
+msgid "Pause my timer"
+msgstr "Mettre mon minuteur en pause"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields.selection,name:oski_project_task_timer.selection__oski_task_timer__state__paused
+#: model:ir.model.fields.selection,name:oski_project_task_timer.selection__project_task__oski_timer_state__paused
+msgid "Paused"
+msgstr "En pause"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__paused_seconds
+msgid "Paused Duration (s)"
+msgstr "Durée en pause (s)"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__pause_start
+msgid "Paused Since"
+msgstr "En pause depuis"
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/wizard/oski_task_timer_stop.py:0
+msgid "Please describe what you did."
+msgstr "Décrivez ce que vous avez fait."
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.oski_task_timer_view_search
+msgid "Project"
+msgstr "Projet"
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/oski_task_timer.py:0
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.oski_task_timer_stop_view_form
+msgid "Record Time"
+msgstr "Enregistrer le temps"
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.view_task_form2_oski_timer
+msgid "Resume"
+msgstr "Reprendre"
+
+#. module: oski_project_task_timer
+#. odoo-javascript
+#: code:addons/oski_project_task_timer/static/src/timer_badge/timer_badge.xml:0
+msgid "Resume my timer"
+msgstr "Reprendre mon minuteur"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields.selection,name:oski_project_task_timer.selection__oski_task_timer__state__running
+#: model:ir.model.fields.selection,name:oski_project_task_timer.selection__project_task__oski_timer_state__running
+msgid "Running"
+msgstr "En cours"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,help:oski_project_task_timer.field_oski_task_timer__elapsed_seconds
+msgid "Running time, pauses excluded, computed on the server."
+msgstr "Temps écoulé, pauses exclues, calculé sur le serveur."
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.view_task_form2_oski_timer
+msgid "Start Timer"
+msgstr "Lancer le minuteur"
+
+#. module: oski_project_task_timer
+#: model_terms:ir.actions.act_window,help:oski_project_task_timer.oski_task_timer_action
+msgid ""
+"Start a timer from a task (form or kanban): stopping it records a timesheet "
+"line."
+msgstr ""
+"Lancez un minuteur depuis une tâche (formulaire ou kanban) : l'arrêter "
+"enregistre une ligne de feuille de temps."
+
+#. module: oski_project_task_timer
+#. odoo-javascript
+#: code:addons/oski_project_task_timer/static/src/timer_badge/timer_badge.xml:0
+msgid "Start my timer"
+msgstr "Lancer mon minuteur"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__start
+msgid "Started On"
+msgstr "Lancé le"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,help:oski_project_task_timer.field_project_task__oski_timer_state
+msgid "State of your own timer on this task."
+msgstr "Statut de votre propre minuteur sur cette tâche."
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.view_task_form2_oski_timer
+msgid "Stop"
+msgstr "Arrêter"
+
+#. module: oski_project_task_timer
+#: model:ir.model,name:oski_project_task_timer.model_oski_task_timer_stop
+msgid "Stop a Task Timer"
+msgstr "Arrêter un minuteur de tâche"
+
+#. module: oski_project_task_timer
+#. odoo-javascript
+#: code:addons/oski_project_task_timer/static/src/timer_badge/timer_badge.xml:0
+msgid "Stop my timer and record the time"
+msgstr "Arrêter mon minuteur et enregistrer le temps"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields.selection,name:oski_project_task_timer.selection__oski_task_timer__state__stopped
+msgid "Stopped"
+msgstr "Arrêté"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__auto_stopped
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.oski_task_timer_view_search
+msgid "Stopped Automatically"
+msgstr "Arrêté automatiquement"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__stop_date
+msgid "Stopped On"
+msgstr "Arrêté le"
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.res_config_settings_view_form_oski_task_timer
+msgid ""
+"Stopping a timer proposes a timesheet line rounded up to this step. A "
+"forgotten timer is stopped automatically, without any line."
+msgstr ""
+"L'arrêt d'un minuteur propose une ligne de feuille de temps arrondie au "
+"supérieur à ce pas. Un minuteur oublié est arrêté automatiquement, sans "
+"aucune ligne."
+
+#. module: oski_project_task_timer
+#: model:ir.model,name:oski_project_task_timer.model_project_task
+msgid "Task"
+msgstr "Tâche"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer_stop__oski_task_id
+msgid "Task Timed"
+msgstr "Tâche chronométrée"
+
+#. module: oski_project_task_timer
+#: model:ir.model,name:oski_project_task_timer.model_oski_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.res_config_settings_view_form_oski_task_timer
+msgid "Task Timer"
+msgstr "Minuteur de tâche"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_res_company__oski_timer_max_hours
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_res_config_settings__oski_timer_max_hours
+msgid "Task Timer Auto-Stop (Hours)"
+msgstr "Arrêt automatique du minuteur (heures)"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_res_company__oski_timer_step
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_res_config_settings__oski_timer_step
+msgid "Task Timer Rounding"
+msgstr "Arrondi du minuteur de tâche"
+
+#. module: oski_project_task_timer
+#: model:ir.actions.server,name:oski_project_task_timer.ir_cron_oski_task_timer_auto_stop_ir_actions_server
+msgid "Task Timer: stop forgotten timers"
+msgstr "Minuteur de tâche : arrêter les minuteurs oubliés"
+
+#. module: oski_project_task_timer
+#: model:ir.actions.act_window,name:oski_project_task_timer.oski_task_timer_action
+#: model:ir.ui.menu,name:oski_project_task_timer.oski_task_timer_menu
+msgid "Task Timers"
+msgstr "Minuteurs de tâche"
+
+#. module: oski_project_task_timer
+#. odoo-javascript
+#: code:addons/oski_project_task_timer/static/src/timer_badge/timer_badge.js:0
+msgid "Task timer"
+msgstr "Minuteur de tâche"
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/project_task.py:0
+msgid "The task %(task)s is archived: no timer on it."
+msgstr "La tâche %(task)s est archivée : pas de minuteur possible."
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.oski_task_timer_stop_view_form
+msgid "The timer will be stopped without any timesheet line. Continue?"
+msgstr ""
+"Le minuteur sera arrêté sans aucune ligne de feuille de temps. Continuer ?"
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/oski_task_timer.py:0
+#: code:addons/oski_project_task_timer/wizard/oski_task_timer_stop.py:0
+msgid "This timer is already stopped."
+msgstr "Ce minuteur est déjà arrêté."
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer_stop__oski_duration
+msgid "Time to Record"
+msgstr "Temps à enregistrer"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__project_id
+msgid "Timed Project"
+msgstr "Projet chronométré"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__task_id
+msgid "Timed Task"
+msgstr "Tâche chronométrée"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__company_id
+msgid "Timer Company"
+msgstr "Société du minuteur"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__user_id
+msgid "Timer Owner"
+msgstr "Propriétaire du minuteur"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__state
+msgid "Timer Status"
+msgstr "Statut du minuteur"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer_stop__oski_timer_id
+msgid "Timer to Stop"
+msgstr "Minuteur à arrêter"
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/oski_task_timer.py:0
+msgid "Timers are driven from the task buttons only."
+msgstr "Les minuteurs se pilotent uniquement depuis les boutons de la tâche."
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/oski_task_timer.py:0
+msgid "Timers are started from the task, with the Start Timer button."
+msgstr ""
+"Les minuteurs se lancent depuis la tâche, avec le bouton Lancer le minuteur."
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer_stop__oski_date
+msgid "Timesheet Date"
+msgstr "Date de la feuille de temps"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer_stop__oski_description
+msgid "Timesheet Description"
+msgstr "Description de la feuille de temps"
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/project_task.py:0
+msgid "Timesheets are not enabled on the project %(project)s."
+msgstr "Les feuilles de temps ne sont pas activées sur le projet %(project)s."
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,help:oski_project_task_timer.field_oski_task_timer__paused_seconds
+msgid "Total time spent in pause, in seconds, excluding the current pause."
+msgstr "Temps total passé en pause, en secondes, hors pause en cours."
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,help:oski_project_task_timer.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"Utilisez ces mots-clés dans le titre pour créer de nouvelles tâches :\n"
+"\n"
+"    30h Allouer 30 heures à la tâche  \n"
+"    #tags Ajouter des tags à la tâche  \n"
+"    @user Assigner la tâche à un utilisateur  \n"
+"    ! Définir la tâche comme priorité moyenne  \n"
+"    !! Définir la tâche comme priorité élevée  \n"
+"    !!! Définir la tâche comme priorité urgente  \n"
+"\n"
+"    Veillez à utiliser le bon format et l’ordre correct, par exemple : Améliorer l’écran de configuration 5h #feature #v16 @Mitchell !"
+
+#. module: oski_project_task_timer
+#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.oski_task_timer_view_search
+msgid "User"
+msgstr "Utilisateur"
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/oski_task_timer.py:0
+msgid "You can only pause or stop your own timers."
+msgstr "Vous ne pouvez mettre en pause ou arrêter que vos propres minuteurs."
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/project_task.py:0
+msgid "You have no timer on the task %(task)s."
+msgstr "Vous n'avez pas de minuteur sur la tâche %(task)s."
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/oski_task_timer.py:0
+msgid ""
+"Your timer on this task ran for %(elapsed)s and was stopped automatically "
+"after %(limit)s hours."
+msgstr ""
+"Votre minuteur sur cette tâche a tourné %(elapsed)s et a été arrêté "
+"automatiquement au bout de %(limit)s heures."
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/oski_task_timer.py:0
+msgid ""
+"Your timer on this task was stopped automatically after %(elapsed)s because "
+"the task was archived."
+msgstr ""
+"Votre minuteur sur cette tâche a été arrêté automatiquement après "
+"%(elapsed)s car la tâche a été archivée."
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/oski_task_timer.py:0
+msgid ""
+"Your user is not linked to an employee of %(company)s, so no timesheet can "
+"be recorded in your name. Ask your HR officer to link your user to an "
+"employee."
+msgstr ""
+"Votre utilisateur n'est lié à aucun employé de %(company)s : aucune feuille "
+"de temps ne peut être enregistrée à votre nom. Demandez à votre responsable "
+"RH de lier votre utilisateur à un employé."

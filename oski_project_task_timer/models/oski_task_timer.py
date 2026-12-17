@@ -215,24 +215,24 @@ class OskiTaskTimer(models.Model):
         self.ensure_one()
         self._oski_stop(auto=True)
         timer = self.with_context(lang=self.user_id.lang or self.env.lang)
-        _t = timer.env._
+        env = timer.env  # env._(...) literally, so that the strings reach the .pot
         if reason == "archived":
-            first = _t("Your timer on this task was stopped automatically after %(elapsed)s "
-                       "because the task was archived.", elapsed=format_duration(elapsed))
+            first = env._("Your timer on this task was stopped automatically after %(elapsed)s "
+                         "because the task was archived.", elapsed=format_duration(elapsed))
         else:
-            first = _t("Your timer on this task ran for %(elapsed)s and was stopped "
-                       "automatically after %(limit)s hours.",
-                       elapsed=format_duration(elapsed),
-                       limit=format_duration(max_hours * 3600))
+            first = env._("Your timer on this task ran for %(elapsed)s and was stopped "
+                         "automatically after %(limit)s hours.",
+                         elapsed=format_duration(elapsed),
+                         limit=format_duration(max_hours * 3600))
         note = Markup("<p>%s</p><p>%s</p>") % (
             escape(first),
-            escape(_t("No timesheet line was created: record the time you really "
-                      "spent from the Timesheets tab.")),
+            escape(env._("No timesheet line was created: record the time you really "
+                        "spent from the Timesheets tab.")),
         )
         timer.task_id.with_context(active_test=False).activity_schedule(
             "mail.mail_activity_data_todo",
             user_id=timer.user_id.id,
-            summary=_t("Forgotten timer stopped"),
+            summary=env._("Forgotten timer stopped"),
             note=note,
         )
         _logger.info("Task timer %s auto-stopped (%s) after %s s", timer.id, reason, elapsed)
