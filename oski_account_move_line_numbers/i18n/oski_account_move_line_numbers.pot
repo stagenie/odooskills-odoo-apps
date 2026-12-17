@@ -1,0 +1,77 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_account_move_line_numbers
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 16:47+0000\n"
+"PO-Revision-Date: 2026-12-17 16:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: oski_account_move_line_numbers
+#: model:ir.module.module,description:base.module_oski_account_move_line_numbers
+msgid ""
+"\n"
+"Invoice Line Numbers\n"
+"====================\n"
+"\n"
+"Adds a \"No.\" column that numbers (1, 2, 3, ...) the product lines of\n"
+"customer invoices, credit notes and vendor bills, on screen and on the\n"
+"printed PDF.\n"
+"\n"
+"- Sections, subsections and notes are not numbered.\n"
+"- Numbering follows the display order of the lines.\n"
+"- The column is first in the invoice lines table and at the start of the PDF.\n"
+msgstr ""
+
+#. module: oski_account_move_line_numbers
+#: model_terms:ir.ui.view,arch_db:oski_account_move_line_numbers.report_invoice_document_oski_line_number
+msgid "<span>No.</span>"
+msgstr ""
+
+#. module: oski_account_move_line_numbers
+#: model:ir.model.fields,field_description:oski_account_move_line_numbers.field_account_move_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: oski_account_move_line_numbers
+#: model:ir.model.fields,field_description:oski_account_move_line_numbers.field_account_move_line__id
+msgid "ID"
+msgstr ""
+
+#. module: oski_account_move_line_numbers
+#: model:ir.module.module,shortdesc:base.module_oski_account_move_line_numbers
+msgid "Invoice Line Numbers"
+msgstr ""
+
+#. module: oski_account_move_line_numbers
+#: model:ir.model,name:oski_account_move_line_numbers.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: oski_account_move_line_numbers
+#: model:ir.model.fields,field_description:oski_account_move_line_numbers.field_account_move_line__oski_line_number
+#: model_terms:ir.ui.view,arch_db:oski_account_move_line_numbers.view_move_form_oski_line_number
+msgid "No."
+msgstr ""
+
+#. module: oski_account_move_line_numbers
+#: model:ir.model.fields,help:oski_account_move_line_numbers.field_account_move_line__oski_line_number
+msgid ""
+"Number 1..n of the product lines of the invoice, in display order. Sections,"
+" subsections, notes and technical lines are not numbered (0)."
+msgstr ""
+
+#. module: oski_account_move_line_numbers
+#: model:ir.module.module,summary:base.module_oski_account_move_line_numbers
+msgid ""
+"Number the product lines of invoices, credit notes and vendor bills, on "
+"screen and on the PDF."
+msgstr ""
