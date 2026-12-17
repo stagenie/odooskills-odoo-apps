@@ -18,8 +18,6 @@ None. Works as soon as it is installed.
 ## Limits
 
 - Numbers are computed per order; lines are not numbered across several orders.
-- Lines with a zero quantity are hidden by the standard PDFs but still counted,
-  so the printed numbers can skip a value.
 - Orders created before installation are numbered on the next change of their
   lines (the field is computed at install for existing lines).
 - No renumbering mode (by section) and no custom number format.
