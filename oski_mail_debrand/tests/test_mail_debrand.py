@@ -100,6 +100,40 @@ class TestMailDebrand(TransactionCase):
             "portal.portal_record_sidebar", values, minimal_qcontext=True))
         self.assertIn(POWERED, html)
 
+    def test_two_companies_render(self):
+        company_b = self.env["res.company"].create({"name": "Company B"})
+        company_b.oski_mail_debrand = False
+        for xmlid in ("mail.mail_notification_layout", "mail.mail_notification_light"):
+            self.company = self.env.company
+            html_a = self._render(xmlid)
+            self.company = company_b
+            html_b = self._render(xmlid)
+            self.assertNotIn(POWERED, html_a, xmlid)
+            self.assertIn(POWERED, html_b, xmlid)
+            self.assertIn("Company B", html_b, xmlid)
+
+    def test_real_message_post_flag_off_keeps_mention(self):
+        self.company.oski_mail_debrand = False
+        user = self.env["res.users"].create({
+            "name": "Debrand Follower Off",
+            "login": "debrand_follower_off",
+            "email": "follower_off@debrand.test",
+            "group_ids": [(6, 0, [self.env.ref("base.group_user").id])],
+        })
+        self.partner.message_subscribe(partner_ids=user.partner_id.ids)
+        self.partner.with_user(self.env.ref("base.user_admin")).with_context(
+            email_notification_force_footer=True).message_post(
+            body="Flag off body",
+            message_type="comment",
+            subtype_xmlid="mail.mt_comment",
+            partner_ids=user.partner_id.ids,
+        )
+        mail = self.env["mail.mail"].search(
+            [("recipient_ids", "in", user.partner_id.ids)], order="id desc", limit=1)
+        self.assertIn("Flag off body", mail.body_html)
+        self.assertIn("Debrand Test Co", mail.body_html)
+        self.assertIn(POWERED, mail.body_html)
+
     def test_flag_is_per_company(self):
         other = self.env["res.company"].create({"name": "Other Co"})
         self.assertTrue(other.oski_mail_debrand)
@@ -120,7 +154,8 @@ class TestMailDebrand(TransactionCase):
             "group_ids": [(6, 0, [self.env.ref("base.group_user").id])],
         })
         self.partner.message_subscribe(partner_ids=user.partner_id.ids)
-        self.partner.with_user(self.env.ref("base.user_admin")).message_post(
+        self.partner.with_user(self.env.ref("base.user_admin")).with_context(
+            email_notification_force_footer=True).message_post(
             body="Real flow body",
             message_type="comment",
             subtype_xmlid="mail.mt_comment",
@@ -130,6 +165,7 @@ class TestMailDebrand(TransactionCase):
             [("recipient_ids", "in", user.partner_id.ids)], order="id desc", limit=1)
         self.assertTrue(mail)
         self.assertIn("Real flow body", mail.body_html)
+        self.assertIn("Debrand Test Co", mail.body_html)  # footer is displayed
         self.assertNotIn(POWERED, mail.body_html)
         self.assertNotIn(ODOO_LINK, mail.body_html)
 
@@ -156,7 +192,7 @@ class TestPortalFooter(HttpCase):
         self.assertNotIn("o_brand_promotion", page)
 
     def test_portal_footer_flag_off(self):
-        self.env.company.oski_mail_debrand = False
+        self.portal_user.company_id.oski_mail_debrand = False
         self.authenticate("debrand_portal", "debrand_portal")
         page = self.url_open("/my").text
         self.assertIn("Powered by", page)
