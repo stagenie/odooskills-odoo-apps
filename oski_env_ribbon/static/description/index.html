@@ -7,7 +7,7 @@
   </div>
 
   <!-- 2. THE PROBLEM -->
-  <p style="line-height: 1.6; color: #374151;">A copy of the production database looks exactly like production. Someone validates an invoice, sends a mail or deletes a record in the wrong tab, and finds out too late. Here the test copy shows a diagonal band in the bottom corner of every backend screen, with your own text and colors. The text is a system parameter: empty means no band at all, so a restored production database never shows one by mistake.</p>
+  <p style="line-height: 1.6; color: #374151;">A copy of the production database looks exactly like production. Someone validates an invoice, sends a mail or deletes a record in the wrong tab, and finds out too late. Here the test copy shows a diagonal band in the bottom corner of every backend screen, with your own text and colors. The text is a system parameter: with an empty text and the database name off there is no band at all, so a restored production database never shows one by mistake.</p>
 
   <!-- 3. FEATURES -->
   <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">What it does</h2>
@@ -16,7 +16,7 @@
     <li style="line-height: 1.6; color: #374151;">&#9999;&#65039; <strong>Your text and colors</strong> &#8212; the text (30 characters), its color and the band color come from system parameters: #rgb, #rrggbb or a common color name.</li>
     <li style="line-height: 1.6; color: #374151;">&#128452;&#65039; <strong>Database name</strong> &#8212; optionally shown under the text, to tell two test copies apart.</li>
     <li style="line-height: 1.6; color: #374151;">&#128241; <strong>On a phone</strong> &#8212; a small tag at the bottom of the screen instead of the band.</li>
-    <li style="line-height: 1.6; color: #374151;">&#128737;&#65039; <strong>Safe on production</strong> &#8212; empty text, no band: nothing is added to the page. Invalid colors fall back to white on red.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128737;&#65039; <strong>Safe on production</strong> &#8212; empty text and database name off, no band: nothing is added to the page. Invalid colors fall back to white on red.</li>
     <li style="line-height: 1.6; color: #374151;">&#128101; <strong>For internal users</strong> &#8212; shown in the backend to internal users only; portal and website pages are not touched.</li>
   </ul>
 

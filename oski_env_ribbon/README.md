@@ -6,7 +6,7 @@ languages, a small tag at the bottom on phones), driven by system parameters
 
 | Key | Meaning |
 |---|---|
-| `oski_env_ribbon.name` | Text (max 30 characters). Empty = no ribbon. |
+| `oski_env_ribbon.name` | Text (max 30 characters). Empty (and `show_db` off) = no ribbon. |
 | `oski_env_ribbon.color` | Text color: `#rgb`, `#rrggbb` or a short list of CSS color names. |
 | `oski_env_ribbon.background` | Ribbon color, same rules. |
 | `oski_env_ribbon.show_db` | `1` / `True`: also show the database name. |

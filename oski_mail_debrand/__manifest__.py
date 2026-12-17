@@ -2,10 +2,10 @@
     "name": "Mail Debranding",
     "version": "19.0.1.0.0",
     "category": "Discuss",
-    "summary": "Remove 'Powered by Odoo' from outgoing emails and the portal footer, per company.",
+    "summary": "Remove 'Powered by Odoo' from outgoing emails and the portal and website footer, per company.",
     "description": """
 Removes the "Powered by Odoo" mention from the standard email layouts and
-from the portal pages, for each company that keeps the setting on. The company
+from the portal and website pages, for each company that keeps the setting on. The company
 name, logo, contact details and unfollow link stay in place.
 """,
     "author": "OdooSkills",

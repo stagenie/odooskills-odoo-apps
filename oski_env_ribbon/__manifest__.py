@@ -5,8 +5,9 @@
     "summary": "Corner ribbon showing the environment (test, staging...) from system parameters.",
     "description": """
 Shows a diagonal ribbon in the bottom-left corner of the backend, with a text and
-colors taken from system parameters. Empty text means no ribbon at all, so a
-restored production database never shows one by mistake.
+colors taken from system parameters. An empty text with the database name off
+means no ribbon at all, so a restored production database never shows one by
+mistake.
 """,
     "author": "OdooSkills",
     "website": "https://apps.odooskills.com",
