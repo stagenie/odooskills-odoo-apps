@@ -22,7 +22,7 @@ cancelled RFQ frees the quantity again.
         "static/description/screenshot_04_rfq.png",
         "static/description/screenshot_05_phone.png",
     ],
-    "depends": ["purchase", "mail"],
+    "depends": ["purchase"],
     "data": [
         "security/oski_purchase_request_security.xml",
         "security/ir.model.access.csv",
