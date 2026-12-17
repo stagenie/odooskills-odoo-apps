@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_oski_partner_document_user,oski.partner.document user,model_oski_partner_document,base.group_user,1,1,1,0
+access_oski_partner_document_manager,oski.partner.document contact manager,model_oski_partner_document,base.group_partner_manager,1,1,1,1
+access_oski_partner_document_type_user,oski.partner.document.type user,model_oski_partner_document_type,base.group_user,1,0,0,0
+access_oski_partner_document_type_manager,oski.partner.document.type contact manager,model_oski_partner_document_type,base.group_partner_manager,1,1,1,1
