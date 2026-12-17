@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_invoice_document_oski_line_number"
+              inherit_id="account.report_invoice_document">
+
+        <!-- Header: "No." column first. -->
+        <xpath expr="//th[@name='th_description']" position="before">
+            <th name="th_oski_line_number" class="text-end text-nowrap"><span>No.</span></th>
+        </xpath>
+
+        <!-- Product row: the computed number. -->
+        <xpath expr="//td[@name='account_invoice_line_name']" position="before">
+            <td name="td_oski_line_number" class="text-end text-nowrap">
+                <span t-out="line.oski_line_number"/>
+            </td>
+        </xpath>
+
+        <!-- Section rows: empty cell before the name cell (colspan 99).
+             18: the cell has no name (19: line_name_td), no subsections. -->
+        <xpath expr="//t[@t-elif=&quot;line.display_type == 'line_section'&quot;]/td" position="before">
+            <td name="td_oski_line_number_section"/>
+        </xpath>
+
+        <!-- Note rows: empty cell, the note cell spans the rest of the row. -->
+        <xpath expr="//t[@t-elif=&quot;line.display_type == 'line_note'&quot;]/td" position="before">
+            <td name="td_oski_line_number_note"/>
+        </xpath>
+
+        <!-- 18 has no collapsed sections (composition or prices hidden). -->
+
+    </template>
+
+</odoo>

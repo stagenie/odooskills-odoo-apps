@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_move_form_oski_line_number" model="ir.ui.view">
+        <field name="name">account.move.form.oski.line.number</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <!-- "No." column first, right after the drag handle. -->
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='sequence']" position="after">
+                <field name="oski_line_number" string="No." readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

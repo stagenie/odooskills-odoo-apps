@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAA2C1"/>
+      <stop offset="100%" stop-color="#A61E4D"/>
+    </linearGradient>
+  </defs>
+  <rect width="140" height="140" rx="26" fill="url(#bg)"/>
+  <g transform="translate(70 70) scale(0.74) translate(-70 -70)"><path d="M22 10 H94 L118 34 V130 H22 Z" fill="#ffffff"/>
+  <path d="M94 10 V34 H118" fill="#A61E4D" opacity=".35"/>
+  <text x="46" y="36" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="24" fill="#A61E4D">$</text>
+  <text x="40" y="67" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="24" fill="#A61E4D">1</text><rect x="55" y="54" width="56" height="9" rx="4.5" fill="#A61E4D" opacity=".55"/>
+  <text x="40" y="91" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="24" fill="#A61E4D">2</text><rect x="55" y="78" width="56" height="9" rx="4.5" fill="#A61E4D" opacity=".55"/>
+  <text x="40" y="115" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="24" fill="#A61E4D">3</text><rect x="55" y="102" width="56" height="9" rx="4.5" fill="#A61E4D" opacity=".55"/>
+  <rect x="78" y="116" width="34" height="8" rx="4" fill="#A61E4D"/></g>
+</svg>
