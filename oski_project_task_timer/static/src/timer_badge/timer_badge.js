@@ -30,7 +30,7 @@ export class OskiTimerBadge extends Component {
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
-        this.state = useState({ tick: 0 });
+        this.state = useState({ tick: 0, busy: false });
         this.lastValue = null;
         this.lastState = null;
         this.syncedAt = Date.now();
@@ -70,12 +70,23 @@ export class OskiTimerBadge extends Component {
     }
 
     async call(method) {
+        if (this.state.busy) {
+            return; // double click: one call at a time
+        }
+        this.state.busy = true;
         const record = this.props.record;
-        const result = await this.orm.call(record.resModel, method, [[record.resId]]);
-        if (result && typeof result === "object" && result.type) {
-            await this.action.doAction(result, { onClose: () => record.load() });
-        } else {
-            await record.load();
+        try {
+            const result = await this.orm.call(record.resModel, method, [[record.resId]]);
+            if (result && typeof result === "object" && result.type) {
+                // start/resume answer with a soft reload (another card may have been paused)
+                await this.action.doAction(result, { onClose: () => record.load() });
+            } else {
+                await record.load();
+            }
+        } finally {
+            if (this.state) {
+                this.state.busy = false;
+            }
         }
     }
 }

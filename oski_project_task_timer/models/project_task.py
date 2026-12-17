@@ -40,24 +40,30 @@ class ProjectTask(models.Model):
 
     def action_oski_timer_start(self):
         """Start (or resume) your timer on this task; your running timer on
-        another task is paused."""
+        another task is paused. Clicking twice does nothing more."""
         Timer = self.env["oski.task.timer"]
         for task in self:
+            task.check_access("read")
+            if not task.active:
+                raise UserError(_("The task %(task)s is archived: no timer on it.",
+                                  task=task.display_name))
             if not task.project_id:
                 raise UserError(_("A timer needs a task that belongs to a project."))
             if not task.allow_timesheets:
                 raise UserError(_("Timesheets are not enabled on the project %(project)s.",
                                   project=task.project_id.display_name))
-            Timer._oski_check_employee(task)
             timer = Timer._oski_open_timer(task)
             if timer.state == "running":
                 continue
+            Timer._oski_check_employee(task)
             if timer:
                 timer._oski_resume()
             else:
                 Timer.search([("user_id", "=", self.env.uid), ("state", "=", "running")])._oski_pause()
-                Timer.create({"task_id": task.id, "user_id": self.env.uid})
-        return True
+                # checks done above, for the current user only
+                Timer.sudo().create({"task_id": task.id, "user_id": self.env.uid})
+        # the timer of another card may have been paused: reload the view
+        return {"type": "ir.actions.client", "tag": "soft_reload"}
 
     def action_oski_timer_pause(self):
         for task in self:
@@ -66,8 +72,11 @@ class ProjectTask(models.Model):
 
     def action_oski_timer_resume(self):
         for task in self:
+            if not task.active:
+                raise UserError(_("The task %(task)s is archived: no timer on it.",
+                                  task=task.display_name))
             task._oski_my_timer().action_resume()
-        return True
+        return {"type": "ir.actions.client", "tag": "soft_reload"}
 
     def action_oski_timer_stop(self):
         self.ensure_one()

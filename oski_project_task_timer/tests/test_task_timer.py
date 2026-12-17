@@ -211,3 +211,56 @@ class TestTaskTimer(TransactionCase):
                 self._task(self.task_1, self.user_b).action_oski_timer_pause()
         self.assertEqual(self._open_timer(self.task_1, self.user_a).state, "running")
         self.assertFalse(self._lines(self.task_1))
+
+    # fix round 1 ----------------------------------------------------------
+    def test_owner_cannot_write_or_create_timer(self):
+        with freeze_time("2026-12-01 08:00:00"):
+            self._task(self.task_1, self.user_a).action_oski_timer_start()
+        timer = self._open_timer(self.task_1, self.user_a).with_user(self.user_a)
+        for vals in ({"state": "stopped"}, {"state": "paused"},
+                     {"start": "2026-11-01 08:00:00"}, {"auto_stopped": True},
+                     {"paused_seconds": 0.0}, {"stop_date": "2026-12-01 09:00:00"}):
+            with self.assertRaises(AccessError, msg=str(vals)):
+                timer.write(vals)
+        with self.assertRaises(AccessError):
+            self.Timer.with_user(self.user_a).create({"task_id": self.task_2.id})
+        # the normal flow still works for the owner
+        with freeze_time("2026-12-01 08:10:00"):
+            self._task(self.task_1, self.user_a).action_oski_timer_pause()
+        with freeze_time("2026-12-01 08:20:00"):
+            self._task(self.task_1, self.user_a).action_oski_timer_resume()
+        with freeze_time("2026-12-01 08:30:00"):
+            self._stop_wizard(self.task_1, self.user_a).action_confirm()
+        self.assertAlmostEqual(self._lines(self.task_1).unit_amount, 20 / 60, places=4)
+
+    def test_start_twice_is_idempotent(self):
+        with freeze_time("2026-12-01 08:00:00"):
+            action = self._task(self.task_1, self.user_a).action_oski_timer_start()
+            self.assertEqual(action, {"type": "ir.actions.client", "tag": "soft_reload"})
+        with freeze_time("2026-12-01 08:05:00"):
+            self._task(self.task_1, self.user_a).action_oski_timer_start()
+            timer = self._open_timer(self.task_1, self.user_a)
+            self.assertEqual(len(timer), 1)
+            self.assertEqual(timer.state, "running")
+            self.assertEqual(self._task(self.task_1, self.user_a).oski_timer_elapsed, 300)
+
+    def test_archived_task(self):
+        archived = self.env["project.task"].create({
+            "name": "OTT Archived", "project_id": self.project.id, "active": False})
+        with self.assertRaisesRegex(UserError, "archived"):
+            self._task(archived, self.user_a).action_oski_timer_start()
+        # a paused timer left on a task archived later is stopped by the cron
+        with freeze_time("2026-12-01 08:00:00"):
+            self._task(self.task_2, self.user_a).action_oski_timer_start()
+        with freeze_time("2026-12-01 08:10:00"):
+            self._task(self.task_2, self.user_a).action_oski_timer_pause()
+        timer = self._open_timer(self.task_2, self.user_a)
+        self.task_2.active = False
+        with freeze_time("2026-12-01 09:00:00"):
+            self.Timer._oski_cron_auto_stop()
+        self.assertEqual(timer.state, "stopped")
+        activity = self.task_2.with_context(active_test=False).sudo().activity_ids.filtered(
+            lambda a: a.user_id == self.user_a)
+        self.assertEqual(len(activity), 1)
+        self.assertIn("00:10", activity.note)
+        self.assertFalse(self._lines(self.task_2))
