@@ -174,6 +174,25 @@ class TestValuedSlip(TransactionCase):
         self.assertNotIn("10.00", html.split("td_sml_price")[1].split("</tr>")[0].split("td_sml_subtotal")[0])
         self.assertNotIn("12.00", html.split("td_sml_price")[1].split("td_sml_subtotal")[0])
 
+    def test_tax_included_price(self):
+        tax = self.env["account.tax"].create({
+            "name": "VAT 20 incl", "amount": 20.0, "amount_type": "percent",
+            "type_tax_use": "sale", "price_include_override": "tax_included",
+            "company_id": self.company.id,
+        })
+        order = self.env["sale.order"].create({
+            "partner_id": self.partner.id,
+            "order_line": [Command.create({
+                "product_id": self.product.id, "product_uom_qty": 1,
+                "price_unit": 120.0, "tax_ids": [Command.set(tax.ids)]})],
+        })
+        order.action_confirm()
+        picking = order.picking_ids[0]
+        self._validate(picking)
+        self.assertEqual(picking.oski_amount_untaxed, 100.0)
+        self.assertEqual(picking.oski_amount_tax, 20.0)
+        self.assertEqual(picking.oski_amount_total, 120.0)
+
     def test_not_valued_no_columns(self):
         self.company.oski_delivery_valued_default = False
         _order, picking = self._order()

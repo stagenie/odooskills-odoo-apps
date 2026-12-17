@@ -26,17 +26,17 @@ class StockMove(models.Model):
             return 0.0, 0.0
         if line.product_uom_id and self.product_uom and line.product_uom_id != self.product_uom:
             qty = self.product_uom._compute_quantity(qty, line.product_uom_id)
-        unit = line.price_reduce_taxexcl
         currency = line.currency_id
-        res = line.tax_ids.compute_all(
-            unit, currency, qty, product=line.product_id,
-            partner=line.order_id.partner_id)
-        subtotal = currency.round(unit * qty)
-        return subtotal, currency.round(res["total_included"] - res["total_excluded"])
+        if not line.product_uom_qty:
+            return 0.0, 0.0
+        ratio = qty / line.product_uom_qty
+        return (currency.round(line.price_subtotal * ratio),
+                currency.round(line.price_tax * ratio))
 
     @api.depends("quantity", "sale_line_id", "sale_line_id.price_unit",
                  "sale_line_id.discount", "sale_line_id.tax_ids",
-                 "sale_line_id.price_subtotal", "sale_line_id.currency_id")
+                 "sale_line_id.price_subtotal", "sale_line_id.price_tax",
+                 "sale_line_id.product_uom_qty", "sale_line_id.currency_id")
     def _compute_oski_values(self):
         for move in self:
             line = move.sale_line_id
