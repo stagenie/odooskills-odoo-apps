@@ -9,7 +9,8 @@
 
     <!-- "Powered by" under the portal record sidebar -->
     <template id="portal_record_sidebar" inherit_id="portal.portal_record_sidebar">
-        <xpath expr="//div[hasclass('d-none', 'd-lg-block', 'mt-5')]" position="attributes">
+        <!-- matched on its odoo.com link, not on its margin class (mt-4 in Odoo 20) -->
+        <xpath expr="//div[@id='sidebar_content']/div[hasclass('d-none', 'd-lg-block')][a[contains(@href, 'odoo.com')]]" position="attributes">
             <attribute name="t-if">not (res_company and res_company.oski_mail_debrand)</attribute>
         </xpath>
     </template>

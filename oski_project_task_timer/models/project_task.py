@@ -59,7 +59,9 @@ class ProjectTask(models.Model):
             if timer:
                 timer._oski_resume()
             else:
-                Timer.search([("user_id", "=", self.env.uid), ("state", "=", "running")])._oski_pause()
+                # own running timer, whatever the active companies: the
+                # unique index "one running timer per user" ignores them
+                Timer.sudo().search([("user_id", "=", self.env.uid), ("state", "=", "running")])._oski_pause()
                 # checks done above, for the current user only
                 Timer.sudo().create({"task_id": task.id, "user_id": self.env.uid})
         # the timer of another card may have been paused: reload the view

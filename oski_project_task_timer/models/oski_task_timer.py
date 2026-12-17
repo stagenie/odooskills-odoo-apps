@@ -124,11 +124,15 @@ class OskiTaskTimer(models.Model):
     # ------------------------------------------------------------------
     @api.model
     def _oski_check_employee(self, task):
-        """Same rule as timesheet creation: an active employee of the user in
-        the task's company (hr_timesheet/models/hr_timesheet.py create)."""
+        """Same rule as timesheet creation (hr_timesheet/models/hr_timesheet.py
+        create): an active employee of the user among the active companies;
+        if he has several, the one of the task's company (or of the current
+        company when the task has none)."""
         company = task.company_id or self.env.company
-        if not self.env["hr.employee.public"].search_count(
-                [("user_id", "=", self.env.uid), ("company_id", "=", company.id)], limit=1):
+        employees = self.env["hr.employee.public"].search(
+            [("user_id", "=", self.env.uid), ("company_id", "in", self.env.companies.ids)])
+        companies = employees.company_id
+        if not (len(companies) == 1 or company in companies):
             raise UserError(_(
                 "Your user is not linked to an employee of %(company)s, so no timesheet "
                 "can be recorded in your name. Ask your HR officer to link your user to an employee.",
@@ -153,7 +157,9 @@ class OskiTaskTimer(models.Model):
         self._oski_check_owner()
         now = fields.Datetime.now()
         for timer in self.filtered(lambda t: t.state == "paused"):
-            others = self.search([
+            # owner checked above; sudo so that a timer of a company that is
+            # not active in the switcher is paused too (unique index per user)
+            others = self.sudo().search([
                 ("user_id", "=", timer.user_id.id), ("state", "=", "running"), ("id", "!=", timer.id)])
             others._oski_pause()
             paused = (now - timer.pause_start).total_seconds() if timer.pause_start else 0.0

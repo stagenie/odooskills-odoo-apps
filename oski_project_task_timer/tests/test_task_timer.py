@@ -315,3 +315,77 @@ class TestTaskTimer(TransactionCase):
         self.assertIn("stopped automatically after 1 hour.", note_en)
         self.assertNotIn("hours", note_en)
         self.assertIn("arrêté automatiquement au bout d'une heure.", str(note_fr).replace("&#39;", "'"))
+
+    # final review ---------------------------------------------------------
+    def _company_b(self):
+        company_b = self.env["res.company"].create({"name": "OTT Company B"})
+        user = new_test_user(
+            self.env, login="ott_user_mc",
+            groups="base.group_user,project.group_project_user,hr_timesheet.group_hr_timesheet_user",
+            company_id=self.company.id, company_ids=[Command.set((self.company | company_b).ids)],
+            lang="en_US")
+        project_b = self.env["project.project"].create({
+            "name": "OTT Project B", "allow_timesheets": True,
+            "privacy_visibility": "employees", "company_id": company_b.id})
+        task_b = self.env["project.task"].create({"name": "OTT Task B", "project_id": project_b.id})
+        return company_b, user, task_b
+
+    def test_running_timer_in_inactive_company_is_paused(self):
+        """A timer running in a company that is not active in the switcher is
+        still paused when the user starts another one."""
+        company_b, user, task_b = self._company_b()
+        for company in (self.company, company_b):
+            self.env["hr.employee"].create({
+                "name": "OTT MC %s" % company.name, "user_id": user.id, "company_id": company.id})
+        both = (self.company | company_b).ids
+        with freeze_time("2026-12-01 08:00:00"):
+            self._task(task_b, user).with_context(allowed_company_ids=both).action_oski_timer_start()
+        with freeze_time("2026-12-01 08:20:00"):
+            # only company A active
+            self._task(self.task_1, user).with_context(
+                allowed_company_ids=self.company.ids).action_oski_timer_start()
+        self.assertEqual(self._open_timer(task_b, user).state, "paused")
+        self.assertEqual(self._open_timer(self.task_1, user).state, "running")
+        # resume the A timer after starting B again: the B timer pauses too
+        with freeze_time("2026-12-01 08:30:00"):
+            self._task(task_b, user).with_context(allowed_company_ids=both).action_oski_timer_start()
+            self.assertEqual(self._open_timer(self.task_1, user).state, "paused")
+            self._task(self.task_1, user).with_context(
+                allowed_company_ids=self.company.ids).action_oski_timer_resume()
+        self.assertEqual(self._open_timer(task_b, user).state, "paused")
+        self.assertEqual(self._open_timer(self.task_1, user).state, "running")
+
+    def test_employee_check_follows_timesheet_rule(self):
+        """Same rule as hr_timesheet: a single employee among the active
+        companies is enough, even on a project without company."""
+        company_b, user, task_b = self._company_b()
+        self.env["hr.employee"].create({
+            "name": "OTT MC B", "user_id": user.id, "company_id": company_b.id})
+        project_nc = self.env["project.project"].create({
+            "name": "OTT No Company", "allow_timesheets": True,
+            "privacy_visibility": "employees", "company_id": False})
+        task_nc = self.env["project.task"].create({"name": "OTT Task NC", "project_id": project_nc.id})
+        both = (self.company | company_b).ids
+        with freeze_time("2026-12-01 08:00:00"):
+            self._task(task_nc, user).with_context(allowed_company_ids=both).action_oski_timer_start()
+        with freeze_time("2026-12-01 08:30:00"):
+            action = self._task(task_nc, user).with_context(
+                allowed_company_ids=both).action_oski_timer_stop()
+            self.env[action["res_model"]].with_user(user).with_context(
+                allowed_company_ids=both, **action.get("context", {})).create({}).action_confirm()
+        line = self._lines(task_nc)
+        self.assertEqual(len(line), 1)
+        self.assertEqual(line.employee_id.company_id, company_b)
+        # no employee among the active companies: refused, like hr_timesheet
+        with self.assertRaisesRegex(UserError, "employee"):
+            self._task(task_nc, user).with_context(
+                allowed_company_ids=self.company.ids).action_oski_timer_start()
+
+    def test_other_user_cannot_read_timer(self):
+        with freeze_time("2026-12-01 08:00:00"):
+            self._task(self.task_1, self.user_a).action_oski_timer_start()
+        timer_a = self._open_timer(self.task_1, self.user_a)
+        self.env.invalidate_all()
+        with self.assertRaises(AccessError):
+            timer_a.with_user(self.user_b).read(["state"])
+        self.assertFalse(self.Timer.with_user(self.user_b).search([("id", "=", timer_a.id)]))
