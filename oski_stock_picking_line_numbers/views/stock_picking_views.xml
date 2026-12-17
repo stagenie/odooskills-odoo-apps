@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_picking_form_oski_line_number" model="ir.ui.view">
+        <field name="name">stock.picking.form.oski.line.number</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <!-- "No." column first in the Operations tab.
+                 18: the tab shows move_ids_without_package (19: move_ids). -->
+            <xpath expr="//field[@name='move_ids_without_package']/list/field[@name='product_id']" position="before">
+                <field name="oski_line_number" string="No." readonly="1" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
