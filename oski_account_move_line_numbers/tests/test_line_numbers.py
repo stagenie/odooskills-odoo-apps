@@ -100,8 +100,18 @@ class TestInvoiceLineNumbers(AccountTestInvoicingCommon):
                 self._product("Alpha", 10), self._section("Sec", 15), self._product("Beta", 20)])
             self.assertEqual(
                 self._numbers(move), [("Alpha", 1), ("Sec", 0), ("Beta", 2)], move_type)
-        entry = self.env["account.move"].create({"move_type": "entry"})
-        self.assertEqual(entry.line_ids.mapped("oski_line_number"), [])
+
+    def test_journal_entry_not_numbered(self):
+        account = self.company_data["default_account_revenue"]
+        entry = self.env["account.move"].create({
+            "move_type": "entry",
+            "line_ids": [
+                Command.create({"name": "d", "account_id": account.id, "debit": 10.0}),
+                Command.create({"name": "c", "account_id": account.id, "credit": 10.0}),
+            ],
+        })
+        self.assertEqual(len(entry.line_ids), 2)
+        self.assertEqual(set(entry.line_ids.mapped("oski_line_number")), {0})
 
     # ---- PDF ----
 
@@ -169,3 +179,39 @@ class TestInvoiceLineNumbers(AccountTestInvoicingCommon):
             self.assertEqual(
                 sum(int(c.get("colspan", 1)) for c in cells), len(header),
                 "row misaligned: %s" % "".join(row.itertext()).strip())
+
+    def test_pdf_collapsed_prices_rows_aligned(self):
+        move = self._invoice(lines=[
+            Command.create({"name": "Bundle", "display_type": "line_section",
+                            "sequence": 5, "collapse_prices": True}),
+            self._product("Alpha", 10),
+            self._product("Beta", 20),
+        ])
+        header, rows = self._render("account.account_invoices_without_payment", move)
+        self.assertTrue(rows)
+        grouped = [r for r in rows if r.xpath(".//td[@name='td_oski_line_number_grouped']")]
+        self.assertTrue(grouped, "grouped rows must carry the empty number cell")
+        for row in grouped:
+            self.assertEqual("".join(self._cells(row)[0].itertext()).strip(), "")
+        for row in rows:
+            self.assertEqual(
+                sum(int(c.get("colspan", 1)) for c in self._cells(row)), len(header),
+                "row misaligned: %s" % "".join(row.itertext()).strip())
+
+    def test_posted_invoice_render_and_two_moves(self):
+        tax = self.company_data["default_tax_sale"]
+        move1 = self._invoice(lines=[
+            Command.create({"name": "A", "quantity": 1, "price_unit": 10.0,
+                            "discount": 5.0, "tax_ids": [Command.set(tax.ids)]}),
+            self._product("B", 200),
+        ])
+        move2 = self._invoice(lines=[self._section("S", 5), self._product("C", 10)])
+        (move1 | move2).action_post()
+        self.assertEqual(move1.invoice_line_ids.sorted("sequence").mapped("oski_line_number"), [1, 2])
+        self.assertEqual(move2.invoice_line_ids.sorted("sequence").mapped("oski_line_number"), [0, 1])
+        header, rows = self._render("account.account_invoices_without_payment", move1)
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            self.assertEqual(len(self._cells(row)), len(header))
+        self.assertEqual(
+            ["".join(self._cells(r)[0].itertext()).strip() for r in rows], ["1", "2"])

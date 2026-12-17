@@ -22,7 +22,7 @@
         </xpath>
 
         <!-- Note rows: empty cell, the note cell spans the rest of the row. -->
-        <xpath expr="//td[@colspan='99']" position="before">
+        <xpath expr="//t[@t-elif='is_note']/td" position="before">
             <td name="td_oski_line_number_note"/>
         </xpath>
 

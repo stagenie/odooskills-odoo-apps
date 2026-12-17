@@ -21,9 +21,14 @@ None. Works as soon as it is installed.
 - Numbers are computed per invoice; lines are not numbered across invoices.
 - The number is not stored: it cannot be used in filters, groupings or exports of
   journal items.
-- Lines hidden by a collapsed section (composition or prices hidden) are still
-  counted, so printed numbers can skip a value.
-- Journal entries (not invoices) are not numbered.
+- Collapsed sections: every product line is counted, even when the section
+  hides its composition or prices. The hidden lines are not printed and the
+  grouped rows of such a section get an empty number cell, so printed numbers
+  can skip a value. This is the same behaviour as the sale and purchase line
+  number modules.
+- Only invoices, credit notes and receipts are numbered, not journal entries.
+- Localisation-specific invoice layouts that copy the standard template (some
+  l10n_* modules) do not show the column.
 - No renumbering by section and no custom number format.
 
 ## License
