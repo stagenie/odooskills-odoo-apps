@@ -14,6 +14,14 @@ cancelled RFQ frees the quantity again.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_requests.png",
+        "static/description/screenshot_02_submitted.png",
+        "static/description/screenshot_03_ordered.png",
+        "static/description/screenshot_04_rfq.png",
+        "static/description/screenshot_05_phone.png",
+    ],
     "depends": ["purchase", "mail"],
     "data": [
         "security/oski_purchase_request_security.xml",

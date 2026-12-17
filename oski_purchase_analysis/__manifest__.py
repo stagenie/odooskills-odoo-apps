@@ -16,6 +16,14 @@ received) and vendor dependency per product category.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_abc.png",
+        "static/description/screenshot_02_price_variance.png",
+        "static/description/screenshot_03_lateness.png",
+        "static/description/screenshot_04_backlog.png",
+        "static/description/screenshot_05_dependency.png",
+    ],
     "depends": ["purchase_stock"],
     "data": [
         "security/ir.model.access.csv",

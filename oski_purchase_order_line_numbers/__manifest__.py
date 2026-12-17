@@ -20,6 +20,12 @@ request for quotation and purchase order, on screen and on both PDFs
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_order_lines.png",
+        "static/description/screenshot_02_pdf.png",
+        "static/description/screenshot_03_rfq_pdf.png",
+    ],
     "depends": ["purchase"],
     "data": [
         "views/purchase_order_views.xml",
