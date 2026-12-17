@@ -13,6 +13,7 @@ Every new company or standalone contact gets an automatic code (`C00001`,
   many2one field.
 - Multi-company: if a sequence with code `oski.partner.ref` exists for the
   partner's company, it is used; otherwise the shared sequence.
+- "Reference" column (hideable) next to the name in the contact list.
 - List action **Assign Code** gives a code to the selected records that have none.
 - Search filter **Duplicate Code** lists partners whose code is shared with another one;
   the Reference is also searchable from the search box.

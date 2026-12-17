@@ -20,6 +20,10 @@ class TestPartnerRefSequence(TransactionCase):
         self.assertEqual(self.seq.prefix, "C")
         self.assertEqual(self.seq.padding, 5)
 
+    def test_reference_column_in_contact_list(self):
+        arch = self.Partner.get_view(self.env.ref("base.view_partner_tree").id, "list")["arch"]
+        self.assertIn('name="ref"', arch)
+
     def test_company_gets_code(self):
         p = self.Partner.create({"name": "OPR Co", "is_company": True})
         self.assertRegex(p.ref, r"^C\d{5}$")

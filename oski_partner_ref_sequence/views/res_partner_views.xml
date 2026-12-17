@@ -11,4 +11,15 @@
             </xpath>
         </field>
     </record>
+    <record id="view_partner_tree_oski_ref" model="ir.ui.view">
+        <field name="name">res.partner.list.oski.ref</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <!-- the code next to the name, hideable like the other columns -->
+            <field name="complete_name" position="after">
+                <field name="ref" optional="show"/>
+            </field>
+        </field>
+    </record>
 </odoo>
