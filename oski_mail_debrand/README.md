@@ -14,7 +14,12 @@ Debranding). Enabled by default; untick to restore the original display.
   mention, are not modified.
 - The Odoo brand stays visible elsewhere (About dialog, database manager...).
 - Other core "Powered by Odoo" spots are not covered: the signup email
-  (`auth_signup` templates), digest emails and the survey page.
+  (`auth_signup` templates), digest emails, the survey pages, the Point of
+  Sale receipt and customer display, Live Chat (transcript email and chat
+  page), and the eLearning (`website_slides`), Gamification, Expenses and
+  Lunch emails.
+- Other debranding modules that rewrite the same core `t-if` conflict with
+  this one: the module loaded last wins.
 - Portal and website pages follow the flag of the visitor's / website's company;
   emails follow the flag of the document's company.
 - With the flag on, the original unfollow footer block is kept but not shown:
