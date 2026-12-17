@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oski_purchase_backlog_view_list" model="ir.ui.view">
+        <field name="name">oski.purchase.backlog.list</field>
+        <field name="model">oski.purchase.backlog</field>
+        <field name="arch" type="xml">
+            <list string="Purchase Three-Way Backlog" create="0" edit="0" delete="0">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="user_id" optional="show" widget="many2one_avatar_user"/>
+                <field name="product_id"/>
+                <field name="date_approve"/>
+                <field name="product_qty" optional="show"/>
+                <field name="qty_received" optional="show"/>
+                <field name="qty_billed" optional="show"/>
+                <field name="product_uom_id" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="to_receive_amount" sum="Total"/>
+                <field name="received_not_billed_amount" sum="Total"/>
+                <field name="billed_not_received_amount" sum="Total"
+                       decoration-danger="billed_not_received_amount &gt; 0"/>
+                <field name="age_days"/>
+                <field name="age_bucket" widget="badge"
+                       decoration-warning="age_bucket == '61-90'" decoration-danger="age_bucket == '90+'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oski_purchase_backlog_view_pivot" model="ir.ui.view">
+        <field name="name">oski.purchase.backlog.pivot</field>
+        <field name="model">oski.purchase.backlog</field>
+        <field name="arch" type="xml">
+            <pivot string="Purchase Three-Way Backlog" disable_linking="1">
+                <field name="partner_id" type="row"/>
+                <field name="age_bucket" type="col"/>
+                <field name="to_receive_amount" type="measure"/>
+                <field name="received_not_billed_amount" type="measure"/>
+                <field name="billed_not_received_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="oski_purchase_backlog_view_graph" model="ir.ui.view">
+        <field name="name">oski.purchase.backlog.graph</field>
+        <field name="model">oski.purchase.backlog</field>
+        <field name="arch" type="xml">
+            <graph string="Purchase Three-Way Backlog" type="bar">
+                <field name="age_bucket"/>
+                <field name="to_receive_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="oski_purchase_backlog_view_search" model="ir.ui.view">
+        <field name="name">oski.purchase.backlog.search</field>
+        <field name="model">oski.purchase.backlog</field>
+        <field name="arch" type="xml">
+            <search string="Purchase Three-Way Backlog">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="user_id"/>
+                <filter name="to_receive" string="To Receive" domain="[('to_receive_amount', '&gt;', 0)]"/>
+                <filter name="received_not_billed" string="Received Not Billed"
+                        domain="[('received_not_billed_amount', '&gt;', 0)]"/>
+                <filter name="billed_not_received" string="Billed Not Received"
+                        domain="[('billed_not_received_amount', '&gt;', 0)]"/>
+                <separator/>
+                <filter name="bucket_0_30" string="0-30 Days" domain="[('age_bucket', '=', '0-30')]"/>
+                <filter name="bucket_31_60" string="31-60 Days" domain="[('age_bucket', '=', '31-60')]"/>
+                <filter name="bucket_61_90" string="61-90 Days" domain="[('age_bucket', '=', '61-90')]"/>
+                <filter name="bucket_90" string="Over 90 Days" domain="[('age_bucket', '=', '90+')]"/>
+                <group>
+                    <filter name="group_bucket" string="Age" context="{'group_by': 'age_bucket'}"/>
+                    <filter name="group_partner" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_user" string="Buyer" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="oski_purchase_backlog_action" model="ir.actions.act_window">
+        <field name="name">Purchase Three-Way Backlog</field>
+        <field name="res_model">oski.purchase.backlog</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="oski_purchase_backlog_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Orders, receipts and bills all match</p>
+            <p>Lines of confirmed purchase orders that are still to receive, received but not
+               billed, or billed but not received, by age of the order. Amounts are untaxed,
+               in company currency.</p>
+        </field>
+    </record>
+</odoo>

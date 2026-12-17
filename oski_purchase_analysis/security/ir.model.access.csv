@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_oski_purchase_abc_manager,oski.purchase.abc manager,model_oski_purchase_abc,purchase.group_purchase_manager,1,0,0,0
+access_oski_purchase_price_variance_manager,oski.purchase.price.variance manager,model_oski_purchase_price_variance,purchase.group_purchase_manager,1,0,0,0
+access_oski_purchase_lateness_manager,oski.purchase.lateness manager,model_oski_purchase_lateness,purchase.group_purchase_manager,1,0,0,0
+access_oski_purchase_backlog_manager,oski.purchase.backlog manager,model_oski_purchase_backlog,purchase.group_purchase_manager,1,0,0,0
+access_oski_purchase_dependency_manager,oski.purchase.dependency manager,model_oski_purchase_dependency,purchase.group_purchase_manager,1,0,0,0

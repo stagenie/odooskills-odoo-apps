@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oski_purchase_lateness_view_list" model="ir.ui.view">
+        <field name="name">oski.purchase.lateness.list</field>
+        <field name="model">oski.purchase.lateness</field>
+        <field name="arch" type="xml">
+            <list string="Vendor Lateness" create="0" edit="0" delete="0">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="partner_id"/>
+                <field name="order_id"/>
+                <field name="picking_id" optional="show"/>
+                <field name="product_id"/>
+                <field name="date_planned"/>
+                <field name="date_done"/>
+                <field name="days_late" decoration-danger="days_late &gt; 0"/>
+                <field name="quantity" sum="Total"/>
+                <field name="late_quantity" sum="Total"/>
+                <field name="uom_id" optional="show"/>
+                <field name="is_late" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oski_purchase_lateness_view_pivot" model="ir.ui.view">
+        <field name="name">oski.purchase.lateness.pivot</field>
+        <field name="model">oski.purchase.lateness</field>
+        <field name="arch" type="xml">
+            <pivot string="Vendor Lateness" disable_linking="1">
+                <field name="partner_id" type="row"/>
+                <field name="quantity" type="measure"/>
+                <field name="late_quantity" type="measure"/>
+                <field name="days_late" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="oski_purchase_lateness_view_graph" model="ir.ui.view">
+        <field name="name">oski.purchase.lateness.graph</field>
+        <field name="model">oski.purchase.lateness</field>
+        <field name="arch" type="xml">
+            <graph string="Vendor Lateness" type="bar">
+                <field name="partner_id"/>
+                <field name="late_quantity" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="oski_purchase_lateness_view_search" model="ir.ui.view">
+        <field name="name">oski.purchase.lateness.search</field>
+        <field name="model">oski.purchase.lateness</field>
+        <field name="arch" type="xml">
+            <search string="Vendor Lateness">
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="order_id"/>
+                <filter name="late" string="Late" domain="[('is_late', '=', True)]"/>
+                <filter name="on_time" string="On Time" domain="[('is_late', '=', False)]"/>
+                <separator/>
+                <filter name="date_done" string="Date Received" date="date_done"/>
+                <group>
+                    <filter name="group_partner" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_month" string="Month Received" context="{'group_by': 'date_done:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="oski_purchase_lateness_action" model="ir.actions.act_window">
+        <field name="name">Vendor Lateness</field>
+        <field name="res_model">oski.purchase.lateness</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="oski_purchase_lateness_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No receipt validated yet</p>
+            <p>Each validated receipt from a vendor, compared with the expected arrival date
+               of its purchase line. A line received in several receipts gives one row per
+               receipt.</p>
+        </field>
+    </record>
+</odoo>

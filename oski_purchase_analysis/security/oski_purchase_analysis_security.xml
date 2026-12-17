@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="oski_purchase_abc_company_rule" model="ir.rule">
+            <field name="name">Purchase ABC Analysis: multi-company</field>
+            <field name="model_id" ref="model_oski_purchase_abc"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="oski_purchase_price_variance_company_rule" model="ir.rule">
+            <field name="name">Purchase Price Variance: multi-company</field>
+            <field name="model_id" ref="model_oski_purchase_price_variance"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="oski_purchase_lateness_company_rule" model="ir.rule">
+            <field name="name">Vendor Lateness: multi-company</field>
+            <field name="model_id" ref="model_oski_purchase_lateness"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="oski_purchase_backlog_company_rule" model="ir.rule">
+            <field name="name">Purchase Three-Way Backlog: multi-company</field>
+            <field name="model_id" ref="model_oski_purchase_backlog"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="oski_purchase_dependency_company_rule" model="ir.rule">
+            <field name="name">Vendor Dependency: multi-company</field>
+            <field name="model_id" ref="model_oski_purchase_dependency"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,670 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_purchase_analysis
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 10:25+0000\n"
+"PO-Revision-Date: 2026-12-17 10:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_backlog__billed_not_received_amount
+msgid "(Billed - received) x untaxed unit price, in company currency."
+msgstr "(المفوتر - المستلم) × سعر الوحدة دون الضريبة، بعملة الشركة."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_backlog__to_receive_amount
+msgid "(Ordered - received) x untaxed unit price, in company currency."
+msgstr "(المطلوب - المستلم) × سعر الوحدة دون الضريبة، بعملة الشركة."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_backlog__received_not_billed_amount
+msgid "(Received - billed) x untaxed unit price, in company currency."
+msgstr "(المستلم - المفوتر) × سعر الوحدة دون الضريبة، بعملة الشركة."
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "0-30 Days"
+msgstr "0-30 يومًا"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_backlog__age_bucket__0-30
+msgid "0-30 days"
+msgstr "0-30 يومًا"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "31-60 Days"
+msgstr "31-60 يومًا"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_backlog__age_bucket__31-60
+msgid "31-60 days"
+msgstr "31-60 يومًا"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "61-90 Days"
+msgstr "61-90 يومًا"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_backlog__age_bucket__61-90
+msgid "61-90 days"
+msgstr "61-90 يومًا"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_abc__abc_class__a
+msgid "A"
+msgstr "A"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_res_company__oski_purchase_period_months
+#: model:ir.model.fields,help:oski_purchase_analysis.field_res_config_settings__oski_purchase_period_months
+msgid ""
+"ABC classes, price variance and vendor dependency use the purchase orders "
+"confirmed in the last N months."
+msgstr ""
+"تعتمد فئات ABC وانحراف الأسعار والاعتماد على الموردين على أوامر الشراء "
+"المؤكدة خلال آخر N شهرًا."
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_search
+msgid "Above Average"
+msgstr "أعلى من المتوسط"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__age_bucket
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "Age"
+msgstr "العمر"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__age_days
+msgid "Age (days)"
+msgstr "العمر (بالأيام)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_abc__abc_class__b
+msgid "B"
+msgstr "B"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__qty_billed
+msgid "Billed (Posted)"
+msgstr "المفوتر (المرحّل)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__billed_not_received_amount
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "Billed Not Received"
+msgstr "مفوتر غير مستلم"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__user_id
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "Buyer"
+msgstr "المشتري"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_abc__abc_class__c
+msgid "C"
+msgstr "C"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__abc_class
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+msgid "Class"
+msgstr "الفئة"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+msgid "Class A"
+msgstr "الفئة A"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+msgid "Class B"
+msgstr "الفئة B"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+msgid "Class C"
+msgstr "الفئة C"
+
+#. module: oski_purchase_analysis
+#: model:ir.model,name:oski_purchase_analysis.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__company_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__company_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__company_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__company_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__company_id
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_search
+msgid "Company"
+msgstr "الشركة"
+
+#. module: oski_purchase_analysis
+#: model:ir.model,name:oski_purchase_analysis.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__date_approve
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__date_approve
+msgid "Confirmation Date"
+msgstr "تاريخ التأكيد"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__cumulative_share
+msgid "Cumulative Share (%)"
+msgstr "الحصة التراكمية (%)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__currency_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__currency_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__currency_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__date_done
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_search
+msgid "Date Received"
+msgstr "تاريخ الاستلام"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__days_late
+msgid "Days Late"
+msgstr "أيام التأخير"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__dimension
+msgid "Dimension"
+msgstr "البُعد"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__display_name
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__display_name
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__display_name
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__display_name
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_price_variance_action
+msgid ""
+"Each confirmed purchase line with its untaxed price per reference unit of the\n"
+"               product, in company currency, compared with the previous purchase of the same\n"
+"               product and with the average price over the period."
+msgstr ""
+"كل بند شراء مؤكد بسعره دون الضريبة لكل وحدة مرجعية للمنتج، بعملة الشركة، "
+"مقارنةً بالشراء السابق للمنتج نفسه وبمتوسط السعر خلال الفترة."
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_lateness_action
+msgid ""
+"Each validated receipt from a vendor, compared with the expected arrival date\n"
+"               of its purchase line. A line received in several receipts gives one row per\n"
+"               receipt."
+msgstr ""
+"كل إيصال مُعتمد من مورد، مقارنةً بتاريخ الوصول المتوقع لبند الشراء الخاص به."
+" البند المستلم على عدة إيصالات يظهر في صف لكل إيصال."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__date_planned
+msgid "Expected Arrival"
+msgstr "الوصول المتوقع"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_res_company__oski_purchase_abc_b
+#: model:ir.model.fields,help:oski_purchase_analysis.field_res_config_settings__oski_purchase_abc_b
+msgid ""
+"Items whose cumulative share of purchases is at most this value (and above "
+"A) are class B."
+msgstr ""
+"العناصر التي لا تتجاوز حصتها التراكمية من المشتريات هذه القيمة (وتفوق A) "
+"تكون في الفئة B."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_res_company__oski_purchase_abc_a
+#: model:ir.model.fields,help:oski_purchase_analysis.field_res_config_settings__oski_purchase_abc_a
+msgid ""
+"Items whose cumulative share of purchases is at most this value are class A."
+msgstr ""
+"العناصر التي لا تتجاوز حصتها التراكمية من المشتريات هذه القيمة تكون في الفئة"
+" A."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__is_late
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_search
+msgid "Late"
+msgstr "متأخر"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__late_quantity
+msgid "Late Quantity"
+msgstr "الكمية المتأخرة"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_backlog_action
+msgid ""
+"Lines of confirmed purchase orders that are still to receive, received but not\n"
+"               billed, or billed but not received, by age of the order. Amounts are untaxed,\n"
+"               in company currency."
+msgstr ""
+"بنود أوامر الشراء المؤكدة التي لم تُستلم بعد، أو استُلمت ولم تُفوتر، أو "
+"فُوترت ولم تُستلم، حسب عمر الأمر. المبالغ دون الضريبة وبعملة الشركة."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__top_partner_id
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_search
+msgid "Main Vendor"
+msgstr "المورد الرئيسي"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_search
+msgid "Main Vendor 80% or More"
+msgstr "المورد الرئيسي 80% أو أكثر"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__top_amount
+msgid "Main Vendor Purchases"
+msgstr "المشتريات من المورد الرئيسي"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__top_share
+msgid "Main Vendor Share (%)"
+msgstr "حصة المورد الرئيسي (%)"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_search
+msgid "Month"
+msgstr "الشهر"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_search
+msgid "Month Received"
+msgstr "شهر الاستلام"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_abc_action
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_dependency_action
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_price_variance_action
+msgid "No confirmed purchases in the period"
+msgstr "لا توجد مشتريات مؤكدة في الفترة"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_lateness_action
+msgid "No receipt validated yet"
+msgstr "لا يوجد إيصال معتمد حتى الآن"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_search
+msgid "On Time"
+msgstr "في الموعد"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__product_qty
+msgid "Ordered"
+msgstr "المطلوب"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_price_variance__quantity
+msgid "Ordered quantity converted to the reference unit of the product."
+msgstr "الكمية المطلوبة محوّلة إلى الوحدة المرجعية للمنتج."
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_backlog_action
+msgid "Orders, receipts and bills all match"
+msgstr "الأوامر والإيصالات والفواتير متطابقة كلها"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "Over 90 Days"
+msgstr "أكثر من 90 يومًا"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_backlog__age_bucket__90+
+msgid "Over 90 days"
+msgstr "أكثر من 90 يومًا"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_dependency_action
+msgid ""
+"Per product category: the vendor with the largest share of untaxed purchases\n"
+"               over the period, its share and the number of vendors used."
+msgstr ""
+"لكل فئة منتجات: المورد صاحب الحصة الأكبر من المشتريات دون الضريبة خلال "
+"الفترة، وحصته، وعدد الموردين المستخدمين."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__period_avg_price
+msgid "Period Average Unit Price"
+msgstr "متوسط سعر الوحدة للفترة"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.res_config_settings_view_form
+msgid ""
+"Period of the ABC, price variance and vendor dependency analyses, and "
+"cumulative share thresholds of classes A and B"
+msgstr ""
+"فترة تحليلات ABC وانحراف الأسعار والاعتماد على الموردين، وعتبات الحصة "
+"التراكمية للفئتين A وB"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__previous_price
+msgid "Previous Unit Price"
+msgstr "سعر الوحدة السابق"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_search
+msgid "Price Decrease"
+msgstr "انخفاض السعر"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_search
+msgid "Price Increase"
+msgstr "ارتفاع السعر"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__product_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__product_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__product_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__product_id
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_abc__dimension__product
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_search
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_search
+msgid "Product"
+msgstr "المنتج"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__categ_id
+msgid "Product Category"
+msgstr "فئة المنتج"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: oski_purchase_analysis
+#: model:ir.actions.act_window,name:oski_purchase_analysis.oski_purchase_abc_action
+#: model:ir.model,name:oski_purchase_analysis.model_oski_purchase_abc
+#: model:ir.ui.menu,name:oski_purchase_analysis.menu_oski_purchase_analysis_abc
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_pivot
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+msgid "Purchase ABC Analysis"
+msgstr "تحليل ABC للمشتريات"
+
+#. module: oski_purchase_analysis
+#. odoo-python
+#: code:addons/oski_purchase_analysis/models/res_company.py:0
+msgid "Purchase ABC thresholds must satisfy 0 < A < B <= 100."
+msgstr "يجب أن تحقق عتبات ABC للمشتريات الشرط 0 < A < B <= 100."
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.res_config_settings_view_form
+msgid "Purchase Analyses"
+msgstr "تحليلات المشتريات"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.res_config_settings_view_form
+msgid "Purchase Analysis Pack"
+msgstr "حزمة تحليل المشتريات"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_company__oski_purchase_period_months
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_config_settings__oski_purchase_period_months
+msgid "Purchase Analysis Period (months)"
+msgstr "فترة تحليل المشتريات (بالأشهر)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_company__oski_purchase_abc_a
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_config_settings__oski_purchase_abc_a
+msgid "Purchase Class A Threshold (%)"
+msgstr "عتبة الفئة A للمشتريات (%)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_company__oski_purchase_abc_b
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_res_config_settings__oski_purchase_abc_b
+msgid "Purchase Class B Threshold (%)"
+msgstr "عتبة الفئة B للمشتريات (%)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__order_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__order_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__order_id
+msgid "Purchase Order"
+msgstr "أمر شراء"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__purchase_line_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__purchase_line_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__purchase_line_id
+msgid "Purchase Order Line"
+msgstr "بند أمر الشراء"
+
+#. module: oski_purchase_analysis
+#: model:ir.actions.act_window,name:oski_purchase_analysis.oski_purchase_price_variance_action
+#: model:ir.model,name:oski_purchase_analysis.model_oski_purchase_price_variance
+#: model:ir.ui.menu,name:oski_purchase_analysis.menu_oski_purchase_analysis_price_variance
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_pivot
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_search
+msgid "Purchase Price Variance"
+msgstr "انحراف أسعار الشراء"
+
+#. module: oski_purchase_analysis
+#: model:ir.actions.act_window,name:oski_purchase_analysis.oski_purchase_backlog_action
+#: model:ir.model,name:oski_purchase_analysis.model_oski_purchase_backlog
+#: model:ir.ui.menu,name:oski_purchase_analysis.menu_oski_purchase_analysis_backlog
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_pivot
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "Purchase Three-Way Backlog"
+msgstr "مطابقة الأمر والاستلام والفاتورة"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__quantity
+msgid "Quantity (Reference Unit)"
+msgstr "الكمية (الوحدة المرجعية)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_lateness__quantity
+msgid "Quantity of the receipt in the reference unit of the product."
+msgstr "كمية الإيصال بالوحدة المرجعية للمنتج."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_backlog__qty_billed
+msgid ""
+"Quantity on posted vendor bills minus posted refunds. Draft bills are "
+"ignored."
+msgstr ""
+"الكمية في فواتير الموردين المرحّلة مطروحًا منها إشعارات الدائن المرحّلة. "
+"تُستبعد الفواتير في حالة مسودة."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_price_variance__period_avg_price
+msgid "Quantity-weighted average unit price of the product over the period."
+msgstr "متوسط سعر الوحدة للمنتج خلال الفترة، مرجّحًا بالكميات."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__picking_id
+msgid "Receipt"
+msgstr "الإيصال"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__qty_received
+msgid "Received"
+msgstr "المستلم"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__received_not_billed_amount
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "Received Not Billed"
+msgstr "مستلم غير مفوتر"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__quantity
+msgid "Received Quantity"
+msgstr "الكمية المستلمة"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__uom_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__uom_id
+msgid "Reference Unit"
+msgstr "الوحدة المرجعية"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__share
+msgid "Share (%)"
+msgstr "الحصة (%)"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_search
+msgid "Single Vendor"
+msgstr "مورد واحد"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__move_id
+msgid "Stock Move"
+msgstr "حركة المخزون"
+
+#. module: oski_purchase_analysis
+#. odoo-python
+#: code:addons/oski_purchase_analysis/models/res_company.py:0
+msgid "The purchase analysis period must be at least one month."
+msgstr "يجب ألا تقل فترة تحليل المشتريات عن شهر واحد."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__to_receive_amount
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+msgid "To Receive"
+msgstr "للاستلام"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__product_uom_id
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__unit_price
+msgid "Unit Price (Reference Unit)"
+msgstr "سعر الوحدة (الوحدة المرجعية)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_price_variance__previous_price
+msgid "Unit price of the previous confirmed purchase of the same product."
+msgstr "سعر الوحدة في آخر شراء مؤكد سابق للمنتج نفسه."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__amount
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__amount
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__amount
+msgid "Untaxed Purchases"
+msgstr "المشتريات دون الضريبة"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,help:oski_purchase_analysis.field_oski_purchase_price_variance__unit_price
+msgid ""
+"Untaxed line amount in company currency divided by the quantity in the "
+"reference unit of the product."
+msgstr ""
+"مبلغ البند دون الضريبة بعملة الشركة مقسومًا على الكمية بالوحدة المرجعية "
+"للمنتج."
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__variance_avg_pct
+msgid "Variance vs Average (%)"
+msgstr "الانحراف عن المتوسط (%)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__variance_pct
+msgid "Variance vs Previous (%)"
+msgstr "الانحراف عن السابق (%)"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_abc__partner_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_backlog__partner_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_lateness__partner_id
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_price_variance__partner_id
+#: model:ir.model.fields.selection,name:oski_purchase_analysis.selection__oski_purchase_abc__dimension__vendor
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_backlog_view_search
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_search
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_price_variance_view_search
+msgid "Vendor"
+msgstr "المورد"
+
+#. module: oski_purchase_analysis
+#: model:ir.actions.act_window,name:oski_purchase_analysis.oski_purchase_dependency_action
+#: model:ir.model,name:oski_purchase_analysis.model_oski_purchase_dependency
+#: model:ir.ui.menu,name:oski_purchase_analysis.menu_oski_purchase_analysis_dependency
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_pivot
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_dependency_view_search
+msgid "Vendor Dependency"
+msgstr "الاعتماد على الموردين"
+
+#. module: oski_purchase_analysis
+#: model:ir.actions.act_window,name:oski_purchase_analysis.oski_purchase_lateness_action
+#: model:ir.model,name:oski_purchase_analysis.model_oski_purchase_lateness
+#: model:ir.ui.menu,name:oski_purchase_analysis.menu_oski_purchase_analysis_lateness
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_list
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_pivot
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_lateness_view_search
+msgid "Vendor Lateness"
+msgstr "تأخر الموردين"
+
+#. module: oski_purchase_analysis
+#: model:ir.model.fields,field_description:oski_purchase_analysis.field_oski_purchase_dependency__vendor_count
+#: model_terms:ir.ui.view,arch_db:oski_purchase_analysis.oski_purchase_abc_view_search
+msgid "Vendors"
+msgstr "الموردين"
+
+#. module: oski_purchase_analysis
+#: model_terms:ir.actions.act_window,help:oski_purchase_analysis.oski_purchase_abc_action
+msgid ""
+"Vendors and products are ranked by untaxed purchases of confirmed orders over\n"
+"               the period set in the Purchase settings, then split into classes A, B and C."
+msgstr ""
+"يُرتَّب الموردون والمنتجات حسب المشتريات دون الضريبة للأوامر المؤكدة خلال "
+"الفترة المحددة في إعدادات الشراء، ثم يُقسَّمون إلى الفئات A وB وC."
