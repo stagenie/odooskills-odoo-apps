@@ -68,11 +68,6 @@ msgid "Disc.%"
 msgstr "خصم %"
 
 #. module: oski_delivery_slip_valued
-#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_discount
-msgid "Discount (%)"
-msgstr "خصم (%)"
-
-#. module: oski_delivery_slip_valued
 #: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_company__display_name
 #: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_partner__display_name
@@ -119,18 +114,36 @@ msgid "Slip Currency"
 msgstr "عملة الإذن"
 
 #. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_discount
+msgid "Slip Discount (%)"
+msgstr "خصم (%) (إشعار التسليم)"
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_subtotal
+msgid "Slip Subtotal"
+msgstr "الإجمالي الفرعي (إشعار التسليم)"
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_tax_amount
+msgid "Slip Taxes"
+msgstr "الضرائب (إشعار التسليم)"
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_price_unit
+msgid "Slip Unit Price"
+msgstr "سعر الوحدة (إشعار التسليم)"
+
+#. module: oski_delivery_slip_valued
 #: model:ir.model,name:oski_delivery_slip_valued.model_stock_move
 msgid "Stock Move"
 msgstr "حركة المخزون"
 
 #. module: oski_delivery_slip_valued
-#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_subtotal
 #: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.report_delivery_document_valued
 msgid "Subtotal"
 msgstr "الإجمالي الفرعي"
 
 #. module: oski_delivery_slip_valued
-#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_tax_amount
 #: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_picking__oski_amount_tax
 #: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.report_delivery_document_valued
 msgid "Taxes"
@@ -147,7 +160,6 @@ msgid "Transfer"
 msgstr "التحويل"
 
 #. module: oski_delivery_slip_valued
-#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_price_unit
 #: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.report_delivery_document_valued
 msgid "Unit Price"
 msgstr "سعر الوحدة"

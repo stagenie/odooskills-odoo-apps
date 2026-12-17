@@ -219,3 +219,75 @@ class TestValuedSlip(TransactionCase):
         self.assertIn("oski_valued_totals", html)
         self.assertIn("oski_stamp_block", html)
         self.assertIn("51.75", html)
+
+    def test_other_product_on_sale_line_unpriced(self):
+        order, picking = self._order()
+        line = order.order_line
+        leg = self.env["product.product"].create({"name": "Table leg", "type": "consu"})
+        self.env["stock.move"].create({
+            "description_picking": "Table leg", "product_id": leg.id,
+            "product_uom_qty": 4, "product_uom": leg.uom_id.id,
+            "picking_id": picking.id, "sale_line_id": line.id,
+            "location_id": picking.location_id.id,
+            "location_dest_id": picking.location_dest_id.id,
+        })
+        leg_move = picking.move_ids.filtered(lambda m: m.product_id == leg)
+        leg_move.quantity = 4
+        picking.move_ids.filtered(lambda m: m != leg_move).quantity = 5
+        self.assertEqual(leg_move.oski_price_unit, 0.0)
+        self.assertEqual(leg_move.oski_subtotal, 0.0)
+        self.assertEqual(leg_move._oski_row_values(4), {})
+        self.assertEqual(picking.oski_amount_untaxed, 45.0)
+        self.assertEqual(picking.oski_amount_total, 51.75)
+        self.assertFalse(leg_move._oski_is_priced())
+        html = self._html(picking)
+        self.assertIn("Table leg", html)
+        self.assertEqual(html.count('name="td_sm_subtotal"'), 2)
+        self.assertIn('<td name="td_sm_price"></td>', html)
+        # A unit that cannot be converted to the sale line unit never breaks the slip.
+        meter = self.env.ref("uom.product_uom_meter", raise_if_not_found=False)
+        if meter:
+            odd = self.env["stock.move"].new({
+                "product_id": self.product.id, "sale_line_id": line.id,
+                "product_uom": meter.id, "product_uom_qty": 2})
+            odd._oski_amounts(2.0)
+
+    def test_kit_components_unpriced(self):
+        if "mrp.bom" not in self.env:
+            self.skipTest("mrp not installed")
+        kit = self.env["product.product"].create({"name": "Kit table", "type": "consu"})
+        leg = self.env["product.product"].create({"name": "Kit leg", "type": "consu"})
+        top = self.env["product.product"].create({"name": "Kit top", "type": "consu"})
+        self.env["mrp.bom"].create({
+            "product_tmpl_id": kit.product_tmpl_id.id, "type": "phantom", "product_qty": 1,
+            "bom_line_ids": [Command.create({"product_id": leg.id, "product_qty": 4}),
+                             Command.create({"product_id": top.id, "product_qty": 1})],
+        })
+        order = self.env["sale.order"].create({
+            "partner_id": self.partner.id,
+            "order_line": [
+                Command.create({"product_id": kit.id, "product_uom_qty": 1, "price_unit": 100.0,
+                                "tax_ids": [Command.set([])]}),
+                Command.create({"product_id": self.product.id, "product_uom_qty": 5,
+                                "price_unit": 10.0, "discount": 10.0,
+                                "tax_ids": [Command.set(self.tax.ids)]}),
+            ],
+        })
+        order.action_confirm()
+        picking = order.picking_ids[0]
+        components = picking.move_ids.filtered(lambda m: m.product_id in (leg | top))
+        self.assertEqual(len(components), 2)
+        self.assertTrue(all(m.sale_line_id.product_id == kit for m in components))
+        for move in picking.move_ids:
+            move.quantity = move.product_uom_qty
+        picking.with_context(skip_backorder=True, skip_sms=True).button_validate()
+        self.assertEqual(picking.state, "done")
+        self.assertEqual(sum(components.mapped("oski_subtotal")), 0.0)
+        self.assertEqual(picking.oski_amount_untaxed, 45.0)
+        self.assertEqual(picking.oski_amount_total, 51.75)
+        html = self._html(picking)
+        self.assertIn("Kit leg", html)
+        self.assertNotIn("400.00", html)
+        self.assertNotIn("500.00", html)
+        self.assertIn("51.75", html)
+        self.assertFalse(any(m._oski_is_priced() for m in components))

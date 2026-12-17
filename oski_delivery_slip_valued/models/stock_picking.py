@@ -33,10 +33,10 @@ class StockPicking(models.Model):
             picking.oski_is_valued = bool(valued) and picking.picking_type_code == "outgoing"
 
     @api.depends("move_ids.oski_subtotal", "move_ids.oski_tax_amount",
-                 "move_ids.sale_line_id")
+                 "move_ids.sale_line_id", "move_ids.product_id")
     def _compute_oski_totals(self):
         for picking in self:
-            moves = picking.move_ids.filtered("sale_line_id")
+            moves = picking._oski_priced_moves()
             untaxed = sum(moves.mapped("oski_subtotal"))
             tax = sum(moves.mapped("oski_tax_amount"))
             picking.oski_currency_id = (
@@ -44,6 +44,12 @@ class StockPicking(models.Model):
             picking.oski_amount_untaxed = untaxed
             picking.oski_amount_tax = tax
             picking.oski_amount_total = untaxed + tax
+
+    def _oski_priced_moves(self):
+        """Moves valued on the slip (sale line of the same product; kit
+        components excluded)."""
+        self.ensure_one()
+        return self.move_ids.filtered(lambda m: m._oski_is_priced())
 
     def _oski_aggregate_values(self, line_key):
         """Price cells of an aggregated done row (core key of
@@ -59,7 +65,7 @@ class StockPicking(models.Model):
             qty = ml.product_uom_id._compute_quantity(ml.quantity, move.product_uom)
             by_move[move] = by_move.get(move, 0.0) + qty
         moves = self.env["stock.move"].concat(*by_move)
-        sold = moves.filtered("sale_line_id")
+        sold = moves.filtered(lambda m: m._oski_is_priced())
         if not sold:
             return {}
         currency = sold[0].oski_currency_id
