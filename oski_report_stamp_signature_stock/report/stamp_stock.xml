@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_delivery_document_stamp" inherit_id="stock.report_delivery_document">
+        <xpath expr="//div[@t-if='not o.signature']" position="before">
+            <t t-if="o.company_id.oski_stamp_picking">
+                <t t-call="oski_report_stamp_signature.stamp_block" company="o.company_id"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>
