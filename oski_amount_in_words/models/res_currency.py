@@ -1,0 +1,39 @@
+# -*- coding: utf-8 -*-
+import logging
+
+from odoo import models
+
+_logger = logging.getLogger(__name__)
+
+
+class ResCurrency(models.Model):
+    _inherit = "res.currency"
+
+    def _oski_amount_words(self, amount, lang):
+        """Amount in words in ``lang`` (wraps the core ``amount_to_text``).
+
+        Returns "" when the language is not an installed one, when the
+        currency has no unit label, or on any failure: a document must
+        never crash because of this line.
+        """
+        self.ensure_one()
+        try:
+            if not lang or not self.env["res.lang"].search_count([("code", "=", lang)]):
+                return ""
+            return (self.with_context(lang=lang).amount_to_text(amount) or "").strip()
+        except Exception:  # noqa: BLE001 - defensive on purpose
+            _logger.info("oski_amount_in_words: no words for %s %s (%s)",
+                         amount, self.name, lang, exc_info=True)
+            return ""
+
+    def _oski_document_words(self, amount, partner, company):
+        """Words in the document language, plus Arabic if the company asks."""
+        self.ensure_one()
+        lang = (partner.lang or self.env.lang or "en_US")
+        words = self._oski_amount_words(amount, lang)
+        if (words and company.oski_amount_words_mode == "document_ar"
+                and not lang.startswith("ar")):
+            arabic = self._oski_amount_words(amount, "ar_001")
+            if arabic:
+                words = "%s / %s" % (words, arabic)
+        return words

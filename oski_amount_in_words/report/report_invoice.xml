@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_invoice_document_amount_words" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@id='payment_term']" position="before">
+            <p t-if="o.amount_total_words" class="mt-2" name="oski_amount_in_words"><strong>Amount in words:</strong> <span t-out="o.amount_total_words"/></p>
+        </xpath>
+    </template>
+</odoo>
