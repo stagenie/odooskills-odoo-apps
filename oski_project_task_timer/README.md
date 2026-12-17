@@ -27,8 +27,9 @@ timesheet line for you.
 
 - Users with *Timesheets: User: own timesheets only* use timers. A timer
   belongs to its user: nobody else can pause, resume or stop it (refused on
-  the server, `AccessError`), and the owner and task of a timer cannot be
-  changed.
+  the server, `AccessError`). Timers cannot be created or edited directly
+  (RPC included): only the task buttons, the stop dialog and the scheduled
+  action change them, after checking the owner.
 - *Timesheets: User: all timesheets* (approvers) read every timer in
   *Timesheets > Task Timers*, without being able to drive them.
 
@@ -38,8 +39,9 @@ timesheet line for you.
   timesheet; otherwise the timer refuses to start.
 - Time is recorded in hours (the company time unit of timesheets); the
   dialog does not split a timer that crossed midnight into two days.
-- The elapsed time and its owner's fields are not locked against the owner:
-  he can already correct the duration in the dialog before recording.
+- No timer on archived tasks; open timers (running or paused) of a task
+  archived later are stopped by the scheduled action, with an activity and
+  no line.
 - The auto-stop runs every 15 minutes, so a timer can exceed the maximum by up
   to 15 minutes before it is stopped; the activity shows the real time.
 - No timer on private tasks (tasks without project) or on projects without
