@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Footer of every frontend page (portal, website, shop...) -->
+    <template id="brand_promotion" inherit_id="web.brand_promotion">
+        <xpath expr="//div[hasclass('o_brand_promotion')]" position="attributes">
+            <attribute name="t-if">not (res_company and res_company.oski_mail_debrand)</attribute>
+        </xpath>
+    </template>
+
+    <!-- "Powered by" under the portal record sidebar -->
+    <template id="portal_record_sidebar" inherit_id="portal.portal_record_sidebar">
+        <!-- Odoo 20: the div is "mt-4" (19: "mt-5"), match it on its odoo.com link instead -->
+        <xpath expr="//div[@id='sidebar_content']/div[hasclass('d-none', 'd-lg-block')][a[contains(@href, 'odoo.com')]]" position="attributes">
+            <attribute name="t-if">not (res_company and res_company.oski_mail_debrand)</attribute>
+        </xpath>
+    </template>
+</odoo>
