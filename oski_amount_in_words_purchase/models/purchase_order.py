@@ -13,3 +13,11 @@ class PurchaseOrder(models.Model):
             order.oski_amount_words = order.currency_id._oski_document_words(
                 order.amount_total, order.partner_id, order.company_id
             ) if order.currency_id else ""
+
+    def _oski_amount_words_parts(self):
+        """(document words, Arabic words or "") for the PDF, one per line."""
+        self.ensure_one()
+        if not self.currency_id:
+            return "", ""
+        return self.currency_id._oski_document_words_parts(
+            self.amount_total, self.partner_id, self.company_id)

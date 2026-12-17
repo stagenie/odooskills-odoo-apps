@@ -2,7 +2,7 @@
 <odoo>
     <template id="report_saleorder_document_amount_words" inherit_id="sale.report_saleorder_document">
         <xpath expr="//div[@name='so_total_summary']" position="after">
-            <p t-if="doc.oski_amount_words" class="mt-2" name="oski_amount_in_words"><strong>Amount in words:</strong> <span t-out="doc.oski_amount_words"/></p>
+            <p t-if="doc.oski_amount_words" class="mt-2" name="oski_amount_in_words"><strong>Amount in words:</strong> <t t-set="oski_parts" t-value="doc._oski_amount_words_parts()"/><span t-out="oski_parts[0]"/><t t-if="oski_parts[1]"><br/><span dir="rtl" style="unicode-bidi: isolate;" t-out="oski_parts[1]"/></t></p>
         </xpath>
     </template>
 </odoo>

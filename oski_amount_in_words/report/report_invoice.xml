@@ -5,7 +5,10 @@
          bilingual text when the company asks for document language + Arabic. -->
     <template id="report_invoice_document_amount_words" inherit_id="account.report_invoice_document">
         <xpath expr="//p[@t-if='o.company_id.display_invoice_amount_total_words']//span[@t-field='o.amount_total_words']" position="replace">
-            <span t-if="o.company_id.oski_amount_words_mode == 'document_ar' and o.oski_amount_words" t-out="o.oski_amount_words"/>
+            <t t-if="o.company_id.oski_amount_words_mode == 'document_ar' and o.oski_amount_words">
+                <t t-set="oski_parts" t-value="o._oski_amount_words_parts()"/>
+                <span t-out="oski_parts[0]"/><t t-if="oski_parts[1]"><br/><span dir="rtl" style="unicode-bidi: isolate;" t-out="oski_parts[1]"/></t>
+            </t>
             <span t-else="" t-field="o.amount_total_words"/>
         </xpath>
     </template>

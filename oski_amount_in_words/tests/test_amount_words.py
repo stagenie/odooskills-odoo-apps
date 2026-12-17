@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+import re
+
 from odoo import Command
 from odoo.tests.common import TransactionCase, tagged
 
@@ -95,7 +97,12 @@ class TestAmountWords(TransactionCase):
         html = self._html(move)
         self.assertEqual(html.count("Total amount in words"), 1)
         self.assertIn(" / ", move.oski_amount_words)
-        self.assertEqual(html.count(move.oski_amount_words), 1)
+        words, arabic = move._oski_amount_words_parts()
+        self.assertTrue(arabic)
+        self.assertIn('dir="rtl"', html)
+        self.assertRegex(html, r'<span dir="rtl"[^>]*>\s*%s\s*</span>' % re.escape(arabic))
+        self.assertNotIn(" / ", html.split("Total amount in words")[1].split("</p>")[0])
+        self.assertEqual(html.count(arabic), 1)
 
     def test_pdf_core_option_off(self):
         self.company.display_invoice_amount_total_words = False
