@@ -1,0 +1,141 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_product_code_sequence
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:58+0000\n"
+"PO-Revision-Date: 2026-12-17 15:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: oski_product_code_sequence
+#: model:ir.module.module,description:base.module_oski_product_code_sequence
+msgid ""
+"\n"
+"Automatic product internal reference\n"
+"====================================\n"
+"\n"
+"- A new product or variant created without an internal reference receives\n"
+"  one from a sequence (ART00001 by default).\n"
+"- A product category can carry its own sequence; a category without one\n"
+"  uses the sequence of its parent category, then the general sequence.\n"
+"- A reference typed by the user is never overwritten.\n"
+"- A duplicated product receives a new reference.\n"
+"- \"Assign Internal Reference\" action on the product lists for existing\n"
+"  products without reference.\n"
+"- \"Duplicate Reference\" filter on the product lists.\n"
+msgstr ""
+"\n"
+"Une référence interne automatique pour chaque nouveau produit, tirée d'une séquence, par catégorie si vous le souhaitez.\n"
+"\n"
+"- Référence automatique : un produit ou une variante créé sans référence interne en reçoit une d'une séquence ; la séquence générale donne ART00001, ART00002…\n"
+"- Par catégorie : un champ Séquence de référence sur la catégorie de produits ; une sous-catégorie qui n'en a pas utilise la séquence de sa catégorie parente la plus proche, puis la séquence générale.\n"
+"- Variantes : chaque variante reçoit sa propre référence ; un produit à variante unique affiche la référence de cette variante, comme dans Odoo standard.\n"
+"- Vos références sont gardées : une référence saisie par l'utilisateur n'est jamais écrasée ; un produit dupliqué reçoit une nouvelle référence.\n"
+"- Attribuer la référence interne : une action des listes et des fiches produits, pour les responsables produits, numérote les produits existants qui n'ont pas de référence.\n"
+"- Filtre Référence en double : liste les produits dont la référence est portée par un autre produit que vous pouvez voir.\n"
+"- Aucun droit en plus : les utilisateurs qui créent des produits n'ont besoin d'aucun droit sur les séquences ; une société peut avoir sa propre séquence générale (code oski.product.code).\n"
+
+#. module: oski_product_code_sequence
+#. odoo-python
+#: code:addons/oski_product_code_sequence/models/product_product.py:0
+msgid "%(count)s internal reference(s) assigned."
+msgstr "%(count)s référence(s) interne(s) attribuée(s)."
+
+#. module: oski_product_code_sequence
+#: model:ir.model.fields,help:oski_product_code_sequence.field_product_template__oski_code_duplicate
+msgid ""
+"A variant of this product has an internal reference used by another product "
+"visible to you."
+msgstr ""
+"Une variante de ce produit a une référence interne utilisée par un autre "
+"produit que vous voyez."
+
+#. module: oski_product_code_sequence
+#: model:ir.model.fields,help:oski_product_code_sequence.field_product_product__oski_code_duplicate
+msgid "Another product visible to you has the same internal reference."
+msgstr "Un autre produit que vous voyez a la même référence interne."
+
+#. module: oski_product_code_sequence
+#: model:ir.actions.server,name:oski_product_code_sequence.action_oski_assign_code_product
+#: model:ir.actions.server,name:oski_product_code_sequence.action_oski_assign_code_template
+msgid "Assign Internal Reference"
+msgstr "Attribuer la référence interne"
+
+#. module: oski_product_code_sequence
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_category__display_name
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_product__display_name
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_template__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: oski_product_code_sequence
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_product__oski_code_duplicate
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_template__oski_code_duplicate
+#: model_terms:ir.ui.view,arch_db:oski_product_code_sequence.product_template_search_view_inherit_oski_code_sequence
+msgid "Duplicate Reference"
+msgstr "Référence en double"
+
+#. module: oski_product_code_sequence
+#: model:ir.module.module,summary:base.module_oski_product_code_sequence
+msgid ""
+"Give every new product an automatic internal reference from a sequence, per "
+"category if you want."
+msgstr ""
+"Une référence interne automatique pour chaque nouveau produit, tirée d'une "
+"séquence, par catégorie si vous le souhaitez."
+
+#. module: oski_product_code_sequence
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_category__id
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_product__id
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: oski_product_code_sequence
+#: model_terms:ir.ui.view,arch_db:oski_product_code_sequence.product_category_form_view_inherit_oski_code_sequence
+msgid "Parent category or general sequence"
+msgstr "Catégorie parente ou séquence générale"
+
+#. module: oski_product_code_sequence
+#: model:ir.model,name:oski_product_code_sequence.model_product_template
+msgid "Product"
+msgstr "Produit"
+
+#. module: oski_product_code_sequence
+#: model:ir.model,name:oski_product_code_sequence.model_product_category
+msgid "Product Category"
+msgstr "Catégorie de produits"
+
+#. module: oski_product_code_sequence
+#: model:ir.module.module,shortdesc:base.module_oski_product_code_sequence
+msgid "Product Code Sequence"
+msgstr "Références produits automatiques"
+
+#. module: oski_product_code_sequence
+#: model:ir.model,name:oski_product_code_sequence.model_product_product
+msgid "Product Variant"
+msgstr "Variante de produit"
+
+#. module: oski_product_code_sequence
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_category__oski_code_sequence_id
+msgid "Reference Sequence"
+msgstr "Séquence de référence"
+
+#. module: oski_product_code_sequence
+#: model:ir.model.fields,help:oski_product_code_sequence.field_product_category__oski_code_sequence_id
+msgid ""
+"Sequence giving the internal reference of new products of this category. "
+"Empty: the sequence of the parent category, then the general sequence."
+msgstr ""
+"Séquence qui donne la référence interne des nouveaux produits de cette "
+"catégorie. Vide : la séquence de la catégorie parente, puis la séquence "
+"générale."

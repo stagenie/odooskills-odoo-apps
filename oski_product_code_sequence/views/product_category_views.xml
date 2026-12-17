@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_category_form_view_inherit_oski_code_sequence" model="ir.ui.view">
+        <field name="name">product.category.form.oski.code.sequence</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <field name="parent_id" position="after">
+                <field name="oski_code_sequence_id" class="oe_inline"
+                       placeholder="Parent category or general sequence"
+                       domain="[('company_id', 'in', [False] + allowed_company_ids)]"/>
+            </field>
+        </field>
+    </record>
+</odoo>

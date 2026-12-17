@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- product.product search view inherits this one (mode primary): the
+         filter shows on both product lists -->
+    <record id="product_template_search_view_inherit_oski_code_sequence" model="ir.ui.view">
+        <field name="name">product.template.search.oski.code.sequence</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <filter name="favorites" position="after">
+                <separator/>
+                <filter string="Duplicate Reference" name="oski_code_duplicate"
+                        domain="[('oski_code_duplicate', '=', True)]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

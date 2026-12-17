@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_oski_assign_code_template" model="ir.actions.server">
+        <field name="name">Assign Internal Reference</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[Command.link(ref('product.group_product_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_oski_assign_code()</field>
+    </record>
+    <record id="action_oski_assign_code_product" model="ir.actions.server">
+        <field name="name">Assign Internal Reference</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="binding_model_id" ref="product.model_product_product"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[Command.link(ref('product.group_product_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_oski_assign_code()</field>
+    </record>
+</odoo>
