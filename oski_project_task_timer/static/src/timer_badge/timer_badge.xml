@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="oski_project_task_timer.TimerBadge">
+        <span class="o_oski_timer d-inline-flex align-items-center gap-1">
+            <t t-if="timerState">
+                <span t-attf-class="o_oski_timer_badge badge rounded-pill font-monospace {{ timerState === 'running' ? 'text-bg-success' : 'text-bg-secondary' }}"
+                      t-att-title="badgeTitle" t-out="display"/>
+                <t t-if="props.showButtons">
+                    <button t-if="timerState === 'running'" type="button"
+                            class="btn btn-link btn-sm p-0 o_oski_timer_pause" title="Pause my timer"
+                            t-on-click.stop="() => this.call('action_oski_timer_pause')">
+                        <i class="fa fa-pause"/>
+                    </button>
+                    <button t-else="" type="button"
+                            class="btn btn-link btn-sm p-0 o_oski_timer_resume" title="Resume my timer"
+                            t-on-click.stop="() => this.call('action_oski_timer_resume')">
+                        <i class="fa fa-play"/>
+                    </button>
+                    <button type="button" class="btn btn-link btn-sm p-0 text-danger o_oski_timer_stop"
+                            title="Stop my timer and record the time"
+                            t-on-click.stop="() => this.call('action_oski_timer_stop')">
+                        <i class="fa fa-stop"/>
+                    </button>
+                </t>
+            </t>
+            <button t-elif="props.showButtons" type="button"
+                    class="btn btn-link btn-sm p-0 text-muted o_oski_timer_start" title="Start my timer"
+                    t-on-click.stop="() => this.call('action_oski_timer_start')">
+                <i class="fa fa-play-circle-o"/>
+            </button>
+        </span>
+    </t>
+</templates>

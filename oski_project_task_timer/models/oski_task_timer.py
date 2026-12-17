@@ -1,0 +1,221 @@
+import logging
+
+from markupsafe import Markup, escape
+
+from odoo import _, api, fields, models
+from odoo.exceptions import AccessError, UserError
+
+_logger = logging.getLogger(__name__)
+
+# fields nobody may change once the timer exists (only the superuser)
+PROTECTED_FIELDS = {"user_id", "task_id"}
+
+
+def format_duration(seconds):
+    """30 h 05 min -> '30:05' (hours:minutes)."""
+    minutes = int(seconds or 0) // 60
+    return "%02d:%02d" % (minutes // 60, minutes % 60)
+
+
+class OskiTaskTimer(models.Model):
+    _name = "oski.task.timer"
+    _description = "Task Timer"
+    _order = "start desc, id desc"
+
+    user_id = fields.Many2one(
+        "res.users", string="Timer Owner", required=True, index=True,
+        default=lambda self: self.env.user, ondelete="cascade")
+    task_id = fields.Many2one(
+        "project.task", string="Timed Task", required=True, index=True, ondelete="cascade")
+    project_id = fields.Many2one(
+        related="task_id.project_id", string="Timed Project", store=True)
+    company_id = fields.Many2one(
+        related="task_id.company_id", string="Timer Company", store=True)
+    state = fields.Selection(
+        [("running", "Running"), ("paused", "Paused"), ("stopped", "Stopped")],
+        string="Timer Status", default="running", required=True, index=True)
+    start = fields.Datetime(
+        string="Started On", required=True, default=fields.Datetime.now)
+    pause_start = fields.Datetime(string="Paused Since")
+    paused_seconds = fields.Float(
+        string="Paused Duration (s)", default=0.0,
+        help="Total time spent in pause, in seconds, excluding the current pause.")
+    stop_date = fields.Datetime(string="Stopped On")
+    auto_stopped = fields.Boolean(string="Stopped Automatically", readonly=True)
+    elapsed_seconds = fields.Integer(
+        string="Elapsed Seconds", compute="_compute_elapsed_seconds",
+        help="Running time, pauses excluded, computed on the server.")
+
+    _oski_one_open_timer_per_task = models.UniqueIndex(
+        "(user_id, task_id) WHERE state != 'stopped'",
+        "A user has only one open timer per task.")
+    _oski_one_running_timer_per_user = models.UniqueIndex(
+        "(user_id) WHERE state = 'running'",
+        "A user has only one running timer at a time.")
+
+    # ------------------------------------------------------------------
+    # computes
+    # ------------------------------------------------------------------
+    @api.depends("task_id", "user_id")
+    def _compute_display_name(self):
+        for timer in self:
+            timer.display_name = "%s - %s" % (timer.task_id.name or "", timer.user_id.name or "")
+
+    @api.depends_context("uid")
+    @api.depends("state", "start", "pause_start", "paused_seconds", "stop_date")
+    def _compute_elapsed_seconds(self):
+        now = fields.Datetime.now()
+        for timer in self:
+            timer.elapsed_seconds = timer._oski_elapsed(now)
+
+    def _oski_elapsed(self, now=None):
+        self.ensure_one()
+        if not self.start:
+            return 0
+        if self.state == "paused" and self.pause_start:
+            end = self.pause_start
+        elif self.state == "stopped" and self.stop_date:
+            end = self.stop_date
+        else:
+            end = now or fields.Datetime.now()
+        return max(0, int((end - self.start).total_seconds() - (self.paused_seconds or 0.0)))
+
+    # ------------------------------------------------------------------
+    # ORM
+    # ------------------------------------------------------------------
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env.su:
+            for vals in vals_list:
+                user_id = vals.setdefault("user_id", self.env.uid)
+                if user_id != self.env.uid:
+                    raise AccessError(_("You can only start your own timers."))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if not self.env.su:
+            if PROTECTED_FIELDS & set(vals):
+                raise AccessError(_("The owner and the task of a timer cannot be changed."))
+            self._oski_check_owner()
+        return super().write(vals)
+
+    def _oski_check_owner(self):
+        """A timer is driven by its owner only (managers just read)."""
+        if self.env.su:
+            return
+        if any(timer.user_id != self.env.user for timer in self):
+            raise AccessError(_("You can only pause or stop your own timers."))
+
+    # ------------------------------------------------------------------
+    # helpers
+    # ------------------------------------------------------------------
+    @api.model
+    def _oski_check_employee(self, task):
+        """Same rule as timesheet creation: an active employee of the user in
+        the task's company (hr_timesheet/models/hr_timesheet.py create)."""
+        company = task.company_id or self.env.company
+        if not self.env["hr.employee.public"].search_count(
+                [("user_id", "=", self.env.uid), ("company_id", "=", company.id)], limit=1):
+            raise UserError(_(
+                "Your user is not linked to an employee of %(company)s, so no timesheet "
+                "can be recorded in your name. Ask your HR officer to link your user to an employee.",
+                company=company.display_name))
+
+    @api.model
+    def _oski_open_timer(self, task):
+        return self.search([
+            ("user_id", "=", self.env.uid), ("task_id", "=", task.id),
+            ("state", "!=", "stopped")], limit=1)
+
+    def _oski_pause(self):
+        now = fields.Datetime.now()
+        for timer in self.filtered(lambda t: t.state == "running"):
+            timer.write({"state": "paused", "pause_start": now})
+        # the unique index "one running timer per user" is checked by SQL:
+        # the pause must reach the database before another timer is created
+        self.flush_recordset()
+
+    def _oski_resume(self):
+        now = fields.Datetime.now()
+        for timer in self.filtered(lambda t: t.state == "paused"):
+            others = self.search([
+                ("user_id", "=", timer.user_id.id), ("state", "=", "running"), ("id", "!=", timer.id)])
+            others._oski_pause()
+            paused = (now - timer.pause_start).total_seconds() if timer.pause_start else 0.0
+            timer.write({
+                "state": "running", "pause_start": False,
+                "paused_seconds": (timer.paused_seconds or 0.0) + max(0.0, paused),
+            })
+
+    def _oski_stop(self, auto=False):
+        now = fields.Datetime.now()
+        for timer in self.filtered(lambda t: t.state != "stopped"):
+            vals = {"state": "stopped", "stop_date": now, "auto_stopped": auto}
+            if timer.state == "paused":
+                # freeze the elapsed time where the pause started
+                vals["stop_date"] = timer.pause_start or now
+            timer.write(vals)
+
+    # ------------------------------------------------------------------
+    # actions
+    # ------------------------------------------------------------------
+    def action_pause(self):
+        self._oski_check_owner()
+        self._oski_pause()
+        return True
+
+    def action_resume(self):
+        self._oski_check_owner()
+        self._oski_resume()
+        return True
+
+    def action_stop(self):
+        """Freeze the timer and open the confirmation of the timesheet line."""
+        self.ensure_one()
+        self._oski_check_owner()
+        if self.state == "stopped":
+            raise UserError(_("This timer is already stopped."))
+        self._oski_check_employee(self.task_id)
+        self._oski_pause()
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Record Time"),
+            "res_model": "oski.task.timer.stop",
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_oski_timer_id": self.id},
+        }
+
+    # ------------------------------------------------------------------
+    # cron
+    # ------------------------------------------------------------------
+    @api.model
+    def _oski_cron_auto_stop(self):
+        """Stop forgotten timers: no timesheet line, an activity for the owner."""
+        now = fields.Datetime.now()
+        timers = self.sudo().search([("state", "=", "running")])
+        for timer in timers:
+            company = timer.company_id or timer.user_id.company_id
+            max_hours = company.oski_timer_max_hours
+            if not max_hours or max_hours <= 0:
+                continue
+            elapsed = timer._oski_elapsed(now)
+            if elapsed < max_hours * 3600:
+                continue
+            timer._oski_stop(auto=True)
+            note = Markup("<p>%s</p><p>%s</p>") % (
+                escape(_("Your timer on this task ran for %(elapsed)s and was stopped "
+                         "automatically after %(limit)s hours.",
+                         elapsed=format_duration(elapsed),
+                         limit=format_duration(max_hours * 3600))),
+                escape(_("No timesheet line was created: record the time you really "
+                         "spent from the Timesheets tab.")),
+            )
+            timer.task_id.activity_schedule(
+                "mail.mail_activity_data_todo",
+                user_id=timer.user_id.id,
+                summary=_("Forgotten timer stopped"),
+                note=note,
+            )
+            _logger.info("Task timer %s auto-stopped after %s s", timer.id, elapsed)
+        return True
