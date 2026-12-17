@@ -16,6 +16,7 @@ Automatic product internal reference
 - A duplicated product receives a new reference.
 - "Assign Internal Reference" action on the product lists for existing
   products without reference.
+- "Duplicate Reference" filter on the product lists.
 """,
     "author": "OdooSkills",
     "website": "https://apps.odooskills.com",
@@ -26,6 +27,7 @@ Automatic product internal reference
         "data/ir_sequence.xml",
         "data/ir_actions_server.xml",
         "views/product_category_views.xml",
+        "views/product_search_views.xml",
     ],
     "installable": True,
     "application": False,

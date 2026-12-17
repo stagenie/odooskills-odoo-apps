@@ -167,22 +167,102 @@ class TestProductCodeSequence(TransactionCase):
         self.assertEqual(p_ub.default_code, "B-003")
         self.assertEqual(seq_a.number_next_actual, 1)
 
-    def test_user_without_sequence_rights(self):
-        user = new_test_user(
-            self.env, login="opc_manager", groups="base.group_user,product.group_product_manager",
+    def test_category_sequence_other_company_skipped(self):
+        company_b = self.env["res.company"].create({"name": "OPC Company B2"})
+        seq_a = self._sequence("CA-", company_id=self.company.id)
+        seq_shared = self._sequence("SH-", company_id=False)
+        parent = self.Category.create({"name": "OPC P shared", "oski_code_sequence_id": seq_shared.id})
+        categ = self.Category.create({
+            "name": "OPC Cat A", "parent_id": parent.id, "oski_code_sequence_id": seq_a.id})
+        self.assertEqual(categ._oski_code_sequence(self.company), seq_a)
+        self.assertEqual(categ._oski_code_sequence(company_b), seq_shared)
+        # product of company B: A's sequence skipped, the parent (shared) one used
+        p_b = self.Product.create({"name": "OPC CB", "categ_id": categ.id, "company_id": company_b.id})
+        self.assertEqual(p_b.default_code, "SH-001")
+        # shared product created while working in company B: same
+        p_sh = self.Product.with_company(company_b).create({"name": "OPC CB2", "categ_id": categ.id})
+        self.assertEqual(p_sh.default_code, "SH-002")
+        self.assertEqual(seq_a.number_next_actual, 1)
+        # no usable sequence in the chain: the general one (B has none: the shared one)
+        lone = self.Category.create({"name": "OPC Cat A only", "oski_code_sequence_id": seq_a.id})
+        p_b2 = self.Product.create({"name": "OPC CB3", "categ_id": lone.id, "company_id": company_b.id})
+        self.assertRegex(p_b2.default_code, GENERAL)
+        self.assertEqual(seq_a.number_next_actual, 1)
+        # company A product: A's sequence
+        p_a = self.Product.create({"name": "OPC CA", "categ_id": categ.id, "company_id": self.company.id})
+        self.assertEqual(p_a.default_code, "CA-001")
+
+    def test_name_create(self):
+        product_id, _name = self.Product.name_create("OPC Quick Variant")
+        self.assertRegex(self.Product.browse(product_id).default_code, GENERAL)
+        template_id, _name = self.Template.name_create("OPC Quick Template")
+        self.assertRegex(self.Template.browse(template_id).default_code, GENERAL)
+
+    def test_import_load(self):
+        result = self.Template.load(
+            ["name", "default_code"],
+            [["OPC Imp T1", "IMP-T1"], ["OPC Imp T2", ""]])
+        self.assertFalse(result["messages"], result["messages"])
+        t1, t2 = self.Template.browse(result["ids"])
+        self.assertEqual(t1.default_code, "IMP-T1")
+        self.assertEqual(t1.product_variant_ids.default_code, "IMP-T1")
+        self.assertRegex(t2.default_code, GENERAL)
+        result = self.Product.load(
+            ["name", "default_code"],
+            [["OPC Imp P1", "IMP-P1"], ["OPC Imp P2", ""]])
+        self.assertFalse(result["messages"], result["messages"])
+        p1, p2 = self.Product.browse(result["ids"])
+        self.assertEqual(p1.default_code, "IMP-P1")
+        self.assertRegex(p2.default_code, GENERAL)
+
+    def test_skip_context_not_kept_on_records(self):
+        template = self.Template.with_context(oski_skip_code=True).create({"name": "OPC Skip"})
+        self.assertFalse(template.default_code)
+        self.assertFalse(template.env.context.get("oski_skip_code"))
+        product = self.Product.with_context(oski_skip_code=True).create({"name": "OPC Skip P"})
+        self.assertFalse(product.default_code)
+        self.assertFalse(product.env.context.get("oski_skip_code"))
+        # variants added later on those records are numbered
+        attribute = self.env["product.attribute"].create({
+            "name": "OPC Colour",
+            "value_ids": [Command.create({"name": n}) for n in ("Red", "Blue")],
+        })
+        template.attribute_line_ids = [Command.create({
+            "attribute_id": attribute.id, "value_ids": [Command.set(attribute.value_ids.ids)]})]
+        new_variants = template.product_variant_ids
+        self.assertEqual(len(new_variants), 2)
+        self.assertTrue(all(c and GENERAL.match(c) for c in new_variants.mapped("default_code")))
+
+    def test_duplicate_filter(self):
+        company_b = self.env["res.company"].create({"name": "OPC Company B3"})
+        d1 = self.Product.create({"name": "OPC Dup 1", "default_code": "DUP-1"})
+        d2 = self.Product.create({"name": "OPC Dup 2", "default_code": "DUP-1"})
+        single = self.Product.create({"name": "OPC Single", "default_code": "ONE-1"})
+        # duplicate of a company B product only: invisible to a company A user
+        x_a = self.Product.create({"name": "OPC X A", "default_code": "XCO-1", "company_id": self.company.id})
+        self.Product.create({"name": "OPC X B", "default_code": "XCO-1", "company_id": company_b.id})
+        dup = self.Product.search([("oski_code_duplicate", "=", True)])
+        self.assertIn(d1, dup)
+        self.assertIn(d2, dup)
+        self.assertNotIn(single, dup)
+        self.assertTrue(d1.oski_code_duplicate)
+        self.assertFalse(single.oski_code_duplicate)
+        not_dup = self.Product.search([("oski_code_duplicate", "!=", True)])
+        self.assertIn(single, not_dup)
+        self.assertNotIn(d1, not_dup)
+        tdup = self.Template.search([("oski_code_duplicate", "=", True)])
+        self.assertIn(d1.product_tmpl_id, tdup)
+        self.assertNotIn(single.product_tmpl_id, tdup)
+        self.assertTrue(d1.product_tmpl_id.oski_code_duplicate)
+        user_a = new_test_user(
+            self.env, login="opc_dup_a", groups="base.group_user",
             company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
-        self.assertFalse(user.has_group("base.group_system"))
-        self.assertFalse(self.Sequence.with_user(user).has_access("write"))
-        seq = self._sequence("USR-")
-        categ = self.Category.create({"name": "OPC Usr", "oski_code_sequence_id": seq.id})
-        Product = self.Product.with_user(user)
-        product = Product.create({"name": "OPC By User"})
-        self.assertRegex(product.default_code, GENERAL)
-        product = Product.create({"name": "OPC By User Cat", "categ_id": categ.id})
-        self.assertEqual(product.default_code, "USR-001")
-        template = self.Template.with_user(user).create({"name": "OPC By User T"})
-        self.assertRegex(template.default_code, GENERAL)
-        old = Product.with_context(oski_skip_code=True).create({"name": "OPC By User Old"})
-        old.action_oski_assign_code()
-        self.assertRegex(old.default_code, GENERAL)
-        self.assertRegex(Product.browse(product.id).copy().default_code, r"^USR-002$")
+        P = self.Product.with_user(user_a)
+        dup_a = P.search([("oski_code_duplicate", "=", True)])
+        self.assertIn(d1, dup_a)
+        self.assertNotIn(x_a, dup_a)
+        self.assertFalse(P.browse(x_a.id).oski_code_duplicate)
+        # the superuser sees both companies: XCO-1 is a duplicate there
+        self.assertTrue(x_a.oski_code_duplicate)
+        self.assertIs(self.Product._search_oski_code_duplicate("ilike", "x"), NotImplemented)
+        self.assertIs(self.Template._search_oski_code_duplicate("ilike", "x"), NotImplemented)

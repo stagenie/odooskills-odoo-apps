@@ -13,13 +13,19 @@ class ProductCategory(models.Model):
              "Empty: the sequence of the parent category, then the general sequence.",
     )
 
-    def _oski_code_sequence(self):
+    def _oski_code_sequence(self, company=None):
         """Return the sequence of this category, else of its closest parent
-        that has one, else an empty recordset (general sequence)."""
+        that has one, else an empty recordset (general sequence).
+
+        Categories are shared between companies: a sequence restricted to
+        another company than ``company`` is skipped, so a company never draws
+        from the numbering of another one."""
         self.ensure_one()
+        company = company or self.env.company
         categ = self.sudo()
         while categ:
-            if categ.oski_code_sequence_id:
-                return categ.oski_code_sequence_id
+            sequence = categ.oski_code_sequence_id
+            if sequence and (not sequence.company_id or sequence.company_id == company):
+                return sequence
             categ = categ.parent_id
         return self.env["ir.sequence"].sudo()

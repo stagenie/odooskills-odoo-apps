@@ -21,6 +21,13 @@ Automatic internal reference (`default_code`) for products and variants.
   the current company for a product shared between companies). Create a
   sequence with the code `oski.product.code` and a company to give that
   company its own numbering; otherwise the shared sequence is used.
+- Categories are shared between companies: a category sequence restricted to
+  another company than the product company is skipped (parent categories,
+  then the general sequence are used instead). A new sequence gets the
+  current company by default: leave its Company empty to share it.
+- "Duplicate Reference" filter on the product lists: products whose
+  reference is used by another product you can see (products of companies
+  you cannot access are not counted).
 - Users who create products do not need any right on sequences.
 
 ## Limits
@@ -29,6 +36,8 @@ Automatic internal reference (`default_code`) for products and variants.
   references. Standard Odoo already warns when a typed reference exists.
 - Existing references are never renumbered; the action only fills empty ones.
 - A reference cleared by hand afterwards stays empty until the action is run.
-- A category sequence is used as is, whatever company it belongs to.
+- The sequences are standard PostgreSQL sequences: a number drawn is never
+  given back, so a failed save or the "Test" button of an import can leave
+  gaps in the numbering.
 - Products created with the context key `oski_skip_code` (imports or scripts
   that want to keep empty references) are not numbered.
