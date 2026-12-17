@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import base64
 from datetime import timedelta
+from unittest.mock import patch
 
 from freezegun import freeze_time
 
@@ -185,6 +186,113 @@ class TestPartnerDocument(TransactionCase):
         with self.assertRaises(AccessError):
             attachment.with_user(self.portal).read(["datas"])
         self.assertTrue(base64.b64decode(attachment.datas))
+
+    # fix round 1 ---------------------------------------------------------
+    def _manager_c2(self):
+        return new_test_user(
+            self.env, login="opd_manager_c2", groups="base.group_user,base.group_partner_manager",
+            company_id=self.company_2.id, company_ids=[Command.set(self.company_2.ids)])
+
+    def test_reminder_archived_responsible_falls_back_to_manager(self):
+        doc = self._doc(fields.Date.today() + timedelta(days=5))
+        self.user_a.action_archive()
+        self._cron()
+        reminders = self._reminders(doc)
+        self.assertEqual(len(reminders), 1)
+        self.assertTrue(reminders.user_id.active)
+        self.assertTrue(reminders.user_id.has_group("base.group_partner_manager"))
+        self.assertIn(doc.company_id, reminders.user_id.company_ids)
+
+    def test_reminder_responsible_left_company_falls_back(self):
+        doc = self.Document.with_user(self.user_c2).create({
+            "partner_id": self.vendor.id, "type_id": self.doc_type.id,
+            "expiry_date": fields.Date.today() + timedelta(days=5),
+        })
+        manager_c2 = self._manager_c2()
+        # the responsible leaves company 2
+        self.user_c2.write({"company_ids": [Command.set(self.company.ids)], "company_id": self.company.id})
+        self._cron()
+        reminders = self._reminders(doc)
+        self.assertEqual(reminders.user_id, manager_c2)
+
+    def test_reminder_no_eligible_user_logs_warning(self):
+        doc = self.Document.with_user(self.user_c2).create({
+            "partner_id": self.vendor.id, "type_id": self.doc_type.id,
+            "expiry_date": fields.Date.today() + timedelta(days=5),
+        })
+        # no contact manager in company 2, and the responsible is archived
+        managers = self.env.ref("base.group_partner_manager").all_user_ids.filtered(
+            lambda u: self.company_2 in u.company_ids)
+        managers.write({"company_ids": [Command.unlink(self.company_2.id)]})
+        self.user_c2.action_archive()
+        with self.assertLogs("odoo.addons.oski_partner_document.models.oski_partner_document",
+                             level="WARNING") as logs:
+            self._cron()
+        self.assertFalse(self._reminders(doc))
+        self.assertIn(str(doc.id), "\n".join(logs.output))
+        self.assertFalse(doc.oski_reminder_expiry)
+
+    def test_reminder_no_assignment_email(self):
+        doc = self._doc(fields.Date.today() + timedelta(days=5))
+        self.env.flush_all()
+        before = self.env["mail.mail"].sudo().search_count([])
+        self._cron()
+        self.assertEqual(len(self._reminders(doc)), 1)
+        self.assertEqual(self.env["mail.mail"].sudo().search_count([]), before)
+
+    def test_expired_renewed_becomes_valid(self):
+        doc = self._doc(fields.Date.today() - timedelta(days=3))
+        self._cron()
+        self.assertEqual(doc.state, "expired")
+        doc.with_user(self.user_a).expiry_date = fields.Date.today() + timedelta(days=400)
+        self.assertEqual(doc.state, "valid")
+        self._cron()
+        doc.invalidate_recordset(["state"])
+        self.assertEqual(doc.state, "valid")
+
+    def test_cron_skips_expired_documents(self):
+        expired = self._doc(fields.Date.today() - timedelta(days=3))
+        live = self._doc(fields.Date.today() + timedelta(days=100))
+        self.env.flush_all()
+        seen = []
+        Document = type(self.Document)
+        original = Document._compute_state
+
+        def spy(records):
+            seen.extend(records.ids)
+            return original(records)
+
+        with patch.object(Document, "_compute_state", spy):
+            self._cron()
+        self.assertIn(live.id, seen)
+        self.assertNotIn(expired.id, seen)
+
+    def test_other_user_cannot_bind_upload(self):
+        attachment = self.env["ir.attachment"].with_user(self.user_a).create({
+            "name": "a.pdf", "raw": b"A", "res_model": "oski.partner.document", "res_id": 0,
+        })
+        with self.assertRaises(AccessError):
+            self._doc(False, user=self.user_b, attachment_ids=[Command.set(attachment.ids)])
+        attachment.invalidate_recordset()
+        self.assertFalse(attachment.res_id)
+
+    def test_can_edit_flag(self):
+        doc = self._doc(False)
+        self.assertTrue(doc.with_user(self.user_a).oski_can_edit)
+        self.assertFalse(doc.with_user(self.user_b).oski_can_edit)
+        self.assertTrue(doc.with_user(self.manager).oski_can_edit)
+        self.assertTrue(self.Document.with_user(self.user_b).new({}).oski_can_edit)
+
+    def test_empty_expiry_keeps_marker(self):
+        doc = self._doc(fields.Date.today() + timedelta(days=5))
+        self._cron()
+        self.assertTrue(doc.oski_reminder_expiry)
+        doc.with_user(self.user_a).write({"expiry_date": doc.expiry_date})
+        self.assertTrue(doc.oski_reminder_expiry)
+        nodate = self._doc(False)
+        nodate.sudo().write({"oski_reminder_expiry": fields.Date.today()})
+        nodate.with_user(self.user_a).write({"expiry_date": False})
+        self.assertTrue(nodate.oski_reminder_expiry)
 
     def test_smart_button_count(self):
         self._doc(False)

@@ -37,16 +37,22 @@ reminders*; changes are tracked in the chatter.
 
 ## Reminders
 
-The same daily action plans one *Document Renewal* activity for the
-responsible user of each expiring or expired document, due on the expiry date
-(today if already past):
+The same daily action plans one *Document Renewal* activity for each
+expiring or expired document, due on the expiry date (today if already past).
+It goes to the responsible user if he is active, allowed on the document's
+company and can read the document; otherwise to the first active Contact
+manager of that company; otherwise no activity is created and a warning is
+logged (the job tries again the next day). Reminders are created without the
+"activity assigned" email, so a first run over many documents does not send
+one email per document.
 
 - one reminder per document and expiry date: running the action twice, or
   marking the activity done, does not create another one;
 - changing the expiry date (renewal) removes the open reminder; a new one is
   planned if the new date is again within the reminder delay;
-- no reminder for archived documents, archived contacts, documents without
-  a responsible user or with an archived responsible user.
+- no reminder for archived documents or archived contacts;
+- already expired documents are not recomputed by the daily job (an expired
+  document stays expired until its expiry date changes, which recomputes it).
 
 ## Access
 
@@ -59,6 +65,9 @@ responsible user of each expiring or expired document, due on the expiry date
 - Files: uploaded files are linked to the document (`res_model` / `res_id`),
   so reading them requires read access to the document. Portal users and
   users of other companies cannot read them.
+- The form is read-only for users who are neither responsible nor Contact
+  managers. A responsible user can hand a document over to another user, and
+  then loses edit rights on it.
 - The validity and the reminder marker are set by the system only: writing
   them from the client is refused.
 
@@ -68,8 +77,8 @@ responsible user of each expiring or expired document, due on the expiry date
   their documents themselves.
 - No legal check of the documents, no automatic renewal request by email to
   the contact (the reminder is an internal activity).
-- One responsible user per document; documents without a responsible user
-  get no reminder.
+- One responsible user per document; without an eligible responsible user
+  or Contact manager in the document's company, no reminder is created.
 - "Today" is the server date (UTC): around midnight the validity can differ
   by one day from the user's time zone.
 - Removing a file from a document does not delete the file; it stays linked
