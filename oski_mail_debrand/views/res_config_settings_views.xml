@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_oski_mail_debrand" model="ir.ui.view">
+        <field name="name">res.config.settings.form.oski.mail.debrand</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='integration']" position="after">
+                <block title="Mail Debranding" name="oski_mail_debrand">
+                    <setting string="Hide 'Powered by Odoo'" company_dependent="1"
+                             help="Remove the 'Powered by Odoo' mention from outgoing emails and from the portal footer of this company.">
+                        <field name="oski_mail_debrand"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

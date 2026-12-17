@@ -1,0 +1,63 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_mail_debrand
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 14:14+0000\n"
+"PO-Revision-Date: 2026-12-17 14:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: oski_mail_debrand
+#: model:ir.model,name:oski_mail_debrand.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: oski_mail_debrand
+#: model:ir.model,name:oski_mail_debrand.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: oski_mail_debrand
+#: model_terms:ir.ui.view,arch_db:oski_mail_debrand.res_config_settings_view_form_oski_mail_debrand
+msgid "Hide 'Powered by Odoo'"
+msgstr ""
+
+#. module: oski_mail_debrand
+#: model:ir.model.fields,field_description:oski_mail_debrand.field_res_company__oski_mail_debrand
+#: model:ir.model.fields,field_description:oski_mail_debrand.field_res_config_settings__oski_mail_debrand
+msgid "Hide Odoo Promotion"
+msgstr ""
+
+#. module: oski_mail_debrand
+#: model:ir.model.fields,help:oski_mail_debrand.field_res_company__oski_mail_debrand
+#: model:ir.model.fields,help:oski_mail_debrand.field_res_config_settings__oski_mail_debrand
+msgid ""
+"Hide the 'Powered by Odoo' mention in outgoing emails and in the portal. "
+"Uncheck to restore the standard display."
+msgstr ""
+
+#. module: oski_mail_debrand
+#: model_terms:ir.ui.view,arch_db:oski_mail_debrand.res_config_settings_view_form_oski_mail_debrand
+msgid "Mail Debranding"
+msgstr ""
+
+#. module: oski_mail_debrand
+#: model_terms:ir.ui.view,arch_db:oski_mail_debrand.res_config_settings_view_form_oski_mail_debrand
+msgid ""
+"Remove the 'Powered by Odoo' mention from outgoing emails and from the "
+"portal footer of this company."
+msgstr ""
+
+#. module: oski_mail_debrand
+#: model_terms:ir.ui.view,arch_db:oski_mail_debrand.mail_notification_layout
+#: model_terms:ir.ui.view,arch_db:oski_mail_debrand.mail_notification_light
+msgid "Unfollow"
+msgstr ""
