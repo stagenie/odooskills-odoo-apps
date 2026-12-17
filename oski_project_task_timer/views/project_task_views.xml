@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_task_form2_oski_timer" model="ir.ui.view">
+        <field name="name">project.task.form.oski.timer</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='stage_id']" position="before">
+                <field name="oski_timer_state" invisible="1"/>
+                <field name="allow_timesheets" invisible="1"/>
+                <button name="action_oski_timer_start" type="object" string="Start Timer"
+                        class="btn-primary" icon="play_arrow"
+                        invisible="not id or not allow_timesheets or oski_timer_state"
+                        groups="hr_timesheet.group_hr_timesheet_user"/>
+                <button name="action_oski_timer_pause" type="object" string="Pause"
+                        icon="pause"
+                        invisible="oski_timer_state != 'running'"
+                        groups="hr_timesheet.group_hr_timesheet_user"/>
+                <button name="action_oski_timer_resume" type="object" string="Resume"
+                        class="btn-primary" icon="play_arrow"
+                        invisible="oski_timer_state != 'paused'"
+                        groups="hr_timesheet.group_hr_timesheet_user"/>
+                <button name="action_oski_timer_stop" type="object" string="Stop"
+                        icon="stop"
+                        invisible="not oski_timer_state"
+                        groups="hr_timesheet.group_hr_timesheet_user"/>
+                <field name="oski_timer_elapsed" widget="oski_timer_badge" nolabel="1"
+                       class="align-self-center ms-1"
+                       invisible="not oski_timer_state"
+                       groups="hr_timesheet.group_hr_timesheet_user"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_kanban_oski_timer" model="ir.ui.view">
+        <field name="name">project.task.kanban.oski.timer</field>
+        <field name="model">project.task</field>
+        <!-- Odoo 20: the kanban card is its own view (card_id), project/views/project_task_views.xml:677,764 -->
+        <field name="inherit_id" ref="project.view_task_card"/>
+        <field name="arch" type="xml">
+            <xpath expr="//card/field[@name='state']" position="after">
+                <field name="oski_timer_state"/>
+                <field name="allow_timesheets"/>
+            </xpath>
+            <xpath expr="//footer//field[@name='activity_ids']" position="after">
+                <field name="oski_timer_elapsed" widget="oski_timer_badge"
+                       options="{'buttons': true}"
+                       invisible="not allow_timesheets"
+                       groups="hr_timesheet.group_hr_timesheet_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

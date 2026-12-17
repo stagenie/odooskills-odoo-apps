@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="oski_project_task_timer.TimerBadge">
+        <span class="o_oski_timer d-inline-flex align-items-center gap-1">
+            <t t-if="this.timerState">
+                <span t-attf-class="o_oski_timer_badge badge rounded-pill font-monospace {{ this.timerState === 'running' ? 'text-bg-success' : 'text-bg-secondary' }}"
+                      t-att-title="this.badgeTitle" t-out="this.display"/>
+                <t t-if="this.props.showButtons">
+                    <button t-if="this.timerState === 'running'" type="button" t-att-disabled="this.state.busy"
+                            class="btn btn-link btn-sm p-0 o_oski_timer_pause" title="Pause my timer"
+                            t-on-click.stop="() => this.call('action_oski_timer_pause')">
+                        <i class="oi" data-icon="pause"/>
+                    </button>
+                    <button t-else="" type="button" t-att-disabled="this.state.busy"
+                            class="btn btn-link btn-sm p-0 o_oski_timer_resume" title="Resume my timer"
+                            t-on-click.stop="() => this.call('action_oski_timer_resume')">
+                        <i class="oi" data-icon="play_arrow"/>
+                    </button>
+                    <button type="button" t-att-disabled="this.state.busy" class="btn btn-link btn-sm p-0 text-danger o_oski_timer_stop"
+                            title="Stop my timer and record the time"
+                            t-on-click.stop="() => this.call('action_oski_timer_stop')">
+                        <i class="oi" data-icon="stop"/>
+                    </button>
+                </t>
+            </t>
+            <button t-elif="this.props.showButtons" type="button" t-att-disabled="this.state.busy"
+                    class="btn btn-link btn-sm p-0 text-muted o_oski_timer_start" title="Start my timer"
+                    t-on-click.stop="() => this.call('action_oski_timer_start')">
+                <i class="oi" data-icon="play_circle"/>
+            </button>
+        </span>
+    </t>
+</templates>

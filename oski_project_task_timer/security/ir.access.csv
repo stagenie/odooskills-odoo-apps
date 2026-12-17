@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+rule_oski_task_timer_own,Task Timer: own timers,oski.task.timer,hr_timesheet.group_hr_timesheet_user,cru,"[('user_id', '=', user.id)]"
+rule_oski_task_timer_approver_read,Task Timer: approvers read all,oski.task.timer,hr_timesheet.group_hr_timesheet_approver,r,
+rule_oski_task_timer_company,Task Timer: multi-company,oski.task.timer,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_oski_task_timer_stop_user,oski.task.timer.stop user,oski.task.timer.stop,hr_timesheet.group_hr_timesheet_user,crud,
