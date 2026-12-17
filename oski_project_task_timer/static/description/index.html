@@ -1,0 +1,73 @@
+<section style="max-width: 860px; margin: 0 auto; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; color: #111827;">
+
+  <!-- 1. HERO -->
+  <div style="text-align: center; padding: 28px 16px;">
+    <h1 style="font-size: 30px; font-weight: 700; margin-bottom: 8px;">Task Timer</h1>
+    <p style="color: #6b7280; font-size: 17px;">Start, pause and stop a timer on a project task; stopping it records the timesheet line, rounded to your step.</p>
+  </div>
+
+  <!-- 2. THE PROBLEM -->
+  <p style="line-height: 1.6; color: #374151;">In Odoo Community, time on a task is typed by hand at the end of the day or the week, from memory. The welder forgets an hour, the designer rounds up, and the project budget is fed with estimates. Here each user starts a timer on the task he works on, pauses it, and stops it: a dialog proposes the measured time rounded up to 1, 5 or 15 minutes and a description, and records a normal timesheet line in his name. A forgotten timer is stopped automatically, without creating any line.</p>
+
+  <!-- 3. FEATURES -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">What it does</h2>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">&#9654;&#65039; <strong>Start, Pause, Resume, Stop</strong> &#8212; buttons in the task header, and a badge with play, pause and stop on each kanban card.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128101; <strong>One timer per user</strong> &#8212; two people can time the same task, each with his own timer; starting another task pauses the one that runs.</li>
+    <li style="line-height: 1.6; color: #374151;">&#9201;&#65039; <strong>Measured on the server</strong> &#8212; the elapsed time comes from the start, the pauses and the stop, not from the browser: reloading the page loses nothing.</li>
+    <li style="line-height: 1.6; color: #374151;">&#129534; <strong>Stop = a timesheet line</strong> &#8212; the dialog proposes the time rounded up to the step, the date and the task name as description, all editable; Record Time creates the line through the normal timesheet rules.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128465;&#65039; <strong>Discard or keep paused</strong> &#8212; Discard Timer stops it without any line; closing the dialog leaves it paused.</li>
+    <li style="line-height: 1.6; color: #374151;">&#127769; <strong>Forgotten timers</strong> &#8212; after a maximum you set (12 hours by default) the timer is stopped, no line is created, and its owner gets a to-do activity with the measured time.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128203; <strong>Task Timers for approvers</strong> &#8212; Timesheets &gt; Task Timers lists the timers of the team, running, paused, stopped or stopped automatically.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128274; <strong>Checked on the server</strong> &#8212; a timer belongs to its user: nobody else can pause or stop it, and timers cannot be created or edited directly.</li>
+  </ul>
+
+  <!-- 4. REAL SCREENSHOTS -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">In screenshots</h2>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">1. The timers on the board</h3>
+  <p style="line-height: 1.6; color: #374151;">My running timer in green, my paused timers in grey with play and stop, and the start button on the other cards.</p>
+  <p><img src="screenshot_01_kanban.png" alt="Task kanban with running and paused timers" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">2. A timer that runs</h3>
+  <p style="line-height: 1.6; color: #374151;">Pause and Stop in the task header, the time counting next to them, and the team&#x27;s messages in the chatter.</p>
+  <p><img src="screenshot_02_running.png" alt="Task form with a running timer" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">3. Stop: check, then record</h3>
+  <p style="line-height: 1.6; color: #374151;">42 minutes measured, 0:45 proposed with a 5-minute step, the date and the description: Record Time, Discard Timer or Keep Paused.</p>
+  <p><img src="screenshot_03_stop.png" alt="Stop dialog of the task timer" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">4. The line it leaves</h3>
+  <p style="line-height: 1.6; color: #374151;">1 h 28 measured, recorded as 1:30 with its description, next to a line typed by hand.</p>
+  <p><img src="screenshot_04_timesheet.png" alt="Timesheet line recorded from a timer" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">5. Every timer of the team</h3>
+  <p style="line-height: 1.6; color: #374151;">Timesheets &gt; Task Timers: who times what, since when; the timer forgotten for 31 hours was stopped automatically.</p>
+  <p><img src="screenshot_05_timers.png" alt="Task timers of the team" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <!-- 5. VALUE -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Good to know before you install</h2>
+  <p style="line-height: 1.6; color: #374151; margin-bottom: 4px;"><strong>What it does not do</strong></p>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">Tasks only: no timer on helpdesk tickets, repairs or other documents, nor on tasks without a project or on projects without timesheets.</li>
+    <li style="line-height: 1.6; color: #374151;">The user needs an employee in the task&#x27;s company, as for any timesheet; no line is ever created without his confirmation.</li>
+    <li style="line-height: 1.6; color: #374151;">A timer that crossed midnight gives one line, on the date you choose: it is not split into two days.</li>
+    <li style="line-height: 1.6; color: #374151;">The automatic stop is checked every 15 minutes, so a forgotten timer can run up to 15 minutes past the limit; the note then shows the real time.</li>
+    <li style="line-height: 1.6; color: #374151;">No billing, no approval workflow and no time report of its own: the lines are standard timesheet lines.</li>
+  </ul>
+
+  <!-- 6. GOING FURTHER -->
+  <div style="background: #f8f9fb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; margin: 28px 0;">
+    <h3 style="font-size: 17px; font-weight: 700; margin: 0 0 8px; color: #714B67;">Going further with OdooSkills</h3>
+    <ul style="padding-left: 20px; margin: 8px 0 0;">
+      <li style="line-height: 1.6; color: #374151;"><strong>Timesheet Reminder</strong> (oski_timesheet_reminder) &#8212; free: the missing timesheet hours, week by week, and the reminder that goes with it.</li>
+      <li style="line-height: 1.6; color: #374151;"><strong>Project Access Control</strong> (oski_project_security) &#8212; projects and tasks split per user or group: everyone sees only what concerns them.</li>
+      <li style="line-height: 1.6; color: #374151;"><strong>Project Gantt View</strong> (oski_project_gantt) &#8212; an editable Gantt chart of your tasks: drag and drop to reschedule, dependencies and progress.</li>
+    </ul>
+  </div>
+
+  <!-- 7. COMPATIBILITY -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Compatibility and license</h2>
+  <p style="line-height: 1.6; color: #374151;">Odoo 18, Community and Enterprise. Free and open source, LGPL-3 license. Interface available in English, French and Arabic. Questions or a specific need: apps@odooskills.com.</p>
+
+</section>
