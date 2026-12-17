@@ -51,24 +51,41 @@ class TestOskiPurchaseLineNumbers(TransactionCase):
         self.assertEqual(line_a.oski_line_number, 2)
 
     def test_pdf_shows_numbers(self):
+        from lxml import html as lxml_html
         order = self._order([
             (0, 0, {"display_type": "line_section", "product_qty": 0, "name": "Sec", "sequence": 5}),
             self._line(self.products[0], 10),
-            (0, 0, {"display_type": "line_note", "product_qty": 0, "name": "Note", "sequence": 15}),
             self._line(self.products[1], 20),
+            (0, 0, {"display_type": "line_note", "product_qty": 0, "name": "Note", "sequence": 25}),
+            self._line(self.products[2], 30),
         ])
         Report = self.env["ir.actions.report"]
-        rfq = Report._render_qweb_html(
-            "purchase.report_purchase_quotation", order.ids)[0].decode()
-        po = Report._render_qweb_html(
-            "purchase.action_report_purchase_order", order.ids)[0].decode()
-        for label, html in (("RFQ", rfq), ("PO", po)):
-            for name in ("th_oski_line_number", "td_oski_line_number",
-                         "td_oski_line_number_section"):
-                self.assertIn('name="%s"' % name, html, label)
-        self.assertIn('name="td_oski_line_number_note"', po)
-        self.assertEqual(rfq.count('name="td_oski_line_number"'), 2)
-        self.assertEqual(po.count('name="td_oski_line_number"'), 2)
+        for label, xmlid in (("RFQ", "purchase.report_purchase_quotation"),
+                             ("PO", "purchase.action_report_purchase_order")):
+            doc = lxml_html.fromstring(
+                Report._render_qweb_html(xmlid, order.ids)[0].decode())
+            header = doc.xpath("//table[contains(@class,'o_main_table') or .//th[@name='th_oski_line_number']]")[0]
+            n_head = len(header.xpath(".//thead//th"))
+            self.assertTrue(header.xpath(".//th[@name='th_oski_line_number']"), label)
+            numbers = [td.text_content().strip()
+                       for td in header.xpath(".//tbody//td[@name='td_oski_line_number']")]
+            self.assertEqual(numbers, ["1", "2", "3"], label)
+            seen = {"product": 0, "text": 0}
+            for tr in header.xpath(".//tbody/tr"):
+                if "is-subtotal" in (tr.get("class") or ""):
+                    continue
+                tds = tr.xpath("./td")
+                if tr.xpath("./td[@name='td_oski_line_number']"):
+                    self.assertEqual(len(tds), n_head, label)
+                    seen["product"] += 1
+                else:
+                    self.assertEqual(len(tds), 2, label)
+                    self.assertIn(tds[0].get("name"),
+                                  ("td_oski_line_number_section", "td_oski_line_number_note"), label)
+                    self.assertEqual(tds[0].text_content().strip(), "", label)
+                    self.assertTrue(tds[1].get("colspan"), label)
+                    seen["text"] += 1
+            self.assertEqual(seen, {"product": 3, "text": 2}, label)
 
     def test_rfq_from_request_numbered(self):
         if "oski.purchase.request" not in self.env:

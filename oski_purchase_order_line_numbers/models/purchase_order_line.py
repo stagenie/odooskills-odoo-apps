@@ -25,10 +25,12 @@ class PurchaseOrderLine(models.Model):
             for line in order.order_line.sorted(
                 key=lambda l: (l.sequence, l.id or 0)
             ):
-                if line.display_type:
-                    line.oski_line_number = 0
-                    continue
-                counter += 1
-                line.oski_line_number = counter
+                if not line.display_type:
+                    counter += 1
+                number = 0 if line.display_type else counter
+                # Lines being computed must be assigned; others only when
+                # the value really changes (avoids pointless writes).
+                if line in self or line.oski_line_number != number:
+                    line.oski_line_number = number
         for line in self.filtered(lambda l: not l.order_id):
             line.oski_line_number = 0
