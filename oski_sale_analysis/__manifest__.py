@@ -14,6 +14,14 @@ and quotation conversion per salesperson and month.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_abc.png",
+        "static/description/screenshot_02_rfm.png",
+        "static/description/screenshot_03_dormant.png",
+        "static/description/screenshot_04_backlog.png",
+        "static/description/screenshot_05_phone.png",
+    ],
     "depends": ["sale_management"],
     "data": [
         "security/ir.model.access.csv",

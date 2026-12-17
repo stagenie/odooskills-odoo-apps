@@ -8,6 +8,12 @@
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_slip.png",
+        "static/description/screenshot_02_customer.png",
+        "static/description/screenshot_03_settings.png",
+    ],
     "depends": ["sale_stock"],
     "data": [
         "views/res_partner_views.xml",

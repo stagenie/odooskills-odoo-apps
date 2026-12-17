@@ -8,6 +8,13 @@
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_invoice.png",
+        "static/description/screenshot_02_settings.png",
+        "static/description/screenshot_03_delivery.png",
+        "static/description/screenshot_04_purchase.png",
+    ],
     "depends": ["account"],
     "data": [
         "report/stamp_templates.xml",

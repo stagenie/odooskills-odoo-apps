@@ -14,6 +14,12 @@ Administrators only.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_configuration.png",
+        "static/description/screenshot_02_logs.png",
+        "static/description/screenshot_03_failed.png",
+    ],
     "depends": ["base", "mail"],
     "data": [
         "security/ir.model.access.csv",

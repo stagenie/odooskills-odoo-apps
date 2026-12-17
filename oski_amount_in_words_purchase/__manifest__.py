@@ -8,6 +8,9 @@
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+    ],
     "depends": ["oski_amount_in_words", "purchase"],
     "data": ["report/report_purchaseorder.xml"],
     "auto_install": True,
