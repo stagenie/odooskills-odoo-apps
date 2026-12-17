@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oski_sale_dormant_view_list" model="ir.ui.view">
+        <field name="name">oski.sale.dormant.list</field>
+        <field name="model">oski.sale.dormant</field>
+        <field name="arch" type="xml">
+            <list string="Dormant Customers" create="0" edit="0" delete="0">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="partner_id"/>
+                <field name="order_count"/>
+                <field name="last_order_date"/>
+                <field name="avg_interval_days"/>
+                <field name="days_since_last"/>
+                <field name="ratio" decoration-danger="ratio &gt;= 4"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oski_sale_dormant_view_pivot" model="ir.ui.view">
+        <field name="name">oski.sale.dormant.pivot</field>
+        <field name="model">oski.sale.dormant</field>
+        <field name="arch" type="xml">
+            <pivot string="Dormant Customers" disable_linking="1">
+                <field name="partner_id" type="row"/>
+                <field name="days_since_last" type="measure"/>
+                <field name="ratio" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="oski_sale_dormant_view_graph" model="ir.ui.view">
+        <field name="name">oski.sale.dormant.graph</field>
+        <field name="model">oski.sale.dormant</field>
+        <field name="arch" type="xml">
+            <graph string="Dormant Customers" type="bar">
+                <field name="partner_id"/>
+                <field name="ratio" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="oski_sale_dormant_view_search" model="ir.ui.view">
+        <field name="name">oski.sale.dormant.search</field>
+        <field name="model">oski.sale.dormant</field>
+        <field name="arch" type="xml">
+            <search string="Dormant Customers">
+                <field name="partner_id"/>
+                <filter name="over_90" string="Silent For Over 90 Days" domain="[('days_since_last', '&gt;', 90)]"/>
+                <filter name="ratio_4" string="Ratio 4 Or More" domain="[('ratio', '&gt;=', 4)]"/>
+                <group>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="oski_sale_dormant_action" model="ir.actions.act_window">
+        <field name="name">Dormant Customers</field>
+        <field name="res_model">oski.sale.dormant</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="oski_sale_dormant_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No dormant customer</p>
+            <p>A customer with at least three confirmed orders is dormant when the days since
+               the last order exceed the dormant factor times the usual interval between orders.</p>
+        </field>
+    </record>
+</odoo>

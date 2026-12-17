@@ -1,0 +1,629 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_sale_analysis
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 07:28+0000\n"
+"PO-Revision-Date: 2026-12-17 07:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_backlog_view_search
+msgid "0-30 Days"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields.selection,name:oski_sale_analysis.selection__oski_sale_backlog__age_bucket__0-30
+msgid "0-30 days"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_backlog_view_search
+msgid "31-60 Days"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields.selection,name:oski_sale_analysis.selection__oski_sale_backlog__age_bucket__31-60
+msgid "31-60 days"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_backlog_view_search
+msgid "61-90 Days"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields.selection,name:oski_sale_analysis.selection__oski_sale_backlog__age_bucket__61-90
+msgid "61-90 days"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields.selection,name:oski_sale_analysis.selection__oski_sale_abc__abc_class__a
+msgid "A"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,help:oski_sale_analysis.field_res_company__oski_sale_dormant_factor
+#: model:ir.model.fields,help:oski_sale_analysis.field_res_config_settings__oski_sale_dormant_factor
+msgid ""
+"A customer is dormant when the days since the last order exceed this factor "
+"times the average interval between orders."
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.actions.act_window,help:oski_sale_analysis.oski_sale_dormant_action
+msgid ""
+"A customer with at least three confirmed orders is dormant when the days since\n"
+"               the last order exceed the dormant factor times the usual interval between orders."
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.actions.act_window,name:oski_sale_analysis.oski_sale_abc_action
+#: model:ir.model,name:oski_sale_analysis.model_oski_sale_abc
+#: model:ir.ui.menu,name:oski_sale_analysis.menu_oski_sale_analysis_abc
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_abc_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_abc_view_list
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_abc_view_pivot
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_abc_view_search
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.res_config_settings_view_form
+msgid "ABC Analysis"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_res_company__oski_sale_period_months
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_res_config_settings__oski_sale_period_months
+msgid "ABC Period (months)"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,help:oski_sale_analysis.field_res_company__oski_sale_period_months
+#: model:ir.model.fields,help:oski_sale_analysis.field_res_config_settings__oski_sale_period_months
+msgid "ABC classes use the confirmed orders of the last N months."
+msgstr ""
+
+#. module: oski_sale_analysis
+#. odoo-python
+#: code:addons/oski_sale_analysis/models/res_company.py:0
+msgid "ABC thresholds must satisfy 0 < A < B <= 100."
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__age_bucket
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_backlog_view_search
+msgid "Age"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__age_days
+msgid "Age (days)"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields.selection,name:oski_sale_analysis.selection__oski_sale_rfm__segment__at_risk
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_rfm_view_search
+msgid "At Risk"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_conversion__avg_days_to_confirm
+msgid "Average Days To Confirm"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_dormant__avg_interval_days
+msgid "Average Interval (days)"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields.selection,name:oski_sale_analysis.selection__oski_sale_abc__abc_class__b
+msgid "B"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields.selection,name:oski_sale_analysis.selection__oski_sale_abc__abc_class__c
+msgid "C"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_conversion__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields.selection,name:oski_sale_analysis.selection__oski_sale_rfm__segment__champions
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_rfm_view_search
+msgid "Champions"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_abc__abc_class
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_abc_view_search
+msgid "Class"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_abc_view_search
+msgid "Class A"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_res_company__oski_sale_abc_a
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_res_config_settings__oski_sale_abc_a
+msgid "Class A Threshold (%)"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_abc_view_search
+msgid "Class B"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_res_company__oski_sale_abc_b
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_res_config_settings__oski_sale_abc_b
+msgid "Class B Threshold (%)"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_abc_view_search
+msgid "Class C"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model,name:oski_sale_analysis.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_abc__company_id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__company_id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_conversion__company_id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_dormant__company_id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_rfm__company_id
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_abc_view_search
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_conversion_view_search
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_dormant_view_search
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_rfm_view_search
+msgid "Company"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model,name:oski_sale_analysis.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_conversion__confirmed
+msgid "Confirmed"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,help:oski_sale_analysis.field_oski_sale_conversion__rate
+msgid ""
+"Confirmed / quotations of the row. Not summed nor averaged in groups: "
+"compare the Confirmed and Quotations totals instead."
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_conversion__rate
+msgid "Conversion Rate (%)"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_abc__cumulative_share
+msgid "Cumulative Share (%)"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_abc__currency_id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__currency_id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_rfm__currency_id
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_backlog_view_search
+msgid "Currency"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_abc__partner_id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__partner_id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_dormant__partner_id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_rfm__partner_id
+#: model:ir.model.fields.selection,name:oski_sale_analysis.selection__oski_sale_abc__dimension__customer
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_backlog_view_search
+msgid "Customer"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_abc_view_search
+msgid "Customers"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_dormant__days_since_last
+msgid "Days Since Last Order"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,help:oski_sale_analysis.field_oski_sale_dormant__ratio
+msgid ""
+"Days since the last order divided by the average interval between orders."
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_abc__dimension
+msgid "Dimension"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_abc__display_name
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__display_name
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_conversion__display_name
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_dormant__display_name
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_rfm__display_name
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_res_company__display_name
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.actions.act_window,name:oski_sale_analysis.oski_sale_dormant_action
+#: model:ir.model,name:oski_sale_analysis.model_oski_sale_dormant
+#: model:ir.ui.menu,name:oski_sale_analysis.menu_oski_sale_analysis_dormant
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_dormant_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_dormant_view_list
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_dormant_view_pivot
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_dormant_view_search
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.res_config_settings_view_form
+msgid "Dormant Customers"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_res_company__oski_sale_dormant_factor
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_res_config_settings__oski_sale_dormant_factor
+msgid "Dormant Factor"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.res_config_settings_view_form
+msgid ""
+"Dormant when the days since the last order exceed this factor times the "
+"usual interval"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.actions.act_window,help:oski_sale_analysis.oski_sale_rfm_action
+msgid ""
+"Each customer gets a score from 1 to 5 for recency, frequency and amount,\n"
+"               compared with the other customers of the company, and a segment."
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,help:oski_sale_analysis.field_oski_sale_conversion__quotations
+msgid "Every quotation created in the month, cancelled ones included."
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_conversion__expired
+msgid "Expired"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_rfm__f_score
+msgid "F"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_abc__id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_conversion__id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_dormant__id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_rfm__id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_res_company__id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,help:oski_sale_analysis.field_oski_sale_backlog__amount_to_invoice
+msgid "In the currency of the order."
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,help:oski_sale_analysis.field_res_company__oski_sale_abc_b
+#: model:ir.model.fields,help:oski_sale_analysis.field_res_config_settings__oski_sale_abc_b
+msgid ""
+"Items whose cumulative share of sales is at most this value (and above A) "
+"are class B."
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,help:oski_sale_analysis.field_res_company__oski_sale_abc_a
+#: model:ir.model.fields,help:oski_sale_analysis.field_res_config_settings__oski_sale_abc_a
+msgid ""
+"Items whose cumulative share of sales is at most this value are class A."
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_dormant__last_order_date
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_rfm__last_order_date
+msgid "Last Order"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.actions.act_window,help:oski_sale_analysis.oski_sale_backlog_action
+msgid ""
+"Lines of confirmed orders that still have a quantity to deliver or to invoice,\n"
+"               by age of the order. Amounts are in the currency of each order."
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields.selection,name:oski_sale_analysis.selection__oski_sale_rfm__segment__lost
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_rfm_view_search
+msgid "Lost"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields.selection,name:oski_sale_analysis.selection__oski_sale_rfm__segment__loyal
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_rfm_view_search
+msgid "Loyal"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_rfm__m_score
+msgid "M"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_conversion__month
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_conversion_view_search
+msgid "Month"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields.selection,name:oski_sale_analysis.selection__oski_sale_rfm__segment__new
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_rfm_view_search
+msgid "New"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.actions.act_window,help:oski_sale_analysis.oski_sale_abc_action
+msgid "No confirmed sales in the period"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.actions.act_window,help:oski_sale_analysis.oski_sale_rfm_action
+msgid "No confirmed sales yet"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.actions.act_window,help:oski_sale_analysis.oski_sale_dormant_action
+msgid "No dormant customer"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.actions.act_window,help:oski_sale_analysis.oski_sale_conversion_action
+msgid "No quotation yet"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.actions.act_window,help:oski_sale_analysis.oski_sale_backlog_action
+msgid "Nothing left to deliver or invoice"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__order_id
+msgid "Order"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__date_order
+msgid "Order Date"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__order_line_id
+msgid "Order Line"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__product_uom_qty
+msgid "Ordered"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_dormant__order_count
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_rfm__frequency
+msgid "Orders"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields.selection,name:oski_sale_analysis.selection__oski_sale_rfm__segment__other
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_rfm_view_search
+msgid "Other"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_backlog_view_search
+msgid "Over 90 Days"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields.selection,name:oski_sale_analysis.selection__oski_sale_backlog__age_bucket__90+
+msgid "Over 90 days"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.res_config_settings_view_form
+msgid "Period and cumulative share thresholds of classes A and B"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_abc__product_id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__product_id
+#: model:ir.model.fields.selection,name:oski_sale_analysis.selection__oski_sale_abc__dimension__product
+msgid "Product"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_abc_view_search
+msgid "Products"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.actions.act_window,help:oski_sale_analysis.oski_sale_abc_action
+msgid ""
+"Products and customers are ranked by untaxed sales of confirmed orders over\n"
+"               the period set in the Sales settings, then split into classes A, B and C."
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.actions.act_window,name:oski_sale_analysis.oski_sale_conversion_action
+#: model:ir.model,name:oski_sale_analysis.model_oski_sale_conversion
+#: model:ir.ui.menu,name:oski_sale_analysis.menu_oski_sale_analysis_conversion
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_conversion_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_conversion_view_list
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_conversion_view_pivot
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_conversion_view_search
+msgid "Quotation Conversion"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_conversion__quotations
+msgid "Quotations"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.actions.act_window,help:oski_sale_analysis.oski_sale_conversion_action
+msgid ""
+"Quotations created per salesperson and month, how many were confirmed,\n"
+"               how long it took and how many expired without an answer."
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,help:oski_sale_analysis.field_oski_sale_conversion__expired
+msgid "Quotations still in draft or sent whose expiration date is past."
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_rfm__r_score
+msgid "R"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.actions.act_window,name:oski_sale_analysis.oski_sale_rfm_action
+#: model:ir.model,name:oski_sale_analysis.model_oski_sale_rfm
+#: model:ir.ui.menu,name:oski_sale_analysis.menu_oski_sale_analysis_rfm
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_rfm_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_rfm_view_list
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_rfm_view_pivot
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_rfm_view_search
+msgid "RFM Analysis"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_dormant__ratio
+msgid "Ratio"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_dormant_view_search
+msgid "Ratio 4 Or More"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_rfm__recency_days
+msgid "Recency (days)"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.res_config_settings_view_form
+msgid "Sales Analysis Pack"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.actions.act_window,name:oski_sale_analysis.oski_sale_backlog_action
+#: model:ir.model,name:oski_sale_analysis.model_oski_sale_backlog
+#: model:ir.ui.menu,name:oski_sale_analysis.menu_oski_sale_analysis_backlog
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_backlog_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_backlog_view_list
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_backlog_view_pivot
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_backlog_view_search
+msgid "Sales Backlog"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__user_id
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_conversion__user_id
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_backlog_view_search
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_conversion_view_search
+msgid "Salesperson"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_rfm__segment
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_rfm_view_search
+msgid "Segment"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_abc__share
+msgid "Share (%)"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_dormant_view_search
+msgid "Silent For Over 90 Days"
+msgstr ""
+
+#. module: oski_sale_analysis
+#. odoo-python
+#: code:addons/oski_sale_analysis/models/res_company.py:0
+msgid "The ABC period must be at least one month."
+msgstr ""
+
+#. module: oski_sale_analysis
+#. odoo-python
+#: code:addons/oski_sale_analysis/models/res_company.py:0
+msgid "The dormant factor must be positive."
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__qty_to_deliver
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_backlog_view_search
+msgid "To Deliver"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__qty_to_invoice
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_backlog_view_search
+msgid "To Invoice"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_abc_view_list
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_conversion_view_list
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_rfm_view_list
+msgid "Total"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_backlog__amount_to_invoice
+msgid "Untaxed Amount To Invoice"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_abc__amount
+#: model:ir.model.fields,field_description:oski_sale_analysis.field_oski_sale_rfm__monetary
+msgid "Untaxed Sales"
+msgstr ""
+
+#. module: oski_sale_analysis
+#: model_terms:ir.ui.view,arch_db:oski_sale_analysis.oski_sale_conversion_view_search
+msgid "With Expired Quotations"
+msgstr ""

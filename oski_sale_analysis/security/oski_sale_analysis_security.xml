@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="oski_sale_abc_company_rule" model="ir.rule">
+            <field name="name">ABC Analysis: multi-company</field>
+            <field name="model_id" ref="model_oski_sale_abc"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="oski_sale_rfm_company_rule" model="ir.rule">
+            <field name="name">RFM Analysis: multi-company</field>
+            <field name="model_id" ref="model_oski_sale_rfm"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="oski_sale_dormant_company_rule" model="ir.rule">
+            <field name="name">Dormant Customers: multi-company</field>
+            <field name="model_id" ref="model_oski_sale_dormant"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="oski_sale_backlog_company_rule" model="ir.rule">
+            <field name="name">Sales Backlog: multi-company</field>
+            <field name="model_id" ref="model_oski_sale_backlog"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="oski_sale_conversion_company_rule" model="ir.rule">
+            <field name="name">Quotation Conversion: multi-company</field>
+            <field name="model_id" ref="model_oski_sale_conversion"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

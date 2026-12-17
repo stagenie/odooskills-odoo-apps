@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oski_sale_rfm_view_list" model="ir.ui.view">
+        <field name="name">oski.sale.rfm.list</field>
+        <field name="model">oski.sale.rfm</field>
+        <field name="arch" type="xml">
+            <list string="RFM Analysis" create="0" edit="0" delete="0">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="partner_id"/>
+                <field name="last_order_date"/>
+                <field name="recency_days"/>
+                <field name="frequency"/>
+                <field name="monetary" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="r_score"/>
+                <field name="f_score"/>
+                <field name="m_score"/>
+                <field name="segment" widget="badge"
+                       decoration-success="segment == 'champions'" decoration-info="segment in ('loyal', 'new')"
+                       decoration-warning="segment == 'at_risk'" decoration-danger="segment == 'lost'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oski_sale_rfm_view_pivot" model="ir.ui.view">
+        <field name="name">oski.sale.rfm.pivot</field>
+        <field name="model">oski.sale.rfm</field>
+        <field name="arch" type="xml">
+            <pivot string="RFM Analysis" disable_linking="1">
+                <field name="segment" type="row"/>
+                <field name="monetary" type="measure"/>
+                <field name="frequency" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="oski_sale_rfm_view_graph" model="ir.ui.view">
+        <field name="name">oski.sale.rfm.graph</field>
+        <field name="model">oski.sale.rfm</field>
+        <field name="arch" type="xml">
+            <graph string="RFM Analysis" type="pie">
+                <field name="segment"/>
+                <field name="monetary" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="oski_sale_rfm_view_search" model="ir.ui.view">
+        <field name="name">oski.sale.rfm.search</field>
+        <field name="model">oski.sale.rfm</field>
+        <field name="arch" type="xml">
+            <search string="RFM Analysis">
+                <field name="partner_id"/>
+                <filter name="champions" string="Champions" domain="[('segment', '=', 'champions')]"/>
+                <filter name="loyal" string="Loyal" domain="[('segment', '=', 'loyal')]"/>
+                <filter name="new" string="New" domain="[('segment', '=', 'new')]"/>
+                <filter name="at_risk" string="At Risk" domain="[('segment', '=', 'at_risk')]"/>
+                <filter name="lost" string="Lost" domain="[('segment', '=', 'lost')]"/>
+                <filter name="other" string="Other" domain="[('segment', '=', 'other')]"/>
+                <group>
+                    <filter name="group_segment" string="Segment" context="{'group_by': 'segment'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="oski_sale_rfm_action" model="ir.actions.act_window">
+        <field name="name">RFM Analysis</field>
+        <field name="res_model">oski.sale.rfm</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="oski_sale_rfm_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No confirmed sales yet</p>
+            <p>Each customer gets a score from 1 to 5 for recency, frequency and amount,
+               compared with the other customers of the company, and a segment.</p>
+        </field>
+    </record>
+</odoo>
