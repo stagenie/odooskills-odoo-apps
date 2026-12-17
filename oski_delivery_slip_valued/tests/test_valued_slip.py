@@ -150,6 +150,30 @@ class TestValuedSlip(TransactionCase):
         self.assertIn("th_sb_price", html)
         self.assertIn("td_sb_subtotal", html)
 
+    def test_same_product_two_prices(self):
+        order = self.env["sale.order"].create({
+            "partner_id": self.partner.id,
+            "order_line": [
+                Command.create({"product_id": self.product.id, "product_uom_qty": 2,
+                                "price_unit": 10.0, "tax_ids": [Command.set([])]}),
+                Command.create({"product_id": self.product.id, "product_uom_qty": 2,
+                                "price_unit": 12.0, "tax_ids": [Command.set([])]}),
+            ],
+        })
+        order.action_confirm()
+        picking = order.picking_ids[0]
+        for move in picking.move_ids:
+            move.quantity = move.product_uom_qty
+        picking.with_context(skip_backorder=True, skip_sms=True).button_validate()
+        self.assertEqual(picking.state, "done")
+        self.assertEqual(picking.oski_amount_untaxed, 44.0)
+        html = self._html(picking)
+        self.assertIn("44.00", html)
+        # Only one row for the product; its unit price is ambiguous so it is not printed.
+        self.assertEqual(html.count('name="td_sml_price"'), 1)
+        self.assertNotIn("10.00", html.split("td_sml_price")[1].split("</tr>")[0].split("td_sml_subtotal")[0])
+        self.assertNotIn("12.00", html.split("td_sml_price")[1].split("td_sml_subtotal")[0])
+
     def test_not_valued_no_columns(self):
         self.company.oski_delivery_valued_default = False
         _order, picking = self._order()

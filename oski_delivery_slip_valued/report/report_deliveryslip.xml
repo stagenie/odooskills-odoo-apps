@@ -78,10 +78,10 @@
               inherit_id="stock.stock_report_delivery_aggregated_move_lines">
         <xpath expr="//td[@name='move_line_aggregated_quantity']" position="after">
             <t t-if="o.oski_is_valued">
-                <t t-set="oski_v" t-value="o._oski_line_values(aggregated_lines[line]['product'], aggregated_lines[line]['quantity'])"/>
+                <t t-set="oski_v" t-value="o._oski_aggregate_values(line)"/>
                 <t t-if="oski_v">
-                    <td class="text-end" name="td_sml_price"><span t-out="oski_v['price_unit']" t-options="{'widget': 'monetary', 'display_currency': oski_v['currency']}"/></td>
-                    <td class="text-end" name="td_sml_discount"><span t-out="oski_v['discount']" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                    <td class="text-end" name="td_sml_price"><span t-if="oski_v['price_unit'] is not None" t-out="oski_v['price_unit']" t-options="{'widget': 'monetary', 'display_currency': oski_v['currency']}"/></td>
+                    <td class="text-end" name="td_sml_discount"><span t-if="oski_v['discount'] is not None" t-out="oski_v['discount']" t-options="{'widget': 'float', 'precision': 2}"/></td>
                     <td class="text-end" name="td_sml_subtotal"><span t-out="oski_v['subtotal']" t-options="{'widget': 'monetary', 'display_currency': oski_v['currency']}"/></td>
                 </t>
                 <t t-else="">
@@ -95,10 +95,10 @@
               inherit_id="stock.stock_report_delivery_has_serial_move_line">
         <xpath expr="//td[@name='move_line_lot_quantity']" position="after">
             <t t-if="o.oski_is_valued">
-                <t t-set="oski_v" t-value="o._oski_line_values(move_line.product_id, move_line.quantity)"/>
+                <t t-set="oski_v" t-value="move_line.move_id._oski_row_values(move_line.product_uom_id._compute_quantity(move_line.quantity, move_line.move_id.product_uom))"/>
                 <t t-if="oski_v">
-                    <td class="text-end" name="td_sml_price"><span t-out="oski_v['price_unit']" t-options="{'widget': 'monetary', 'display_currency': oski_v['currency']}"/></td>
-                    <td class="text-end" name="td_sml_discount"><span t-out="oski_v['discount']" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                    <td class="text-end" name="td_sml_price"><span t-if="oski_v['price_unit'] is not None" t-out="oski_v['price_unit']" t-options="{'widget': 'monetary', 'display_currency': oski_v['currency']}"/></td>
+                    <td class="text-end" name="td_sml_discount"><span t-if="oski_v['discount'] is not None" t-out="oski_v['discount']" t-options="{'widget': 'float', 'precision': 2}"/></td>
                     <td class="text-end" name="td_sml_subtotal"><span t-out="oski_v['subtotal']" t-options="{'widget': 'monetary', 'display_currency': oski_v['currency']}"/></td>
                 </t>
                 <t t-else="">

@@ -45,17 +45,33 @@ class StockPicking(models.Model):
             picking.oski_amount_tax = tax
             picking.oski_amount_total = untaxed + tax
 
-    def _oski_line_values(self, product, qty):
-        """Price cells for a report line grouped by product (done slips)."""
+    def _oski_aggregate_values(self, line_key):
+        """Price cells of an aggregated done row (core key of
+        stock.move.line._get_aggregated_product_quantities), from ALL the moves
+        feeding it. Unit price / discount are None unless identical for every move."""
         self.ensure_one()
-        move = self.move_ids.filtered(
-            lambda m: m.product_id == product and m.sale_line_id)[:1]
-        if not move:
+        MoveLine = self.env["stock.move.line"]
+        by_move = {}
+        for ml in self.move_line_ids:
+            if MoveLine._get_aggregated_properties(move_line=ml)["line_key"] != line_key:
+                continue
+            move = ml.move_id
+            qty = ml.product_uom_id._compute_quantity(ml.quantity, move.product_uom)
+            by_move[move] = by_move.get(move, 0.0) + qty
+        moves = self.env["stock.move"].concat(*by_move)
+        sold = moves.filtered("sale_line_id")
+        if not sold:
             return {}
-        subtotal, _tax = move._oski_amounts(qty)
-        return {
-            "price_unit": move.oski_price_unit,
-            "discount": move.oski_discount,
-            "subtotal": subtotal,
-            "currency": move.oski_currency_id,
+        currency = sold[0].oski_currency_id
+        values = {
+            "subtotal": sum(m._oski_amounts(by_move[m])[0] for m in sold),
+            "currency": currency,
+            "price_unit": None,
+            "discount": None,
         }
+        if len(sold) == len(moves):
+            if len({(m.oski_price_unit, m.oski_currency_id.id) for m in sold}) == 1:
+                values["price_unit"] = sold[0].oski_price_unit
+            if len({m.oski_discount for m in sold}) == 1:
+                values["discount"] = sold[0].oski_discount
+        return values

@@ -53,3 +53,15 @@ class StockMove(models.Model):
                 move.oski_discount = 0.0
                 move.oski_subtotal = 0.0
                 move.oski_tax_amount = 0.0
+
+    def _oski_row_values(self, qty):
+        """Price cells of a report row for `qty` of this move (per-serial rows)."""
+        self.ensure_one()
+        if not self.sale_line_id:
+            return {}
+        return {
+            "price_unit": self.oski_price_unit,
+            "discount": self.oski_discount,
+            "subtotal": self._oski_amounts(qty)[0],
+            "currency": self.oski_currency_id,
+        }
