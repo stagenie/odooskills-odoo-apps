@@ -1,0 +1,5 @@
+{
+ "name": "Pack d'analyse des ventes",
+ "summary": "Analyses de ventes en lecture seule : classes ABC, segments RFM, clients dormants, carnet de commandes à traiter et conversion des devis.",
+ "description": "Cinq analyses en lecture seule sous Ventes > Rapports, calculées en direct par des vues SQL sur les commandes clients confirmées : classes ABC des produits et des clients, segments RFM, clients dormants, carnet des lignes restant à livrer ou à facturer, et conversion des devis par vendeur et par mois."
+}

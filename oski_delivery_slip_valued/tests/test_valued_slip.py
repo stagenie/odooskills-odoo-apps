@@ -12,6 +12,9 @@ class TestValuedSlip(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # --load-language=fr_FR,... makes the admin user French and deactivates en_US: tests read English
+        cls.env["res.lang"]._activate_lang("en_US")
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.company = cls.env.company
         cls.partner = cls.env["res.partner"].create({"name": "Valued Client", "lang": "en_US"})
         cls.tax = cls.env["account.tax"].create({

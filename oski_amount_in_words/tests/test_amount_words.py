@@ -9,6 +9,9 @@ class TestAmountWords(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # --load-language=fr_FR,... makes the admin user French and deactivates en_US: tests read English
+        cls.env["res.lang"]._activate_lang("en_US")
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.env["res.lang"]._activate_lang("fr_FR")
         cls.env["res.lang"]._activate_lang("ar_001")
         cls.eur = cls.env.ref("base.EUR")

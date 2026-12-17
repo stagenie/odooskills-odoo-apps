@@ -1,0 +1,5 @@
+{
+ "name": "Sauvegarde automatique",
+ "summary": "Sauvegardes planifiées de la base de données dans un dossier du serveur, avec rotation, journal, courriel d'échec et copie SFTP optionnelle.",
+ "description": "Sauvegarde quotidienne de la base de données courante (zip base + filestore, ou dump de la base seule) dans un dossier du serveur. Conserve les N sauvegardes les plus récentes, journalise chaque exécution, envoie un courriel en cas d'échec et peut copier chaque sauvegarde vers un serveur SFTP. Réservé aux administrateurs."
+}
