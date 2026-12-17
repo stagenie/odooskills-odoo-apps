@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oski_purchase_request_view_list" model="ir.ui.view">
+        <field name="name">oski.purchase.request.list</field>
+        <field name="model">oski.purchase.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="requested_by_id" widget="many2one_avatar_user"/>
+                <field name="date_wanted"/>
+                <field name="approver_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'submitted'"
+                       decoration-success="state in ('approved', 'ordered')"
+                       decoration-danger="state == 'refused'"
+                       decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oski_purchase_request_view_kanban" model="ir.ui.view">
+        <field name="name">oski.purchase.request.kanban</field>
+        <field name="model">oski.purchase.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="false" group_create="false"
+                    group_delete="false" records_draggable="false">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="date_wanted"/>
+                        </div>
+                        <field name="reason" class="text-muted text-truncate"/>
+                        <footer>
+                            <field name="activity_ids" widget="kanban_activity"/>
+                            <field name="requested_by_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="oski_purchase_request_view_form" model="ir.ui.view">
+        <field name="name">oski.purchase.request.form</field>
+        <field name="model">oski.purchase.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="state != 'submitted'"
+                            groups="oski_purchase_request.group_request_approver"/>
+                    <button name="action_create_rfq" type="object" string="Create RFQs" class="btn-primary"
+                            invisible="state != 'approved'"
+                            groups="purchase.group_purchase_user"/>
+                    <button name="action_refuse" type="object" string="Refuse"
+                            invisible="state not in ('submitted', 'approved', 'ordered')"
+                            groups="oski_purchase_request.group_request_approver"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('draft', 'submitted', 'approved', 'ordered') or (state != 'draft' and not is_approver)"/>
+                    <button name="action_draft" type="object" string="Reset to Draft"
+                            invisible="state not in ('refused', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,ordered"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_purchase_orders" type="object" class="oe_stat_button"
+                                icon="shopping_cart" invisible="not purchase_order_count"
+                                groups="purchase.group_purchase_user">
+                            <field name="purchase_order_count" widget="statinfo" string="RFQs"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <field name="is_approver" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="requested_by_id" widget="many2one_avatar_user"
+                                   readonly="state != 'draft' or not is_approver"/>
+                            <field name="date_wanted" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="approver_id" invisible="not approver_id"/>
+                            <field name="approval_date" invisible="not approval_date"/>
+                            <field name="refuse_reason" invisible="state != 'refused'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Items" name="lines">
+                            <field name="line_ids"
+                                   readonly="state != 'draft' and not (is_approver and state in ('submitted', 'approved'))">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="company_id" column_invisible="True"/>
+                                    <field name="product_id"/>
+                                    <field name="name"/>
+                                    <field name="product_qty"/>
+                                    <field name="product_uom_id" groups="uom.group_uom"/>
+                                    <field name="date_wanted" optional="show"/>
+                                    <field name="partner_id" optional="show"/>
+                                    <field name="qty_ordered" optional="show" readonly="1"/>
+                                    <field name="qty_remaining" optional="hide" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Reason" name="reason">
+                            <field name="reason" readonly="state != 'draft'"
+                                   placeholder="Why is this purchase needed?"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="oski_purchase_request_view_search" model="ir.ui.view">
+        <field name="name">oski.purchase.request.search</field>
+        <field name="model">oski.purchase.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="requested_by_id"/>
+                <field name="line_ids" string="Product" filter_domain="[('line_ids.product_id', 'ilike', self)]"/>
+                <filter name="my_requests" string="My Requests" domain="[('requested_by_id', '=', uid)]"/>
+                <separator/>
+                <filter name="to_approve" string="To Approve" domain="[('state', '=', 'submitted')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="ordered" string="Ordered" domain="[('state', '=', 'ordered')]"/>
+                <separator/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                <filter name="group_requested_by" string="Requested by" context="{'group_by': 'requested_by_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_oski_purchase_request" model="ir.actions.act_window">
+        <field name="name">Purchase Requests</field>
+        <field name="res_model">oski.purchase.request</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="oski_purchase_request_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Request a purchase</p>
+            <p>List what you need; an approver validates it and the purchase team turns it into requests for quotation.</p>
+        </field>
+    </record>
+
+    <record id="oski_purchase_request_refuse_view_form" model="ir.ui.view">
+        <field name="name">oski.purchase.request.refuse.form</field>
+        <field name="model">oski.purchase.request.refuse</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="request_ids" invisible="1"/>
+                <field name="reason" placeholder="Explain the refusal to the requester"/>
+                <footer>
+                    <button name="action_confirm" type="object" string="Refuse" class="btn-primary"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="oski_purchase_request_rfq_view_form" model="ir.ui.view">
+        <field name="name">oski.purchase.request.rfq.form</field>
+        <field name="model">oski.purchase.request.rfq</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>These lines have no vendor. Choose one for each line to create the requests for quotation.</p>
+                <field name="request_ids" invisible="1"/>
+                <field name="line_ids">
+                    <list editable="bottom" create="false" delete="false">
+                        <field name="company_id" column_invisible="True"/>
+                        <field name="request_line_id" column_invisible="True"/>
+                        <field name="request_id"/>
+                        <field name="product_id"/>
+                        <field name="name"/>
+                        <field name="product_qty"/>
+                        <field name="product_uom_id" groups="uom.group_uom"/>
+                        <field name="partner_id" required="1"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_confirm" type="object" string="Create RFQs" class="btn-primary"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="purchase_order_form_inherit_oski_request" model="ir.ui.view">
+        <field name="name">purchase.order.form.oski.request</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_oski_requests" type="object" class="oe_stat_button"
+                        icon="assignment" invisible="not oski_request_count"
+                        groups="oski_purchase_request.group_request_approver">
+                    <field name="oski_request_count" widget="statinfo" string="Requests"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

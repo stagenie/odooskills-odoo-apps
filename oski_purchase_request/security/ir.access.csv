@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+rule_request_user_read,Purchase Request: requester reads own,oski.purchase.request,oski_purchase_request.group_request_user,r,"[('requested_by_id', '=', user.id)]"
+rule_request_user_write,Purchase Request: requester edits own draft,oski.purchase.request,oski_purchase_request.group_request_user,cud,"[('requested_by_id', '=', user.id), ('state', 'in', ('draft', 'refused', 'cancelled'))]"
+rule_request_line_user_read,Purchase Request Line: requester reads own,oski.purchase.request.line,oski_purchase_request.group_request_user,r,"[('request_id.requested_by_id', '=', user.id)]"
+rule_request_line_user_write,Purchase Request Line: requester edits own draft,oski.purchase.request.line,oski_purchase_request.group_request_user,cud,"[('request_id.requested_by_id', '=', user.id), ('request_id.state', 'in', ('draft', 'refused', 'cancelled'))]"
+rule_request_approver,Purchase Request: approver all,oski.purchase.request,oski_purchase_request.group_request_approver,crud,
+rule_request_line_approver,Purchase Request Line: approver all,oski.purchase.request.line,oski_purchase_request.group_request_approver,crud,
+rule_request_company,Purchase Request: multi-company,oski.purchase.request,,crud,"[('company_id', 'in', company_ids)]"
+rule_request_line_company,Purchase Request Line: multi-company,oski.purchase.request.line,,crud,"[('company_id', 'in', company_ids)]"
+access_oski_purchase_request_rfq_approver,oski.purchase.request.rfq approver,oski.purchase.request.rfq,oski_purchase_request.group_request_approver,crud,
+access_oski_purchase_request_rfq_line_approver,oski.purchase.request.rfq.line approver,oski.purchase.request.rfq.line,oski_purchase_request.group_request_approver,crud,
+access_oski_purchase_request_refuse_approver,oski.purchase.request.refuse approver,oski.purchase.request.refuse,oski_purchase_request.group_request_approver,crud,

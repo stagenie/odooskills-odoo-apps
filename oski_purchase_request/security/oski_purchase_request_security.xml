@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_purchase_request" model="res.groups.privilege">
+        <field name="name">Purchase Requests</field>
+        <field name="sequence">9</field>
+        <field name="category_id" ref="base.module_category_supply_chain"/>
+    </record>
+
+    <record id="group_request_user" model="res.groups">
+        <field name="name">Requester</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_purchase_request"/>
+    </record>
+
+    <record id="group_request_approver" model="res.groups">
+        <field name="name">Approver</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_purchase_request"/>
+        <field name="implied_ids" eval="[(4, ref('group_request_user'))]"/>
+    </record>
+
+    <!-- every employee may request; every purchase administrator approves -->
+    <record id="base.group_user" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_request_user'))]"/>
+    </record>
+    <record id="purchase.group_purchase_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_request_approver'))]"/>
+    </record>
+</odoo>
