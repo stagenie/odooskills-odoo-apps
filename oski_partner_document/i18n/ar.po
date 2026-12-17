@@ -1,0 +1,474 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_partner_document
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 13:16+0000\n"
+"PO-Revision-Date: 2026-12-17 13:16+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_partner_document
+#. odoo-python
+#: code:addons/oski_partner_document/models/oski_partner_document.py:0
+msgid "%(document)s expires on %(date)s"
+msgstr "تنتهي صلاحية %(document)s في %(date)s"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__active
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: oski_partner_document
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_type_view_search
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_form
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: oski_partner_document
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "By Type"
+msgstr "حسب النوع"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__oski_can_edit
+msgid "Can Edit Document"
+msgstr "يمكنه تعديل المستند"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__commercial_partner_id
+msgid "Commercial Entity"
+msgstr "الكيان التجاري"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: oski_partner_document
+#: model:oski.partner.document.type,name:oski_partner_document.type_company_registration
+msgid "Company registration extract"
+msgstr "مستخرج السجل التجاري للشركة"
+
+#. module: oski_partner_document
+#: model:ir.model,name:oski_partner_document.model_res_partner
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__partner_id
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__create_uid
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__create_date
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__note
+msgid "Description"
+msgstr "الوصف"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__display_name
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__number
+msgid "Document Number"
+msgstr "رقم المستند"
+
+#. module: oski_partner_document
+#: model:mail.activity.type,name:oski_partner_document.mail_activity_type_document_expiry
+msgid "Document Renewal"
+msgstr "تجديد المستند"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__type_id
+msgid "Document Type"
+msgstr "نوع المستند"
+
+#. module: oski_partner_document
+#: model:ir.actions.act_window,name:oski_partner_document.action_oski_partner_document_type
+#: model:ir.ui.menu,name:oski_partner_document.menu_oski_partner_document_type
+msgid "Document Types"
+msgstr "أنواع المستندات"
+
+#. module: oski_partner_document
+#: model:ir.ui.menu,name:oski_partner_document.menu_oski_partner_document
+#: model:ir.ui.menu,name:oski_partner_document.menu_oski_partner_document_root
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.view_partner_form_oski_document
+msgid "Documents"
+msgstr "المستندات"
+
+#. module: oski_partner_document
+#: model:ir.model.fields.selection,name:oski_partner_document.selection__oski_partner_document__state__expired
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "Expired"
+msgstr "منتهي الصلاحية"
+
+#. module: oski_partner_document
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "Expiring"
+msgstr "تنتهي صلاحيتها قريبًا"
+
+#. module: oski_partner_document
+#: model:ir.model.fields.selection,name:oski_partner_document.selection__oski_partner_document__state__expiring
+msgid "Expiring Soon"
+msgstr "تنتهي صلاحيته قريبًا"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__expiry_date
+msgid "Expiry Date"
+msgstr "تاريخ انتهاء الصلاحية"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__oski_reminder_expiry
+msgid "Expiry date for which the reminder activity was already planned."
+msgstr "تاريخ انتهاء الصلاحية الذي خُطِّط له نشاط التذكير مسبقًا."
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__attachment_ids
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_form
+msgid "Files"
+msgstr "الملفات"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_follower_ids
+msgid "Followers"
+msgstr "المتابعين"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعين (الشركاء)"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة من Font awesome مثال: fa-tasks"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__id
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك رؤيتها."
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
+
+#. module: oski_partner_document
+#: model:oski.partner.document.type,name:oski_partner_document.type_insurance_certificate
+msgid "Insurance certificate"
+msgstr "شهادة التأمين"
+
+#. module: oski_partner_document
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_form
+msgid "Internal notes..."
+msgstr "ملاحظات داخلية..."
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__issue_date
+msgid "Issue Date"
+msgstr "تاريخ الإصدار"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__write_uid
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__write_date
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسائل"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطاتي"
+
+#. module: oski_partner_document
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "My Documents"
+msgstr "مستنداتي"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: oski_partner_document
+#: model:ir.model.fields.selection,name:oski_partner_document.selection__oski_partner_document__state__no_expiry
+msgid "No Expiry"
+msgstr "بلا انتهاء صلاحية"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__note
+msgid "Notes"
+msgstr "الملاحظات"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document_type__warning_days
+msgid ""
+"Number of days before the expiry date from which the document is shown as "
+"expiring and a reminder activity is planned."
+msgstr ""
+"عدد الأيام قبل تاريخ انتهاء الصلاحية التي يظهر بعدها المستند على أنه تنتهي "
+"صلاحيته قريبًا ويُخطَّط نشاط تذكير."
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
+
+#. module: oski_partner_document
+#: model:ir.model,name:oski_partner_document.model_oski_partner_document
+msgid "Partner Document"
+msgstr "مستند جهة الاتصال"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_res_partner__oski_document_count
+#: model:ir.model.fields,field_description:oski_partner_document.field_res_users__oski_document_count
+msgid "Partner Document Count"
+msgstr "عدد مستندات جهة الاتصال"
+
+#. module: oski_partner_document
+#: model:ir.model,name:oski_partner_document.model_oski_partner_document_type
+msgid "Partner Document Type"
+msgstr "نوع مستند جهة الاتصال"
+
+#. module: oski_partner_document
+#: model:ir.actions.act_window,name:oski_partner_document.action_oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_res_partner__oski_document_ids
+#: model:ir.model.fields,field_description:oski_partner_document.field_res_users__oski_document_ids
+msgid "Partner Documents"
+msgstr "مستندات جهات الاتصال"
+
+#. module: oski_partner_document
+#: model:ir.actions.server,name:oski_partner_document.ir_cron_document_expiry_ir_actions_server
+msgid "Partner Documents: validity and reminders"
+msgstr "مستندات جهات الاتصال: الصلاحية والتذكيرات"
+
+#. module: oski_partner_document
+#: model:oski.partner.document.type,name:oski_partner_document.type_professional_license
+msgid "Professional license"
+msgstr "الرخصة المهنية"
+
+#. module: oski_partner_document
+#: model_terms:ir.actions.act_window,help:oski_partner_document.action_oski_partner_document
+msgid "Record the first document of a contact"
+msgstr "سجّل أول مستند لجهة اتصال"
+
+#. module: oski_partner_document
+#: model_terms:ir.actions.act_window,help:oski_partner_document.action_oski_partner_document
+msgid ""
+"Registration extracts, insurance certificates, licenses: keep their expiry "
+"date and get a reminder activity before they expire."
+msgstr ""
+"مستخرجات السجل التجاري وشهادات التأمين والرخص: احتفظ بتاريخ انتهاء صلاحيتها "
+"واحصل على نشاط تذكير قبل انتهائها."
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__warning_days
+msgid "Reminder Days"
+msgstr "أيام التذكير"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__oski_reminder_expiry
+msgid "Reminder Planned For"
+msgstr "التذكير مخطط له في"
+
+#. module: oski_partner_document
+#: model:mail.activity.type,summary:oski_partner_document.mail_activity_type_document_expiry
+msgid "Renew the document"
+msgstr "جدّد المستند"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__user_id
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "Responsible"
+msgstr "المسؤول"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__sequence
+msgid "Sequence"
+msgstr "تسلسل"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الأنشطة المعتمدة على الحالة\n"
+"المتأخرة: تاريخ الاستحقاق مر\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"المخطط: الأنشطة المستقبلية."
+
+#. module: oski_partner_document
+#: model:oski.partner.document.type,name:oski_partner_document.type_tax_certificate
+msgid "Tax certificate"
+msgstr "الشهادة الضريبية"
+
+#. module: oski_partner_document
+#. odoo-python
+#: code:addons/oski_partner_document/models/oski_partner_document.py:0
+msgid "The expiry date cannot be before the issue date."
+msgstr "لا يمكن أن يسبق تاريخ انتهاء الصلاحية تاريخ الإصدار."
+
+#. module: oski_partner_document
+#. odoo-python
+#: code:addons/oski_partner_document/models/oski_partner_document_type.py:0
+msgid "The reminder days cannot be negative."
+msgstr "لا يمكن أن تكون أيام التذكير سالبة."
+
+#. module: oski_partner_document
+#. odoo-python
+#: code:addons/oski_partner_document/models/oski_partner_document.py:0
+msgid "These fields are set by the system only: %(fields)s"
+msgstr "هذه الحقول يعيّنها النظام فقط: %(fields)s"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط المستثنى في السجل."
+
+#. module: oski_partner_document
+#: model:ir.model.fields.selection,name:oski_partner_document.selection__oski_partner_document__state__valid
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "Valid"
+msgstr "صالح"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__state
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "Validity"
+msgstr "الصلاحية"
+
+#. module: oski_partner_document
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_form
+msgid "e.g. Insurance certificate"
+msgstr "مثال: شهادة التأمين"

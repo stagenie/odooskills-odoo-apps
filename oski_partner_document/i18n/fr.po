@@ -1,0 +1,476 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_partner_document
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 13:16+0000\n"
+"PO-Revision-Date: 2026-12-17 13:16+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: oski_partner_document
+#. odoo-python
+#: code:addons/oski_partner_document/models/oski_partner_document.py:0
+msgid "%(document)s expires on %(date)s"
+msgstr "%(document)s expire le %(date)s"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_needaction
+msgid "Action Needed"
+msgstr "Nécessite une action"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__active
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_ids
+msgid "Activities"
+msgstr "Activités"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Indicateur d’exception d’activité"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_state
+msgid "Activity State"
+msgstr "Statut de l'activité"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icône de type d'activité"
+
+#. module: oski_partner_document
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_type_view_search
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_form
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "Archived"
+msgstr "Archivé"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: oski_partner_document
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "By Type"
+msgstr "Par type"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__oski_can_edit
+msgid "Can Edit Document"
+msgstr "Peut modifier le document"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__commercial_partner_id
+msgid "Commercial Entity"
+msgstr "Entité commerciale"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: oski_partner_document
+#: model:oski.partner.document.type,name:oski_partner_document.type_company_registration
+msgid "Company registration extract"
+msgstr "Extrait d'immatriculation de la société"
+
+#. module: oski_partner_document
+#: model:ir.model,name:oski_partner_document.model_res_partner
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__partner_id
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "Contact"
+msgstr "Contact"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__create_uid
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__create_date
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__note
+msgid "Description"
+msgstr "Description"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__display_name
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__number
+msgid "Document Number"
+msgstr "Numéro du document"
+
+#. module: oski_partner_document
+#: model:mail.activity.type,name:oski_partner_document.mail_activity_type_document_expiry
+msgid "Document Renewal"
+msgstr "Renouvellement de document"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__type_id
+msgid "Document Type"
+msgstr "Type de document"
+
+#. module: oski_partner_document
+#: model:ir.actions.act_window,name:oski_partner_document.action_oski_partner_document_type
+#: model:ir.ui.menu,name:oski_partner_document.menu_oski_partner_document_type
+msgid "Document Types"
+msgstr "Types de documents"
+
+#. module: oski_partner_document
+#: model:ir.ui.menu,name:oski_partner_document.menu_oski_partner_document
+#: model:ir.ui.menu,name:oski_partner_document.menu_oski_partner_document_root
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.view_partner_form_oski_document
+msgid "Documents"
+msgstr "Documents"
+
+#. module: oski_partner_document
+#: model:ir.model.fields.selection,name:oski_partner_document.selection__oski_partner_document__state__expired
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "Expired"
+msgstr "Expiré"
+
+#. module: oski_partner_document
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "Expiring"
+msgstr "Expirent bientôt"
+
+#. module: oski_partner_document
+#: model:ir.model.fields.selection,name:oski_partner_document.selection__oski_partner_document__state__expiring
+msgid "Expiring Soon"
+msgstr "Expire bientôt"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__expiry_date
+msgid "Expiry Date"
+msgstr "Date d'expiration"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__oski_reminder_expiry
+msgid "Expiry date for which the reminder activity was already planned."
+msgstr ""
+"Date d'expiration pour laquelle l'activité de rappel a déjà été planifiée."
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__attachment_ids
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_form
+msgid "Files"
+msgstr "Fichiers"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Abonnés (Partenaires)"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icône Font Awesome par ex. fa-tasks"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__id
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_exception_icon
+msgid "Icon"
+msgstr "Icône"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icône pour indiquer une activité d'exception."
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si coché, de nouveaux messages demandent votre attention."
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages ont une erreur de livraison."
+
+#. module: oski_partner_document
+#: model:oski.partner.document.type,name:oski_partner_document.type_insurance_certificate
+msgid "Insurance certificate"
+msgstr "Attestation d'assurance"
+
+#. module: oski_partner_document
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_form
+msgid "Internal notes..."
+msgstr "Notes internes..."
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_is_follower
+msgid "Is Follower"
+msgstr "Est un abonné"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__issue_date
+msgid "Issue Date"
+msgstr "Date d'émission"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__write_uid
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__write_uid
+msgid "Last Updated by"
+msgstr "Mis à jour par"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__write_date
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__write_date
+msgid "Last Updated on"
+msgstr "Mis à jour le"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur d'envoi du message"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Échéance de mon activité"
+
+#. module: oski_partner_document
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "My Documents"
+msgstr "Mes documents"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Date limite de l'activité à venir"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_summary
+msgid "Next Activity Summary"
+msgstr "Résumé de l'activité suivante"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type d'activités à venir"
+
+#. module: oski_partner_document
+#: model:ir.model.fields.selection,name:oski_partner_document.selection__oski_partner_document__state__no_expiry
+msgid "No Expiry"
+msgstr "Sans expiration"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__note
+msgid "Notes"
+msgstr "Notes"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document_type__warning_days
+msgid ""
+"Number of days before the expiry date from which the document is shown as "
+"expiring and a reminder activity is planned."
+msgstr ""
+"Nombre de jours avant la date d'expiration à partir duquel le document est "
+"indiqué comme expirant bientôt et une activité de rappel est planifiée."
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages nécessitant une action"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec des erreurs d'envoi"
+
+#. module: oski_partner_document
+#: model:ir.model,name:oski_partner_document.model_oski_partner_document
+msgid "Partner Document"
+msgstr "Document du contact"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_res_partner__oski_document_count
+#: model:ir.model.fields,field_description:oski_partner_document.field_res_users__oski_document_count
+msgid "Partner Document Count"
+msgstr "Nombre de documents du contact"
+
+#. module: oski_partner_document
+#: model:ir.model,name:oski_partner_document.model_oski_partner_document_type
+msgid "Partner Document Type"
+msgstr "Type de document de contact"
+
+#. module: oski_partner_document
+#: model:ir.actions.act_window,name:oski_partner_document.action_oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_res_partner__oski_document_ids
+#: model:ir.model.fields,field_description:oski_partner_document.field_res_users__oski_document_ids
+msgid "Partner Documents"
+msgstr "Documents des contacts"
+
+#. module: oski_partner_document
+#: model:ir.actions.server,name:oski_partner_document.ir_cron_document_expiry_ir_actions_server
+msgid "Partner Documents: validity and reminders"
+msgstr "Documents des contacts : validité et rappels"
+
+#. module: oski_partner_document
+#: model:oski.partner.document.type,name:oski_partner_document.type_professional_license
+msgid "Professional license"
+msgstr "Agrément professionnel"
+
+#. module: oski_partner_document
+#: model_terms:ir.actions.act_window,help:oski_partner_document.action_oski_partner_document
+msgid "Record the first document of a contact"
+msgstr "Enregistrez le premier document d'un contact"
+
+#. module: oski_partner_document
+#: model_terms:ir.actions.act_window,help:oski_partner_document.action_oski_partner_document
+msgid ""
+"Registration extracts, insurance certificates, licenses: keep their expiry "
+"date and get a reminder activity before they expire."
+msgstr ""
+"Extraits d'immatriculation, attestations d'assurance, agréments : conservez "
+"leur date d'expiration et recevez une activité de rappel avant qu'ils "
+"n'expirent."
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__warning_days
+msgid "Reminder Days"
+msgstr "Jours de rappel"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__oski_reminder_expiry
+msgid "Reminder Planned For"
+msgstr "Rappel planifié pour"
+
+#. module: oski_partner_document
+#: model:mail.activity.type,summary:oski_partner_document.mail_activity_type_document_expiry
+msgid "Renew the document"
+msgstr "Renouveler le document"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__user_id
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__activity_user_id
+msgid "Responsible User"
+msgstr "Utilisateur responsable"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document_type__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Statut basé sur les activités\n"
+"En retard : la date d'échéance est déjà dépassée\n"
+"Aujourd'hui : la date d'activité est aujourd'hui\n"
+"Planifiée : activités futures"
+
+#. module: oski_partner_document
+#: model:oski.partner.document.type,name:oski_partner_document.type_tax_certificate
+msgid "Tax certificate"
+msgstr "Attestation fiscale"
+
+#. module: oski_partner_document
+#. odoo-python
+#: code:addons/oski_partner_document/models/oski_partner_document.py:0
+msgid "The expiry date cannot be before the issue date."
+msgstr "La date d'expiration ne peut pas précéder la date d'émission."
+
+#. module: oski_partner_document
+#. odoo-python
+#: code:addons/oski_partner_document/models/oski_partner_document_type.py:0
+msgid "The reminder days cannot be negative."
+msgstr "Les jours de rappel ne peuvent pas être négatifs."
+
+#. module: oski_partner_document
+#. odoo-python
+#: code:addons/oski_partner_document/models/oski_partner_document.py:0
+msgid "These fields are set by the system only: %(fields)s"
+msgstr "Ces champs sont renseignés par le système uniquement : %(fields)s"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,help:oski_partner_document.field_oski_partner_document__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type d'activité d'exception enregistrée."
+
+#. module: oski_partner_document
+#: model:ir.model.fields.selection,name:oski_partner_document.selection__oski_partner_document__state__valid
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "Valid"
+msgstr "Valide"
+
+#. module: oski_partner_document
+#: model:ir.model.fields,field_description:oski_partner_document.field_oski_partner_document__state
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_search
+msgid "Validity"
+msgstr "Validité"
+
+#. module: oski_partner_document
+#: model_terms:ir.ui.view,arch_db:oski_partner_document.oski_partner_document_view_form
+msgid "e.g. Insurance certificate"
+msgstr "ex. Attestation d'assurance"
