@@ -13,16 +13,16 @@ Every new company or standalone contact gets an automatic code (`C00001`,
   many2one field.
 - Multi-company: if a sequence with code `oski.partner.ref` exists for the
   partner's company, it is used; otherwise the shared sequence.
-- List action **Assign code** gives a code to the selected records that have none.
-- Search filter **Duplicate code** lists partners whose code is shared with another one;
+- List action **Assign Code** gives a code to the selected records that have none.
+- Search filter **Duplicate Code** lists partners whose code is shared with another one;
   the Reference is also searchable from the search box.
 
 ## Limits
 
 - Existing partners are not coded at install; select them in the list and use
-  *Action > Assign code*.
+  *Action > Assign Code*.
 - The partner of every new user (employee or portal signup) also receives a code; the partner of a new company does not.
-- A contact that loses its parent later gets a code only through *Assign code*.
+- A contact that loses its parent later gets a code only through *Assign Code*.
 - No code for child contacts: the code stays on the company.
 - Changing the prefix or padding of the sequence does not renumber existing codes.
 - The duplicate filter compares exact codes (including archived partners); it

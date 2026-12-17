@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="base.view_res_partner_filter"/>
         <field name="arch" type="xml">
             <xpath expr="//filter[@name='inactive']" position="after">
-                <filter string="Duplicate code" name="oski_ref_duplicate"
+                <filter string="Duplicate Code" name="oski_ref_duplicate"
                         domain="[('oski_ref_duplicate', '=', True)]"/>
             </xpath>
         </field>

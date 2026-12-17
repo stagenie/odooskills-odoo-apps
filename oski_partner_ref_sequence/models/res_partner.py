@@ -8,7 +8,7 @@ class ResPartner(models.Model):
     _inherit = "res.partner"
 
     oski_ref_duplicate = fields.Boolean(
-        string="Duplicate code",
+        string="Duplicate Code",
         compute="_compute_oski_ref_duplicate",
         search="_search_oski_ref_duplicate",
     )

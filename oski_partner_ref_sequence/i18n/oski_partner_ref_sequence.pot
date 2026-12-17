@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 15:58+0000\n"
-"PO-Revision-Date: 2026-12-17 15:58+0000\n"
+"POT-Creation-Date: 2026-12-17 16:05+0000\n"
+"PO-Revision-Date: 2026-12-17 16:05+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -17,7 +17,7 @@ msgstr ""
 
 #. module: oski_partner_ref_sequence
 #: model:ir.actions.server,name:oski_partner_ref_sequence.action_oski_assign_partner_ref
-msgid "Assign code"
+msgid "Assign Code"
 msgstr ""
 
 #. module: oski_partner_ref_sequence
@@ -40,7 +40,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_partner__oski_ref_duplicate
 #: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_users__oski_ref_duplicate
 #: model_terms:ir.ui.view,arch_db:oski_partner_ref_sequence.view_res_partner_filter_oski_ref
-msgid "Duplicate code"
+msgid "Duplicate Code"
 msgstr ""
 
 #. module: oski_partner_ref_sequence

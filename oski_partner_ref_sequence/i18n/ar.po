@@ -18,7 +18,7 @@ msgstr ""
 
 #. module: oski_partner_ref_sequence
 #: model:ir.actions.server,name:oski_partner_ref_sequence.action_oski_assign_partner_ref
-msgid "Assign code"
+msgid "Assign Code"
 msgstr "تعيين رمز"
 
 #. module: oski_partner_ref_sequence
@@ -41,7 +41,7 @@ msgstr "اسم العرض"
 #: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_partner__oski_ref_duplicate
 #: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_users__oski_ref_duplicate
 #: model_terms:ir.ui.view,arch_db:oski_partner_ref_sequence.view_res_partner_filter_oski_ref
-msgid "Duplicate code"
+msgid "Duplicate Code"
 msgstr "رمز مكرر"
 
 #. module: oski_partner_ref_sequence
