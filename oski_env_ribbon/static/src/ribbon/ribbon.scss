@@ -1,0 +1,77 @@
+// Bottom-left diagonal band (bottom-right in RTL, mirrored by the asset bundler
+// rtlcss); never over the navbar. The band is centred on (120px, 120px) from the corner.
+.o_oski_env_ribbon {
+    position: fixed;
+    bottom: 97px;
+    left: -30px;
+    width: 300px;
+    height: 46px;
+    z-index: 1030;
+    transform: rotate(45deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+    pointer-events: none;
+    opacity: .92;
+
+    > span {
+        max-width: 90%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .o_oski_env_ribbon_name {
+        font-size: 17px;
+        font-weight: bold;
+        line-height: 20px;
+    }
+
+    .o_oski_env_ribbon_db {
+        font-size: 12px;
+        line-height: 14px;
+    }
+
+    // Only the database name (no text): give it the main size.
+    .o_oski_env_ribbon_db:first-child {
+        font-size: 13px;
+        font-weight: bold;
+        line-height: 18px;
+    }
+}
+
+// Small screens: a small horizontal tag instead of the diagonal band.
+@media (max-width: 767.98px) {
+    .o_oski_env_ribbon {
+        bottom: 0;
+        left: 0;
+        width: auto;
+        height: auto;
+        max-width: 60vw;
+        padding: 0 8px;
+        transform: none;
+        flex-direction: row;
+        gap: 4px;
+        border-top-right-radius: 4px;
+
+        > span {
+            max-width: none;
+        }
+
+        .o_oski_env_ribbon_name,
+        .o_oski_env_ribbon_db,
+        .o_oski_env_ribbon_db:first-child {
+            font-size: 11px;
+            font-weight: bold;
+            line-height: 18px;
+        }
+
+        .o_oski_env_ribbon_name + .o_oski_env_ribbon_db::before {
+            content: "- ";
+        }
+    }
+}

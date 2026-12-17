@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="oski_env_ribbon.EnvRibbon">
+        <div class="o_oski_env_ribbon" t-att-style="style">
+            <span t-if="name" class="o_oski_env_ribbon_name" t-out="name"/>
+            <span t-if="dbName" class="o_oski_env_ribbon_db" t-out="dbName"/>
+        </div>
+    </t>
+</templates>
