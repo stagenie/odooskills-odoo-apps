@@ -22,6 +22,12 @@ Automatic product internal reference
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_products.png",
+        "static/description/screenshot_02_category.png",
+        "static/description/screenshot_03_duplicates.png",
+    ],
     "depends": ["product"],
     "data": [
         "data/ir_sequence.xml",

@@ -23,6 +23,11 @@ every transfer: receipts, deliveries and internal transfers.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_delivery.png",
+        "static/description/screenshot_02_slip.png",
+    ],
     "depends": ["stock"],
     "data": [
         "views/stock_picking_views.xml",

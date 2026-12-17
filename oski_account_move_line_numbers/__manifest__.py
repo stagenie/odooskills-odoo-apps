@@ -20,6 +20,11 @@ printed PDF.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_invoice.png",
+        "static/description/screenshot_02_pdf.png",
+    ],
     "depends": ["account"],
     "data": [
         "views/account_move_views.xml",

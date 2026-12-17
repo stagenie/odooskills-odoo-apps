@@ -13,6 +13,12 @@ company get no code, copies get a new code, and a filter finds duplicate codes.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_contacts.png",
+        "static/description/screenshot_02_duplicates.png",
+        "static/description/screenshot_03_sequence.png",
+    ],
     "depends": ["contacts"],
     "data": [
         "data/ir_sequence.xml",

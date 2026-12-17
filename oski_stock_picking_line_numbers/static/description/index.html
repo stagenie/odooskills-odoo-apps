@@ -1,0 +1,59 @@
+<section style="max-width: 860px; margin: 0 auto; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; color: #111827;">
+
+  <!-- 1. HERO -->
+  <div style="text-align: center; padding: 28px 16px;">
+    <h1 style="font-size: 30px; font-weight: 700; margin-bottom: 8px;">Transfer Line Numbers</h1>
+    <p style="color: #6b7280; font-size: 17px;">A No. column on the lines of your receipts, deliveries and internal transfers, on screen, on the delivery slip and on the picking operations PDF; lot lines keep the number of their line.</p>
+  </div>
+
+  <!-- 2. THE PROBLEM -->
+  <p style="line-height: 1.6; color: #374151;">The customer signs the delivery slip and calls back about a missing item: which line? The warehouse prepares from the picking list, the office reads the transfer on screen, and none of them is numbered. When the goods carry lots, one line of the transfer becomes several printed lines. Here every line of the transfer has a number, 1 to n, on screen and on both PDFs; the lot and serial lines of a line keep its number, so the slip still reads line by line.</p>
+
+  <!-- 3. FEATURES -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">What it does</h2>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">&#128290; <strong>No. column</strong> &#8212; first column of the Operations tab of every transfer: receipts, deliveries and internal transfers, numbered 1 to n in the order shown.</li>
+    <li style="line-height: 1.6; color: #374151;">&#127991;&#65039; <strong>Lots keep their number</strong> &#8212; the lot, serial number and package lines of a line show the number of that line.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128666; <strong>Delivery slip</strong> &#8212; a number on each line; once done with lots printed, each lot line shows the number of its line.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128203; <strong>Picking operations PDF</strong> &#8212; a number on each line; the lot and location rows under it keep an empty cell.</li>
+    <li style="line-height: 1.6; color: #374151;">&#8617;&#65039; <strong>Backorders</strong> &#8212; a backorder is a new transfer: its lines start again at 1.</li>
+    <li style="line-height: 1.6; color: #374151;">&#9881;&#65039; <strong>Nothing to set up</strong> &#8212; works as soon as it is installed.</li>
+  </ul>
+
+  <!-- 4. REAL SCREENSHOTS -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">In screenshots</h2>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">1. A delivery, line by line</h3>
+  <p style="line-height: 1.6; color: #374151;">A delivery done: six numbered lines, two of them delivered from two lots each.</p>
+  <p><img src="screenshot_01_delivery.png" alt="Delivery with numbered lines and lots" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">2. The slip the customer signs</h3>
+  <p style="line-height: 1.6; color: #374151;">The delivery slip with its lots: the two lots of line 1 both show 1, the two lots of line 4 both show 4.</p>
+  <p><img src="screenshot_02_slip.png" alt="Delivery slip with line numbers and lots" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <!-- 5. VALUE -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Good to know before you install</h2>
+  <p style="line-height: 1.6; color: #374151; margin-bottom: 4px;"><strong>What it does not do</strong></p>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">Numbers are not stored: they cannot be used to sort, group or filter lists, and there is no numbering across transfers.</li>
+    <li style="line-height: 1.6; color: #374151;">Every line of the transfer is counted, whatever its state or demand; the slip hides lines without demand and the picking operations PDF hides lines without quantity, so printed numbers can skip a value.</li>
+    <li style="line-height: 1.6; color: #374151;">Lines with the same product, description and unit are grouped on the done slip (standard behaviour): the grouped line shows the number of the first one. Delivered lines come first, and the picking operations PDF sorts by location, so printed numbers can be out of order.</li>
+    <li style="line-height: 1.6; color: #374151;">The table of quantities not yet delivered is not numbered: those lines belong to the backorder, numbered on its own slip.</li>
+    <li style="line-height: 1.6; color: #374151;">A kit is exploded into its components when the transfer is confirmed: the components are numbered, not the kit. No custom number format.</li>
+  </ul>
+
+  <!-- 6. GOING FURTHER -->
+  <div style="background: #f8f9fb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; margin: 28px 0;">
+    <h3 style="font-size: 17px; font-weight: 700; margin: 0 0 8px; color: #714B67;">Going further with OdooSkills</h3>
+    <ul style="padding-left: 20px; margin: 8px 0 0;">
+      <li style="line-height: 1.6; color: #374151;"><strong>Inventory Tools &#8212; Complete Suite</strong> (oski_inventory_suite) &#8212; stock ageing, rotation and dormant stock, reasons for inventory gaps and count campaigns.</li>
+      <li style="line-height: 1.6; color: #374151;"><strong>Label Designer &#8212; Complete Suite</strong> (oski_label_suite) &#8212; labels designed in Odoo for contacts, products and stock, printed on sheets or on label printers (ZPL).</li>
+      <li style="line-height: 1.6; color: #374151;"><strong>Valued Delivery Slip</strong> (oski_delivery_slip_valued) &#8212; free: unit prices, discounts and totals on the delivery slip, per customer or for the whole company.</li>
+    </ul>
+  </div>
+
+  <!-- 7. COMPATIBILITY -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Compatibility and license</h2>
+  <p style="line-height: 1.6; color: #374151;">Odoo 19, Community and Enterprise. Free and open source, LGPL-3 license. Interface available in English, French and Arabic. Questions or a specific need: apps@odooskills.com.</p>
+
+</section>
