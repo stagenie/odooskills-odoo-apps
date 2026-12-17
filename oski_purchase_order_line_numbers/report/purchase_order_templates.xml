@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Purchase order PDF -->
+    <template id="report_purchaseorder_document_oski_line_number"
+              inherit_id="purchase.report_purchaseorder_document">
+        <xpath expr="//th[@name='th_description']" position="before">
+            <th name="th_oski_line_number" class="text-end text-nowrap"><strong>No.</strong></th>
+        </xpath>
+        <xpath expr="//td[@id='product']" position="before">
+            <td name="td_oski_line_number" class="text-end text-nowrap">
+                <span t-out="line.oski_line_number"/>
+            </td>
+        </xpath>
+        <xpath expr="//td[@id='section']" position="before">
+            <td name="td_oski_line_number_section"/>
+        </xpath>
+        <xpath expr="//td[@id='note']" position="before">
+            <td name="td_oski_line_number_note"/>
+        </xpath>
+    </template>
+
+    <!-- Request for quotation PDF -->
+    <template id="report_purchasequotation_document_oski_line_number"
+              inherit_id="purchase.report_purchasequotation_document">
+        <xpath expr="//th[@name='th_description']" position="before">
+            <th name="th_oski_line_number" class="text-end text-nowrap"><strong>No.</strong></th>
+        </xpath>
+        <xpath expr="//td[@id='product']" position="before">
+            <td name="td_oski_line_number" class="text-end text-nowrap">
+                <span t-out="order_line.oski_line_number"/>
+            </td>
+        </xpath>
+        <xpath expr="//td[@id='section']" position="before">
+            <td name="td_oski_line_number_section"/>
+        </xpath>
+    </template>
+
+</odoo>

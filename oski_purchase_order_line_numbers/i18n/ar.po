@@ -1,0 +1,42 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_purchase_order_line_numbers
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 10:25+0000\n"
+"PO-Revision-Date: 2026-12-17 10:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_purchase_order_line_numbers
+#: model_terms:ir.ui.view,arch_db:oski_purchase_order_line_numbers.report_purchaseorder_document_oski_line_number
+#: model_terms:ir.ui.view,arch_db:oski_purchase_order_line_numbers.report_purchasequotation_document_oski_line_number
+msgid "<strong>No.</strong>"
+msgstr "<strong>رقم</strong>"
+
+#. module: oski_purchase_order_line_numbers
+#: model:ir.model.fields,field_description:oski_purchase_order_line_numbers.field_purchase_order_line__oski_line_number
+msgid "No."
+msgstr "رقم"
+
+#. module: oski_purchase_order_line_numbers
+#: model:ir.model,name:oski_purchase_order_line_numbers.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "بند أمر الشراء"
+
+#. module: oski_purchase_order_line_numbers
+#: model:ir.model.fields,help:oski_purchase_order_line_numbers.field_purchase_order_line__oski_line_number
+msgid ""
+"Sequence number 1..n of the order's product lines. Sections and notes are "
+"not numbered (0)."
+msgstr ""
+"الرقم التسلسلي 1..n لبنود المنتجات في الأمر. لا تُرقَّم الأقسام والملاحظات "
+"(0)."
