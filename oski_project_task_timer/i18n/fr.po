@@ -550,7 +550,7 @@ msgid ""
 "after %(limit)s hours."
 msgstr ""
 "Votre minuteur sur cette tâche a tourné %(elapsed)s et a été arrêté "
-"automatiquement au bout de %(limit)s heures."
+"automatiquement au bout de %(limit)s heures."
 
 #. module: oski_project_task_timer
 #. odoo-python

@@ -546,7 +546,7 @@ msgid ""
 "after %(limit)s hours."
 msgstr ""
 "عمل مؤقِّتك على هذه المهمة لمدة %(elapsed)s وأُوقف تلقائيًا بعد %(limit)s "
-"ساعات."
+"ساعة."
 
 #. module: oski_project_task_timer
 #. odoo-python

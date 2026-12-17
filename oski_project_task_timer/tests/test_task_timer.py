@@ -23,7 +23,8 @@ class TestTaskTimer(TransactionCase):
             usr = new_test_user(
                 cls.env, login=login,
                 groups="base.group_user,project.group_project_user," + groups,
-                company_id=cls.company.id, company_ids=[Command.set(cls.company.ids)])
+                company_id=cls.company.id, company_ids=[Command.set(cls.company.ids)],
+                lang="en_US")  # the activity note follows its owner's language
             if employee:
                 cls.env["hr.employee"].create({
                     "name": login, "user_id": usr.id, "company_id": cls.company.id})
@@ -169,6 +170,9 @@ class TestTaskTimer(TransactionCase):
         activity = self.task_1.sudo().activity_ids.filtered(lambda a: a.user_id == self.user_a)
         self.assertEqual(len(activity), 1)
         self.assertIn("30:00", activity.note)
+        # the limit is said in whole hours, not as a clock duration ("12:00 hours")
+        self.assertIn("after 12 hours", activity.note)
+        self.assertNotIn("12:00", activity.note)
         self.assertFalse(self._lines(self.task_1), "auto-stop must never create a timesheet line")
         # a second cron run does not duplicate the activity
         with freeze_time("2026-12-02 15:00:00"):
@@ -277,5 +281,6 @@ class TestTaskTimer(TransactionCase):
         self.assertEqual(len(activity), 1)
         self.assertEqual(activity.summary, "Minuteur oublié arrêté")
         self.assertIn("a été arrêté automatiquement", activity.note)
+        self.assertRegex(str(activity.note), r"au bout de 12(\xa0|&nbsp;)heures")
         self.assertIn("Aucune ligne de feuille de temps", activity.note)
         self.assertNotIn("Forgotten", activity.summary)

@@ -4,6 +4,7 @@ from markupsafe import Markup, escape
 
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.tools.misc import formatLang
 
 _logger = logging.getLogger(__name__)
 
@@ -13,6 +14,13 @@ def format_duration(seconds):
     """30 h 05 min -> '30:05' (hours:minutes)."""
     minutes = int(seconds or 0) // 60
     return "%02d:%02d" % (minutes // 60, minutes % 60)
+
+
+def format_hours(env, hours):
+    """12.0 -> '12', 1.5 -> '1.5' (or '1,5'): a number of hours in the user's language, no clock format."""
+    hours = float(hours or 0.0)
+    digits = 0 if hours.is_integer() else (1 if round(hours, 1) == hours else 2)
+    return formatLang(env, hours, digits=digits)
 
 
 class OskiTaskTimer(models.Model):
@@ -223,7 +231,7 @@ class OskiTaskTimer(models.Model):
             first = env._("Your timer on this task ran for %(elapsed)s and was stopped "
                          "automatically after %(limit)s hours.",
                          elapsed=format_duration(elapsed),
-                         limit=format_duration(max_hours * 3600))
+                         limit=format_hours(env, max_hours))
         note = Markup("<p>%s</p><p>%s</p>") % (
             escape(first),
             escape(env._("No timesheet line was created: record the time you really "
