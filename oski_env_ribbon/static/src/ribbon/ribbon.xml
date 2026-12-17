@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="oski_env_ribbon.EnvRibbon">
+        <div class="o_oski_env_ribbon" t-att-style="style">
+            <span class="o_oski_env_ribbon_text" t-out="text"/>
+        </div>
+    </t>
+</templates>
