@@ -1,0 +1,64 @@
+<section style="max-width: 860px; margin: 0 auto; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; color: #111827;">
+
+  <!-- 1. HERO -->
+  <div style="text-align: center; padding: 28px 16px;">
+    <h1 style="font-size: 30px; font-weight: 700; margin-bottom: 8px;">Automatic Backup</h1>
+    <p style="color: #6b7280; font-size: 17px;">A backup of your database every night, in a folder of your server, with rotation, a log and a mail when it fails.</p>
+  </div>
+
+  <!-- 2. THE PROBLEM -->
+  <p style="line-height: 1.6; color: #374151;">On a self-hosted Odoo, backups are often a script someone wrote once, that nobody watches. The day it stops, nobody knows. Here the backup is set up inside Odoo by an administrator: where, which format, how many to keep. Every run is logged with its file and size, and a failed run sends a mail.</p>
+
+  <!-- 3. FEATURES -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">What it does</h2>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">&#127769; <strong>Daily, scheduled</strong> &#8212; one scheduled action runs every active configuration; a Back up now button runs one at once.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128476;&#65039; <strong>Two formats</strong> &#8212; database + files as a zip (the same layout as Odoo&#x27;s database manager), or database only as a dump.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128193; <strong>A folder of your server</strong> &#8212; an absolute path, created if needed; files named database_date_time.</li>
+    <li style="line-height: 1.6; color: #374151;">&#9851;&#65039; <strong>Rotation</strong> &#8212; keeps the newest backups you ask for, and never deletes a file it did not write.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128203; <strong>A log of every run</strong> &#8212; date, state, file, size and message; failed runs in red.</li>
+    <li style="line-height: 1.6; color: #374151;">&#9993;&#65039; <strong>A mail on failure</strong> &#8212; to the alert address, or the company email; no partial file is left behind.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128272; <strong>SFTP copy, optional</strong> &#8212; each backup copied to an SFTP server when the paramiko library is installed; unknown server keys refused by default.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128100; <strong>Administrators only</strong> &#8212; the configurations and logs are under Settings &gt; Technical, for settings administrators.</li>
+  </ul>
+
+  <!-- 4. REAL SCREENSHOTS -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">In screenshots</h2>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">1. A backup configuration</h3>
+  <p style="line-height: 1.6; color: #374151;">Folder, format, number of backups kept, alert email, optional SFTP copy, and the log of its runs.</p>
+  <p><img src="screenshot_01_configuration.png" alt="Backup configuration form with its log" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">2. Every run, logged</h3>
+  <p style="line-height: 1.6; color: #374151;">Two nights done, one failed in red: the USB disk was not mounted.</p>
+  <p><img src="screenshot_02_logs.png" alt="List of backup logs, one failed" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">3. Why it failed</h3>
+  <p style="line-height: 1.6; color: #374151;">The log keeps the error as the server reported it: here, no permission to create the folder.</p>
+  <p><img src="screenshot_03_failed.png" alt="Failed backup log with the error message" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <!-- 5. VALUE -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Good to know before you install</h2>
+  <p style="line-height: 1.6; color: #374151; margin-bottom: 4px;"><strong>What it does not do</strong></p>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">Not for Odoo Online / Odoo.sh: the module writes to the server disk and runs pg_dump, so it needs an on-premise or VPS installation.</li>
+    <li style="line-height: 1.6; color: #374151;">No restore screen; restore with Odoo&#x27;s database manager (zip) or with pg_restore (dump).</li>
+    <li style="line-height: 1.6; color: #374151;">No cloud storage (S3, Google Drive): a local folder, plus an SFTP copy if you want one. No rotation on the SFTP server.</li>
+    <li style="line-height: 1.6; color: #374151;">It backs up the database it is installed in, nothing else. Very large databases may need a longer time limit for scheduled actions, or the dump format.</li>
+  </ul>
+
+  <!-- 6. GOING FURTHER -->
+  <div style="background: #f8f9fb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; margin: 28px 0;">
+    <h3 style="font-size: 17px; font-weight: 700; margin: 0 0 8px; color: #714B67;">Going further with OdooSkills</h3>
+    <ul style="padding-left: 20px; margin: 8px 0 0;">
+      <li style="line-height: 1.6; color: #374151;"><strong>Access Manager &#8212; Complete Suite</strong> (oski_access_suite) &#8212; who can see and do what in your Odoo, managed from one place.</li>
+      <li style="line-height: 1.6; color: #374151;"><strong>Scheduled Action Monitor</strong> (oski_cron_monitor) &#8212; free: see which scheduled actions are late or failing.</li>
+      <li style="line-height: 1.6; color: #374151;"><strong>Email Queue Monitor</strong> (oski_mail_queue_monitor) &#8212; free: see the emails waiting or refused in the outgoing queue, such as a backup failure mail.</li>
+    </ul>
+  </div>
+
+  <!-- 7. COMPATIBILITY -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Compatibility and license</h2>
+  <p style="line-height: 1.6; color: #374151;">Odoo 18, Community and Enterprise. Free and open source, LGPL-3 license. Interface available in English, French and Arabic. Questions or a specific need: apps@odooskills.com.</p>
+
+</section>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Configuration -->
+    <record id="oski_backup_config_view_list" model="ir.ui.view">
+        <field name="name">oski.backup.config.list</field>
+        <field name="model">oski.backup.config</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="folder"/>
+                <field name="backup_format"/>
+                <field name="keep_count"/>
+                <field name="sftp_enabled"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oski_backup_config_view_form" model="ir.ui.view">
+        <field name="name">oski.backup.config.form</field>
+        <field name="model">oski.backup.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_backup_now" type="object" string="Back up now" class="btn-primary"
+                            confirm="The backup runs now and can take several minutes on a large database. Continue?"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Daily backup"/></h1>
+                    </div>
+                    <group>
+                        <group string="Local backup">
+                            <field name="folder" placeholder="/var/backups/odoo"/>
+                            <field name="backup_format"/>
+                            <field name="keep_count"/>
+                            <field name="notify_email" placeholder="admin@example.com"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="SFTP copy">
+                            <field name="sftp_enabled"/>
+                            <field name="sftp_host" invisible="not sftp_enabled" required="sftp_enabled"/>
+                            <field name="sftp_port" invisible="not sftp_enabled"/>
+                            <field name="sftp_user" invisible="not sftp_enabled"/>
+                            <field name="sftp_password" password="True" invisible="not sftp_enabled"/>
+                            <field name="sftp_path" invisible="not sftp_enabled" placeholder="/backups/odoo"/>
+                            <field name="sftp_trust_host" invisible="not sftp_enabled"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Logs" name="logs">
+                            <field name="log_ids" readonly="1">
+                                <list decoration-danger="state == 'failed' or sftp_state == 'failed'">
+                                    <field name="date"/>
+                                    <field name="state"/>
+                                    <field name="filename"/>
+                                    <field name="size"/>
+                                    <field name="sftp_state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="oski_backup_config_action" model="ir.actions.act_window">
+        <field name="name">Backups</field>
+        <field name="res_model">oski.backup.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a backup configuration</p>
+            <p>Choose a folder on the server; the database is backed up every day and the newest backups are kept.</p>
+        </field>
+    </record>
+
+    <!-- Logs -->
+    <record id="oski_backup_log_view_list" model="ir.ui.view">
+        <field name="name">oski.backup.log.list</field>
+        <field name="model">oski.backup.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="state == 'failed' or sftp_state == 'failed'">
+                <field name="date"/>
+                <field name="config_id"/>
+                <field name="state"/>
+                <field name="filename"/>
+                <field name="size"/>
+                <field name="sftp_state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oski_backup_log_view_form" model="ir.ui.view">
+        <field name="name">oski.backup.log.form</field>
+        <field name="model">oski.backup.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="config_id"/>
+                            <field name="date"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="filename"/>
+                            <field name="size"/>
+                            <field name="sftp_state"/>
+                        </group>
+                    </group>
+                    <field name="message"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="oski_backup_log_view_search" model="ir.ui.view">
+        <field name="name">oski.backup.log.search</field>
+        <field name="model">oski.backup.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="config_id"/>
+                <field name="filename"/>
+                <filter name="failed" string="Failed" domain="['|', ('state', '=', 'failed'), ('sftp_state', '=', 'failed')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="oski_backup_log_action" model="ir.actions.act_window">
+        <field name="name">Backup Logs</field>
+        <field name="res_model">oski.backup.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Settings > Technical > Backups -->
+    <menuitem id="oski_backup_menu_root" name="Backups" parent="base.menu_custom" sequence="200"
+              groups="base.group_system"/>
+    <menuitem id="oski_backup_menu_config" name="Configurations" parent="oski_backup_menu_root"
+              action="oski_backup_config_action" sequence="10" groups="base.group_system"/>
+    <menuitem id="oski_backup_menu_log" name="Logs" parent="oski_backup_menu_root"
+              action="oski_backup_log_action" sequence="20" groups="base.group_system"/>
+</odoo>
