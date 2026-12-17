@@ -51,6 +51,9 @@ class OskiTaskTimer(models.Model):
     elapsed_seconds = fields.Integer(
         string="Elapsed Seconds", compute="_compute_elapsed_seconds",
         help="Running time, pauses excluded, computed on the server.")
+    elapsed_hours = fields.Float(
+        string="Elapsed Time", compute="_compute_elapsed_seconds",
+        help="Running time, pauses excluded, in hours (shown as hours:minutes).")
 
     _oski_one_open_timer_per_task = models.UniqueIndex(
         "(user_id, task_id) WHERE state != 'stopped'",
@@ -72,6 +75,7 @@ class OskiTaskTimer(models.Model):
         now = fields.Datetime.now()
         for timer in self:
             timer.elapsed_seconds = timer._oski_elapsed(now)
+            timer.elapsed_hours = timer.elapsed_seconds / 3600.0
 
     def _oski_elapsed(self, now=None):
         self.ensure_one()

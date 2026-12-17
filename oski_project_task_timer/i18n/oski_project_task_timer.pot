@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 13:17+0000\n"
-"PO-Revision-Date: 2026-12-17 13:17+0000\n"
+"POT-Creation-Date: 2026-12-17 13:59+0000\n"
+"PO-Revision-Date: 2026-12-17 13:59+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -114,13 +114,13 @@ msgid "Display Name"
 msgstr ""
 
 #. module: oski_project_task_timer
-#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.oski_task_timer_view_list
-msgid "Elapsed (s)"
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__elapsed_seconds
+msgid "Elapsed Seconds"
 msgstr ""
 
 #. module: oski_project_task_timer
-#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__elapsed_seconds
-msgid "Elapsed Seconds"
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__elapsed_hours
+msgid "Elapsed Time"
 msgstr ""
 
 #. module: oski_project_task_timer
@@ -283,6 +283,11 @@ msgstr ""
 #. module: oski_project_task_timer
 #: model:ir.model.fields,help:oski_project_task_timer.field_oski_task_timer__elapsed_seconds
 msgid "Running time, pauses excluded, computed on the server."
+msgstr ""
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,help:oski_project_task_timer.field_oski_task_timer__elapsed_hours
+msgid "Running time, pauses excluded, in hours (shown as hours:minutes)."
 msgstr ""
 
 #. module: oski_project_task_timer

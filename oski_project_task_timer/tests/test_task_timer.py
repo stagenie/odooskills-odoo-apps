@@ -284,3 +284,18 @@ class TestTaskTimer(TransactionCase):
         self.assertRegex(str(activity.note), r"au bout de 12(\xa0|&nbsp;)heures")
         self.assertIn("Aucune ligne de feuille de temps", activity.note)
         self.assertNotIn("Forgotten", activity.summary)
+
+    def test_elapsed_hours_for_the_list(self):
+        """The timers list shows hours:minutes (float_time), not raw seconds."""
+        from odoo.tools.misc import format_duration
+        with freeze_time("2026-12-01 08:00:00"):
+            self._task(self.task_1, self.user_a).action_oski_timer_start()
+        with freeze_time("2026-12-01 09:02:05"):  # 3725 s
+            timer = self._open_timer(self.task_1, self.user_a)
+            self.env.invalidate_all()
+            self.assertEqual(timer.elapsed_seconds, 3725)
+            self.assertAlmostEqual(timer.elapsed_hours, 1.0347, places=4)
+            self.assertEqual(format_duration(timer.elapsed_hours), "01:02")
+        arch = self.env.ref("oski_project_task_timer.oski_task_timer_view_list").arch
+        self.assertIn('name="elapsed_hours" widget="float_time"', arch)
+        self.assertNotIn('name="elapsed_seconds"', arch)

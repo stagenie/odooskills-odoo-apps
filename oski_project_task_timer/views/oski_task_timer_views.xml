@@ -11,7 +11,7 @@
                 <field name="project_id"/>
                 <field name="start"/>
                 <field name="stop_date" optional="show"/>
-                <field name="elapsed_seconds" string="Elapsed (s)" optional="show"/>
+                <field name="elapsed_hours" widget="float_time" optional="show"/>
                 <field name="auto_stopped" optional="hide"/>
                 <field name="state" widget="badge"
                        decoration-success="state == 'running'" decoration-info="state == 'paused'"/>

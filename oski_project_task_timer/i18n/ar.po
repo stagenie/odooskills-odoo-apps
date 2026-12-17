@@ -119,14 +119,14 @@ msgid "Display Name"
 msgstr "اسم العرض"
 
 #. module: oski_project_task_timer
-#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.oski_task_timer_view_list
-msgid "Elapsed (s)"
-msgstr "المنقضي (ث)"
-
-#. module: oski_project_task_timer
 #: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__elapsed_seconds
 msgid "Elapsed Seconds"
 msgstr "الثواني المنقضية"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__elapsed_hours
+msgid "Elapsed Time"
+msgstr "الوقت المنقضي"
 
 #. module: oski_project_task_timer
 #. odoo-python
@@ -293,6 +293,13 @@ msgstr "قيد التشغيل"
 #: model:ir.model.fields,help:oski_project_task_timer.field_oski_task_timer__elapsed_seconds
 msgid "Running time, pauses excluded, computed on the server."
 msgstr "وقت التشغيل دون فترات الإيقاف المؤقت، محسوبًا على الخادم."
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,help:oski_project_task_timer.field_oski_task_timer__elapsed_hours
+msgid "Running time, pauses excluded, in hours (shown as hours:minutes)."
+msgstr ""
+"مدة التشغيل باستثناء فترات الإيقاف المؤقت، بالساعات (تُعرض بصيغة "
+"ساعات:دقائق)."
 
 #. module: oski_project_task_timer
 #: model_terms:ir.ui.view,arch_db:oski_project_task_timer.view_task_form2_oski_timer

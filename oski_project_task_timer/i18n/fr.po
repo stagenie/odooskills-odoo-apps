@@ -119,14 +119,14 @@ msgid "Display Name"
 msgstr "Nom d'affichage"
 
 #. module: oski_project_task_timer
-#: model_terms:ir.ui.view,arch_db:oski_project_task_timer.oski_task_timer_view_list
-msgid "Elapsed (s)"
-msgstr "Écoulé (s)"
-
-#. module: oski_project_task_timer
 #: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__elapsed_seconds
 msgid "Elapsed Seconds"
 msgstr "Secondes écoulées"
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,field_description:oski_project_task_timer.field_oski_task_timer__elapsed_hours
+msgid "Elapsed Time"
+msgstr "Durée écoulée"
 
 #. module: oski_project_task_timer
 #. odoo-python
@@ -294,6 +294,13 @@ msgstr "En cours"
 #: model:ir.model.fields,help:oski_project_task_timer.field_oski_task_timer__elapsed_seconds
 msgid "Running time, pauses excluded, computed on the server."
 msgstr "Temps écoulé, pauses exclues, calculé sur le serveur."
+
+#. module: oski_project_task_timer
+#: model:ir.model.fields,help:oski_project_task_timer.field_oski_task_timer__elapsed_hours
+msgid "Running time, pauses excluded, in hours (shown as hours:minutes)."
+msgstr ""
+"Durée de fonctionnement, pauses exclues, en heures (affichée en "
+"heures:minutes)."
 
 #. module: oski_project_task_timer
 #: model_terms:ir.ui.view,arch_db:oski_project_task_timer.view_task_form2_oski_timer
