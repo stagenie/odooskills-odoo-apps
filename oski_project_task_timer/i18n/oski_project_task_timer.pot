@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 13:59+0000\n"
-"PO-Revision-Date: 2026-12-17 13:59+0000\n"
+"POT-Creation-Date: 2026-12-17 14:07+0000\n"
+"PO-Revision-Date: 2026-12-17 14:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -526,6 +526,14 @@ msgstr ""
 msgid ""
 "Your timer on this task ran for %(elapsed)s and was stopped automatically "
 "after %(limit)s hours."
+msgstr ""
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/oski_task_timer.py:0
+msgid ""
+"Your timer on this task ran for %(elapsed)s and was stopped automatically "
+"after 1 hour."
 msgstr ""
 
 #. module: oski_project_task_timer

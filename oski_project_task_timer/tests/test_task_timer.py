@@ -299,3 +299,19 @@ class TestTaskTimer(TransactionCase):
         arch = self.env.ref("oski_project_task_timer.oski_task_timer_view_list").arch
         self.assertIn('name="elapsed_hours" widget="float_time"', arch)
         self.assertNotIn('name="elapsed_seconds"', arch)
+
+    def test_auto_stop_note_one_hour_limit(self):
+        """A 1 h limit reads "after 1 hour" (not "1 hours"), in English and in French."""
+        self.company.oski_timer_max_hours = 1.0
+        self.env["res.lang"]._activate_lang("fr_FR")
+        self.user_b.sudo().lang = "fr_FR"
+        with freeze_time("2026-12-01 08:00:00"):
+            self._task(self.task_1, self.user_a).action_oski_timer_start()
+            self._task(self.task_2, self.user_b).action_oski_timer_start()
+        with freeze_time("2026-12-01 09:20:00"):
+            self.Timer.with_context(lang="en_US")._oski_cron_auto_stop()
+        note_en = self.task_1.sudo().activity_ids.filtered(lambda a: a.user_id == self.user_a).note
+        note_fr = self.task_2.sudo().activity_ids.filtered(lambda a: a.user_id == self.user_b).note
+        self.assertIn("stopped automatically after 1 hour.", note_en)
+        self.assertNotIn("hours", note_en)
+        self.assertIn("arrêté automatiquement au bout d'une heure.", str(note_fr).replace("&#39;", "'"))

@@ -231,6 +231,10 @@ class OskiTaskTimer(models.Model):
         if reason == "archived":
             first = env._("Your timer on this task was stopped automatically after %(elapsed)s "
                          "because the task was archived.", elapsed=format_duration(elapsed))
+        elif float(max_hours) == 1.0:  # singular: its own sentence, translated as a whole
+            first = env._("Your timer on this task ran for %(elapsed)s and was stopped "
+                         "automatically after 1 hour.",
+                         elapsed=format_duration(elapsed))
         else:
             first = env._("Your timer on this task ran for %(elapsed)s and was stopped "
                          "automatically after %(limit)s hours.",

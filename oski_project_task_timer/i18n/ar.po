@@ -559,6 +559,15 @@ msgstr ""
 #. odoo-python
 #: code:addons/oski_project_task_timer/models/oski_task_timer.py:0
 msgid ""
+"Your timer on this task ran for %(elapsed)s and was stopped automatically "
+"after 1 hour."
+msgstr ""
+"عمل مؤقِّتك على هذه المهمة لمدة %(elapsed)s وأُوقف تلقائيًا بعد ساعة واحدة."
+
+#. module: oski_project_task_timer
+#. odoo-python
+#: code:addons/oski_project_task_timer/models/oski_task_timer.py:0
+msgid ""
 "Your timer on this task was stopped automatically after %(elapsed)s because "
 "the task was archived."
 msgstr ""
