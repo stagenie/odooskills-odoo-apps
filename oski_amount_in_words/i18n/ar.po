@@ -1,0 +1,86 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_amount_in_words
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 07:28+0000\n"
+"PO-Revision-Date: 2026-12-17 07:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_amount_in_words
+#: model:ir.model.fields,field_description:oski_amount_in_words.field_res_company__oski_amount_words_mode
+#: model:ir.model.fields,field_description:oski_amount_in_words.field_res_config_settings__oski_amount_words_mode
+#: model_terms:ir.ui.view,arch_db:oski_amount_in_words.res_config_settings_view_form_oski_amount_words
+msgid "Amount in Words"
+msgstr "المبلغ بالحروف"
+
+#. module: oski_amount_in_words
+#: model:ir.model.fields,field_description:oski_amount_in_words.field_account_bank_statement_line__oski_amount_words
+#: model:ir.model.fields,field_description:oski_amount_in_words.field_account_move__oski_amount_words
+msgid "Amount in Words (OdooSkills)"
+msgstr "المبلغ بالحروف (OdooSkills)"
+
+#. module: oski_amount_in_words
+#: model:ir.model,name:oski_amount_in_words.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: oski_amount_in_words
+#: model:ir.model,name:oski_amount_in_words.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات"
+
+#. module: oski_amount_in_words
+#: model:ir.model,name:oski_amount_in_words.model_res_currency
+msgid "Currency"
+msgstr "العملة"
+
+#. module: oski_amount_in_words
+#: model:ir.model.fields,field_description:oski_amount_in_words.field_account_move__display_name
+#: model:ir.model.fields,field_description:oski_amount_in_words.field_res_company__display_name
+#: model:ir.model.fields,field_description:oski_amount_in_words.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:oski_amount_in_words.field_res_currency__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_amount_in_words
+#: model:ir.model.fields.selection,name:oski_amount_in_words.selection__res_company__oski_amount_words_mode__document
+msgid "Document language"
+msgstr "لغة المستند"
+
+#. module: oski_amount_in_words
+#: model:ir.model.fields.selection,name:oski_amount_in_words.selection__res_company__oski_amount_words_mode__document_ar
+msgid "Document language + Arabic"
+msgstr "لغة المستند + العربية"
+
+#. module: oski_amount_in_words
+#: model:ir.model.fields,field_description:oski_amount_in_words.field_account_move__id
+#: model:ir.model.fields,field_description:oski_amount_in_words.field_res_company__id
+#: model:ir.model.fields,field_description:oski_amount_in_words.field_res_config_settings__id
+#: model:ir.model.fields,field_description:oski_amount_in_words.field_res_currency__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: oski_amount_in_words
+#: model:ir.model,name:oski_amount_in_words.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: oski_amount_in_words
+#: model_terms:ir.ui.view,arch_db:oski_amount_in_words.res_config_settings_view_form_oski_amount_words
+msgid ""
+"Language of the amount in words: the document language only, or the document"
+" language followed by Arabic. Invoices follow the option above; quotations "
+"and purchase orders always print it."
+msgstr ""
+"لغة المبلغ بالحروف: لغة المستند فقط، أو لغة المستند متبوعة بالعربية. تتبع "
+"الفواتير الخيار أعلاه؛ أما عروض الأسعار وأوامر الشراء فتطبعه دائمًا."
