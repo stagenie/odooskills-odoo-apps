@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.oski_sale_analysis</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='sale_management']" position="inside">
+                <block title="Sales Analysis Pack" name="oski_sale_analysis_setting_container">
+                    <setting id="oski_sale_analysis_abc" company_dependent="1"
+                             string="ABC Analysis"
+                             help="Period and cumulative share thresholds of classes A and B">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="oski_sale_period_months" class="col-lg-5 o_light_label"/>
+                                <field name="oski_sale_period_months"/>
+                            </div>
+                            <div class="row">
+                                <label for="oski_sale_abc_a" class="col-lg-5 o_light_label"/>
+                                <field name="oski_sale_abc_a"/>
+                            </div>
+                            <div class="row">
+                                <label for="oski_sale_abc_b" class="col-lg-5 o_light_label"/>
+                                <field name="oski_sale_abc_b"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="oski_sale_analysis_dormant" company_dependent="1"
+                             string="Dormant Customers"
+                             help="Dormant when the days since the last order exceed this factor times the usual interval">
+                        <field name="oski_sale_dormant_factor"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

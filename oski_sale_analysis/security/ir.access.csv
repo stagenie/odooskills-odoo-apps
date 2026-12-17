@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_oski_sale_abc_manager,oski.sale.abc manager,oski.sale.abc,sales_team.group_sale_manager,r,
+access_oski_sale_rfm_manager,oski.sale.rfm manager,oski.sale.rfm,sales_team.group_sale_manager,r,
+access_oski_sale_dormant_manager,oski.sale.dormant manager,oski.sale.dormant,sales_team.group_sale_manager,r,
+access_oski_sale_backlog_manager,oski.sale.backlog manager,oski.sale.backlog,sales_team.group_sale_manager,r,
+access_oski_sale_conversion_manager,oski.sale.conversion manager,oski.sale.conversion,sales_team.group_sale_manager,r,
+oski_sale_abc_company_rule,ABC Analysis: multi-company,oski.sale.abc,,r,"[('company_id', 'in', company_ids)]"
+oski_sale_rfm_company_rule,RFM Analysis: multi-company,oski.sale.rfm,,r,"[('company_id', 'in', company_ids)]"
+oski_sale_dormant_company_rule,Dormant Customers: multi-company,oski.sale.dormant,,r,"[('company_id', 'in', company_ids)]"
+oski_sale_backlog_company_rule,Sales Backlog: multi-company,oski.sale.backlog,,r,"[('company_id', 'in', company_ids)]"
+oski_sale_conversion_company_rule,Quotation Conversion: multi-company,oski.sale.conversion,,r,"[('company_id', 'in', company_ids)]"
