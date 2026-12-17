@@ -367,6 +367,20 @@ msgstr "لا يغيّر حالة طلب الشراء إلا المعتمِدون
 
 #. module: oski_purchase_request
 #. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid ""
+"Only approvers can choose the requester or the reference of a purchase "
+"request."
+msgstr "لا يختار صاحب طلب الشراء أو مرجعه إلا المعتمِدون."
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
+msgid "Purchase request created"
+msgstr "تم إنشاء طلب الشراء"
+
+#. module: oski_purchase_request
+#. odoo-python
 #: code:addons/oski_purchase_request/models/oski_purchase_request_line.py:0
 msgid "Only approvers can move a line to another purchase request."
 msgstr "لا ينقل بندًا إلى طلب شراء آخر إلا المعتمِدون."

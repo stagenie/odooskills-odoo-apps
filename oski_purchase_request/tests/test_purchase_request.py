@@ -360,3 +360,61 @@ class TestPurchaseRequest(TransactionCase):
         request.with_user(self.user_a).action_submit()
         request.action_approve()
         self.assertEqual(request.state, "ordered")
+
+    # fix round 2 ----------------------------------------------------------
+    def test_date_planned_requester_timezone(self):
+        from datetime import date
+        from zoneinfo import ZoneInfo
+        wanted = date(2027, 1, 15)
+        for tz in ("Europe/Paris", "America/New_York"):
+            requester = new_test_user(
+                self.env, login="opr_tz_%s" % tz.split("/")[1].lower(), groups="base.group_user",
+                tz=tz, company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
+            request = self._approved(
+                [{"product_id": self.p_1.id, "product_qty": 1}], user=requester, date_wanted=wanted)
+            request.action_create_rfq()
+            po_line = request.line_ids.purchase_line_ids
+            local = po_line.date_planned.replace(tzinfo=ZoneInfo("UTC")).astimezone(ZoneInfo(tz))
+            self.assertEqual(local.date(), wanted, tz)
+            self.assertEqual(local.hour, 12, tz)
+            # next request goes to a new RFQ only if this one is gone
+            request.purchase_order_ids.button_cancel()
+
+    def test_creation_message(self):
+        request = self._request([{"product_id": self.p_1.id, "product_qty": 1}])
+        self.assertEqual(request._creation_message(), "Purchase request created")
+        bodies = " ".join(request.sudo().message_ids.mapped("body"))
+        self.assertIn("Purchase request created", bodies)
+
+    def test_rfq_buyer_from_vendor(self):
+        vendor_buyer = new_test_user(
+            self.env, login="opr_vendor_buyer", groups="base.group_user,purchase.group_purchase_user",
+            company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
+        vendor = self.env["res.partner"].create({"name": "OPR Vendor Buyer", "buyer_id": vendor_buyer.id})
+        product = self.env["product.product"].create({
+            "name": "OPR Bought", "type": "consu", "purchase_ok": True,
+            "seller_ids": [Command.create({"partner_id": vendor.id, "price": 3.0})]})
+        request = self._approved([{"product_id": product.id, "product_qty": 1}])
+        request.action_create_rfq()
+        self.assertEqual(request.purchase_order_ids.user_id, vendor_buyer)
+
+    def test_requester_and_name_protected(self):
+        Request = self.Request.with_user(self.user_a)
+        with self.assertRaises(AccessError):
+            Request.create({"requested_by_id": self.user_b.id,
+                            "line_ids": [Command.create({"name": "Pens", "product_qty": 1})]})
+        with self.assertRaises(AccessError):
+            Request.create({"name": "MY-OWN-NUMBER",
+                            "line_ids": [Command.create({"name": "Pens", "product_qty": 1})]})
+        own = Request.create({"requested_by_id": self.user_a.id,
+                              "line_ids": [Command.create({"name": "Pens", "product_qty": 1})]})
+        self.assertTrue(own.name.startswith("PR/"))
+        with self.assertRaises(AccessError):
+            own.write({"requested_by_id": self.user_b.id})
+        with self.assertRaises(AccessError):
+            own.write({"name": "PR/OTHER"})
+        # an approver may request on behalf of someone
+        on_behalf = self.Request.with_user(self.buyer).create({
+            "requested_by_id": self.user_b.id,
+            "line_ids": [Command.create({"name": "Pens", "product_qty": 1})]})
+        self.assertEqual(on_behalf.requested_by_id, self.user_b)

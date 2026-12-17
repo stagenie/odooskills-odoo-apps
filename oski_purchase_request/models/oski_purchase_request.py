@@ -1,4 +1,7 @@
 # -*- coding: utf-8 -*-
+from datetime import datetime, time
+from zoneinfo import ZoneInfo
+
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import float_compare, float_is_zero
@@ -7,6 +10,8 @@ APPROVER_GROUP = "oski_purchase_request.group_request_approver"
 SEQUENCE_CODE = "oski.purchase.request"
 # written only by the buttons (through sudo, after their own checks)
 PROTECTED_FIELDS = {"state", "approver_id", "approval_date", "refuse_reason"}
+# set at creation (current user, sequence); only approvers may change them
+OWNER_FIELDS = {"requested_by_id", "name"}
 
 
 class OskiPurchaseRequest(models.Model):
@@ -96,6 +101,9 @@ class OskiPurchaseRequest(models.Model):
                 if vals.get("state", "draft") != "draft" or any(
                         vals.get(f) for f in PROTECTED_FIELDS - {"state"}):
                     raise AccessError(self.env._("Only approvers can set the status of a purchase request."))
+                if vals.get("requested_by_id", self.env.uid) != self.env.uid or \
+                        vals.get("name", "New") != "New":
+                    raise AccessError(self._oski_owner_error())
         for vals in vals_list:
             if vals.get("name", "New") == "New":
                 company = self.env["res.company"].browse(vals.get("company_id")) or self.env.company
@@ -122,7 +130,17 @@ class OskiPurchaseRequest(models.Model):
         if PROTECTED_FIELDS.intersection(vals) and not self._oski_is_approver():
             raise AccessError(self.env._(
                 "Only approvers can change the status of a purchase request; use the buttons."))
+        if OWNER_FIELDS.intersection(vals) and not self._oski_is_approver():
+            raise AccessError(self._oski_owner_error())
         return super().write(vals)
+
+    def _oski_owner_error(self):
+        return self.env._("Only approvers can choose the requester or the reference of a purchase request.")
+
+    def _creation_message(self):
+        # the core "%s created" agrees badly in French ("Demande d'achat créé")
+        self.ensure_one()
+        return self.env._("Purchase request created")
 
     @api.ondelete(at_uninstall=False)
     def _unlink_only_draft_or_cancelled(self):
@@ -320,13 +338,25 @@ class OskiPurchaseRequest(models.Model):
                 extra = {}
                 wanted = line.date_wanted or line.request_id.date_wanted
                 if wanted:
-                    extra["date_planned"] = fields.Datetime.to_datetime(wanted)
+                    extra["date_planned"] = line.request_id._oski_planned_datetime(wanted)
                 if line.name and line.name != line.product_id.display_name:
                     extra["name"] = line.name
                 if extra:
                     po_line.write(extra)
             orders |= order
         return orders
+
+    def _oski_planned_datetime(self, wanted):
+        """Noon of the wanted date in the requester's time zone, as naive UTC,
+        so that the date shown on the RFQ stays the wanted date everywhere."""
+        self.ensure_one()
+        tz_name = self.requested_by_id.tz or self.company_id.partner_id.tz or "UTC"
+        try:
+            tz = ZoneInfo(tz_name)
+        except (KeyError, ValueError):
+            tz = ZoneInfo("UTC")
+        local = datetime.combine(wanted, time(12, 0), tzinfo=tz)
+        return local.astimezone(ZoneInfo("UTC")).replace(tzinfo=None)
 
     @api.model
     def _oski_prepare_purchase_order(self, partner, company, names):
@@ -340,7 +370,7 @@ class OskiPurchaseRequest(models.Model):
             "currency_id": partner_c.property_purchase_currency_id.id or company.currency_id.id,
             "fiscal_position_id": fpos.id,
             "payment_term_id": partner_c.property_supplier_payment_term_id.id,
-            "user_id": self.env.user.id,
+            "user_id": partner_c.buyer_id.id or self.env.user.id,
             "origin": ", ".join(names),
             "date_order": fields.Datetime.now(),
         }
