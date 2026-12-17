@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_oski_purchase_analysis_abc" name="Purchase ABC Analysis"
+              parent="purchase.purchase_report_main" action="oski_purchase_abc_action"
+              groups="purchase.group_purchase_manager" sequence="110"/>
+    <menuitem id="menu_oski_purchase_analysis_price_variance" name="Purchase Price Variance"
+              parent="purchase.purchase_report_main" action="oski_purchase_price_variance_action"
+              groups="purchase.group_purchase_manager" sequence="111"/>
+    <menuitem id="menu_oski_purchase_analysis_lateness" name="Vendor Lateness"
+              parent="purchase.purchase_report_main" action="oski_purchase_lateness_action"
+              groups="purchase.group_purchase_manager" sequence="112"/>
+    <menuitem id="menu_oski_purchase_analysis_backlog" name="Purchase Three-Way Backlog"
+              parent="purchase.purchase_report_main" action="oski_purchase_backlog_action"
+              groups="purchase.group_purchase_manager" sequence="113"/>
+    <menuitem id="menu_oski_purchase_analysis_dependency" name="Vendor Dependency"
+              parent="purchase.purchase_report_main" action="oski_purchase_dependency_action"
+              groups="purchase.group_purchase_manager" sequence="114"/>
+</odoo>

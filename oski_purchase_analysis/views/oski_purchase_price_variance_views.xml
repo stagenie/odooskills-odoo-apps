@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oski_purchase_price_variance_view_list" model="ir.ui.view">
+        <field name="name">oski.purchase.price.variance.list</field>
+        <field name="model">oski.purchase.price.variance</field>
+        <field name="arch" type="xml">
+            <list string="Purchase Price Variance" create="0" edit="0" delete="0">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="date_approve"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="quantity" optional="show"/>
+                <field name="uom_id" optional="show"/>
+                <field name="amount" optional="hide" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="unit_price"/>
+                <field name="previous_price"/>
+                <field name="variance_pct" decoration-danger="variance_pct &gt; 0"
+                       decoration-success="variance_pct &lt; 0"/>
+                <field name="period_avg_price" optional="show"/>
+                <field name="variance_avg_pct" optional="show" decoration-danger="variance_avg_pct &gt; 0"
+                       decoration-success="variance_avg_pct &lt; 0"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oski_purchase_price_variance_view_pivot" model="ir.ui.view">
+        <field name="name">oski.purchase.price.variance.pivot</field>
+        <field name="model">oski.purchase.price.variance</field>
+        <field name="arch" type="xml">
+            <pivot string="Purchase Price Variance" disable_linking="1">
+                <field name="product_id" type="row"/>
+                <field name="partner_id" type="col"/>
+                <field name="unit_price" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="oski_purchase_price_variance_view_graph" model="ir.ui.view">
+        <field name="name">oski.purchase.price.variance.graph</field>
+        <field name="model">oski.purchase.price.variance</field>
+        <field name="arch" type="xml">
+            <graph string="Purchase Price Variance" type="line">
+                <field name="date_approve" interval="month"/>
+                <field name="unit_price" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="oski_purchase_price_variance_view_search" model="ir.ui.view">
+        <field name="name">oski.purchase.price.variance.search</field>
+        <field name="model">oski.purchase.price.variance</field>
+        <field name="arch" type="xml">
+            <search string="Purchase Price Variance">
+                <field name="product_id"/>
+                <field name="partner_id"/>
+                <field name="order_id"/>
+                <filter name="increase" string="Price Increase" domain="[('variance_pct', '&gt;', 0)]"/>
+                <filter name="decrease" string="Price Decrease" domain="[('variance_pct', '&lt;', 0)]"/>
+                <separator/>
+                <filter name="above_avg" string="Above Average" domain="[('variance_avg_pct', '&gt;', 0)]"/>
+                <group>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_partner" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date_approve:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="oski_purchase_price_variance_action" model="ir.actions.act_window">
+        <field name="name">Purchase Price Variance</field>
+        <field name="res_model">oski.purchase.price.variance</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="oski_purchase_price_variance_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No confirmed purchases in the period</p>
+            <p>Each confirmed purchase line with its untaxed price per reference unit of the
+               product, in company currency, compared with the previous purchase of the same
+               product and with the average price over the period.</p>
+        </field>
+    </record>
+</odoo>

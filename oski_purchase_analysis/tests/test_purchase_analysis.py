@@ -1,0 +1,285 @@
+# -*- coding: utf-8 -*-
+from datetime import timedelta
+
+from odoo import Command, fields
+from odoo.exceptions import AccessError
+from odoo.tests import TransactionCase, new_test_user, tagged
+
+MODELS = ("oski.purchase.abc", "oski.purchase.price.variance", "oski.purchase.lateness",
+          "oski.purchase.backlog", "oski.purchase.dependency")
+
+
+@tagged("post_install", "-at_install")
+class TestPurchaseAnalysis(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # a base loaded in French makes the admin French: force English labels
+        cls.env["res.lang"]._activate_lang("en_US")
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US", tracking_disable=True))
+
+        Company = cls.env["res.company"]
+        cls.company_main = Company.create({"name": "OSPA Main"})
+        cls.company_abc = Company.create({"name": "OSPA ABC"})
+        cls.company_dep = Company.create({"name": "OSPA Dependency"})
+        cls.company_b = Company.create({"name": "OSPA B"})
+        cls.env.user.company_ids |= cls.company_main | cls.company_abc | cls.company_dep | cls.company_b
+
+        Partner = cls.env["res.partner"]
+        cls.vendor = Partner.create({"name": "OSPA Vendor"})
+        cls.v1 = Partner.create({"name": "OSPA Vendor 1"})
+        cls.v2 = Partner.create({"name": "OSPA Vendor 2"})
+        cls.v3 = Partner.create({"name": "OSPA Vendor 3"})
+
+        cls.unit = cls.env.ref("uom.product_uom_unit")
+        cls.box12 = cls.env["uom.uom"].create({
+            "name": "OSPA Box of 12", "relative_factor": 12.0, "relative_uom_id": cls.unit.id,
+        })
+        cls.category = cls.env["product.category"].create({"name": "OSPA Category"})
+
+        Product = cls.env["product.product"]
+
+        def product(name, ptype="consu", **extra):
+            vals = {"name": name, "type": ptype, "list_price": 1.0, "standard_price": 1.0,
+                    "supplier_taxes_id": [Command.clear()], "taxes_id": [Command.clear()],
+                    "uom_id": cls.unit.id, "categ_id": cls.category.id}
+            vals.update(extra)
+            return Product.create(vals)
+
+        cls.p_gen = product("OSPA Generic")
+        cls.p_box = product("OSPA Boxed", uom_ids=[Command.set(cls.box12.ids)])
+        cls.p_late = product("OSPA Late", is_storable=True)
+        cls.p_service = product("OSPA Service", "service")
+        cls.p_cancel = product("OSPA Cancelled Only")
+        cls.p_dep = product("OSPA Dependency Product")
+
+        cls.purchase_user = new_test_user(
+            cls.env, login="ospa_user", groups="purchase.group_purchase_user",
+            company_id=cls.company_main.id, company_ids=[Command.set(cls.company_main.ids)])
+        cls.manager_b = new_test_user(
+            cls.env, login="ospa_manager_b", groups="purchase.group_purchase_manager",
+            company_id=cls.company_b.id, company_ids=[Command.set(cls.company_b.ids)])
+
+        # ABC: three vendors 800 / 150 / 50 in a dedicated company
+        cls._order(cls.company_abc, cls.v1, [(cls.p_gen, 1, 800.0)], 10)
+        cls._order(cls.company_abc, cls.v2, [(cls.p_gen, 1, 150.0)], 10)
+        cls._order(cls.company_abc, cls.v3, [(cls.p_gen, 1, 50.0)], 10)
+
+        # Dependency: one category, vendor 1 750, vendor 2 250
+        cls._order(cls.company_dep, cls.v1, [(cls.p_dep, 1, 750.0)], 10)
+        cls._order(cls.company_dep, cls.v2, [(cls.p_dep, 1, 250.0)], 10)
+
+        # Company B: one order seen only by its own purchase manager
+        cls.order_b = cls._order(cls.company_b, cls.vendor, [(cls.p_gen, 1, 70.0)], 5)
+
+        cls.env.flush_all()
+
+    @classmethod
+    def _order(cls, company, partner, lines, days_ago, confirm=True):
+        """Lines are (product, quantity, unit price[, unit of measure])."""
+        line_vals = []
+        for spec in lines:
+            prod, qty, price = spec[:3]
+            vals = {"product_id": prod.id, "product_qty": qty, "price_unit": price,
+                    "tax_ids": [Command.clear()]}
+            if len(spec) > 3:
+                vals["product_uom_id"] = spec[3].id
+            line_vals.append(Command.create(vals))
+        order = cls.env["purchase.order"].with_company(company).create({
+            "partner_id": partner.id, "company_id": company.id, "order_line": line_vals,
+        })
+        if confirm:
+            order.button_confirm()
+        if days_ago is not None:
+            when = fields.Datetime.now() - timedelta(days=days_ago)
+            cls.env.flush_all()
+            cls.env.cr.execute(
+                "UPDATE purchase_order SET date_order = %s, date_approve = %s WHERE id = %s",
+                (when, when if confirm else None, order.id))
+            order.invalidate_recordset(["date_order", "date_approve"])
+        return order
+
+    def _rows(self, model, domain, user=None):
+        # views are computed by SQL: flush pending writes, drop cached view rows
+        self.env.flush_all()
+        self.env.invalidate_all()
+        records = self.env[model].with_user(user) if user else self.env[model]
+        return records.search(domain)
+
+    def _receive(self, order, qty):
+        """Validate the open receipt of the order for qty (backorder for the rest)."""
+        picking = order.picking_ids.filtered(lambda p: p.state not in ("done", "cancel"))
+        self.assertEqual(len(picking), 1)
+        move = picking.move_ids
+        move.quantity = qty
+        move.picked = True
+        picking._action_done()
+        return move
+
+    def _bill(self, order, move_type, qty, post=True):
+        line = order.order_line
+        bill = self.env["account.move"].with_company(order.company_id).create({
+            "move_type": move_type,
+            "partner_id": order.partner_id.id,
+            "invoice_date": fields.Date.today(),
+            "invoice_line_ids": [Command.create({
+                "product_id": line.product_id.id, "quantity": qty,
+                "price_unit": line.price_unit, "purchase_line_id": line.id,
+                "tax_ids": [Command.clear()],
+            })],
+        })
+        if post:
+            bill.action_post()
+        return bill
+
+    # ------------------------------------------------------------------ ABC
+    def test_abc_classes(self):
+        rows = self._rows("oski.purchase.abc", [
+            ("company_id", "=", self.company_abc.id), ("dimension", "=", "vendor")])
+        by_vendor = {r.partner_id: r for r in rows}
+        self.assertEqual(len(rows), 3)
+        self.assertAlmostEqual(by_vendor[self.v1].amount, 800.0)
+        self.assertAlmostEqual(by_vendor[self.v1].share, 80.0)
+        self.assertAlmostEqual(by_vendor[self.v2].cumulative_share, 95.0)
+        self.assertEqual(by_vendor[self.v1].abc_class, "A")
+        self.assertEqual(by_vendor[self.v2].abc_class, "B")
+        self.assertEqual(by_vendor[self.v3].abc_class, "C")
+        product = self._rows("oski.purchase.abc", [
+            ("company_id", "=", self.company_abc.id), ("dimension", "=", "product")])
+        self.assertEqual(product.product_id, self.p_gen)
+        # a single product with 100 % of the purchases is class A, not C
+        self.assertEqual(product.abc_class, "A")
+        self.assertAlmostEqual(product.amount, 1000.0)
+
+    # -------------------------------------------------------- price variance
+    def test_price_variance_uom(self):
+        first = self._order(self.company_main, self.vendor, [(self.p_box, 1, 120.0, self.box12)], 20)
+        second = self._order(self.company_main, self.vendor, [(self.p_box, 1, 11.0)], 10)
+        rows = self._rows("oski.purchase.price.variance", [("product_id", "=", self.p_box.id)])
+        self.assertEqual(len(rows), 2)
+        old = rows.filtered(lambda r: r.purchase_line_id == first.order_line)
+        new = rows.filtered(lambda r: r.purchase_line_id == second.order_line)
+        self.assertAlmostEqual(old.unit_price, 10.0)
+        self.assertFalse(old.previous_price)
+        self.assertFalse(old.variance_pct)
+        self.assertAlmostEqual(new.unit_price, 11.0)
+        self.assertAlmostEqual(new.previous_price, 10.0)
+        self.assertAlmostEqual(new.variance_pct, 10.0)
+        # weighted average over the period: (120 + 11) / 13 units
+        self.assertAlmostEqual(new.period_avg_price, 131.0 / 13, places=4)
+        Variance = self.env["oski.purchase.price.variance"]
+        self.assertFalse(Variance._fields["variance_pct"].aggregator)
+        self.assertFalse(Variance._fields["variance_avg_pct"].aggregator)
+
+    # -------------------------------------------------------------- lateness
+    def test_partial_late_receipt(self):
+        order = self._order(self.company_main, self.vendor, [(self.p_late, 10, 5.0)], 15)
+        line = order.order_line
+        planned = fields.Datetime.now() - timedelta(days=10)
+        line.date_planned = planned
+        on_time = self._receive(order, 6)
+        late = self._receive(order, 4)
+        self.assertNotEqual(on_time, late)
+        self.env.flush_all()
+        self.env.cr.execute("UPDATE stock_move SET date = %s WHERE id = %s", (planned, on_time.id))
+        self.env.cr.execute("UPDATE stock_move SET date = %s WHERE id = %s",
+                            (planned + timedelta(days=5), late.id))
+        rows = self._rows("oski.purchase.lateness", [("purchase_line_id", "=", line.id)])
+        self.assertEqual(len(rows), 2)
+        self.assertAlmostEqual(sum(rows.mapped("quantity")), 10.0)
+        self.assertAlmostEqual(sum(rows.mapped("late_quantity")), 4.0)
+        late_row = rows.filtered("is_late")
+        self.assertEqual(len(late_row), 1)
+        self.assertEqual(late_row.days_late, 5)
+        self.assertAlmostEqual(late_row.quantity, 4.0)
+        self.assertEqual(rows.filtered(lambda r: not r.is_late).days_late, 0)
+        # a return to the vendor is not a receipt
+        return_wiz = self.env["stock.return.picking"].with_context(
+            active_id=late.picking_id.id, active_model="stock.picking").create({})
+        return_wiz.product_return_moves.quantity = 1
+        res = return_wiz.action_create_returns()
+        returned = self.env["stock.picking"].browse(res["res_id"])
+        returned.move_ids.quantity = 1
+        returned.move_ids.picked = True
+        returned._action_done()
+        rows = self._rows("oski.purchase.lateness", [("purchase_line_id", "=", line.id)])
+        self.assertEqual(len(rows), 2)
+
+    # --------------------------------------------------------------- backlog
+    def test_refund_netted(self):
+        company = self.company_main
+        self.env["account.chart.template"].try_loading("generic_coa", company, install_demo=False)
+        order = self._order(company, self.vendor, [(self.p_gen, 10, 3.0)], 5)
+        self._receive(order, 10)
+        self._bill(order, "in_invoice", 10)
+        self._bill(order, "in_refund", 2)
+        # a draft bill is not billed yet
+        self._bill(order, "in_invoice", 5, post=False)
+        row = self._rows("oski.purchase.backlog", [("order_id", "=", order.id)])
+        self.assertEqual(len(row), 1)
+        self.assertAlmostEqual(row.qty_received, 10.0)
+        self.assertAlmostEqual(row.qty_billed, 8.0)
+        self.assertAlmostEqual(row.to_receive_amount, 0.0)
+        self.assertAlmostEqual(row.received_not_billed_amount, 6.0)
+        self.assertAlmostEqual(row.billed_not_received_amount, 0.0)
+
+    def test_backlog_bucket(self):
+        order = self._order(self.company_main, self.vendor,
+                            [(self.p_gen, 2, 10.0), (self.p_service, 1, 30.0)], 45)
+        rows = self._rows("oski.purchase.backlog", [("order_id", "=", order.id)])
+        goods = rows.filtered(lambda r: r.product_id == self.p_gen)
+        self.assertEqual(goods.age_days, 45)
+        self.assertEqual(goods.age_bucket, "31-60")
+        self.assertAlmostEqual(goods.to_receive_amount, 20.0)
+        self.assertAlmostEqual(goods.received_not_billed_amount, 0.0)
+        # services have no receipt: no receipt columns, so no backlog row
+        self.assertFalse(rows.filtered(lambda r: r.product_id == self.p_service))
+
+    # ------------------------------------------------------------ cancelled
+    def test_cancelled_ignored(self):
+        order = self._order(self.company_main, self.vendor, [(self.p_cancel, 3, 999.0)], 5)
+        moves = order.order_line.move_ids
+        self.assertTrue(moves)
+        order.button_cancel()
+        self.assertEqual(order.state, "cancel")
+        self.assertEqual(set(moves.mapped("state")), {"cancel"})
+        for model in ("oski.purchase.abc", "oski.purchase.price.variance",
+                      "oski.purchase.lateness", "oski.purchase.backlog"):
+            self.assertFalse(self._rows(model, [("product_id", "=", self.p_cancel.id)]),
+                             "%s counts a cancelled order" % model)
+        rfq = self._order(self.company_main, self.vendor, [(self.p_cancel, 1, 5.0)], 5, confirm=False)
+        self.assertEqual(rfq.state, "draft")
+        self.assertFalse(self._rows("oski.purchase.backlog", [("order_id", "=", rfq.id)]))
+
+    # ----------------------------------------------------------- dependency
+    def test_dependency_top_share(self):
+        row = self._rows("oski.purchase.dependency", [
+            ("company_id", "=", self.company_dep.id), ("categ_id", "=", self.category.id)])
+        self.assertEqual(len(row), 1)
+        self.assertEqual(row.top_partner_id, self.v1)
+        self.assertAlmostEqual(row.top_share, 75.0)
+        self.assertEqual(row.vendor_count, 2)
+        self.assertAlmostEqual(row.amount, 1000.0)
+        Dependency = self.env["oski.purchase.dependency"]
+        self.assertFalse(Dependency._fields["top_share"].aggregator)
+
+    # -------------------------------------------------------- multi-company
+    def test_company_isolation(self):
+        self._receive(self.order_b, 1)
+        for model in MODELS:
+            rows = self._rows(model, [], user=self.manager_b)
+            self.assertTrue(rows, "%s shows nothing to the manager of company B" % model)
+            self.assertEqual(rows.company_id, self.company_b,
+                             "%s leaks rows of another company" % model)
+
+    # --------------------------------------------------------------- access
+    def test_purchase_user_no_access(self):
+        for model in MODELS:
+            with self.assertRaises(AccessError):
+                self.env[model].with_user(self.purchase_user).search([])
+        visible = self.env["ir.ui.menu"].with_user(self.purchase_user)._visible_menu_ids()
+        menu = self.env.ref("oski_purchase_analysis.menu_oski_purchase_analysis_abc")
+        self.assertNotIn(menu.id, visible)
+        visible_b = self.env["ir.ui.menu"].with_user(self.manager_b)._visible_menu_ids()
+        self.assertIn(menu.id, visible_b)
