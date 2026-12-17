@@ -1,0 +1,71 @@
+<section style="max-width: 860px; margin: 0 auto; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; color: #111827;">
+
+  <!-- 1. HERO -->
+  <div style="text-align: center; padding: 28px 16px;">
+    <h1 style="font-size: 30px; font-weight: 700; margin-bottom: 8px;">Purchase Analysis Pack</h1>
+    <p style="color: #6b7280; font-size: 17px;">Five read-only purchase analyses: ABC classes, price variance per unit, vendor lateness, the order, receipt and bill backlog, and vendor dependency.</p>
+  </div>
+
+  <!-- 2. THE PROBLEM -->
+  <p style="line-height: 1.6; color: #374151;">Odoo&#x27;s purchase report says how much you bought and how long vendors take on average. It does not say which vendors and products make most of your spend, which prices went up since the last order, which vendor is late on which receipt, what was received but never billed, or which product category hangs on a single vendor. Here five analyses answer those questions from your confirmed purchase orders, receipts and posted bills, live, under Purchase &gt; Reporting.</p>
+
+  <!-- 3. FEATURES -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">What it does</h2>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">&#127344;&#65039; <strong>ABC analysis</strong> &#8212; vendors and products ranked by untaxed purchases over the last N months, with share, cumulative share and class A, B or C.</li>
+    <li style="line-height: 1.6; color: #374151;">&#127991;&#65039; <strong>Price variance</strong> &#8212; each purchase line with its price per reference unit of the product, the previous price, the variance in % and the period average: a box of 25 and a single unit are compared on the same basis.</li>
+    <li style="line-height: 1.6; color: #374151;">&#9201;&#65039; <strong>Vendor lateness</strong> &#8212; each validated receipt against the expected arrival of its line: days late, received quantity, late quantity, by vendor, product or month. A line received in two parts counts each part on its own date.</li>
+    <li style="line-height: 1.6; color: #374151;">&#129534; <strong>Purchase Three-Way Backlog</strong> &#8212; confirmed lines still to receive, received but not billed, or billed but not received, by age: 0-30, 31-60, 61-90 and over 90 days. Refunds are deducted; draft bills and cancelled orders are left out.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128279; <strong>Vendor dependency</strong> &#8212; per product category, the main vendor, its share of the purchases and the number of vendors used.</li>
+    <li style="line-height: 1.6; color: #374151;">&#9881;&#65039; <strong>Your thresholds</strong> &#8212; analysis period and ABC thresholds per company, in the Purchase settings.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128200; <strong>List, pivot and graph</strong> &#8212; each analysis has the three views, with its own filters and groupings.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128274; <strong>For purchase managers</strong> &#8212; read-only, computed live by SQL views; amounts untaxed, in company currency; each user sees the companies they work in.</li>
+  </ul>
+
+  <!-- 4. REAL SCREENSHOTS -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">In screenshots</h2>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">1. ABC: where the money goes</h3>
+  <p style="line-height: 1.6; color: #374151;">Vendors by untaxed purchases over twelve months: amount, share, cumulative share, class A, B or C.</p>
+  <p><img src="screenshot_01_abc.png" alt="ABC analysis of vendors" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">2. A box and a unit, on the same basis</h3>
+  <p style="line-height: 1.6; color: #374151;">A cutting disc bought by the box of 25 until April, then by the unit: every price is brought back to one disc, so the jump shows as it is. Above it, a steel sheet bought from two vendors.</p>
+  <p><img src="screenshot_02_price_variance.png" alt="Price variance per reference unit, by product" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">3. Who delivers late</h3>
+  <p style="line-height: 1.6; color: #374151;">Per vendor: receipts, received quantity, late quantity and average days late.</p>
+  <p><img src="screenshot_03_lateness.png" alt="Vendor lateness by vendor" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">4. Ordered, received, billed: what does not match</h3>
+  <p style="line-height: 1.6; color: #374151;">By age: still to receive, received not billed, billed not received. Here a monitor billed but not delivered, and a receipt never billed for four months.</p>
+  <p><img src="screenshot_04_backlog.png" alt="Purchase three-way backlog by age" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">5. Categories that hang on one vendor</h3>
+  <p style="line-height: 1.6; color: #374151;">Per product category: main vendor, its share of the purchases and the number of vendors.</p>
+  <p><img src="screenshot_05_dependency.png" alt="Vendor dependency per product category" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <!-- 5. VALUE -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Good to know before you install</h2>
+  <p style="line-height: 1.6; color: #374151; margin-bottom: 4px;"><strong>What it does not do</strong></p>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">No forecast, no vendor rating and no budget: it describes your past orders, receipts and bills.</li>
+    <li style="line-height: 1.6; color: #374151;">It changes nothing in orders, receipts or bills, and it does not replace Odoo&#x27;s own Purchase Analysis report.</li>
+    <li style="line-height: 1.6; color: #374151;">Lateness needs receipts: lines received by hand, kits, and the later steps of a multi-step reception are not judged.</li>
+    <li style="line-height: 1.6; color: #374151;">Price variance shows the change, not its cause (vendor change, discount, exchange rate). Nothing is stored; export is the standard list and pivot export.</li>
+  </ul>
+
+  <!-- 6. GOING FURTHER -->
+  <div style="background: #f8f9fb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; margin: 28px 0;">
+    <h3 style="font-size: 17px; font-weight: 700; margin: 0 0 8px; color: #714B67;">Going further with OdooSkills</h3>
+    <ul style="padding-left: 20px; margin: 8px 0 0;">
+      <li style="line-height: 1.6; color: #374151;"><strong>Purchase Approvals</strong> (oski_purchase_approval) &#8212; purchase orders held until approved, with several levels in a row and rules by amount, vendor or category.</li>
+      <li style="line-height: 1.6; color: #374151;"><strong>Inventory Tools &#8212; Complete Suite</strong> (oski_inventory_suite) &#8212; stock ageing, rotation and dormant stock, reasons for inventory gaps and count campaigns.</li>
+    </ul>
+  </div>
+
+  <!-- 7. COMPATIBILITY -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Compatibility and license</h2>
+  <p style="line-height: 1.6; color: #374151;">Odoo 20, Community and Enterprise. Free and open source, LGPL-3 license. Interface available in English, French and Arabic. Questions or a specific need: apps@odooskills.com.</p>
+
+</section>

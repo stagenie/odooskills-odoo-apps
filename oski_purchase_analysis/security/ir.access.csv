@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_oski_purchase_abc_manager,oski.purchase.abc manager,oski.purchase.abc,purchase.group_purchase_manager,r,
+access_oski_purchase_price_variance_manager,oski.purchase.price.variance manager,oski.purchase.price.variance,purchase.group_purchase_manager,r,
+access_oski_purchase_lateness_manager,oski.purchase.lateness manager,oski.purchase.lateness,purchase.group_purchase_manager,r,
+access_oski_purchase_backlog_manager,oski.purchase.backlog manager,oski.purchase.backlog,purchase.group_purchase_manager,r,
+access_oski_purchase_dependency_manager,oski.purchase.dependency manager,oski.purchase.dependency,purchase.group_purchase_manager,r,
+oski_purchase_abc_company_rule,Purchase ABC Analysis: multi-company,oski.purchase.abc,,r,"[('company_id', 'in', company_ids)]"
+oski_purchase_price_variance_company_rule,Purchase Price Variance: multi-company,oski.purchase.price.variance,,r,"[('company_id', 'in', company_ids)]"
+oski_purchase_lateness_company_rule,Vendor Lateness: multi-company,oski.purchase.lateness,,r,"[('company_id', 'in', company_ids)]"
+oski_purchase_backlog_company_rule,Purchase Three-Way Backlog: multi-company,oski.purchase.backlog,,r,"[('company_id', 'in', company_ids)]"
+oski_purchase_dependency_company_rule,Vendor Dependency: multi-company,oski.purchase.dependency,,r,"[('company_id', 'in', company_ids)]"

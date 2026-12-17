@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oski_purchase_abc_view_list" model="ir.ui.view">
+        <field name="name">oski.purchase.abc.list</field>
+        <field name="model">oski.purchase.abc</field>
+        <field name="arch" type="xml">
+            <list string="Purchase ABC Analysis" create="0" edit="0" delete="0">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="dimension"/>
+                <field name="partner_id" optional="show"/>
+                <field name="product_id" optional="show"/>
+                <field name="amount" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="share"/>
+                <field name="cumulative_share"/>
+                <field name="abc_class" decoration-success="abc_class == 'A'"
+                       decoration-warning="abc_class == 'B'" decoration-muted="abc_class == 'C'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oski_purchase_abc_view_pivot" model="ir.ui.view">
+        <field name="name">oski.purchase.abc.pivot</field>
+        <field name="model">oski.purchase.abc</field>
+        <field name="arch" type="xml">
+            <pivot string="Purchase ABC Analysis" disable_linking="1">
+                <field name="abc_class" type="row"/>
+                <field name="dimension" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="oski_purchase_abc_view_graph" model="ir.ui.view">
+        <field name="name">oski.purchase.abc.graph</field>
+        <field name="model">oski.purchase.abc</field>
+        <field name="arch" type="xml">
+            <graph string="Purchase ABC Analysis" type="bar">
+                <field name="abc_class"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="oski_purchase_abc_view_search" model="ir.ui.view">
+        <field name="name">oski.purchase.abc.search</field>
+        <field name="model">oski.purchase.abc</field>
+        <field name="arch" type="xml">
+            <search string="Purchase ABC Analysis">
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <filter name="vendors" string="Vendors" domain="[('dimension', '=', 'vendor')]"/>
+                <filter name="products" string="Products" domain="[('dimension', '=', 'product')]"/>
+                <separator/>
+                <filter name="class_a" string="Class A" domain="[('abc_class', '=', 'A')]"/>
+                <filter name="class_b" string="Class B" domain="[('abc_class', '=', 'B')]"/>
+                <filter name="class_c" string="Class C" domain="[('abc_class', '=', 'C')]"/>
+                <group>
+                    <filter name="group_class" string="Class" context="{'group_by': 'abc_class'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="oski_purchase_abc_action" model="ir.actions.act_window">
+        <field name="name">Purchase ABC Analysis</field>
+        <field name="res_model">oski.purchase.abc</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="oski_purchase_abc_view_search"/>
+        <field name="context">{'search_default_vendors': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No confirmed purchases in the period</p>
+            <p>Vendors and products are ranked by untaxed purchases of confirmed orders over
+               the period set in the Purchase settings, then split into classes A, B and C.</p>
+        </field>
+    </record>
+</odoo>
