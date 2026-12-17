@@ -35,8 +35,12 @@ timesheet line for you.
 
 ## Limits
 
-- The user needs an active employee in the task's company, as for any
-  timesheet; otherwise the timer refuses to start.
+- The user needs an active employee, with the same rule as any timesheet
+  line: one employee among the active companies, or, if he has several, the
+  one of the task's company (of the current company for a task without
+  company); otherwise the timer refuses to start.
+- A running timer is paused when its owner starts another one, even if it
+  belongs to a company that is not active in the company switcher.
 - Time is recorded in hours (the company time unit of timesheets); the
   dialog does not split a timer that crossed midnight into two days.
 - No timer on archived tasks; open timers (running or paused) of a task
