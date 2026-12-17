@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Call with: <t t-call="oski_report_stamp_signature.stamp_block"><t t-set="company" t-value="o.company_id"/></t> -->
+    <template id="stamp_block">
+        <div t-if="company.oski_stamp_image or company.oski_signature_image"
+             class="oski_stamp_block mt-4 text-end" name="oski_stamp_block">
+            <img t-if="company.oski_stamp_image"
+                 t-att-src="image_data_uri(company.oski_stamp_image)"
+                 style="max-height: 3.5cm; max-width: 6cm;" alt="Company stamp"/>
+            <img t-if="company.oski_signature_image"
+                 t-att-src="image_data_uri(company.oski_signature_image)"
+                 style="max-height: 3.5cm; max-width: 6cm;" alt="Signature"/>
+        </div>
+    </template>
+
+    <template id="report_invoice_document_stamp" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@id='payment_term']" position="after">
+            <t t-if="o.company_id.oski_stamp_invoice and (o.state == 'posted' or not o.company_id.oski_stamp_posted_only)">
+                <t t-call="oski_report_stamp_signature.stamp_block"><t t-set="company" t-value="o.company_id"/></t>
+            </t>
+        </xpath>
+    </template>
+</odoo>
