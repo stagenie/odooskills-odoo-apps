@@ -1,0 +1,84 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_partner_ref_sequence
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:58+0000\n"
+"PO-Revision-Date: 2026-12-17 15:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.module.module,description:base.module_oski_partner_ref_sequence
+msgid ""
+"\n"
+"Gives every new company or standalone contact an automatic code (C00001, ...)\n"
+"in the standard Reference field. Codes typed by hand are kept, contacts of a\n"
+"company get no code, copies get a new code, and a filter finds duplicate codes.\n"
+msgstr ""
+"\n"
+"رمز تلقائي في حقل «الرقم المرجعي» لكل شركة أو جهة اتصال جديدة، مع عامل تصفية للرموز المكررة وإجراء تعيين جماعي.\n"
+"\n"
+"- رمز تلقائي: تحصل الشركات وجهات الاتصال التي ليست لها شركة أم على الرمز التالي في التسلسل (C00001 افتراضيًا) في حقل «الرقم المرجعي» القياسي.\n"
+"- رموزك محفوظة: الرمز المكتوب يدويًا أو المستورد لا يُستبدل أبدًا؛ وجهة الاتصال المنسوخة تحصل على رمز جديد.\n"
+"- جهات اتصال الشركة: الأشخاص والعناوين المرتبطة بشركة لا يحصلون على رمز: يبقى الرمز على الشركة.\n"
+"- في قائمة جهات الاتصال: عمود «الرقم المرجعي» بعد الاسم مباشرة، يمكن إخفاؤه كباقي الأعمدة.\n"
+"- عامل التصفية «رمز مكرر»: يعرض جهات الاتصال التي تحمل جهة اتصال أخرى رمزها نفسه، بما فيها المؤرشفة.\n"
+"- تعيين رمز: إجراء في قائمة جهات الاتصال يمنح رمزًا لجهات الاتصال المحددة التي ليس لها رمز، أي تلك التي أُنشئت قبل الوحدة.\n"
+"- شركات متعددة: يمكن أن يكون لشركة تسلسلها الخاص (الرمز oski.partner.ref)؛ وإلا يُستخدم التسلسل المشترك.\n"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.actions.server,name:oski_partner_ref_sequence.action_oski_assign_partner_ref
+msgid "Assign Code"
+msgstr "تعيين رمز"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.module.module,summary:base.module_oski_partner_ref_sequence
+msgid ""
+"Automatic partner code on the Reference field, with a duplicate filter and a"
+" mass assign action."
+msgstr ""
+"رمز تلقائي في حقل «الرقم المرجعي» لكل شركة أو جهة اتصال جديدة، مع عامل تصفية"
+" للرموز المكررة وإجراء تعيين جماعي."
+
+#. module: oski_partner_ref_sequence
+#: model:ir.model,name:oski_partner_ref_sequence.model_res_company
+msgid "Company"
+msgstr "الشركة"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.model,name:oski_partner_ref_sequence.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_company__display_name
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_partner__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_partner__oski_ref_duplicate
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_users__oski_ref_duplicate
+#: model_terms:ir.ui.view,arch_db:oski_partner_ref_sequence.view_res_partner_filter_oski_ref
+msgid "Duplicate Code"
+msgstr "رمز مكرر"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_company__id
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_partner__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.module.module,shortdesc:base.module_oski_partner_ref_sequence
+msgid "Partner Code Sequence"
+msgstr "تسلسل رموز جهات الاتصال"

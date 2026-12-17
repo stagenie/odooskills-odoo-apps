@@ -1,0 +1,71 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_partner_ref_sequence
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 16:47+0000\n"
+"PO-Revision-Date: 2026-12-17 16:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.module.module,description:base.module_oski_partner_ref_sequence
+msgid ""
+"\n"
+"Gives every new company or standalone contact an automatic code (C00001, ...)\n"
+"in the standard Reference field. Codes typed by hand are kept, contacts of a\n"
+"company get no code, copies get a new code, and a filter finds duplicate codes.\n"
+msgstr ""
+
+#. module: oski_partner_ref_sequence
+#: model:ir.actions.server,name:oski_partner_ref_sequence.action_oski_assign_partner_ref
+msgid "Assign Code"
+msgstr ""
+
+#. module: oski_partner_ref_sequence
+#: model:ir.module.module,summary:base.module_oski_partner_ref_sequence
+msgid ""
+"Automatic partner code on the Reference field, with a duplicate filter and a"
+" mass assign action."
+msgstr ""
+
+#. module: oski_partner_ref_sequence
+#: model:ir.model,name:oski_partner_ref_sequence.model_res_company
+msgid "Company"
+msgstr ""
+
+#. module: oski_partner_ref_sequence
+#: model:ir.model,name:oski_partner_ref_sequence.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: oski_partner_ref_sequence
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_company__display_name
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: oski_partner_ref_sequence
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_partner__oski_ref_duplicate
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_users__oski_ref_duplicate
+#: model_terms:ir.ui.view,arch_db:oski_partner_ref_sequence.view_res_partner_filter_oski_ref
+msgid "Duplicate Code"
+msgstr ""
+
+#. module: oski_partner_ref_sequence
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_company__id
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: oski_partner_ref_sequence
+#: model:ir.module.module,shortdesc:base.module_oski_partner_ref_sequence
+msgid "Partner Code Sequence"
+msgstr ""

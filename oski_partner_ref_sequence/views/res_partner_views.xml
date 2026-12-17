@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_partner_filter_oski_ref" model="ir.ui.view">
+        <field name="name">res.partner.select.oski.ref</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="after">
+                <filter string="Duplicate Code" name="oski_ref_duplicate"
+                        domain="[('oski_ref_duplicate', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_partner_tree_oski_ref" model="ir.ui.view">
+        <field name="name">res.partner.list.oski.ref</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <!-- the code next to the name, hideable like the other columns -->
+            <field name="display_name" position="after">
+                <field name="ref" optional="show"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,84 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_partner_ref_sequence
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:58+0000\n"
+"PO-Revision-Date: 2026-12-17 15:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.module.module,description:base.module_oski_partner_ref_sequence
+msgid ""
+"\n"
+"Gives every new company or standalone contact an automatic code (C00001, ...)\n"
+"in the standard Reference field. Codes typed by hand are kept, contacts of a\n"
+"company get no code, copies get a new code, and a filter finds duplicate codes.\n"
+msgstr ""
+"\n"
+"Un code automatique dans le champ Référence de chaque nouvelle société ou contact, avec un filtre des doublons et une action d'attribution en masse.\n"
+"\n"
+"- Code automatique : les sociétés et les contacts sans société parente reçoivent le code suivant de la séquence (C00001 par défaut) dans le champ Référence standard.\n"
+"- Vos codes sont gardés : un code saisi à la main ou importé n'est jamais remplacé ; un contact dupliqué reçoit un nouveau code.\n"
+"- Contacts d'une société : les personnes et adresses rattachées à une société ne reçoivent pas de code : le code reste sur la société.\n"
+"- Dans la liste des contacts : une colonne Référence juste après le nom, que l'on peut masquer comme les autres colonnes.\n"
+"- Filtre Code en double : liste les contacts dont le code est porté par un autre contact, archivés compris.\n"
+"- Attribuer un code : une action de la liste des contacts donne un code aux contacts sélectionnés qui n'en ont pas, pour les contacts créés avant le module.\n"
+"- Multi-société : une société peut avoir sa propre séquence (code oski.partner.ref) ; sinon la séquence commune est utilisée.\n"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.actions.server,name:oski_partner_ref_sequence.action_oski_assign_partner_ref
+msgid "Assign Code"
+msgstr "Attribuer un code"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.module.module,summary:base.module_oski_partner_ref_sequence
+msgid ""
+"Automatic partner code on the Reference field, with a duplicate filter and a"
+" mass assign action."
+msgstr ""
+"Un code automatique dans le champ Référence de chaque nouvelle société ou "
+"contact, avec un filtre des doublons et une action d'attribution en masse."
+
+#. module: oski_partner_ref_sequence
+#: model:ir.model,name:oski_partner_ref_sequence.model_res_company
+msgid "Company"
+msgstr "Société"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.model,name:oski_partner_ref_sequence.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_company__display_name
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_partner__oski_ref_duplicate
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_users__oski_ref_duplicate
+#: model_terms:ir.ui.view,arch_db:oski_partner_ref_sequence.view_res_partner_filter_oski_ref
+msgid "Duplicate Code"
+msgstr "Code en double"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_company__id
+#: model:ir.model.fields,field_description:oski_partner_ref_sequence.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: oski_partner_ref_sequence
+#: model:ir.module.module,shortdesc:base.module_oski_partner_ref_sequence
+msgid "Partner Code Sequence"
+msgstr "Codes contacts automatiques"

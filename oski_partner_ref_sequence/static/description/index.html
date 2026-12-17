@@ -1,0 +1,63 @@
+<section style="max-width: 860px; margin: 0 auto; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; color: #111827;">
+
+  <!-- 1. HERO -->
+  <div style="text-align: center; padding: 28px 16px;">
+    <h1 style="font-size: 30px; font-weight: 700; margin-bottom: 8px;">Partner Code Sequence</h1>
+    <p style="color: #6b7280; font-size: 17px;">Every new company or standalone contact gets an automatic code (C00001, C00002...) in the standard Reference field: codes typed by hand are kept, duplicates are one filter away.</p>
+  </div>
+
+  <!-- 2. THE PROBLEM -->
+  <p style="line-height: 1.6; color: #374151;">Odoo has a Reference field on every contact, but nothing fills it: each user types a code of his own, or none at all, and the accountant ends up with customers that have no code and codes used twice. Here a sequence gives the code when the contact is created, whatever the way: form, import, portal signup or quick create from another document. The code shows in the contact list, prints as the customer code on the standard invoice, and a filter lists the codes used by more than one contact.</p>
+
+  <!-- 3. FEATURES -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">What it does</h2>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">&#128290; <strong>Automatic code</strong> &#8212; companies and contacts without a parent company get the next code of the sequence (C00001 by default) in the standard Reference field.</li>
+    <li style="line-height: 1.6; color: #374151;">&#9997;&#65039; <strong>Your codes are kept</strong> &#8212; a code typed by hand or imported is never replaced; a duplicated contact gets a new code.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128101; <strong>Contacts of a company</strong> &#8212; people and addresses attached to a company get no code: the code stays on the company.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128203; <strong>In the contact list</strong> &#8212; a Reference column right after the name, that you can hide like the other columns.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128269; <strong>Duplicate Code filter</strong> &#8212; lists the contacts whose code is used by another contact, archived ones included.</li>
+    <li style="line-height: 1.6; color: #374151;">&#9889; <strong>Assign Code</strong> &#8212; an action of the contact list gives a code to the selected contacts that have none, for the contacts created before the module.</li>
+    <li style="line-height: 1.6; color: #374151;">&#127970; <strong>Multi-company</strong> &#8212; a company can have its own sequence (code oski.partner.ref); otherwise the shared one is used.</li>
+  </ul>
+
+  <!-- 4. REAL SCREENSHOTS -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">In screenshots</h2>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">1. A code on every customer and supplier</h3>
+  <p style="line-height: 1.6; color: #374151;">The contact list with its Reference column: each company and private customer has its code, the people of a company have none.</p>
+  <p><img src="screenshot_01_contacts.png" alt="Contact list with automatic partner codes" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">2. The customer imported twice</h3>
+  <p style="line-height: 1.6; color: #374151;">The Duplicate Code filter: the same customer, imported again from an old file with the code it already had.</p>
+  <p><img src="screenshot_02_duplicates.png" alt="Duplicate Code filter on contacts" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">3. A standard sequence</h3>
+  <p style="line-height: 1.6; color: #374151;">The Partner Code sequence (Settings &gt; Technical &gt; Sequences, in developer mode): prefix, number of digits and next number are yours to change.</p>
+  <p><img src="screenshot_03_sequence.png" alt="Partner code sequence" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <!-- 5. VALUE -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Good to know before you install</h2>
+  <p style="line-height: 1.6; color: #374151; margin-bottom: 4px;"><strong>What it does not do</strong></p>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">Contacts that exist before the install get no code: select them in the list and use Action &gt; Assign Code.</li>
+    <li style="line-height: 1.6; color: #374151;">The partner of every new user (employee or portal signup) also gets a code; the partner of a new company does not. A contact that loses its parent company later gets a code only through Assign Code.</li>
+    <li style="line-height: 1.6; color: #374151;">One sequence for customers and suppliers: a partner is often both. No separate customer and supplier codes.</li>
+    <li style="line-height: 1.6; color: #374151;">No uniqueness enforced: the Duplicate Code filter compares exact codes and shows duplicates, it does not block them.</li>
+    <li style="line-height: 1.6; color: #374151;">Changing the prefix or the number of digits does not renumber the existing codes.</li>
+  </ul>
+
+  <!-- 6. GOING FURTHER -->
+  <div style="background: #f8f9fb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; margin: 28px 0;">
+    <h3 style="font-size: 17px; font-weight: 700; margin: 0 0 8px; color: #714B67;">Going further with OdooSkills</h3>
+    <ul style="padding-left: 20px; margin: 8px 0 0;">
+      <li style="line-height: 1.6; color: #374151;"><strong>Partner Balance Suite</strong> (oski_partner_balance_suite) &#8212; statements, aged balance, follow-up levels and the customer balance recalled on invoices and quotations.</li>
+      <li style="line-height: 1.6; color: #374151;"><strong>Label Designer &#8212; Complete Suite</strong> (oski_label_suite) &#8212; labels designed in Odoo for contacts, products and stock, printed on sheets or on label printers (ZPL).</li>
+    </ul>
+  </div>
+
+  <!-- 7. COMPATIBILITY -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Compatibility and license</h2>
+  <p style="line-height: 1.6; color: #374151;">Odoo 20, Community and Enterprise. Free and open source, LGPL-3 license. Interface available in English, French and Arabic. Questions or a specific need: apps@odooskills.com.</p>
+
+</section>
