@@ -2,7 +2,7 @@
 {
     "name": "Internal Purchase Request",
     "version": "18.0.1.0.0",
-    "category": "Supply Chain/Purchase",
+    "category": "Inventory/Purchase",
     "summary": "Employees request purchases, an approver validates, buyers turn them into RFQs grouped by vendor.",
     "description": """
 Internal purchase requests: any employee lists what he needs, one approver

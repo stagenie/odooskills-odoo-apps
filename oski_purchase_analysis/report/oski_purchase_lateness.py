@@ -38,6 +38,8 @@ class OskiPurchaseLateness(models.Model):
         # Odoo 18: factor = units of this UoM per reference unit of the
         # category, so qty_to = qty_from * to.factor / from.factor
         # (uom/models/uom_uom.py:234-236).
+        # Units of different categories cannot meet here: core refuses such
+        # conversions (uom/models/uom_uom.py:223-227), the guard is defensive.
         return """
             WITH moves AS (
                 SELECT m.id, m.company_id, m.id AS move_id, m.picking_id,

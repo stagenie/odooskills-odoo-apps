@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import Command
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, TransactionCase, new_test_user, tagged
 
 
@@ -111,6 +111,19 @@ class TestPurchaseRequest(TransactionCase):
         self.assertEqual(po_line.product_uom, dozen)
         self.assertEqual(po_line.product_qty, 3)
         self.assertEqual(request.state, "ordered")
+
+    def test_line_unit_other_category_refused(self):
+        # Odoo 18: units have categories and cannot be converted across them
+        kg = self.env.ref("uom.product_uom_kgm")
+        with self.assertRaisesRegex(ValidationError, "OPR Paper.*same category"):
+            self._request([{"product_id": self.p_1.id, "product_qty": 1, "product_uom_id": kg.id}])
+        request = self._request([{"product_id": self.p_1.id, "product_qty": 1}])
+        with self.assertRaises(ValidationError):
+            request.line_ids.write({"product_uom_id": kg.id})
+        # a free-text line has no product unit to compare with
+        free = self._request([{"name": "Sand", "product_qty": 5, "product_uom_id": kg.id}])
+        self.assertEqual(free.line_ids.product_uom_id, kg)
+        self.assertEqual(request.line_ids.product_uom_category_id, self.p_1.uom_id.category_id)
 
     def test_two_vendors_two_rfqs(self):
         request = self._approved([

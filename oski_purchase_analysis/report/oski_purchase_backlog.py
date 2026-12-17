@@ -46,6 +46,8 @@ class OskiPurchaseBacklog(models.Model):
         # Odoo 18: factor = units of this UoM per reference unit of the
         # category, so qty_to = qty_from * to.factor / from.factor
         # (uom/models/uom_uom.py:234-236); no conversion across categories.
+        # Units of different categories cannot meet here: core refuses such
+        # conversions (uom/models/uom_uom.py:223-227), the guard is defensive.
         return f"""
             WITH billed AS (
                 SELECT aml.purchase_line_id,

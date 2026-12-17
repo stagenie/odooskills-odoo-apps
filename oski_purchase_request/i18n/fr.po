@@ -119,6 +119,11 @@ msgid "Cancelling"
 msgstr "Annulation"
 
 #. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__product_uom_category_id
+msgid "Category"
+msgstr "Catégorie"
+
+#. module: oski_purchase_request
 #. odoo-python
 #: code:addons/oski_purchase_request/models/oski_purchase_request.py:0
 msgid "Choose Vendors"
@@ -136,6 +141,16 @@ msgstr "Choisissez un fournisseur pour : %s"
 #: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_rfq_line__company_id
 msgid "Company"
 msgstr "Société"
+
+#. module: oski_purchase_request
+#: model:ir.model.fields,help:oski_purchase_request.field_oski_purchase_request_line__product_uom_category_id
+msgid ""
+"Conversion between Units of Measure can only occur if they belong to the "
+"same category. The conversion will be made based on the ratios."
+msgstr ""
+"Il est possible de convertir deux unités de mesures si elles appartiennent à"
+" la même catégorie. Cette conversion utilise les facteurs définis pour ces "
+"unités."
 
 #. module: oski_purchase_request
 #: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_rfq_view_form
@@ -697,6 +712,14 @@ msgid ""
 "approver."
 msgstr ""
 "Seul un approbateur peut modifier les lignes d'une demande d'achat soumise."
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request_line.py:0
+msgid "The unit of line %s must be in the same category as the product unit."
+msgstr ""
+"L'unité de la ligne %s doit être de la même catégorie que l'unité du "
+"produit."
 
 #. module: oski_purchase_request
 #: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_rfq_view_form

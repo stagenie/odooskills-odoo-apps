@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, ValidationError
 
 
 class OskiPurchaseRequestLine(models.Model):
@@ -23,7 +23,11 @@ class OskiPurchaseRequestLine(models.Model):
     product_qty = fields.Float(string="Quantity", digits="Product Unit of Measure", required=True, default=1.0)
     product_uom_id = fields.Many2one(
         "uom.uom", string="Unit", required=True, compute="_compute_product_uom_id",
-        store=True, readonly=False, precompute=True, ondelete="restrict")
+        store=True, readonly=False, precompute=True, ondelete="restrict",
+        domain="[('category_id', '=', product_uom_category_id)]")
+    # Odoo 18: units only convert inside their category (uom_uom.py:223-227),
+    # as on the purchase line (purchase_order_line.py:41-42)
+    product_uom_category_id = fields.Many2one(related="product_id.uom_id.category_id")
     date_wanted = fields.Date(
         string="Wanted Date", compute="_compute_date_wanted", store=True, readonly=False,
         precompute=True)
@@ -60,6 +64,15 @@ class OskiPurchaseRequestLine(models.Model):
         if not self.env["oski.purchase.request"]._oski_is_approver():
             self.request_id._oski_check_lines_editable()
         return super().unlink()
+
+    @api.constrains("product_id", "product_uom_id")
+    def _check_oski_uom_category(self):
+        for line in self:
+            if line.product_id and line.product_uom_id \
+                    and line.product_uom_id.category_id != line.product_id.uom_id.category_id:
+                raise ValidationError(self.env._(
+                    "The unit of line %s must be in the same category as the product unit.",
+                    line.name or line.product_id.display_name))
 
     def _oski_first_seller(self):
         self.ensure_one()
