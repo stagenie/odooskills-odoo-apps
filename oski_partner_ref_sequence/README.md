@@ -21,6 +21,8 @@ Every new company or standalone contact gets an automatic code (`C00001`,
 
 - Existing partners are not coded at install; select them in the list and use
   *Action > Assign code*.
+- The partner of every new user (employee or portal signup) also receives a code; the partner of a new company does not.
+- A contact that loses its parent later gets a code only through *Assign code*.
 - No code for child contacts: the code stays on the company.
 - Changing the prefix or padding of the sequence does not renumber existing codes.
 - The duplicate filter compares exact codes (including archived partners); it

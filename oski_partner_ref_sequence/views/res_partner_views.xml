@@ -9,9 +9,6 @@
                 <filter string="Duplicate code" name="oski_ref_duplicate"
                         domain="[('oski_ref_duplicate', '=', True)]"/>
             </xpath>
-            <xpath expr="//field[@name='name']" position="after">
-                <field name="ref"/>
-            </xpath>
         </field>
     </record>
 </odoo>

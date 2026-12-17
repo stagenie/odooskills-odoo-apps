@@ -27,7 +27,7 @@ class ResPartner(models.Model):
     @api.model
     def _search_oski_ref_duplicate(self, operator, value):
         if operator not in ("=", "!="):
-            raise NotImplementedError(self.env._("Unsupported search operator %s", operator))
+            return NotImplemented
         positive = (operator == "=") == bool(value)
         refs = list(self._oski_duplicate_refs())
         if positive:
@@ -53,7 +53,8 @@ class ResPartner(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         partners = super().create(vals_list)
-        partners._oski_assign_missing_refs()
+        if not self.env.context.get("_oski_no_partner_ref"):
+            partners._oski_assign_missing_refs()
         return partners
 
     def copy_data(self, default=None):

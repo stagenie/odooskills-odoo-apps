@@ -87,3 +87,39 @@ class TestPartnerRefSequence(TransactionCase):
         user = new_test_user(self.env, login="opr_plain", groups="base.group_user,base.group_partner_manager")
         p = self.Partner.with_user(user).create({"name": "OPR By User", "is_company": True})
         self.assertRegex(p.ref, r"^C\d{5}$")
+
+    def test_company_partner_no_code(self):
+        company = self.env["res.company"].create({"name": "OPR Company C"})
+        self.assertFalse(company.partner_id.ref)
+
+    def test_user_partner_gets_code(self):
+        user = new_test_user(self.env, login="opr_emp", groups="base.group_user")
+        self.assertRegex(user.partner_id.ref, r"^C\d{5}$")
+
+    def test_current_company_sequence(self):
+        company_b = self.env["res.company"].create({"name": "OPR Company B2"})
+        self.env["ir.sequence"].create({
+            "name": "Partner Code B2", "code": "oski.partner.ref",
+            "prefix": "BB", "padding": 3, "company_id": company_b.id})
+        user_b = new_test_user(
+            self.env, login="opr_user_b_only", groups="base.group_user,base.group_partner_manager",
+            company_id=company_b.id, company_ids=[Command.set(company_b.ids)])
+        P = self.Partner.with_user(user_b).with_company(company_b)
+        no_company = P.create({"name": "OPR B none", "is_company": True})
+        self.assertRegex(no_company.ref, r"^BB\d{3}$")
+        in_b = P.create({"name": "OPR B in", "is_company": True, "company_id": company_b.id})
+        self.assertRegex(in_b.ref, r"^BB\d{3}$")
+
+    def test_partner_company_a_user_current_b(self):
+        company_b = self.env["res.company"].create({"name": "OPR Company B3"})
+        self.env["ir.sequence"].create({
+            "name": "Partner Code B3", "code": "oski.partner.ref",
+            "prefix": "BC", "padding": 3, "company_id": company_b.id})
+        company_a = self.env.company
+        user = new_test_user(
+            self.env, login="opr_user_ab", groups="base.group_user,base.group_partner_manager",
+            company_id=company_b.id, company_ids=[Command.set((company_a | company_b).ids)])
+        p = self.Partner.with_user(user).with_context(
+            allowed_company_ids=[company_b.id, company_a.id]).create(
+            {"name": "OPR A partner", "is_company": True, "company_id": company_a.id})
+        self.assertRegex(p.ref, r"^C\d{5}$")
