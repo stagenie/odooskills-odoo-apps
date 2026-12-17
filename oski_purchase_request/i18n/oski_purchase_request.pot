@@ -53,6 +53,11 @@ msgid "Add at least one line to %s before submitting it."
 msgstr ""
 
 #. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__allowed_uom_ids
+msgid "Allowed Units"
+msgstr ""
+
+#. module: oski_purchase_request
 #: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__approval_date
 msgid "Approval Date"
 msgstr ""
@@ -675,6 +680,14 @@ msgstr ""
 msgid ""
 "The lines of a submitted purchase request can only be changed by an "
 "approver."
+msgstr ""
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request_line.py:0
+msgid ""
+"The unit of line %(line)s must be one of the units of its product: "
+"%(units)s."
 msgstr ""
 
 #. module: oski_purchase_request

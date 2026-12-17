@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import Command
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, TransactionCase, new_test_user, tagged
 
 
@@ -95,6 +95,27 @@ class TestPurchaseRequest(TransactionCase):
         self.assertEqual(request.state, "ordered")
         self.assertEqual(request.line_ids.mapped("qty_remaining"), [0.0, 0.0])
         self.assertEqual(orders.oski_request_count, 1)
+
+    def test_line_unit_not_allowed_refused(self):
+        # as on the purchase line: product unit, its packagings and the vendor unit only
+        kg = self.env.ref("uom.product_uom_kgm")
+        box = self.env["uom.uom"].create({
+            "name": "OPR Box of 10", "relative_factor": 10.0,
+            "relative_uom_id": self.env.ref("uom.product_uom_unit").id})
+        pack = self.env.ref("uom.product_uom_pack_6")
+        with self.assertRaisesRegex(ValidationError, "OPR Paper"):
+            self._request([{"product_id": self.p_1.id, "product_qty": 1, "product_uom_id": kg.id}])
+        request = self._request([{"product_id": self.p_1.id, "product_qty": 1}])
+        with self.assertRaises(ValidationError):
+            request.line_ids.write({"product_uom_id": kg.id})
+        self.p_1.uom_ids = box
+        self.p_1.seller_ids.product_uom_id = pack
+        request.line_ids.write({"product_uom_id": box.id})
+        request.line_ids.write({"product_uom_id": pack.id})
+        self.assertEqual(request.line_ids.allowed_uom_ids, self.p_1.uom_id | box | pack)
+        # a free-text line has no product units to choose from: any unit
+        free = self._request([{"name": "Sand", "product_qty": 5, "product_uom_id": kg.id}])
+        self.assertEqual(free.line_ids.product_uom_id, kg)
 
     def test_two_vendors_two_rfqs(self):
         request = self._approved([
