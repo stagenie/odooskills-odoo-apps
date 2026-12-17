@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_oski_valued" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.oski.valued</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='document_layout_setting']" position="after">
+                <setting id="oski_delivery_valued_setting" string="Valued Delivery Slips"
+                         help="Print unit prices, discounts and totals on delivery slips. Each customer can override this.">
+                    <field name="oski_delivery_valued_default"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

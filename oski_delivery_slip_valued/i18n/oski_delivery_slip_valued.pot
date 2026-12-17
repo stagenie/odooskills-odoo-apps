@@ -1,0 +1,181 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_delivery_slip_valued
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 07:28+0000\n"
+"PO-Revision-Date: 2026-12-17 07:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: oski_delivery_slip_valued
+#: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.report_delivery_document_valued
+msgid "<strong>Disc.%</strong>"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.report_delivery_document_valued
+msgid "<strong>Subtotal</strong>"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.report_delivery_document_valued
+msgid "<strong>Total</strong>"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.report_delivery_document_valued
+msgid "<strong>Unit Price</strong>"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model,name:oski_delivery_slip_valued.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields.selection,name:oski_delivery_slip_valued.selection__res_partner__oski_delivery_valued__default
+msgid "Company default"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model,name:oski_delivery_slip_valued.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model,name:oski_delivery_slip_valued.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_partner__oski_delivery_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_users__oski_delivery_valued
+msgid "Delivery Slip Prices"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.report_delivery_document_valued
+msgid "Disc.%"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_discount
+msgid "Discount (%)"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_company__display_name
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_partner__display_name
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__display_name
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_picking__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_company__id
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_config_settings__id
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_partner__id
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__id
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields.selection,name:oski_delivery_slip_valued.selection__res_partner__oski_delivery_valued__no
+msgid "Not valued"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,help:oski_delivery_slip_valued.field_res_company__oski_delivery_valued_default
+#: model:ir.model.fields,help:oski_delivery_slip_valued.field_res_config_settings__oski_delivery_valued_default
+msgid ""
+"Print prices and totals on delivery slips unless the customer says "
+"otherwise."
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.res_config_settings_view_form_oski_valued
+msgid ""
+"Print unit prices, discounts and totals on delivery slips. Each customer can"
+" override this."
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_currency_id
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_picking__oski_currency_id
+msgid "Slip Currency"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model,name:oski_delivery_slip_valued.model_stock_move
+msgid "Stock Move"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_subtotal
+#: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.report_delivery_document_valued
+msgid "Subtotal"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_tax_amount
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_picking__oski_amount_tax
+#: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.report_delivery_document_valued
+msgid "Taxes"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_picking__oski_amount_total
+msgid "Total"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model,name:oski_delivery_slip_valued.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_price_unit
+#: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.report_delivery_document_valued
+msgid "Unit Price"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_picking__oski_amount_untaxed
+#: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.report_delivery_document_valued
+msgid "Untaxed Amount"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields.selection,name:oski_delivery_slip_valued.selection__res_partner__oski_delivery_valued__yes
+msgid "Valued"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_company__oski_delivery_valued_default
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_config_settings__oski_delivery_valued_default
+#: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.res_config_settings_view_form_oski_valued
+msgid "Valued Delivery Slips"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_picking__oski_is_valued
+msgid "Valued Slip"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,help:oski_delivery_slip_valued.field_res_partner__oski_delivery_valued
+#: model:ir.model.fields,help:oski_delivery_slip_valued.field_res_users__oski_delivery_valued
+msgid ""
+"Whether delivery slips for this customer show prices. Read on the commercial"
+" partner (the company, not the contact)."
+msgstr ""

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_oski_valued" model="ir.ui.view">
+        <field name="name">res.partner.form.oski.valued</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="product.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='sale']" position="inside">
+                <field name="oski_delivery_valued"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
