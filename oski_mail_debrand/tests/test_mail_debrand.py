@@ -118,6 +118,7 @@ class TestMailDebrand(TransactionCase):
             "name": "Debrand Follower Off",
             "login": "debrand_follower_off",
             "email": "follower_off@debrand.test",
+            "lang": "en_US",  # the email is rendered in the recipient's language
             "group_ids": [(6, 0, [self.env.ref("base.group_user").id])],
         })
         self.partner.message_subscribe(partner_ids=user.partner_id.ids)
@@ -151,6 +152,7 @@ class TestMailDebrand(TransactionCase):
             "name": "Debrand Follower",
             "login": "debrand_follower",
             "email": "follower@debrand.test",
+            "lang": "en_US",  # the email is rendered in the recipient's language
             "group_ids": [(6, 0, [self.env.ref("base.group_user").id])],
         })
         self.partner.message_subscribe(partner_ids=user.partner_id.ids)
@@ -176,11 +178,13 @@ class TestPortalFooter(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env["res.lang"]._activate_lang("en_US")
         cls.portal_user = cls.env["res.users"].create({
             "name": "Debrand Portal",
             "login": "debrand_portal",
             "password": "debrand_portal",
             "email": "portal@debrand.test",
+            "lang": "en_US",  # the portal page is rendered in the user's language
             "group_ids": [(6, 0, [cls.env.ref("base.group_portal").id])],
         })
 
