@@ -5,9 +5,9 @@
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="account.res_config_settings_view_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//block[@id='invoicing_settings']" position="inside">
+            <xpath expr="//setting[@id='total_amount_words']" position="after">
                 <setting id="oski_amount_words_setting" string="Amount in Words"
-                         help="Print the total in words under the totals of invoices, quotations and purchase orders.">
+                         help="Language of the amount in words: the document language only, or the document language followed by Arabic. Invoices follow the option above; quotations and purchase orders always print it.">
                     <field name="oski_amount_words_mode"/>
                 </setting>
             </xpath>

@@ -37,26 +37,57 @@ class TestAmountWords(TransactionCase):
     def test_arabic_mode(self):
         self.company.oski_amount_words_mode = "document_ar"
         move = self._invoice(self.partner_fr)
-        self.assertIn(" / ", move.amount_total_words)
-        self.assertTrue(any("ا" <= c <= "ي" for c in move.amount_total_words))
+        self.assertIn(" / ", move.oski_amount_words)
+        self.assertTrue(any("ا" <= c <= "ي" for c in move.oski_amount_words))
 
     def test_arabic_mode_no_duplicate_when_document_is_arabic(self):
         self.company.oski_amount_words_mode = "document_ar"
         partner_ar = self.env["res.partner"].create({"name": "Client AR", "lang": "ar_001"})
         move = self._invoice(partner_ar)
-        self.assertNotIn(" / ", move.amount_total_words)
+        self.assertNotIn(" / ", move.oski_amount_words)
 
     def test_document_mode_single_language(self):
         self.company.oski_amount_words_mode = "document"
         move = self._invoice(self.partner_fr)
-        self.assertTrue(move.amount_total_words)
-        self.assertNotIn(" / ", move.amount_total_words)
+        self.assertTrue(move.oski_amount_words)
+        self.assertNotIn(" / ", move.oski_amount_words)
 
     def test_unknown_lang_empty(self):
         self.assertEqual(self.eur._oski_amount_words(10.0, "xx_XX"), "")
 
-    def test_invoice_pdf_line(self):
-        move = self._invoice(self.partner_en)
+    def _html(self, move):
         html, _fmt = self.env["ir.actions.report"]._render_qweb_html(
             "account.account_invoices", move.ids)
-        self.assertIn("Amount in words", html.decode())
+        return html.decode()
+
+    def test_core_field_untouched(self):
+        field = self.env["account.move"]._fields["amount_total_words"]
+        self.assertEqual(field.compute, "_compute_amount_total_words")
+        self.assertEqual(self.env["account.move"]._fields["oski_amount_words"].compute,
+                         "_compute_oski_amount_words")
+
+    def test_pdf_core_option_document_mode(self):
+        self.company.display_invoice_amount_total_words = True
+        self.company.oski_amount_words_mode = "document"
+        move = self._invoice(self.partner_en)
+        html = self._html(move)
+        self.assertEqual(html.count("Total amount in words"), 1)
+        self.assertIn(move.amount_total_words, html)
+        self.assertNotIn(" / ", html.split("Total amount in words")[1].split("</p>")[0])
+        self.assertNotIn("oski_amount_in_words", html)
+
+    def test_pdf_core_option_bilingual_mode(self):
+        self.company.display_invoice_amount_total_words = True
+        self.company.oski_amount_words_mode = "document_ar"
+        move = self._invoice(self.partner_en)
+        html = self._html(move)
+        self.assertEqual(html.count("Total amount in words"), 1)
+        self.assertIn(" / ", move.oski_amount_words)
+        self.assertEqual(html.count(move.oski_amount_words), 1)
+
+    def test_pdf_core_option_off(self):
+        self.company.display_invoice_amount_total_words = False
+        self.company.oski_amount_words_mode = "document_ar"
+        html = self._html(self._invoice(self.partner_en))
+        self.assertNotIn("Total amount in words", html)
+        self.assertNotIn("Amount in words", html)

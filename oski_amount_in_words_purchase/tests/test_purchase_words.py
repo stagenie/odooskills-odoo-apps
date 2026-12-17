@@ -14,7 +14,7 @@ class TestPurchaseWords(TransactionCase):
             "order_line": [Command.create({
                 "product_id": product.id, "product_qty": 5, "price_unit": 10.0})],
         })
-        self.assertTrue(order.amount_total_words)
+        self.assertTrue(order.oski_amount_words)
         html, _fmt = self.env["ir.actions.report"]._render_qweb_html(
             "purchase.action_report_purchase_order",
             order.ids)

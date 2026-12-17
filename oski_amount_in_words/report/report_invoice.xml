@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Core already prints "Total amount in words" (company option
+         display_invoice_amount_total_words). We only swap the words for the
+         bilingual text when the company asks for document language + Arabic. -->
     <template id="report_invoice_document_amount_words" inherit_id="account.report_invoice_document">
-        <xpath expr="//div[@id='payment_term']" position="before">
-            <p t-if="o.amount_total_words" class="mt-2" name="oski_amount_in_words"><strong>Amount in words:</strong> <span t-out="o.amount_total_words"/></p>
+        <xpath expr="//p[@t-if='o.company_id.display_invoice_amount_total_words']//span[@t-field='o.amount_total_words']" position="replace">
+            <span t-if="o.company_id.oski_amount_words_mode == 'document_ar' and o.oski_amount_words" t-out="o.oski_amount_words"/>
+            <span t-else="" t-field="o.amount_total_words"/>
         </xpath>
     </template>
 </odoo>

@@ -129,7 +129,8 @@ class TestStamp(TransactionCase):
             self.skipTest("oski_amount_in_words not installed")
         self.env["res.lang"]._activate_lang("en_US")
         self.env.company.currency_id.active = True
+        self.env.company.display_invoice_amount_total_words = True
         html = self._html("account.account_invoices", self._invoice())
-        self.assertIn("oski_amount_in_words", html)
+        self.assertIn("Total amount in words", html)
         self.assertIn("oski_stamp_block", html)
-        self.assertLess(html.index("oski_amount_in_words"), html.index("oski_stamp_block"))
+        self.assertLess(html.index("Total amount in words"), html.index("oski_stamp_block"))
