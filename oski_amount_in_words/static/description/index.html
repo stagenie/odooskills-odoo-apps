@@ -1,0 +1,65 @@
+<section style="max-width: 860px; margin: 0 auto; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; color: #111827;">
+
+  <!-- 1. HERO -->
+  <div style="text-align: center; padding: 28px 16px;">
+    <h1 style="font-size: 30px; font-weight: 700; margin-bottom: 8px;">Amount in Words</h1>
+    <p style="color: #6b7280; font-size: 17px;">The total written out in full on invoices, quotations and purchase orders, in the customer&#x27;s language, with Arabic if you wish.</p>
+  </div>
+
+  <!-- 2. THE PROBLEM -->
+  <p style="line-height: 1.6; color: #374151;">Many customers, banks and public buyers expect the total of a document written out in words. Odoo can print it on invoices, in one language, and nowhere else. Here the same line appears on quotations, sales orders and purchase orders, and the company can ask for a second line in Arabic next to the document language.</p>
+
+  <!-- 3. FEATURES -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">What it does</h2>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">&#129534; <strong>Invoices</strong> &#8212; the total in words of Odoo, in the document language, or in the document language followed by Arabic.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128221; <strong>Quotations and sales orders</strong> &#8212; the amount in words under the totals, as soon as Sales is installed (the small module Amount in Words - Sales installs itself).</li>
+    <li style="line-height: 1.6; color: #374151;">&#128722; <strong>Purchase orders</strong> &#8212; the same line on requests for quotation and purchase orders (Amount in Words - Purchase installs itself with Purchase).</li>
+    <li style="line-height: 1.6; color: #374151;">&#127760; <strong>The customer&#x27;s language</strong> &#8212; the words follow the language of the customer or vendor, with the unit names of the currency: euros and cents, dinars and centimes.</li>
+    <li style="line-height: 1.6; color: #374151;">&#9881;&#65039; <strong>One setting per company</strong> &#8212; document language only, or document language + Arabic, in the Invoicing settings.</li>
+    <li style="line-height: 1.6; color: #374151;">&#129513; <strong>Reusable field</strong> &#8212; the words are a computed field of the invoice, the quotation and the purchase order, ready for your own templates.</li>
+  </ul>
+
+  <!-- 4. REAL SCREENSHOTS -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">In screenshots</h2>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">1. An invoice, in two languages</h3>
+  <p style="line-height: 1.6; color: #374151;">Below the total, the amount in English followed by Arabic: one line, set once for the company.</p>
+  <p><img src="screenshot_01_invoice.png" alt="Invoice PDF with the total in words in English and Arabic" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">2. Quotations too</h3>
+  <p style="line-height: 1.6; color: #374151;">The amount in words under the totals of the quotation, before the customer even orders.</p>
+  <p><img src="screenshot_02_quotation.png" alt="Quotation PDF with the amount in words" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">3. And purchase orders</h3>
+  <p style="line-height: 1.6; color: #374151;">The order sent to the vendor carries the same line, in the vendor&#x27;s language.</p>
+  <p><img src="screenshot_03_purchase.png" alt="Purchase order PDF with the amount in words" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">4. One setting</h3>
+  <p style="line-height: 1.6; color: #374151;">Next to the Odoo option for invoices: document language, or document language + Arabic.</p>
+  <p><img src="screenshot_04_settings.png" alt="Invoicing settings with the Amount in Words option" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <!-- 5. VALUE -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Good to know before you install</h2>
+  <p style="line-height: 1.6; color: #374151; margin-bottom: 4px;"><strong>What it does not do</strong></p>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">On invoices, the Odoo option &quot;Total amount of invoice in letters&quot; (Invoicing settings) must be ticked: this module only changes its language. Quotations and purchase orders always print the line.</li>
+    <li style="line-height: 1.6; color: #374151;">When the language is not known to the number-to-words library, or the currency has no unit name, nothing is printed: the document prints as usual, without the line.</li>
+    <li style="line-height: 1.6; color: #374151;">Arabic is the only second language offered. It does not translate anything else on the document.</li>
+    <li style="line-height: 1.6; color: #374151;">It changes no amount and no total: it only writes them out.</li>
+  </ul>
+
+  <!-- 6. GOING FURTHER -->
+  <div style="background: #f8f9fb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; margin: 28px 0;">
+    <h3 style="font-size: 17px; font-weight: 700; margin: 0 0 8px; color: #714B67;">Going further with OdooSkills</h3>
+    <ul style="padding-left: 20px; margin: 8px 0 0;">
+      <li style="line-height: 1.6; color: #374151;"><strong>Treasury &#8212; Complete Suite</strong> (oski_treasury_suite) &#8212; cash registers, banks, cash counts, employee cash expenses and a treasury dashboard.</li>
+      <li style="line-height: 1.6; color: #374151;"><strong>Partner Balance Suite</strong> (oski_partner_balance_suite) &#8212; statements, aged balance, follow-up levels and the customer balance recalled on invoices and quotations.</li>
+    </ul>
+  </div>
+
+  <!-- 7. COMPATIBILITY -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Compatibility and license</h2>
+  <p style="line-height: 1.6; color: #374151;">Odoo 20, Community and Enterprise. Free and open source, LGPL-3 license. Interface available in English, French and Arabic. Questions or a specific need: apps@odooskills.com.</p>
+
+</section>
