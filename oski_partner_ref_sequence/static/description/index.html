@@ -7,7 +7,7 @@
   </div>
 
   <!-- 2. THE PROBLEM -->
-  <p style="line-height: 1.6; color: #374151;">Odoo has a Reference field on every contact, but nothing fills it: each user types a code of his own, or none at all, and the accountant ends up with customers that have no code and codes used twice. Here a sequence gives the code when the contact is created, whatever the way: form, import, portal signup or quick create from another document. The code shows in the contact list, prints as the customer code on the standard invoice, and a filter lists the codes used by more than one contact.</p>
+  <p style="line-height: 1.6; color: #374151;">Odoo has a Reference field on every contact, but nothing fills it: each user types a code of his own, or none at all, and the accountant ends up with customers that have no code and codes used twice. Here a sequence gives the code when the contact is created, whatever the way: form, import, portal signup or quick create from another document. The code shows in the contact list, prints as the customer code on invoices addressed to the company (or private customer) itself, not on those addressed to one of its contact persons or to a separate invoice address, and a filter lists the codes used by more than one contact.</p>
 
   <!-- 3. FEATURES -->
   <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">What it does</h2>
@@ -16,8 +16,8 @@
     <li style="line-height: 1.6; color: #374151;">&#9997;&#65039; <strong>Your codes are kept</strong> &#8212; a code typed by hand or imported is never replaced; a duplicated contact gets a new code.</li>
     <li style="line-height: 1.6; color: #374151;">&#128101; <strong>Contacts of a company</strong> &#8212; people and addresses attached to a company get no code: the code stays on the company.</li>
     <li style="line-height: 1.6; color: #374151;">&#128203; <strong>In the contact list</strong> &#8212; a Reference column right after the name, that you can hide like the other columns.</li>
-    <li style="line-height: 1.6; color: #374151;">&#128269; <strong>Duplicate Code filter</strong> &#8212; lists the contacts whose code is used by another contact, archived ones included.</li>
-    <li style="line-height: 1.6; color: #374151;">&#9889; <strong>Assign Code</strong> &#8212; an action of the contact list gives a code to the selected contacts that have none, for the contacts created before the module.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128269; <strong>Duplicate Code filter</strong> &#8212; lists the contacts whose code is used by another contact you can see, archived ones included.</li>
+    <li style="line-height: 1.6; color: #374151;">&#9889; <strong>Assign Code</strong> &#8212; an action of the contact list, for contact managers, gives a code to the selected contacts that have none, for the contacts created before the module.</li>
     <li style="line-height: 1.6; color: #374151;">&#127970; <strong>Multi-company</strong> &#8212; a company can have its own sequence (code oski.partner.ref); otherwise the shared one is used.</li>
   </ul>
 
@@ -41,10 +41,11 @@
   <p style="line-height: 1.6; color: #374151; margin-bottom: 4px;"><strong>What it does not do</strong></p>
   <ul style="padding-left: 20px;">
     <li style="line-height: 1.6; color: #374151;">Contacts that exist before the install get no code: select them in the list and use Action &gt; Assign Code.</li>
-    <li style="line-height: 1.6; color: #374151;">The partner of every new user (employee or portal signup) also gets a code; the partner of a new company does not. A contact that loses its parent company later gets a code only through Assign Code.</li>
+    <li style="line-height: 1.6; color: #374151;">The partner of every new user (employee or portal signup) also gets a code. The contact of a company you add in Settings &gt; Companies (your own companies) gets no code. A contact that loses its parent company later gets a code only through Assign Code.</li>
     <li style="line-height: 1.6; color: #374151;">One sequence for customers and suppliers: a partner is often both. No separate customer and supplier codes.</li>
     <li style="line-height: 1.6; color: #374151;">No uniqueness enforced: the Duplicate Code filter compares exact codes and shows duplicates, it does not block them.</li>
     <li style="line-height: 1.6; color: #374151;">Changing the prefix or the number of digits does not renumber the existing codes.</li>
+    <li style="line-height: 1.6; color: #374151;">The sequence is a standard database sequence: a number drawn is never given back, so a failed save or the Test button of an import can leave gaps.</li>
   </ul>
 
   <!-- 6. GOING FURTHER -->

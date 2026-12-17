@@ -35,7 +35,7 @@
   <p style="line-height: 1.6; color: #374151; margin-bottom: 4px;"><strong>What it does not do</strong></p>
   <ul style="padding-left: 20px;">
     <li style="line-height: 1.6; color: #374151;">Numbers are computed per invoice and not stored: they cannot be used in filters, groupings or exports of journal items, and lines are not numbered across invoices.</li>
-    <li style="line-height: 1.6; color: #374151;">Collapsed sections (composition or prices hidden): every product line is counted, the hidden lines are not printed, so the printed numbers can skip a value.</li>
+    <li style="line-height: 1.6; color: #374151;">Collapsed sections: every product line is counted. With the composition hidden, its lines are not printed; with the prices hidden, its lines print without a number. So the printed numbers can skip values.</li>
     <li style="line-height: 1.6; color: #374151;">Invoices, credit notes and receipts only: journal entries are not numbered.</li>
     <li style="line-height: 1.6; color: #374151;">Localisation invoice layouts that copy the standard template (some country modules) do not show the column.</li>
     <li style="line-height: 1.6; color: #374151;">No numbering per section and no custom number format.</li>
@@ -45,8 +45,8 @@
   <div style="background: #f8f9fb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; margin: 28px 0;">
     <h3 style="font-size: 17px; font-weight: 700; margin: 0 0 8px; color: #714B67;">Going further with OdooSkills</h3>
     <ul style="padding-left: 20px; margin: 8px 0 0;">
-      <li style="line-height: 1.6; color: #374151;"><strong>Sales Line Numbers</strong> (oski_sale_order_line_numbers) &#8212; free: the same numbers on quotations and sales orders.</li>
-      <li style="line-height: 1.6; color: #374151;"><strong>Purchase Line Numbers</strong> (oski_purchase_order_line_numbers) &#8212; free: the same numbers on requests for quotation and purchase orders.</li>
+      <li style="line-height: 1.6; color: #374151;"><strong>Sales Line Numbers</strong> (oski_sale_order_line_numbers) &#8212; free: the same No. column on quotations and sales orders, numbered per document (the numbers do not match the invoice lines).</li>
+      <li style="line-height: 1.6; color: #374151;"><strong>Purchase Line Numbers</strong> (oski_purchase_order_line_numbers) &#8212; free: the same No. column on requests for quotation and purchase orders, numbered per document (the numbers do not match the bill lines).</li>
       <li style="line-height: 1.6; color: #374151;"><strong>Partner Balance Suite</strong> (oski_partner_balance_suite) &#8212; statements, aged balance, follow-up levels and the customer balance recalled on invoices and quotations.</li>
     </ul>
   </div>
