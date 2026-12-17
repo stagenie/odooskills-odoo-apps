@@ -10,16 +10,12 @@ export class EnvRibbon extends Component {
         return session.oski_env_ribbon;
     }
 
-    get text() {
-        const cfg = this.config;
-        const parts = [];
-        if (cfg.name) {
-            parts.push(cfg.name);
-        }
-        if (cfg.show_db && session.db) {
-            parts.push(session.db);
-        }
-        return parts.join(" - ");
+    get name() {
+        return this.config.name;
+    }
+
+    get dbName() {
+        return this.config.show_db ? session.db : "";
     }
 
     get style() {
