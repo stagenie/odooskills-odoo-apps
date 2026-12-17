@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oski_sale_conversion_view_list" model="ir.ui.view">
+        <field name="name">oski.sale.conversion.list</field>
+        <field name="model">oski.sale.conversion</field>
+        <field name="arch" type="xml">
+            <list string="Quotation Conversion" create="0" edit="0" delete="0">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="month"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="quotations" sum="Total"/>
+                <field name="confirmed" sum="Total"/>
+                <field name="cancelled" sum="Total" optional="show"/>
+                <field name="rate"/>
+                <field name="avg_days_to_confirm"/>
+                <field name="expired" sum="Total" decoration-warning="expired &gt; 0"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oski_sale_conversion_view_pivot" model="ir.ui.view">
+        <field name="name">oski.sale.conversion.pivot</field>
+        <field name="model">oski.sale.conversion</field>
+        <field name="arch" type="xml">
+            <pivot string="Quotation Conversion" disable_linking="1">
+                <field name="user_id" type="row"/>
+                <field name="month" interval="month" type="col"/>
+                <field name="quotations" type="measure"/>
+                <field name="confirmed" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="oski_sale_conversion_view_graph" model="ir.ui.view">
+        <field name="name">oski.sale.conversion.graph</field>
+        <field name="model">oski.sale.conversion</field>
+        <field name="arch" type="xml">
+            <graph string="Quotation Conversion" type="line">
+                <field name="month" interval="month"/>
+                <field name="rate" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="oski_sale_conversion_view_search" model="ir.ui.view">
+        <field name="name">oski.sale.conversion.search</field>
+        <field name="model">oski.sale.conversion</field>
+        <field name="arch" type="xml">
+            <search string="Quotation Conversion">
+                <field name="user_id"/>
+                <filter name="with_expired" string="With Expired Quotations" domain="[('expired', '&gt;', 0)]"/>
+                <separator/>
+                <filter name="filter_month" string="Month" date="month"/>
+                <group>
+                    <filter name="group_user" string="Salesperson" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'month:month'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="oski_sale_conversion_action" model="ir.actions.act_window">
+        <field name="name">Quotation Conversion</field>
+        <field name="res_model">oski.sale.conversion</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="oski_sale_conversion_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No quotation yet</p>
+            <p>Quotations created per salesperson and month, how many were confirmed,
+               how long it took and how many expired without an answer.</p>
+        </field>
+    </record>
+</odoo>

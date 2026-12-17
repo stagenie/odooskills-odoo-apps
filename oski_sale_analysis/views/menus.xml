@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_oski_sale_analysis_abc" name="ABC Analysis"
+              parent="sale.menu_sale_report" action="oski_sale_abc_action"
+              groups="sales_team.group_sale_manager" sequence="60"/>
+    <menuitem id="menu_oski_sale_analysis_rfm" name="RFM Analysis"
+              parent="sale.menu_sale_report" action="oski_sale_rfm_action"
+              groups="sales_team.group_sale_manager" sequence="61"/>
+    <menuitem id="menu_oski_sale_analysis_dormant" name="Dormant Customers"
+              parent="sale.menu_sale_report" action="oski_sale_dormant_action"
+              groups="sales_team.group_sale_manager" sequence="62"/>
+    <menuitem id="menu_oski_sale_analysis_backlog" name="Sales Backlog"
+              parent="sale.menu_sale_report" action="oski_sale_backlog_action"
+              groups="sales_team.group_sale_manager" sequence="63"/>
+    <menuitem id="menu_oski_sale_analysis_conversion" name="Quotation Conversion"
+              parent="sale.menu_sale_report" action="oski_sale_conversion_action"
+              groups="sales_team.group_sale_manager" sequence="64"/>
+</odoo>

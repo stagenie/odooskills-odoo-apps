@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_oski_sale_abc_manager,oski.sale.abc manager,model_oski_sale_abc,sales_team.group_sale_manager,1,0,0,0
+access_oski_sale_rfm_manager,oski.sale.rfm manager,model_oski_sale_rfm,sales_team.group_sale_manager,1,0,0,0
+access_oski_sale_dormant_manager,oski.sale.dormant manager,model_oski_sale_dormant,sales_team.group_sale_manager,1,0,0,0
+access_oski_sale_backlog_manager,oski.sale.backlog manager,model_oski_sale_backlog,sales_team.group_sale_manager,1,0,0,0
+access_oski_sale_conversion_manager,oski.sale.conversion manager,model_oski_sale_conversion,sales_team.group_sale_manager,1,0,0,0

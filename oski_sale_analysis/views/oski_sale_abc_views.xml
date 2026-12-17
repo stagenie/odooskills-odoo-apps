@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oski_sale_abc_view_list" model="ir.ui.view">
+        <field name="name">oski.sale.abc.list</field>
+        <field name="model">oski.sale.abc</field>
+        <field name="arch" type="xml">
+            <list string="ABC Analysis" create="0" edit="0" delete="0">
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="dimension"/>
+                <field name="product_id" optional="show"/>
+                <field name="partner_id" optional="show"/>
+                <field name="amount" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="share"/>
+                <field name="cumulative_share"/>
+                <field name="abc_class" decoration-success="abc_class == 'A'"
+                       decoration-warning="abc_class == 'B'" decoration-muted="abc_class == 'C'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oski_sale_abc_view_pivot" model="ir.ui.view">
+        <field name="name">oski.sale.abc.pivot</field>
+        <field name="model">oski.sale.abc</field>
+        <field name="arch" type="xml">
+            <pivot string="ABC Analysis" disable_linking="1">
+                <field name="abc_class" type="row"/>
+                <field name="dimension" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="oski_sale_abc_view_graph" model="ir.ui.view">
+        <field name="name">oski.sale.abc.graph</field>
+        <field name="model">oski.sale.abc</field>
+        <field name="arch" type="xml">
+            <graph string="ABC Analysis" type="bar">
+                <field name="abc_class"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="oski_sale_abc_view_search" model="ir.ui.view">
+        <field name="name">oski.sale.abc.search</field>
+        <field name="model">oski.sale.abc</field>
+        <field name="arch" type="xml">
+            <search string="ABC Analysis">
+                <field name="product_id"/>
+                <field name="partner_id"/>
+                <filter name="products" string="Products" domain="[('dimension', '=', 'product')]"/>
+                <filter name="customers" string="Customers" domain="[('dimension', '=', 'customer')]"/>
+                <separator/>
+                <filter name="class_a" string="Class A" domain="[('abc_class', '=', 'A')]"/>
+                <filter name="class_b" string="Class B" domain="[('abc_class', '=', 'B')]"/>
+                <filter name="class_c" string="Class C" domain="[('abc_class', '=', 'C')]"/>
+                <group>
+                    <filter name="group_class" string="Class" context="{'group_by': 'abc_class'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="oski_sale_abc_action" model="ir.actions.act_window">
+        <field name="name">ABC Analysis</field>
+        <field name="res_model">oski.sale.abc</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="oski_sale_abc_view_search"/>
+        <field name="context">{'search_default_products': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No confirmed sales in the period</p>
+            <p>Products and customers are ranked by untaxed sales of confirmed orders over
+               the period set in the Sales settings, then split into classes A, B and C.</p>
+        </field>
+    </record>
+</odoo>
