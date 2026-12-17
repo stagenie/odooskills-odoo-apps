@@ -1,4 +1,6 @@
 import json
+import os
+from unittest.mock import patch
 
 from odoo.tests import HttpCase, new_test_user, tagged
 
@@ -42,8 +44,18 @@ class TestEnvRibbon(RibbonCase, HttpCase):
         self.assertNotIn(KEY, self._info(self.internal))
 
     def test_portal_user_no_ribbon(self):
+        # Direct call: a portal user never reaches /odoo, so test the guard itself.
         self._set(name="TEST")
-        self.assertNotIn(KEY, self._info(self.portal))
+        http = self.env["ir.http"]
+        self.assertIsNone(http.with_user(self.portal)._oski_env_ribbon_info())
+        self.assertEqual(http.with_user(self.internal)._oski_env_ribbon_info()["name"], "TEST")
+
+    def test_script_breaking_name_is_escaped(self):
+        self._set(name="</script><b>x")
+        self.authenticate("ribbon_internal", "ribbon_internal")
+        html = self.url_open("/odoo").text
+        self.assertNotIn("</script><b>x", html)
+        self.assertEqual(self._info(self.internal)[KEY]["name"], "</script><b>x")
 
     def test_color_sanitized(self):
         self._set(name="X", color="red;} body{display:none", background="url(http://x)")
@@ -73,9 +85,41 @@ class TestEnvRibbon(RibbonCase, HttpCase):
 @tagged("post_install", "-at_install")
 class TestEnvRibbonTour(RibbonCase, HttpCase):
     def test_ribbon_tour_present(self):
-        self._set(name="RECETTE")
+        self._set(name="RECETTE", color="#ddeeff", background="#112233")
         self.start_tour("/odoo", "oski_env_ribbon_tour", login="admin")
 
     def test_ribbon_tour_absent(self):
         self._set(name="", show_db="0")
         self.start_tour("/odoo", "oski_env_ribbon_absent_tour", login="admin")
+
+
+@tagged("post_install", "-at_install")
+class TestEnvRibbonShots(RibbonCase, HttpCase):
+    """Opt-in screenshots (OSKI_RIBBON_SHOTS=1, run with --screenshots=DIR)."""
+
+    def _shot(self, size, lang="en_US"):
+        if not os.environ.get("OSKI_RIBBON_SHOTS"):
+            self.skipTest("screenshots are opt-in")
+        from odoo.tests.common import ChromeBrowser
+        self.env["res.lang"]._activate_lang(lang)
+        self.env.ref("base.user_admin").lang = lang
+        self._set(name="RECETTE", show_db="1")
+        self.browser_size = size
+        original = ChromeBrowser._handle_console
+
+        def handle(browser, type, args=None, **kw):  # noqa: A002
+            if args and "oski-shot" in str(args[0]):
+                browser.take_screenshot(prefix=f"ribbon_{self._testMethodName}_")
+            return original(browser, type, args, **kw)
+
+        with patch.object(ChromeBrowser, "_handle_console", handle):
+            self.start_tour("/odoo/action-base.action_res_users", "oski_env_ribbon_shot_tour", login="admin")
+
+    def test_shot_desktop(self):
+        self._shot("1440x900")
+
+    def test_shot_mobile(self):
+        self._shot("390x844")
+
+    def test_shot_rtl(self):
+        self._shot("1440x900", lang="ar_001")

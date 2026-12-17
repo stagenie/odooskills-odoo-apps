@@ -1,13 +1,14 @@
+// Bottom-left diagonal band (bottom-right in RTL); never over the navbar.
 .o_oski_env_ribbon {
     position: fixed;
-    top: 28px;
-    left: -48px;
-    width: 190px;
-    z-index: 1090;
-    transform: rotate(-45deg);
+    bottom: 34px;
+    left: -62px;
+    width: 230px;
+    z-index: 1030;
+    transform: rotate(45deg);
     text-align: center;
     font-weight: bold;
-    font-size: 11px;
+    font-size: 10px;
     line-height: 18px;
     overflow: hidden;
     white-space: nowrap;
@@ -15,4 +16,19 @@
     box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
     pointer-events: none;
     opacity: .9;
+}
+
+// RTL: the asset bundler (rtlcss) mirrors left/right for right-to-left languages.
+
+// Small screens: a small horizontal tag instead of the diagonal band.
+@media (max-width: 767.98px) {
+    .o_oski_env_ribbon {
+        bottom: 0;
+        left: 0;
+        width: auto;
+        max-width: 60vw;
+        padding: 0 8px;
+        transform: none;
+        border-top-right-radius: 4px;
+    }
 }

@@ -27,19 +27,26 @@ def sanitize_color(value, default):
 class IrHttp(models.AbstractModel):
     _inherit = "ir.http"
 
-    def session_info(self):
-        info = super().session_info()
+    def _oski_env_ribbon_info(self):
+        """Ribbon configuration for the current user, or None (no ribbon)."""
         if not self.env.user._is_internal():
-            return info
+            return None
         params = self.env["ir.config_parameter"].sudo()
         name = (params.get_param("oski_env_ribbon.name") or "").strip()[:MAX_TEXT]
         show_db = str2bool(params.get_param("oski_env_ribbon.show_db", "0"), False)
-        if name or show_db:
-            info["oski_env_ribbon"] = {
-                "name": name,
-                "color": sanitize_color(params.get_param("oski_env_ribbon.color"), DEFAULT_COLOR),
-                "background": sanitize_color(
-                    params.get_param("oski_env_ribbon.background"), DEFAULT_BACKGROUND),
-                "show_db": show_db,
-            }
+        if not (name or show_db):
+            return None
+        return {
+            "name": name,
+            "color": sanitize_color(params.get_param("oski_env_ribbon.color"), DEFAULT_COLOR),
+            "background": sanitize_color(
+                params.get_param("oski_env_ribbon.background"), DEFAULT_BACKGROUND),
+            "show_db": show_db,
+        }
+
+    def session_info(self):
+        info = super().session_info()
+        ribbon = self._oski_env_ribbon_info()
+        if ribbon:
+            info["oski_env_ribbon"] = ribbon
         return info
