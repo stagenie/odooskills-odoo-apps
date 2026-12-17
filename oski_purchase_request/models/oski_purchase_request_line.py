@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, ValidationError
 from odoo.tools import float_is_zero
 
 
@@ -24,7 +24,10 @@ class OskiPurchaseRequestLine(models.Model):
     product_qty = fields.Float(string="Quantity", digits="Product Unit", required=True, default=1.0)
     product_uom_id = fields.Many2one(
         "uom.uom", string="Unit", required=True, compute="_compute_product_uom_id",
-        store=True, readonly=False, precompute=True, ondelete="restrict")
+        store=True, readonly=False, precompute=True, ondelete="restrict",
+        domain="[('id', 'in', allowed_uom_ids)] if product_id else []")
+    allowed_uom_ids = fields.Many2many(
+        "uom.uom", string="Allowed Units", compute="_compute_allowed_uom_ids")
     date_wanted = fields.Date(
         string="Wanted Date", compute="_compute_date_wanted", store=True, readonly=False,
         precompute=True)
@@ -68,6 +71,26 @@ class OskiPurchaseRequestLine(models.Model):
         if self.product_uom_id:
             return self.product_uom_id.is_zero(qty)
         return float_is_zero(qty, precision_rounding=0.01)
+
+    # Same units as the purchase line (purchase/models/purchase_order_line.py:533-538):
+    # the product's available units and the vendor unit
+    @api.depends("product_id", "product_id.uom_id", "product_id.uom_ids", "product_id.extra_uom_ids",
+                 "product_id.seller_ids", "product_id.seller_ids.uom_id")
+    def _compute_allowed_uom_ids(self):
+        for line in self:
+            seller_uom = line.product_id.seller_ids.filtered(
+                lambda s: s.product_id.id in {False, line.product_id.id},
+            ).uom_id
+            line.allowed_uom_ids = line.product_id._get_available_uoms() | seller_uom
+
+    @api.constrains("product_id", "product_uom_id")
+    def _check_oski_allowed_uom(self):
+        for line in self:
+            if line.product_id and line.product_uom_id and line.product_uom_id not in line.allowed_uom_ids:
+                raise ValidationError(self.env._(
+                    "The unit of line %(line)s must be one of the units of its product: %(units)s.",
+                    line=line.name or line.product_id.display_name,
+                    units=", ".join(line.allowed_uom_ids.mapped("name"))))
 
     def _oski_first_seller(self):
         self.ensure_one()

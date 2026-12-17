@@ -59,6 +59,11 @@ msgid "Add at least one line to %s before submitting it."
 msgstr "Ajoutez au moins une ligne à %s avant de la soumettre."
 
 #. module: oski_purchase_request
+#: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request_line__allowed_uom_ids
+msgid "Allowed Units"
+msgstr "Unités autorisées"
+
+#. module: oski_purchase_request
 #: model:ir.model.fields,field_description:oski_purchase_request.field_oski_purchase_request__approval_date
 msgid "Approval Date"
 msgstr "Date d'approbation"
@@ -711,6 +716,16 @@ msgid ""
 "approver."
 msgstr ""
 "Seul un approbateur peut modifier les lignes d'une demande d'achat soumise."
+
+#. module: oski_purchase_request
+#. odoo-python
+#: code:addons/oski_purchase_request/models/oski_purchase_request_line.py:0
+msgid ""
+"The unit of line %(line)s must be one of the units of its product: "
+"%(units)s."
+msgstr ""
+"L'unité de la ligne %(line)s doit être l'une des unités de son produit : "
+"%(units)s."
 
 #. module: oski_purchase_request
 #: model_terms:ir.ui.view,arch_db:oski_purchase_request.oski_purchase_request_rfq_view_form
