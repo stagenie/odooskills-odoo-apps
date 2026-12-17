@@ -35,9 +35,10 @@
         <field name="name">oski.sale.conversion.graph</field>
         <field name="model">oski.sale.conversion</field>
         <field name="arch" type="xml">
-            <graph string="Quotation Conversion" type="line">
+            <graph string="Quotation Conversion" type="bar">
                 <field name="month" interval="month"/>
-                <field name="rate" type="measure"/>
+                <field name="quotations" type="measure"/>
+                <field name="confirmed" type="measure"/>
             </graph>
         </field>
     </record>

@@ -19,9 +19,11 @@ class OskiSaleConversion(models.Model):
     confirmed = fields.Integer(string="Confirmed", readonly=True)
     cancelled = fields.Integer(string="Cancelled", readonly=True)
     rate = fields.Float(
-        string="Conversion Rate (%)", readonly=True, aggregator="avg", digits=(16, 2))
+        string="Conversion Rate (%)", readonly=True, aggregator=False, digits=(16, 2),
+        help="Confirmed / quotations of the row. Not summed nor averaged in groups: "
+             "compare the Confirmed and Quotations totals instead.")
     avg_days_to_confirm = fields.Float(
-        string="Average Days To Confirm", readonly=True, aggregator="avg", digits=(16, 1))
+        string="Average Days To Confirm", readonly=True, aggregator=False, digits=(16, 1))
     expired = fields.Integer(
         string="Expired", readonly=True,
         help="Quotations still in draft or sent whose expiration date is past.")

@@ -86,6 +86,19 @@ class TestSaleAnalysis(TransactionCase):
             cls.company_main, cls.cancel_partner, [(cls.p_cancel, 1, 999.0)], 90)
         cls.cancelled_order._action_cancel()
 
+        # RFM ties: 7 one-order customers, same date and amount (70 %),
+        # and 3 repeat customers
+        cls.company_ties = Company.create({"name": "OSA Ties"})
+        cls.tie_partners = Partner.browse()
+        for i in range(7):
+            partner = Partner.create({"name": "OSA Tie %s" % i})
+            cls.tie_partners |= partner
+            cls._order(cls.company_ties, partner, [(cls.p_gen, 1, 100.0)], 30)
+        for n_orders in (2, 3, 4):
+            partner = Partner.create({"name": "OSA Repeat %s" % n_orders})
+            for d in range(n_orders):
+                cls._order(cls.company_ties, partner, [(cls.p_gen, 1, 100.0)], 5 + 10 * d)
+
         # Company B: one order, seen by its own sales manager only
         cls.b_partner = Partner.create({"name": "OSA B Customer"})
         cls._order(cls.company_b, cls.b_partner, [(cls.p_gen, 1, 70.0)], 5)
@@ -169,6 +182,18 @@ class TestSaleAnalysis(TransactionCase):
         self.assertEqual((c5.r_score, c5.f_score), (1, 1))
         self.assertEqual(c5.segment, "lost")
 
+    def test_rfm_ties_equal_scores(self):
+        rows = self._rows("oski.sale.rfm", [("partner_id", "in", self.tie_partners.ids)])
+        self.assertEqual(len(rows), 7)
+        scores = {(r.r_score, r.f_score, r.m_score, r.segment) for r in rows}
+        self.assertEqual(len(scores), 1, "equal customers got different scores: %s" % scores)
+        self.assertEqual(rows[0].f_score, 1)
+        self.assertNotIn(rows[0].segment, ("loyal", "champions"))
+        # the most frequent customer still tops the frequency scale
+        top = self._rows("oski.sale.rfm", [
+            ("company_id", "=", self.company_ties.id), ("frequency", "=", 4)])
+        self.assertEqual(top.f_score, 5)
+
     # -------------------------------------------------------------- dormant
     def test_single_order_not_dormant(self):
         rows = self._rows("oski.sale.dormant", [("partner_id", "=", self.single_partner.id)])
@@ -219,6 +244,19 @@ class TestSaleAnalysis(TransactionCase):
         row = self._rows("oski.sale.conversion", [
             ("company_id", "=", self.company_main.id), ("user_id", "=", self.salesman.id)])
         self.assertEqual(row.expired, 1)
+
+    def test_conversion_rate_not_averaged(self):
+        Conversion = self.env["oski.sale.conversion"]
+        self.assertFalse(Conversion._fields["rate"].aggregator)
+        self.assertFalse(Conversion._fields["avg_days_to_confirm"].aggregator)
+        arch = Conversion.get_view(view_type="graph")["arch"]
+        self.assertNotIn('name="rate"', arch)
+        self.assertIn('name="confirmed"', arch)
+        pivot = Conversion.get_view(view_type="pivot")["arch"]
+        self.assertNotIn('name="rate"', pivot)
+        groups = Conversion.formatted_read_group(
+            [("company_id", "=", self.company_main.id)], ["user_id"], ["quotations:sum"])
+        self.assertTrue(groups)
 
     # ------------------------------------------------------------ cancelled
     def test_cancelled_excluded(self):

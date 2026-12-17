@@ -52,15 +52,22 @@ class OskiSaleRfm(models.Model):
                 GROUP BY o.company_id, o.partner_id
             ), scored AS (
                 SELECT cu.*,
-                       NTILE(5) OVER (PARTITION BY cu.company_id
-                                      ORDER BY cu.recency_days DESC, cu.partner_id) AS r_score,
-                       NTILE(5) OVER (PARTITION BY cu.company_id
-                                      ORDER BY cu.frequency, cu.partner_id) AS f_score,
-                       NTILE(5) OVER (PARTITION BY cu.company_id
-                                      ORDER BY cu.monetary, cu.partner_id) AS m_score
+                       -- Quintile from the rank: equal values share the rank, hence the
+                       -- score, and a tie takes the lowest score of its band (NTILE splits
+                       -- ties by id; CUME_DIST would put a 70 percent majority of one-order
+                       -- customers in score 4).
+                       (1 + FLOOR(5.0 * (RANK() OVER (PARTITION BY cu.company_id
+                                                     ORDER BY cu.recency_days DESC) - 1)
+                                  / COUNT(*) OVER (PARTITION BY cu.company_id)))::integer AS r_score,
+                       (1 + FLOOR(5.0 * (RANK() OVER (PARTITION BY cu.company_id
+                                                     ORDER BY cu.frequency) - 1)
+                                  / COUNT(*) OVER (PARTITION BY cu.company_id)))::integer AS f_score,
+                       (1 + FLOOR(5.0 * (RANK() OVER (PARTITION BY cu.company_id
+                                                     ORDER BY cu.monetary) - 1)
+                                  / COUNT(*) OVER (PARTITION BY cu.company_id)))::integer AS m_score
                 FROM customers cu
             )
-            SELECT ROW_NUMBER() OVER (ORDER BY sc.company_id, sc.partner_id) AS id,
+            SELECT sc.company_id::bigint * 10000000000 + sc.partner_id AS id,
                    sc.company_id, sc.partner_id, c.currency_id, sc.last_order_date,
                    sc.recency_days, sc.frequency, sc.monetary,
                    sc.r_score, sc.f_score, sc.m_score,

@@ -42,12 +42,14 @@ class OskiSaleAbc(models.Model):
                 {lines}
                   AND l.product_id IS NOT NULL
                 GROUP BY s.company_id, l.product_id
+                HAVING SUM({AMOUNT_COMPANY}) > 0
                 UNION ALL
                 SELECT s.company_id, 'customer'::varchar AS dimension,
                        NULL::integer AS product_id, p.commercial_partner_id AS partner_id,
                        SUM({AMOUNT_COMPANY}) AS amount
                 {lines}
                 GROUP BY s.company_id, p.commercial_partner_id
+                HAVING SUM({AMOUNT_COMPANY}) > 0
             ), ranked AS (
                 SELECT b.*,
                        SUM(b.amount) OVER w_all AS total,
@@ -64,8 +66,9 @@ class OskiSaleAbc(models.Model):
                        CASE WHEN r.total > 0 THEN r.cumulative * 100.0 / r.total ELSE 0 END AS cumulative_share
                 FROM ranked r
             )
-            SELECT ROW_NUMBER() OVER (ORDER BY sh.company_id, sh.dimension,
-                                      COALESCE(sh.product_id, sh.partner_id)) AS id,
+            SELECT sh.company_id::bigint * 10000000000
+                   + CASE sh.dimension WHEN 'customer' THEN 5000000000 ELSE 0 END
+                   + COALESCE(sh.product_id, sh.partner_id) AS id,
                    sh.company_id, sh.dimension, sh.product_id, sh.partner_id,
                    c.currency_id, sh.amount, sh.share, sh.cumulative_share,
                    CASE WHEN sh.rank = 1 OR sh.cumulative_share <= c.oski_sale_abc_a THEN 'A'

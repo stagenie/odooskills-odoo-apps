@@ -39,9 +39,9 @@ class OskiSaleBacklog(models.Model):
                        CASE WHEN t.type IN ('service', 'combo') THEN 0
                             ELSE GREATEST(l.product_uom_qty - COALESCE(l.qty_delivered, 0), 0)
                        END AS qty_to_deliver,
-                       COALESCE(l.qty_to_invoice, 0) AS qty_to_invoice,
+                       GREATEST(COALESCE(l.qty_to_invoice, 0), 0) AS qty_to_invoice,
                        l.currency_id,
-                       COALESCE(l.untaxed_amount_to_invoice, 0) AS amount_to_invoice,
+                       GREATEST(COALESCE(l.untaxed_amount_to_invoice, 0), 0) AS amount_to_invoice,
                        ({TODAY} - s.date_order::date) AS age_days
                 FROM sale_order_line l
                 JOIN sale_order s ON s.id = l.order_id

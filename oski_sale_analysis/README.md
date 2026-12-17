@@ -36,23 +36,28 @@ Sales > Configuration > Settings > Sales Analysis Pack, per company:
   amounts stay in the currency of each order (group by currency to sum them).
 - ABC: an item is class A when its cumulative share is at most the A
   threshold, B when at most the B threshold, otherwise C. The first item is
-  always class A, even when it alone exceeds the threshold.
+  always class A, even when it alone exceeds the threshold. Items whose
+  total over the period is zero or negative are left out.
 - RFM: customers are the commercial entities (contacts of a company are
   merged). RFM covers all confirmed orders, not only the ABC period. Scores
-  are quintiles (NTILE 5) of the customers of the same company, recency
-  reversed (most recent = 5). With fewer than five customers the scores
-  still compute but only go from 1 to the number of customers, so the
+  are quintiles of the customers of the same company, from their rank:
+  score = 1 + floor(5 x (rank - 1) / customers), recency reversed (most
+  recent = 5). Equal values always get the same score, the lowest of their
+  band: when most customers have a single order, they all score F = 1. With
+  fewer than five customers the scores still compute but skip values, so the
   segments mean little. Segments: champions (R >= 4 and F >= 4), loyal
   (F >= 4), new (R >= 4 and F <= 2), at risk (R <= 2 and F >= 3), lost
   (R <= 2 and F <= 2), other.
 - Dormant: average interval = (last order - first order) / (orders - 1);
   customers whose orders all fall at the same moment are never listed.
 - Backlog: to deliver = ordered - delivered, never for services or combo
-  products. Delivered quantities come from deliveries when Inventory is
+  products. Over-invoiced lines show 0 to invoice. Delivered quantities come from deliveries when Inventory is
   installed, otherwise from manual entry on the order line. Down payments are
   left out.
 - Conversion: every quotation created in the month counts, cancelled ones
-  included (a cancelled quotation is a lost one).
+  included (a cancelled quotation is a lost one). The rate is shown per row
+  only: group totals add up quotations and confirmed orders instead of
+  averaging rates.
 - Dates are compared with today's date in UTC.
 
 ## Access

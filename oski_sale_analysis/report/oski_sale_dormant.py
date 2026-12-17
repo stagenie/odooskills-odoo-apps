@@ -37,10 +37,10 @@ class OskiSaleDormant(models.Model):
                 GROUP BY s.company_id, p.commercial_partner_id
                 HAVING COUNT(*) >= 3
             )
-            SELECT ROW_NUMBER() OVER (ORDER BY cu.company_id, cu.partner_id) AS id,
+            SELECT cu.company_id::bigint * 10000000000 + cu.partner_id AS id,
                    cu.company_id, cu.partner_id, cu.order_count, cu.last_order_date,
                    cu.avg_interval_days, cu.days_since_last,
-                   cu.days_since_last / cu.avg_interval_days AS ratio
+                   cu.days_since_last / NULLIF(cu.avg_interval_days, 0) AS ratio
             FROM customers cu
             JOIN res_company c ON c.id = cu.company_id
             WHERE cu.avg_interval_days > 0
