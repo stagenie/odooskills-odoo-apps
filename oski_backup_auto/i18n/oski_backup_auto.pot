@@ -1,0 +1,419 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_backup_auto
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 07:28+0000\n"
+"PO-Revision-Date: 2026-12-17 07:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: oski_backup_auto
+#: model_terms:ir.ui.view,arch_db:oski_backup_auto.oski_backup_config_view_form
+msgid "/backups/odoo"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model_terms:ir.ui.view,arch_db:oski_backup_auto.oski_backup_config_view_form
+msgid "/var/backups/odoo"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,help:oski_backup_auto.field_oski_backup_config__folder
+msgid ""
+"Absolute path of a folder on the Odoo server, writable by the Odoo process "
+"user. Created if it does not exist."
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__active
+msgid "Active"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__notify_email
+msgid "Alert email"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model_terms:ir.ui.view,arch_db:oski_backup_auto.oski_backup_config_view_form
+msgid "Archived"
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid "At least one backup must be kept."
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.actions.server,name:oski_backup_auto.oski_ir_cron_backup_ir_actions_server
+msgid "Automatic Backup: run backups"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model_terms:ir.ui.view,arch_db:oski_backup_auto.oski_backup_config_view_form
+msgid "Back up now"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model,name:oski_backup_auto.model_oski_backup_config
+msgid "Backup Configuration"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model,name:oski_backup_auto.model_oski_backup_log
+msgid "Backup Log"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.actions.act_window,name:oski_backup_auto.oski_backup_log_action
+msgid "Backup Logs"
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid "Backup failed: %(error)s"
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid "Backup written: %(path)s"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.actions.act_window,name:oski_backup_auto.oski_backup_config_action
+#: model:ir.ui.menu,name:oski_backup_auto.oski_backup_menu_root
+msgid "Backups"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__keep_count
+msgid "Backups to keep"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model_terms:ir.actions.act_window,help:oski_backup_auto.oski_backup_config_action
+msgid ""
+"Choose a folder on the server; the database is backed up every day and the "
+"newest backups are kept."
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_log__config_id
+msgid "Configuration"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.ui.menu,name:oski_backup_auto.oski_backup_menu_config
+msgid "Configurations"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__sftp_enabled
+msgid "Copy to SFTP"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model_terms:ir.actions.act_window,help:oski_backup_auto.oski_backup_config_action
+msgid "Create a backup configuration"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__create_uid
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_log__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__create_date
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_log__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields.selection,name:oski_backup_auto.selection__oski_backup_config__backup_format__zip
+msgid "Database + files (zip)"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields.selection,name:oski_backup_auto.selection__oski_backup_config__backup_format__dump
+msgid "Database only (dump)"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_log__date
+msgid "Date"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__display_name
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_log__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields.selection,name:oski_backup_auto.selection__oski_backup_log__state__done
+#: model_terms:ir.ui.view,arch_db:oski_backup_auto.oski_backup_log_view_search
+msgid "Done"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields.selection,name:oski_backup_auto.selection__oski_backup_log__sftp_state__failed
+#: model:ir.model.fields.selection,name:oski_backup_auto.selection__oski_backup_log__state__failed
+#: model_terms:ir.ui.view,arch_db:oski_backup_auto.oski_backup_log_view_search
+msgid "Failed"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_log__filename
+msgid "Filename"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__folder
+msgid "Folder"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__backup_format
+msgid "Format"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__id
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_log__id
+msgid "ID"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__write_uid
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_log__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__write_date
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_log__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model_terms:ir.ui.view,arch_db:oski_backup_auto.oski_backup_config_view_form
+msgid "Local backup"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__log_ids
+#: model:ir.ui.menu,name:oski_backup_auto.oski_backup_menu_log
+#: model_terms:ir.ui.view,arch_db:oski_backup_auto.oski_backup_config_view_form
+msgid "Logs"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_log__message
+msgid "Message"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__name
+msgid "Name"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields.selection,name:oski_backup_auto.selection__oski_backup_log__sftp_state__none
+msgid "Not sent"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,help:oski_backup_auto.field_oski_backup_config__keep_count
+msgid ""
+"Number of newest backups of this database kept in the folder; older ones are"
+" deleted."
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid "Old backups deleted: %(files)s"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,help:oski_backup_auto.field_oski_backup_config__notify_email
+msgid "Recipient of the failure mail. Empty: the company email."
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,help:oski_backup_auto.field_oski_backup_config__sftp_path
+msgid "Remote folder; empty means the login folder."
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid "Rotation failed: %(error)s"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_log__sftp_state
+msgid "SFTP"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model_terms:ir.ui.view,arch_db:oski_backup_auto.oski_backup_config_view_form
+msgid "SFTP copy"
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid "SFTP copy done: %(host)s"
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid "SFTP copy failed: %(error)s"
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid "SFTP copy failed: paramiko is not installed on the server."
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__sftp_path
+msgid "SFTP folder"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__sftp_host
+msgid "SFTP host"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__sftp_password
+msgid "SFTP password"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__sftp_port
+msgid "SFTP port"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__sftp_user
+msgid "SFTP user"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields.selection,name:oski_backup_auto.selection__oski_backup_log__sftp_state__done
+msgid "Sent"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_log__size
+msgid "Size (bytes)"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_log__state
+msgid "State"
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid "The SFTP folder must not contain '..'."
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid "The SFTP port must be between 1 and 65535."
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid ""
+"The automatic backup of the database %(db)s failed.\n"
+"\n"
+"Configuration: %(config)s\n"
+"Folder: %(folder)s\n"
+"File: %(file)s\n"
+"\n"
+"%(message)s"
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid ""
+"The backup folder must be an absolute path, for example /var/backups/odoo."
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid "The backup folder must not contain '..'."
+msgstr ""
+
+#. module: oski_backup_auto
+#: model_terms:ir.ui.view,arch_db:oski_backup_auto.oski_backup_config_view_form
+msgid ""
+"The backup runs now and can take several minutes on a large database. "
+"Continue?"
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid "The dump is empty (pg_dump failed?)."
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,field_description:oski_backup_auto.field_oski_backup_config__sftp_trust_host
+msgid "Trust unknown host key"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model:ir.model.fields,help:oski_backup_auto.field_oski_backup_config__sftp_trust_host
+msgid ""
+"Unticked (recommended): the SFTP server key must already be in the "
+"known_hosts file of the Odoo process user, otherwise the copy is refused. "
+"Ticked: any server key is accepted, which exposes the copy and the password "
+"to a man-in-the-middle attack."
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid "[%(db)s] Backup failed"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model_terms:ir.ui.view,arch_db:oski_backup_auto.oski_backup_config_view_form
+msgid "admin@example.com"
+msgstr ""
+
+#. module: oski_backup_auto
+#: model_terms:ir.ui.view,arch_db:oski_backup_auto.oski_backup_config_view_form
+msgid "e.g. Daily backup"
+msgstr ""
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid "pg_dump exited with code %(code)s: %(stderr)s"
+msgstr ""

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="oski_ir_cron_backup" model="ir.cron">
+        <field name="name">Automatic Backup: run backups</field>
+        <field name="model_id" ref="model_oski_backup_config"/>
+        <field name="state">code</field>
+        <field name="code">model._oski_cron_backup()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="False"/>
+    </record>
+</odoo>
