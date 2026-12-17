@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Notification layout: the "Powered by" text shares its div with the
+         unfollow link. The original div is kept for companies that turn the
+         flag off; a copy without the mention is shown otherwise. -->
+    <template id="mail_notification_layout" inherit_id="mail.mail_notification_layout">
+        <xpath expr="//div[@t-if='show_footer'][span[@id='mail_unfollow']]" position="before">
+            <div t-if="show_footer and company.oski_mail_debrand" style="color: #555555; font-size:11px;">
+                <span t-if="show_unfollow" id="mail_unfollow">
+                    <a href="/mail/unfollow" style="text-decoration:none; color:#555555;">Unfollow</a>
+                </span>
+            </div>
+        </xpath>
+        <xpath expr="//div[@t-if='show_footer'][span[@id='mail_unfollow']]" position="attributes">
+            <attribute name="t-if">show_footer and not company.oski_mail_debrand</attribute>
+        </xpath>
+    </template>
+
+    <template id="mail_notification_light" inherit_id="mail.mail_notification_light">
+        <xpath expr="//tr[td/span[@id='mail_unfollow']]" position="attributes">
+            <attribute name="t-if">not company.oski_mail_debrand</attribute>
+        </xpath>
+        <xpath expr="//tr[td/span[@id='mail_unfollow']]" position="before">
+            <tr t-if="company.oski_mail_debrand and show_unfollow"><td align="center" style="min-width: 590px;">
+                <span id="mail_unfollow">
+                    <a href="/mail/unfollow" style="text-decoration:none; color:#555555;">Unfollow</a>
+                </span>
+            </td></tr>
+        </xpath>
+    </template>
+</odoo>
