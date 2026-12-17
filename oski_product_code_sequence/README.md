@@ -39,5 +39,8 @@ Automatic internal reference (`default_code`) for products and variants.
 - The sequences are standard PostgreSQL sequences: a number drawn is never
   given back, so a failed save or the "Test" button of an import can leave
   gaps in the numbering.
+- Deleting a sequence used by a category empties the category's sequence: new
+  products of that category fall back on the parent category or the general
+  sequence. On uninstall, references already given stay on the products.
 - Products created with the context key `oski_skip_code` (imports or scripts
   that want to keep empty references) are not numbered.

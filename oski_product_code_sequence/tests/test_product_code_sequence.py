@@ -270,3 +270,17 @@ class TestProductCodeSequence(TransactionCase):
             self.Product._search_oski_code_duplicate("ilike", "x")
         with self.assertRaises(UserError):
             self.Template._search_oski_code_duplicate("ilike", "x")
+
+    def test_sequence_deleted_category_falls_back(self):
+        # Deleting a category sequence (or uninstalling the module while its general
+        # sequence is set on a category) empties the category field: no FK error.
+        categ = self.Category.create({"name": "OPC Deleted Seq", "parent_id": self.root_categ.id})
+        seq = self._sequence("DEL-")
+        categ.oski_code_sequence_id = seq
+        general = self.env.ref("oski_product_code_sequence.seq_oski_product_code")
+        self.root_categ.oski_code_sequence_id = general
+        seq.unlink()
+        general.unlink()
+        self.env.invalidate_all()
+        self.assertFalse(categ.oski_code_sequence_id)
+        self.assertFalse(self.root_categ.oski_code_sequence_id)

@@ -8,7 +8,7 @@ class ProductCategory(models.Model):
     oski_code_sequence_id = fields.Many2one(
         "ir.sequence",
         string="Reference Sequence",
-        ondelete="restrict",
+        ondelete="set null",
         help="Sequence giving the internal reference of new products of this category. "
              "Empty: the sequence of the parent category, then the general sequence.",
     )
