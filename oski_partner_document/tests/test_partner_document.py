@@ -157,6 +157,9 @@ class TestPartnerDocument(TransactionCase):
             self._doc(False, user=self.user_b, user_id=self.user_a.id)
         # responsible: write yes
         doc.with_user(self.user_a).write({"number": "A-1"})
+        # responsible: no delete (contact managers only)
+        with self.assertRaises(AccessError):
+            doc.with_user(self.user_a).unlink()
         # contact manager: everything
         doc.with_user(self.manager).write({"number": "M-1"})
         doc.with_user(self.manager).unlink()
