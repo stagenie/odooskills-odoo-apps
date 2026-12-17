@@ -10,6 +10,7 @@
     "license": "LGPL-3",
     "images": [
         "static/description/banner.png",
+        "static/description/screenshot_01_purchase.png",
     ],
     "depends": ["oski_report_stamp_signature", "purchase"],
     "data": ["report/stamp_purchase.xml"],
