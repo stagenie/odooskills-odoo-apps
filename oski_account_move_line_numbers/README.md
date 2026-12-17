@@ -22,10 +22,10 @@ None. Works as soon as it is installed.
 - The number is not stored: it cannot be used in filters, groupings or exports of
   journal items.
 - Collapsed sections: every product line is counted, even when the section
-  hides its composition or prices. The hidden lines are not printed and the
-  grouped rows of such a section get an empty number cell, so printed numbers
-  can skip a value. This is the same behaviour as the sale and purchase line
-  number modules.
+  hides its composition or prices. With *Hide Composition*, the lines of the
+  section are not printed; with *Hide Prices*, they are printed without a number
+  (empty No. cell). Either way the printed numbers can skip values. This is the
+  same behaviour as the sale and purchase line number modules.
 - Only invoices, credit notes and receipts are numbered, not journal entries.
 - Localisation-specific invoice layouts that copy the standard template (some
   l10n_* modules) do not show the column.
