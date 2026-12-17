@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- generic template; each company gets its own copy at its first request -->
+        <record id="seq_oski_purchase_request" model="ir.sequence">
+            <field name="name">Purchase Request</field>
+            <field name="code">oski.purchase.request</field>
+            <field name="prefix">PR/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

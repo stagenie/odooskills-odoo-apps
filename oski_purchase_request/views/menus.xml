@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- for employees without the Purchase app -->
+    <menuitem id="menu_oski_purchase_request_root" name="Purchase Requests"
+              web_icon="oski_purchase_request,static/description/icon.png"
+              groups="oski_purchase_request.group_request_user" sequence="136"/>
+    <menuitem id="menu_oski_purchase_request_list" name="Purchase Requests"
+              parent="menu_oski_purchase_request_root" action="action_oski_purchase_request" sequence="1"/>
+
+    <!-- for the purchase team -->
+    <menuitem id="menu_oski_purchase_request_purchase" name="Purchase Requests"
+              parent="purchase.menu_procurement_management" action="action_oski_purchase_request"
+              sequence="3"/>
+</odoo>

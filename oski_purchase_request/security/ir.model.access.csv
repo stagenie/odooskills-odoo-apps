@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_oski_purchase_request_user,oski.purchase.request requester,model_oski_purchase_request,group_request_user,1,1,1,1
+access_oski_purchase_request_line_user,oski.purchase.request.line requester,model_oski_purchase_request_line,group_request_user,1,1,1,1
+access_oski_purchase_request_rfq_approver,oski.purchase.request.rfq approver,model_oski_purchase_request_rfq,group_request_approver,1,1,1,1
+access_oski_purchase_request_rfq_line_approver,oski.purchase.request.rfq.line approver,model_oski_purchase_request_rfq_line,group_request_approver,1,1,1,1
+access_oski_purchase_request_refuse_approver,oski.purchase.request.refuse approver,model_oski_purchase_request_refuse,group_request_approver,1,1,1,1
