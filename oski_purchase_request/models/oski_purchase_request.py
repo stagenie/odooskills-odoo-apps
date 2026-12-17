@@ -5,6 +5,8 @@ from odoo.tools import float_compare, float_is_zero
 
 APPROVER_GROUP = "oski_purchase_request.group_request_approver"
 SEQUENCE_CODE = "oski.purchase.request"
+# written only by the buttons (through sudo, after their own checks)
+PROTECTED_FIELDS = {"state", "approver_id", "approval_date", "refuse_reason"}
 
 
 class OskiPurchaseRequest(models.Model):
@@ -82,8 +84,18 @@ class OskiPurchaseRequest(models.Model):
     # ------------------------------------------------------------------
     # ORM
     # ------------------------------------------------------------------
+    @api.model
+    def _oski_is_approver(self):
+        return self.env.su or self.env.user.has_group(APPROVER_GROUP)
+
     @api.model_create_multi
     def create(self, vals_list):
+        if not self._oski_is_approver():
+            for vals in vals_list:
+                # the form sends the defaults (draft, empty): anything else is refused
+                if vals.get("state", "draft") != "draft" or any(
+                        vals.get(f) for f in PROTECTED_FIELDS - {"state"}):
+                    raise AccessError(self.env._("Only approvers can set the status of a purchase request."))
         for vals in vals_list:
             if vals.get("name", "New") == "New":
                 company = self.env["res.company"].browse(vals.get("company_id")) or self.env.company
@@ -106,6 +118,12 @@ class OskiPurchaseRequest(models.Model):
             })
         return Sequence.with_company(company).next_by_code(SEQUENCE_CODE) or "New"
 
+    def write(self, vals):
+        if PROTECTED_FIELDS.intersection(vals) and not self._oski_is_approver():
+            raise AccessError(self.env._(
+                "Only approvers can change the status of a purchase request; use the buttons."))
+        return super().write(vals)
+
     @api.ondelete(at_uninstall=False)
     def _unlink_only_draft_or_cancelled(self):
         if any(request.state not in ("draft", "cancelled") for request in self):
@@ -115,7 +133,7 @@ class OskiPurchaseRequest(models.Model):
     # checks
     # ------------------------------------------------------------------
     def _oski_check_approver(self):
-        if not self.env.su and not self.env.user.has_group(APPROVER_GROUP):
+        if not self._oski_is_approver():
             raise AccessError(self.env._("Only purchase request approvers can do this."))
 
     def _oski_check_state(self, states, action):
@@ -125,11 +143,30 @@ class OskiPurchaseRequest(models.Model):
                 "%(action)s is not possible for %(names)s in this status.",
                 action=action, names=", ".join(wrong.mapped("name"))))
 
+    def _oski_check_no_live_rfq(self):
+        """Refuse when a line is still on an RFQ or purchase order that is not cancelled."""
+        orders = self.sudo().line_ids.purchase_line_ids.order_id.filtered(lambda o: o.state != "cancel")
+        if orders:
+            raise UserError(self.env._(
+                "Cancel RFQ %s first: it still holds lines of this request.",
+                ", ".join(orders.mapped("name"))))
+
+    def _oski_check_lines_editable(self):
+        """Requesters change lines only while their request is draft."""
+        if self.sudo().filtered(lambda r: r.state != "draft"):
+            raise AccessError(self.env._("The lines of a submitted purchase request can only be changed by an approver."))
+
+    def _oski_write_protected(self, vals):
+        """Write status fields after the caller has checked group and state."""
+        self.check_access("write")
+        return self.sudo().write(vals)
+
     # ------------------------------------------------------------------
     # buttons
     # ------------------------------------------------------------------
     def action_submit(self):
         self._oski_check_state(["draft"], self.env._("Submitting"))
+        self.check_access("write")
         for request in self:
             if not request.line_ids:
                 raise UserError(self.env._("Add at least one line to %s before submitting it.", request.name))
@@ -140,7 +177,7 @@ class OskiPurchaseRequest(models.Model):
                     summary=self.env._("Approve purchase request %s", request.name),
                     user_id=approver.id,
                 )
-        self.write({"state": "submitted"})
+        self._oski_write_protected({"state": "submitted"})
         return True
 
     def _oski_find_approver(self):
@@ -159,18 +196,22 @@ class OskiPurchaseRequest(models.Model):
     def action_approve(self):
         self._oski_check_approver()
         self._oski_check_state(["submitted"], self.env._("Approving"))
-        self.write({
-            "state": "approved",
+        self._oski_write_protected({
             "approver_id": self.env.user.id,
             "approval_date": fields.Datetime.now(),
             "refuse_reason": False,
         })
+        # lines may still sit on open RFQs (refused, reset, approved again)
+        for request in self:
+            request._oski_write_protected({
+                "state": "ordered" if request._oski_fully_ordered() else "approved"})
         self._oski_close_todo(self.env._("Approved"))
         return True
 
     def action_refuse(self):
         self._oski_check_approver()
-        self._oski_check_state(["submitted", "approved"], self.env._("Refusing"))
+        self._oski_check_state(["submitted", "approved", "ordered"], self.env._("Refusing"))
+        self._oski_check_no_live_rfq()
         return {
             "type": "ir.actions.act_window",
             "name": self.env._("Refuse Purchase Request"),
@@ -182,22 +223,24 @@ class OskiPurchaseRequest(models.Model):
 
     def _oski_do_refuse(self, reason):
         self._oski_check_approver()
-        self._oski_check_state(["submitted", "approved"], self.env._("Refusing"))
-        self.write({"state": "refused", "refuse_reason": reason, "approver_id": self.env.user.id})
+        self._oski_check_state(["submitted", "approved", "ordered"], self.env._("Refusing"))
+        self._oski_check_no_live_rfq()
+        self._oski_write_protected({"state": "refused", "refuse_reason": reason, "approver_id": self.env.user.id})
         self._oski_close_todo(self.env._("Refused: %s", reason))
         return True
 
     def action_cancel(self):
-        self._oski_check_state(["draft", "submitted", "approved"], self.env._("Cancelling"))
+        self._oski_check_state(["draft", "submitted", "approved", "ordered"], self.env._("Cancelling"))
         if self.filtered(lambda r: r.state != "draft"):
             self._oski_check_approver()
-        self.write({"state": "cancelled"})
+        self._oski_check_no_live_rfq()
+        self._oski_write_protected({"state": "cancelled"})
         self.sudo().activity_unlink(["mail.mail_activity_data_todo"])
         return True
 
     def action_draft(self):
         self._oski_check_state(["refused", "cancelled"], self.env._("Resetting to draft"))
-        self.write({
+        self._oski_write_protected({
             "state": "draft",
             "approver_id": False,
             "approval_date": False,
@@ -263,11 +306,8 @@ class OskiPurchaseRequest(models.Model):
                 if missing:
                     order.origin = ", ".join(origin + missing)
             else:
-                order = PurchaseOrder.with_company(company).create({
-                    "partner_id": partner.id,
-                    "company_id": company.id,
-                    "origin": ", ".join(names),
-                })
+                order = PurchaseOrder.with_company(company).create(
+                    self._oski_prepare_purchase_order(partner, company, names))
             for line in group_lines:
                 po_line = PurchaseLine.with_company(company).create({
                     "order_id": order.id,
@@ -287,6 +327,23 @@ class OskiPurchaseRequest(models.Model):
                     po_line.write(extra)
             orders |= order
         return orders
+
+    @api.model
+    def _oski_prepare_purchase_order(self, partner, company, names):
+        """Same header values as the core RFQs of replenishment
+        (purchase_stock stock.rule._prepare_purchase_order), buyer = current user."""
+        partner_c = partner.with_company(company)
+        fpos = self.env["account.fiscal.position"].with_company(company)._get_fiscal_position(partner)
+        return {
+            "partner_id": partner.id,
+            "company_id": company.id,
+            "currency_id": partner_c.property_purchase_currency_id.id or company.currency_id.id,
+            "fiscal_position_id": fpos.id,
+            "payment_term_id": partner_c.property_supplier_payment_term_id.id,
+            "user_id": self.env.user.id,
+            "origin": ", ".join(names),
+            "date_order": fields.Datetime.now(),
+        }
 
     def _oski_orders_action(self, orders):
         action = self.env["ir.actions.act_window"]._for_xml_id("purchase.purchase_rfq")

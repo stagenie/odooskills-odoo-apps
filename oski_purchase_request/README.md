@@ -19,7 +19,9 @@ grouped by vendor.
 4. **Create RFQs** (approved requests only): one RFQ per vendor and company.
    A draft RFQ of the same vendor and company that already holds request
    lines is reused; the request references are added to its *Source
-   Document*. Each request line gives one RFQ line for its remaining
+   Document*. A new RFQ takes the vendor's purchase currency, fiscal
+   position and payment terms, like the RFQs of replenishment; the buyer is
+   the user who creates it. Each request line gives one RFQ line for its remaining
    quantity; price, taxes and description come from the standard purchase
    rules (vendor price list).
    - Lines without a vendor open a wizard to choose one per line; nothing is
@@ -40,6 +42,13 @@ Smart buttons: request > RFQs, and RFQ / purchase order > requests.
 |---|---|
 | Purchase Requests / Requester (every internal user) | Reads his own requests; edits them while draft, refused or cancelled. |
 | Purchase Requests / Approver (every Purchase administrator) | Reads and edits all requests of his companies; approves, refuses, cancels, creates RFQs. |
+
+Status fields (status, approver, approval date, refusal reason) are written
+only by the buttons: a direct write by a non-approver is refused, and a
+requester cannot move a line to another request nor change lines once the
+request is submitted. A request whose lines are still on RFQs or purchase
+orders that are not cancelled cannot be refused or cancelled: cancel the RFQ
+first.
 
 Approve, refuse and RFQ creation are checked on the server, not only hidden
 in the view. Creating RFQs also needs the Purchase user right. Requests are

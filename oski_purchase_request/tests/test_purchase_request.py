@@ -246,3 +246,117 @@ class TestPurchaseRequest(TransactionCase):
         self.assertEqual(request.line_ids.name, self.p_3.display_name)
         self.assertEqual(request.line_ids.partner_id, self.vendor_2)
         self.assertEqual(request.state, "draft")
+
+    # fix round 1 ----------------------------------------------------------
+    def test_user_cannot_write_state_rpc(self):
+        request = self._request([{"product_id": self.p_1.id, "product_qty": 1}])
+        as_user = request.with_user(self.user_a)
+        with self.assertRaises(AccessError):
+            as_user.write({"state": "approved"})
+        with self.assertRaises(AccessError):
+            as_user.write({"approver_id": self.buyer.id})
+        with self.assertRaises(AccessError):
+            self.Request.with_user(self.user_a).create({
+                "state": "approved",
+                "line_ids": [Command.create({"product_id": self.p_1.id, "product_qty": 1})],
+            })
+        self.assertEqual(request.state, "draft")
+        # the buttons still work for the requester
+        as_user.write({"reason": "Needed for the new office"})
+        as_user.action_submit()
+        self.assertEqual(as_user.state, "submitted")
+        with self.assertRaises(AccessError):
+            as_user.write({"state": "draft"})
+        with self.assertRaises(AccessError):
+            as_user.action_cancel()
+        draft = self._request([{"product_id": self.p_1.id, "product_qty": 1}])
+        draft.action_cancel()
+        self.assertEqual(draft.state, "cancelled")
+        draft.action_draft()
+        self.assertEqual(draft.state, "draft")
+        # another user's request cannot be submitted through the button
+        other = self._request([{"product_id": self.p_1.id, "product_qty": 1}], user=self.user_b)
+        with self.assertRaises(AccessError):
+            other.with_user(self.user_a).action_submit()
+
+    def test_user_cannot_move_line(self):
+        approved = self._approved([{"product_id": self.p_1.id, "product_qty": 1}])
+        draft = self._request([{"product_id": self.p_2.id, "product_qty": 7}])
+        line = draft.line_ids.with_user(self.user_a)
+        with self.assertRaises(AccessError):
+            line.write({"request_id": approved.id})
+        # lines of a submitted request are frozen for the requester
+        submitted = self._request([{"product_id": self.p_1.id, "product_qty": 1}])
+        submitted.action_submit()
+        with self.assertRaises(AccessError):
+            submitted.line_ids.with_user(self.user_a).write({"product_qty": 50})
+        self.assertEqual(approved.line_ids.product_qty, 1)
+        self.assertEqual(len(approved.line_ids), 1)
+
+    def test_rfq_vendor_fiscal_position(self):
+        Tax = self.env["account.tax"]
+        tax_domestic = Tax.create({
+            "name": "OPR Purchase 15", "amount": 15, "type_tax_use": "purchase",
+            "company_id": self.company.id})
+        fpos = self.env["account.fiscal.position"].create({
+            "name": "OPR Exempt", "company_id": self.company.id})
+        tax_exempt = Tax.create({
+            "name": "OPR Purchase 0", "amount": 0, "type_tax_use": "purchase",
+            "company_id": self.company.id,
+            "fiscal_position_ids": [Command.set(fpos.ids)],
+            "original_tax_ids": [Command.set(tax_domestic.ids)]})
+        term = self.env.ref("account.account_payment_term_immediate")
+        vendor = self.env["res.partner"].create({
+            "name": "OPR Foreign Vendor",
+            "property_account_position_id": fpos.id,
+            "property_supplier_payment_term_id": term.id,
+        })
+        product = self.env["product.product"].create({
+            "name": "OPR Taxed", "type": "consu", "purchase_ok": True,
+            "supplier_taxes_id": [Command.set(tax_domestic.ids)],
+            "seller_ids": [Command.create({"partner_id": vendor.id, "price": 8.0})],
+        })
+        request = self._approved([{"product_id": product.id, "product_qty": 1}])
+        request.action_create_rfq()
+        order = request.purchase_order_ids
+        self.assertEqual(order.fiscal_position_id, fpos)
+        self.assertEqual(order.payment_term_id, term)
+        self.assertEqual(order.user_id, self.buyer)
+        self.assertEqual(order.order_line.tax_ids, tax_exempt)
+        self.assertEqual(order.order_line.price_unit, 8.0)
+
+    def test_cancel_refuse_with_live_rfq(self):
+        request = self._approved([
+            {"product_id": self.p_1.id, "product_qty": 1},
+            {"product_id": self.p_3.id, "product_qty": 1},
+        ])
+        request.action_create_rfq()
+        order = request.purchase_order_ids.filtered(lambda o: o.partner_id == self.vendor_1)
+        with self.assertRaisesRegex(UserError, "Cancel RFQ .*%s.* first" % order.name):
+            request.action_cancel()
+        with self.assertRaisesRegex(UserError, "Cancel RFQ"):
+            request.action_refuse()
+        request.purchase_order_ids.button_cancel()
+        self._flush()
+        self.assertEqual(request.state, "approved")
+        request.action_cancel()
+        self.assertEqual(request.state, "cancelled")
+
+    def test_reapprove_with_open_rfq_is_ordered(self):
+        request = self._approved([{"product_id": self.p_1.id, "product_qty": 2}])
+        request.action_create_rfq()
+        order = request.purchase_order_ids
+        order.button_cancel()
+        self._flush()
+        self.assertEqual(request.state, "approved")
+        wizard_action = request.action_refuse()
+        self.env[wizard_action["res_model"]].with_user(self.buyer).with_context(
+            wizard_action["context"]).create({"reason": "Wrong vendor"}).action_confirm()
+        # the buyer revives the RFQ while the request is refused
+        order.button_draft()
+        self._flush()
+        self.assertEqual(request.state, "refused")
+        request.with_user(self.user_a).action_draft()
+        request.with_user(self.user_a).action_submit()
+        request.action_approve()
+        self.assertEqual(request.state, "ordered")

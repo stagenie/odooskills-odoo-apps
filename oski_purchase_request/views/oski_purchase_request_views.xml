@@ -56,12 +56,12 @@
                             groups="oski_purchase_request.group_request_approver"/>
                     <button name="action_create_rfq" type="object" string="Create RFQs" class="btn-primary"
                             invisible="state != 'approved'"
-                            groups="oski_purchase_request.group_request_approver"/>
+                            groups="purchase.group_purchase_user"/>
                     <button name="action_refuse" type="object" string="Refuse"
-                            invisible="state not in ('submitted', 'approved')"
+                            invisible="state not in ('submitted', 'approved', 'ordered')"
                             groups="oski_purchase_request.group_request_approver"/>
                     <button name="action_cancel" type="object" string="Cancel"
-                            invisible="state not in ('draft', 'submitted', 'approved') or (state != 'draft' and not is_approver)"/>
+                            invisible="state not in ('draft', 'submitted', 'approved', 'ordered') or (state != 'draft' and not is_approver)"/>
                     <button name="action_draft" type="object" string="Reset to Draft"
                             invisible="state not in ('refused', 'cancelled')"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,ordered"/>

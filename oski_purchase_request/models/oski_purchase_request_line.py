@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models
+from odoo.exceptions import AccessError
 
 
 class OskiPurchaseRequestLine(models.Model):
@@ -14,7 +15,8 @@ class OskiPurchaseRequestLine(models.Model):
         related="request_id.company_id", string="Company", store=True, index=True)
     request_state = fields.Selection(related="request_id.state", string="Request Status")
     product_id = fields.Many2one(
-        "product.product", string="Product", domain=[("purchase_ok", "=", True)], index=True)
+        "product.product", string="Product", index=True,
+        domain="[('purchase_ok', '=', True), ('company_id', 'in', [False, company_id])]")
     name = fields.Char(
         string="Description", required=True, compute="_compute_name", store=True, readonly=False,
         precompute=True)
@@ -38,6 +40,26 @@ class OskiPurchaseRequestLine(models.Model):
              "in the unit of this line.")
     qty_remaining = fields.Float(
         string="Remaining Quantity", digits="Product Unit", compute="_compute_qty_ordered", store=True)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env["oski.purchase.request"]._oski_is_approver():
+            requests = self.env["oski.purchase.request"].browse(
+                [vals["request_id"] for vals in vals_list if vals.get("request_id")])
+            requests._oski_check_lines_editable()
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if not self.env["oski.purchase.request"]._oski_is_approver():
+            if "request_id" in vals:
+                raise AccessError(self.env._("Only approvers can move a line to another purchase request."))
+            self.request_id._oski_check_lines_editable()
+        return super().write(vals)
+
+    def unlink(self):
+        if not self.env["oski.purchase.request"]._oski_is_approver():
+            self.request_id._oski_check_lines_editable()
+        return super().unlink()
 
     def _oski_first_seller(self):
         self.ensure_one()
