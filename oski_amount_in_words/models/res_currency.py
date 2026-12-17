@@ -20,6 +20,12 @@ class ResCurrency(models.Model):
         try:
             if not lang or not self.env["res.lang"].search_count([("code", "=", lang)]):
                 return ""
+            localized = self.with_context(lang=lang)
+            if not (localized.currency_unit_label or "").strip():
+                return ""
+            has_fraction = not self.is_zero(amount - int(amount))
+            if has_fraction and not (localized.currency_subunit_label or "").strip():
+                return ""
             return (self.with_context(lang=lang).amount_to_text(amount) or "").strip()
         except Exception:  # noqa: BLE001 - defensive on purpose
             _logger.info("oski_amount_in_words: no words for %s %s (%s)",

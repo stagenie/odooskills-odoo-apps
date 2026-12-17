@@ -52,6 +52,15 @@ class TestAmountWords(TransactionCase):
         self.assertTrue(move.oski_amount_words)
         self.assertNotIn(" / ", move.oski_amount_words)
 
+    def test_currency_without_label_empty(self):
+        cur = self.env["res.currency"].create({
+            "name": "ZZT", "symbol": "Z", "currency_unit_label": "", "currency_subunit_label": "",
+        })
+        self.assertEqual(cur._oski_amount_words(10.0, "en_US"), "")
+        cur.currency_unit_label = "Zed"
+        self.assertEqual(cur._oski_amount_words(10.50, "en_US"), "")
+        self.assertIn("zed", cur._oski_amount_words(10.0, "en_US").lower())
+
     def test_unknown_lang_empty(self):
         self.assertEqual(self.eur._oski_amount_words(10.0, "xx_XX"), "")
 
