@@ -85,3 +85,5 @@ one email per document.
   to the document.
 - Document versions and approval workflows are out of scope (see the QMS
   Documents suite).
+- Uninstalling the module deletes all the documents and their attached
+  files (standard Odoo behaviour on model removal): export them first.
