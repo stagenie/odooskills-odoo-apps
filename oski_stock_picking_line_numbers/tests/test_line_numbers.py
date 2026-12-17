@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from lxml import etree, html as lxml_html
 
+from odoo.tests import Form
 from odoo.tests.common import TransactionCase, tagged
 
 
@@ -247,3 +248,16 @@ class TestOskiTransferLineNumbers(TransactionCase):
         self.assertEqual(len(moves), 2)
         self.assertEqual(
             {m.product_id: m.oski_line_number for m in moves}, {b: 1, a: 2})
+
+    def test_deleted_unsaved_line_not_counted(self):
+        """18: a line removed in the form, before saving, leaves the numbering."""
+        a, b, c = self.products
+        picking = self._picking([(a, 1, 10), (b, 1, 20), (c, 1, 30)])
+        with Form(picking) as form:
+            form.move_ids_without_package.remove(index=1)
+            numbers = []
+            for i in range(len(form.move_ids_without_package)):
+                with form.move_ids_without_package.edit(i) as line:
+                    numbers.append((line.product_id, line.oski_line_number))
+            self.assertEqual(numbers, [(a, 1), (c, 2)])
+        self.assertEqual(self._numbers(picking), [1, 2])

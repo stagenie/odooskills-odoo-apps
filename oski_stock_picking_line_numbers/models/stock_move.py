@@ -28,13 +28,17 @@ class StockMove(models.Model):
         counted, whatever its state, so a number never changes when a move is
         done or cancelled.
 
-        18: the Operations tab edits ``move_ids_without_package``; in a form
-        not saved yet its lines may be missing from ``move_ids``, so both are
-        read (a saved transfer has all its moves in ``move_ids``).
+        18: the Operations tab edits ``move_ids_without_package``. In the form
+        ``move_ids`` is not sent and is rebuilt from the saved record, so it
+        still holds lines deleted before saving and misses new ones. Number
+        ``move_ids_without_package`` plus only the moves its domain hides
+        (package-level moves of an "entire packs" operation type).
         """
         numbers = {}
         for picking in self.picking_id:
-            moves = list(picking.move_ids | picking.move_ids_without_package)
+            hidden = picking.move_ids.filtered(
+                lambda m: m.package_level_id and m.picking_type_entire_packs)
+            moves = list(picking.move_ids_without_package | hidden)
             ordered = sorted(
                 range(len(moves)),
                 key=lambda i: (moves[i].sequence, 0 if moves[i]._origin.id else 1,
