@@ -1,0 +1,99 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_product_code_sequence
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 15:58+0000\n"
+"PO-Revision-Date: 2026-12-17 15:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: oski_product_code_sequence
+#. odoo-python
+#: code:addons/oski_product_code_sequence/models/product_product.py:0
+msgid "%(count)s internal reference(s) assigned."
+msgstr "%(count)s référence(s) interne(s) attribuée(s)."
+
+#. module: oski_product_code_sequence
+#: model:ir.model.fields,help:oski_product_code_sequence.field_product_template__oski_code_duplicate
+msgid ""
+"A variant of this product has an internal reference used by another product "
+"visible to you."
+msgstr ""
+"Une variante de ce produit a une référence interne utilisée par un autre "
+"produit que vous voyez."
+
+#. module: oski_product_code_sequence
+#: model:ir.model.fields,help:oski_product_code_sequence.field_product_product__oski_code_duplicate
+msgid "Another product visible to you has the same internal reference."
+msgstr "Un autre produit que vous voyez a la même référence interne."
+
+#. module: oski_product_code_sequence
+#: model:ir.actions.server,name:oski_product_code_sequence.action_oski_assign_code_product
+#: model:ir.actions.server,name:oski_product_code_sequence.action_oski_assign_code_template
+msgid "Assign Internal Reference"
+msgstr "Attribuer la référence interne"
+
+#. module: oski_product_code_sequence
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_category__display_name
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_product__display_name
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_template__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: oski_product_code_sequence
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_product__oski_code_duplicate
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_template__oski_code_duplicate
+#: model_terms:ir.ui.view,arch_db:oski_product_code_sequence.product_template_search_view_inherit_oski_code_sequence
+msgid "Duplicate Reference"
+msgstr "Référence en double"
+
+#. module: oski_product_code_sequence
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_category__id
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_product__id
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: oski_product_code_sequence
+#: model_terms:ir.ui.view,arch_db:oski_product_code_sequence.product_category_form_view_inherit_oski_code_sequence
+msgid "Parent category or general sequence"
+msgstr "Catégorie parente ou séquence générale"
+
+#. module: oski_product_code_sequence
+#: model:ir.model,name:oski_product_code_sequence.model_product_template
+msgid "Product"
+msgstr "Produit"
+
+#. module: oski_product_code_sequence
+#: model:ir.model,name:oski_product_code_sequence.model_product_category
+msgid "Product Category"
+msgstr "Catégorie de produits"
+
+#. module: oski_product_code_sequence
+#: model:ir.model,name:oski_product_code_sequence.model_product_product
+msgid "Product Variant"
+msgstr "Variante de produit"
+
+#. module: oski_product_code_sequence
+#: model:ir.model.fields,field_description:oski_product_code_sequence.field_product_category__oski_code_sequence_id
+msgid "Reference Sequence"
+msgstr "Séquence de référence"
+
+#. module: oski_product_code_sequence
+#: model:ir.model.fields,help:oski_product_code_sequence.field_product_category__oski_code_sequence_id
+msgid ""
+"Sequence giving the internal reference of new products of this category. "
+"Empty: the sequence of the parent category, then the general sequence."
+msgstr ""
+"Séquence qui donne la référence interne des nouveaux produits de cette "
+"catégorie. Vide : la séquence de la catégorie parente, puis la séquence "
+"générale."
