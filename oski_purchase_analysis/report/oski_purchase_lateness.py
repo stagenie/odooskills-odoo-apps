@@ -31,7 +31,10 @@ class OskiPurchaseLateness(models.Model):
     def _oski_query(self):
         # Done receipts from a vendor linked to a purchase line. Returns to the
         # vendor (destination = vendor) and returns of returns (origin move set)
-        # are left out, so are cancelled moves (state done only).
+        # are left out, so are cancelled moves (state done only). The quantity is
+        # the quantity actually received (move "quantity", in the move unit),
+        # converted to the reference unit of the product: the demand
+        # (product_qty) would overstate "No Backorder" and understate over-receipts.
         return """
             WITH moves AS (
                 SELECT m.id, m.company_id, m.id AS move_id, m.picking_id,
@@ -39,7 +42,9 @@ class OskiPurchaseLateness(models.Model):
                        p.commercial_partner_id AS partner_id, m.product_id, t.uom_id,
                        l.date_planned, m.date AS date_done,
                        GREATEST(0, m.date::date - l.date_planned::date) AS days_late,
-                       m.product_qty AS quantity
+                       m.quantity
+                           * CASE WHEN mu.id IS NULL OR pu.id IS NULL OR pu.factor = 0
+                                  THEN 1 ELSE mu.factor / pu.factor END AS quantity
                 FROM stock_move m
                 JOIN purchase_order_line l ON l.id = m.purchase_line_id
                 JOIN purchase_order o ON o.id = l.order_id
@@ -48,6 +53,8 @@ class OskiPurchaseLateness(models.Model):
                 JOIN product_template t ON t.id = pp.product_tmpl_id
                 JOIN stock_location src ON src.id = m.location_id
                 JOIN stock_location dest ON dest.id = m.location_dest_id
+                LEFT JOIN uom_uom mu ON mu.id = m.product_uom
+                LEFT JOIN uom_uom pu ON pu.id = t.uom_id
                 WHERE m.state = 'done'
                   AND m.product_id = l.product_id
                   AND src.usage = 'supplier'

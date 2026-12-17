@@ -41,7 +41,9 @@ Purchase > Configuration > Settings > Purchase Analysis Pack, per company:
 - Price variance: the unit price is the untaxed line amount divided by the
   quantity in the reference unit of the product, so a box of 12 bought 120.00
   gives 10.00 per unit. The previous price is the one of the previous
-  confirmed line of the same product in the company (by confirmation date).
+  confirmed line of the same product in the company (by confirmation date),
+  looked up over the whole history: the first purchase of the period is
+  compared with the last one before it.
   The variance is empty for the first purchase or when the previous price is
   zero. The period average is weighted by quantity. Prices and variances are
   never summed in groups: variances have no group total.
@@ -49,13 +51,17 @@ Purchase > Configuration > Settings > Purchase Analysis Pack, per company:
   received in two receipts gives two rows, each judged on its own date.
   Days late = received date - expected arrival date of the line, in days,
   never negative. Returns to the vendor, returns of returns and cancelled
-  moves are left out. Quantities are in the reference unit of the product.
+  moves are left out. The quantity is the quantity actually received
+  (validated "No Backorder" for 6 of 10 gives 6; 12 received for 10 ordered
+  gives 12), converted to the reference unit of the product.
 - Backlog: to receive = ordered - received; received not billed = received -
   billed; billed not received = billed - received; each never negative and
   valued at the untaxed unit price of the line. Billed = quantity on posted
   vendor bills minus posted refunds: draft and cancelled bills do not count.
   Services and combo products have no receipt, so all three columns are 0 for
   them and they do not appear. Lines with nothing outstanding do not appear.
+  The age counts from the confirmation date, or from the order date when the
+  confirmation date is empty (imported orders).
 - Dependency: categories whose purchases over the period are zero or
   negative are left out. On a tie, the vendor with the lowest id is the main
   vendor.

@@ -62,14 +62,15 @@ class OskiPurchaseBacklog(models.Model):
             ), lines AS (
                 SELECT l.id, o.company_id, l.order_id, l.id AS purchase_line_id,
                        p.commercial_partner_id AS partner_id, o.user_id, l.product_id,
-                       l.product_uom_id, o.date_approve, c.currency_id,
+                       l.product_uom_id, COALESCE(o.date_approve, o.date_order) AS date_approve,
+                       c.currency_id,
                        l.product_qty,
                        COALESCE(l.qty_received, 0) AS qty_received,
                        COALESCE((SELECT b.qty FROM billed b
                                  WHERE b.purchase_line_id = l.id), 0) AS qty_billed,
                        t.type IN ('service', 'combo') AS no_receipt,
                        {AMOUNT_COMPANY} / l.product_qty AS unit_price,
-                       ({TODAY} - o.date_approve::date) AS age_days
+                       ({TODAY} - COALESCE(o.date_approve, o.date_order)::date) AS age_days
                 {CONFIRMED_LINES}
                   AND l.product_qty > 0
             ), amounts AS (

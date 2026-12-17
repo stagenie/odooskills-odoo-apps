@@ -107,15 +107,25 @@ class TestPurchaseAnalysis(TransactionCase):
         records = self.env[model].with_user(user) if user else self.env[model]
         return records.search(domain)
 
-    def _receive(self, order, qty):
-        """Validate the open receipt of the order for qty (backorder for the rest)."""
+    def _receive(self, order, qty, backorder=True):
+        """Validate the open receipt of the order for qty (backorder for the rest,
+        unless backorder=False: "No Backorder")."""
         picking = order.picking_ids.filtered(lambda p: p.state not in ("done", "cancel"))
         self.assertEqual(len(picking), 1)
         move = picking.move_ids
         move.quantity = qty
         move.picked = True
-        picking._action_done()
+        picking.with_context(cancel_backorder=not backorder)._action_done()
         return move
+
+    def _set_late(self, order, move, days):
+        line = order.order_line
+        planned = fields.Datetime.now() - timedelta(days=10)
+        line.date_planned = planned
+        self.env.flush_all()
+        self.env.cr.execute("UPDATE stock_move SET date = %s WHERE id = %s",
+                            (planned + timedelta(days=days), move.id))
+        return line
 
     def _bill(self, order, move_type, qty, post=True):
         line = order.order_line
@@ -205,6 +215,66 @@ class TestPurchaseAnalysis(TransactionCase):
         returned._action_done()
         rows = self._rows("oski.purchase.lateness", [("purchase_line_id", "=", line.id)])
         self.assertEqual(len(rows), 2)
+
+    def test_no_backorder_partial(self):
+        order = self._order(self.company_main, self.vendor, [(self.p_late, 10, 5.0)], 15)
+        move = self._receive(order, 6, backorder=False)
+        self.assertEqual(move.state, "done")
+        self.assertFalse(order.picking_ids.filtered(lambda p: p.state not in ("done", "cancel")))
+        line = self._set_late(order, move, 3)
+        row = self._rows("oski.purchase.lateness", [("purchase_line_id", "=", line.id)])
+        self.assertEqual(len(row), 1)
+        self.assertAlmostEqual(row.quantity, 6.0)
+        self.assertAlmostEqual(row.late_quantity, 6.0)
+        self.assertEqual(row.days_late, 3)
+
+    def test_over_receipt(self):
+        order = self._order(self.company_main, self.vendor, [(self.p_late, 10, 5.0)], 15)
+        move = self._receive(order, 12)
+        line = self._set_late(order, move, 0)
+        row = self._rows("oski.purchase.lateness", [("purchase_line_id", "=", line.id)])
+        self.assertEqual(len(row), 1)
+        self.assertAlmostEqual(row.quantity, 12.0)
+        self.assertAlmostEqual(row.late_quantity, 0.0)
+
+    def test_receipt_in_box_unit(self):
+        # a line bought in boxes of 12: quantities are in the reference unit
+        order = self._order(self.company_main, self.vendor, [(self.p_box, 2, 120.0, self.box12)], 15)
+        move = order.order_line.move_ids
+        # Odoo 19 converts the receipt move to the product unit
+        # (purchase_stock purchase_order_line.py:230, _adjust_uom_quantities)
+        self.assertEqual(move.product_uom, self.unit)
+        move = self._receive(order, 24)
+        line = self._set_late(order, move, 2)
+        row = self._rows("oski.purchase.lateness", [("purchase_line_id", "=", line.id)])
+        self.assertAlmostEqual(row.quantity, 24.0)
+        self.assertAlmostEqual(row.late_quantity, 24.0)
+        # a move kept in boxes (unit not converted) is converted by the view
+        self.env.cr.execute("UPDATE stock_move SET product_uom = %s, quantity = 2 WHERE id = %s",
+                            (self.box12.id, move.id))
+        row = self._rows("oski.purchase.lateness", [("purchase_line_id", "=", line.id)])
+        self.assertAlmostEqual(row.quantity, 24.0)
+
+    def test_previous_price_before_period(self):
+        # bought 400 days ago at 8.00, then 10 days ago at 10.00: the first line of
+        # the 12-month period still gets its real previous price
+        self._order(self.company_main, self.vendor, [(self.p_dep, 1, 8.0)], 400)
+        recent = self._order(self.company_main, self.vendor, [(self.p_dep, 1, 10.0)], 10)
+        rows = self._rows("oski.purchase.price.variance", [
+            ("company_id", "=", self.company_main.id), ("product_id", "=", self.p_dep.id)])
+        self.assertEqual(rows.purchase_line_id, recent.order_line)
+        self.assertAlmostEqual(rows.previous_price, 8.0)
+        self.assertAlmostEqual(rows.variance_pct, 25.0)
+        # the period average only uses lines of the period
+        self.assertAlmostEqual(rows.period_avg_price, 10.0)
+
+    def test_backlog_age_without_approval_date(self):
+        order = self._order(self.company_main, self.vendor, [(self.p_gen, 1, 10.0)], 45)
+        self.env.cr.execute("UPDATE purchase_order SET date_approve = NULL WHERE id = %s",
+                            (order.id,))
+        row = self._rows("oski.purchase.backlog", [("order_id", "=", order.id)])
+        self.assertEqual(row.age_days, 45)
+        self.assertEqual(row.age_bucket, "31-60")
 
     # --------------------------------------------------------------- backlog
     def test_refund_netted(self):

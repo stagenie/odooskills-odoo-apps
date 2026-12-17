@@ -46,19 +46,28 @@ class OskiPurchasePriceVariance(models.Model):
                        o.date_approve, c.currency_id,
                        l.product_uom_qty AS quantity,
                        {AMOUNT_COMPANY} AS amount,
-                       {AMOUNT_COMPANY} / l.product_uom_qty AS unit_price
+                       {AMOUNT_COMPANY} / l.product_uom_qty AS unit_price,
+                       {PERIOD} AS in_period
                 {CONFIRMED_LINES}
-                  AND {PERIOD}
+                  AND o.date_approve IS NOT NULL
                   AND l.product_uom_qty > 0
-            ), windowed AS (
+            ), history AS (
+                -- previous price over the whole history, so that the first line
+                -- of the period still gets the price paid before the period
                 SELECT li.*,
                        LAG(li.unit_price) OVER (
                            PARTITION BY li.company_id, li.product_id
-                           ORDER BY li.date_approve, li.id) AS previous_price,
-                       SUM(li.amount) OVER w_product / SUM(li.quantity) OVER w_product
-                           AS period_avg_price
+                           ORDER BY li.date_approve, li.id) AS previous_price
                 FROM lines li
-                WINDOW w_product AS (PARTITION BY li.company_id, li.product_id)
+            ), windowed AS (
+                SELECT h.id, h.company_id, h.order_id, h.purchase_line_id, h.partner_id,
+                       h.product_id, h.uom_id, h.date_approve, h.currency_id, h.quantity,
+                       h.amount, h.unit_price, h.previous_price,
+                       SUM(h.amount) OVER w_product / SUM(h.quantity) OVER w_product
+                           AS period_avg_price
+                FROM history h
+                WHERE h.in_period
+                WINDOW w_product AS (PARTITION BY h.company_id, h.product_id)
             )
             SELECT w.*,
                    CASE WHEN w.previous_price IS NULL OR w.previous_price = 0 THEN NULL
