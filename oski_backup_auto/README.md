@@ -20,10 +20,14 @@ copy to an SFTP server. Administrators only.
 - File name `<database>_<YYYYMMDD_HHMMSS>.<zip|dump>` (UTC time). The file is
   first written as `.part`, then renamed; a failed run leaves no partial file.
   Backup files are created with mode `600`.
-- Rotation: only the `keep_count` newest files named
-  `<database>_<YYYYMMDD_HHMMSS>.zip|dump` are kept; leftover
-  `<database>_<YYYYMMDD_HHMMSS>.zip|dump.part` files older than 24 hours
-  (interrupted runs) are removed. No other file of the folder is ever deleted.
+- Rotation, per configuration and per format: only the `keep_count` newest
+  files named `<database>_<YYYYMMDD_HHMMSS>.<ext>` (`<ext>` = `zip` or `dump`,
+  the format of the configuration) are kept; leftover `.<ext>.part` files of
+  this database older than 24 hours (interrupted runs) are removed. No other
+  file of the folder is ever deleted: a zip configuration never touches the
+  dumps, and the reverse.
+- Two active configurations cannot use the same folder (resolved with
+  `realpath`) with the same format.
 - Log of every run: date, state, file, size, SFTP state, message.
 - Failure mail (plain text) to the alert email, otherwise the company email.
 - Optional SFTP copy (requires the `paramiko` Python library). Unknown server

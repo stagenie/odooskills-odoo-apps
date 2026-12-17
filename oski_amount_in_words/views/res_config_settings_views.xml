@@ -7,7 +7,7 @@
         <field name="arch" type="xml">
             <xpath expr="//setting[@id='total_amount_words']" position="after">
                 <setting id="oski_amount_words_setting" string="Amount in Words"
-                         help="Language of the amount in words: the document language only, or the document language followed by Arabic. Invoices follow the option above; quotations and purchase orders always print it.">
+                         help="Language of the amount in words: the document language only, or the document language followed by Arabic. Invoices follow the option above; quotations and purchase orders always print it. Installs Arabic if needed.">
                     <field name="oski_amount_words_mode"/>
                 </setting>
             </xpath>

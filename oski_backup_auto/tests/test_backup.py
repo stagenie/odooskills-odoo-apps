@@ -93,10 +93,38 @@ class TestOskiBackup(TransactionCase):
         ]
         for name in foreign:
             self._touch(name)
-        config = self._config(keep_count=1)
+        config = self._config(keep_count=1, backup_format="zip")
         config._oski_rotate()
         left = set(os.listdir(self.folder))
         self.assertEqual(left, set(foreign) | {"%s_20260109_000000.zip" % self.dbname})
+
+    def test_rotation_zip_and_dump_share_folder(self):
+        zips = ["%s_202601%02d_000000.zip" % (self.dbname, day) for day in range(1, 6)]
+        dumps = ["%s_202602%02d_000000.dump" % (self.dbname, day) for day in range(1, 6)]
+        for name in zips + dumps:
+            self._touch(name)
+        zip_config = self._config(name="Zip", backup_format="zip", keep_count=1)
+        dump_config = self._config(name="Dump", backup_format="dump", keep_count=3)
+        zip_config._oski_rotate()
+        # The zip configuration keeps its newest zip and never touches the dumps.
+        self.assertEqual(set(os.listdir(self.folder)), set(zips[-1:] + dumps))
+        dump_config._oski_rotate()
+        self.assertEqual(set(os.listdir(self.folder)), set(zips[-1:] + dumps[-3:]))
+
+    def test_same_folder_same_format_refused(self):
+        self._config(name="First", backup_format="zip")
+        with self.assertRaises(ValidationError):
+            self._config(name="Second", backup_format="zip", folder=self.folder + "/")
+        link = self.folder + "_link"
+        os.symlink(self.folder, link)
+        self.addCleanup(os.remove, link)
+        with self.assertRaises(ValidationError):
+            self._config(name="Third", backup_format="zip", folder=link)
+        # Another format in the same folder, or an archived twin, is allowed.
+        self._config(name="Dump", backup_format="dump")
+        archived = self._config(name="Archived", backup_format="zip", active=False)
+        with self.assertRaises(ValidationError):
+            archived.active = True
 
     @mute_logger(LOGGER)
     def test_unwritable_folder(self):

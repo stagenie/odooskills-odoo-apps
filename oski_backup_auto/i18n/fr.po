@@ -354,6 +354,16 @@ msgstr "Le port SFTP doit être compris entre 1 et 65535."
 #. odoo-python
 #: code:addons/oski_backup_auto/models/oski_backup_config.py:0
 msgid ""
+"The active configuration %(other)s already writes %(format)s backups into "
+"this folder. Use another folder or another format."
+msgstr ""
+"La configuration active %(other)s écrit déjà des sauvegardes %(format)s dans"
+" ce dossier. Choisissez un autre dossier ou un autre format."
+
+#. module: oski_backup_auto
+#. odoo-python
+#: code:addons/oski_backup_auto/models/oski_backup_config.py:0
+msgid ""
 "The automatic backup of the database %(db)s failed.\n"
 "\n"
 "Configuration: %(config)s\n"

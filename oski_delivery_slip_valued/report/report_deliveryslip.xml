@@ -13,7 +13,7 @@
         </xpath>
         <xpath expr="//table[@name='stock_move_table']//tr[@t-foreach='lines']/td[last()]" position="after">
             <t t-if="o.oski_is_valued">
-                <t t-if="move.sale_line_id">
+                <t t-if="move._oski_is_priced()">
                     <td class="text-end" name="td_sm_price"><span t-out="move.oski_price_unit" t-options="{'widget': 'monetary', 'display_currency': move.oski_currency_id}"/></td>
                     <td class="text-end" name="td_sm_discount"><span t-out="move.oski_discount" t-options="{'widget': 'float', 'precision': 2}"/></td>
                     <td class="text-end" name="td_sm_subtotal"><span t-out="move.oski_subtotal" t-options="{'widget': 'monetary', 'display_currency': move.oski_currency_id}"/></td>
@@ -33,7 +33,7 @@
         </xpath>
         <!-- Totals, placed before the backorders block (the stamp / signature anchor is untouched) -->
         <xpath expr="//t[@t-set='backorders']" position="before">
-            <div t-if="o.oski_is_valued and o.move_ids.filtered('sale_line_id')"
+            <div t-if="o.oski_is_valued and o._oski_priced_moves()"
                  class="oski_valued_totals row justify-content-end mt-3" name="oski_valued_totals">
                 <div class="col-5">
                     <table class="table table-sm table-borderless">
@@ -62,7 +62,7 @@
         </xpath>
         <xpath expr="//table[@name='stock_backorder_table']//tr[@t-foreach]/td[last()]" position="after">
             <t t-if="o.oski_is_valued">
-                <t t-if="bo_line.sale_line_id">
+                <t t-if="bo_line._oski_is_priced()">
                     <t t-set="bo_sub" t-value="bo_line._oski_amounts(bo_line.product_uom_qty)[0]"/>
                     <td class="text-end" name="td_sb_price"><span t-out="bo_line.oski_price_unit" t-options="{'widget': 'monetary', 'display_currency': bo_line.oski_currency_id}"/></td>
                     <td class="text-end" name="td_sb_subtotal"><span t-out="bo_sub" t-options="{'widget': 'monetary', 'display_currency': bo_line.oski_currency_id}"/></td>
