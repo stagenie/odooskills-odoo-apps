@@ -1,0 +1,88 @@
+# -*- coding: utf-8 -*-
+from odoo.tests.common import TransactionCase, tagged
+
+
+@tagged("post_install", "-at_install")
+class TestOskiPurchaseLineNumbers(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env["res.lang"]._activate_lang("en_US")
+        cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
+        cls.env.user.lang = "en_US"
+        cls.partner = cls.env["res.partner"].create({"name": "Vendor Oski", "lang": "en_US"})
+        cls.products = cls.env["product.product"].create(
+            [{"name": "Product %s" % n} for n in "ABC"])
+
+    def _line(self, product, sequence):
+        return (0, 0, {"product_id": product.id, "product_qty": 1.0, "sequence": sequence})
+
+    def _order(self, lines):
+        return self.env["purchase.order"].create(
+            {"partner_id": self.partner.id, "order_line": lines})
+
+    def _numbers(self, order):
+        return order.order_line.sorted(lambda l: (l.sequence, l.id)).mapped("oski_line_number")
+
+    def test_numbers_skip_sections(self):
+        order = self._order([
+            (0, 0, {"display_type": "line_section", "product_qty": 0, "name": "Sec", "sequence": 5}),
+            self._line(self.products[0], 10),
+            (0, 0, {"display_type": "line_note", "product_qty": 0, "name": "Note", "sequence": 15}),
+            self._line(self.products[1], 20),
+            (0, 0, {"display_type": "line_subsection", "product_qty": 0, "name": "Sub", "sequence": 25}),
+            self._line(self.products[2], 30),
+        ])
+        self.assertEqual(self._numbers(order), [0, 1, 0, 2, 0, 3])
+
+    def test_resequence_renumbers(self):
+        order = self._order([self._line(p, s) for p, s in
+                             zip(self.products, (10, 20, 30))])
+        line_a = order.order_line.filtered(lambda l: l.product_id == self.products[0])
+        line_c = order.order_line.filtered(lambda l: l.product_id == self.products[2])
+        line_a.sequence = 50
+        line_c.sequence = 1
+        self.assertEqual(line_c.oski_line_number, 1)
+        self.assertEqual(line_a.oski_line_number, 3)
+        # removing a line renumbers the following ones
+        line_b = order.order_line.filtered(lambda l: l.product_id == self.products[1])
+        order.write({"order_line": [(2, line_b.id)]})
+        self.assertEqual(line_a.oski_line_number, 2)
+
+    def test_pdf_shows_numbers(self):
+        order = self._order([
+            (0, 0, {"display_type": "line_section", "product_qty": 0, "name": "Sec", "sequence": 5}),
+            self._line(self.products[0], 10),
+            (0, 0, {"display_type": "line_note", "product_qty": 0, "name": "Note", "sequence": 15}),
+            self._line(self.products[1], 20),
+        ])
+        Report = self.env["ir.actions.report"]
+        rfq = Report._render_qweb_html(
+            "purchase.report_purchase_quotation", order.ids)[0].decode()
+        po = Report._render_qweb_html(
+            "purchase.action_report_purchase_order", order.ids)[0].decode()
+        for label, html in (("RFQ", rfq), ("PO", po)):
+            for name in ("th_oski_line_number", "td_oski_line_number",
+                         "td_oski_line_number_section"):
+                self.assertIn('name="%s"' % name, html, label)
+        self.assertIn('name="td_oski_line_number_note"', po)
+        self.assertEqual(rfq.count('name="td_oski_line_number"'), 2)
+        self.assertEqual(po.count('name="td_oski_line_number"'), 2)
+
+    def test_rfq_from_request_numbered(self):
+        if "oski.purchase.request" not in self.env:
+            self.skipTest("oski_purchase_request not installed")
+        vendor = self.env["res.partner"].create({"name": "Vendor Req"})
+        products = self.env["product.product"].create([
+            {"name": "ReqP %s" % n, "type": "consu", "purchase_ok": True,
+             "seller_ids": [(0, 0, {"partner_id": vendor.id, "price": 3.0})]}
+            for n in "AB"])
+        request = self.env["oski.purchase.request"].create({
+            "line_ids": [(0, 0, {"product_id": p.id, "product_qty": 1.0}) for p in products]})
+        request.action_submit()
+        request.action_approve()
+        request.action_create_rfq()
+        orders = self.env["purchase.order"].search([("partner_id", "=", vendor.id)])
+        self.assertTrue(orders)
+        self.assertEqual(self._numbers(orders[0]), [1, 2])
