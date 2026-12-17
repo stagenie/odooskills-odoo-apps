@@ -13,6 +13,12 @@ plans one reminder activity for the responsible user before the expiry date.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_documents.png",
+        "static/description/screenshot_02_document.png",
+        "static/description/screenshot_03_contact.png",
+    ],
     "depends": ["contacts", "mail"],
     "data": [
         "security/oski_partner_document_security.xml",

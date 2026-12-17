@@ -4,7 +4,7 @@
     "category": "Technical",
     "summary": "Corner ribbon showing the environment (test, staging...) from system parameters.",
     "description": """
-Shows a diagonal ribbon in the top-left corner of the backend, with a text and
+Shows a diagonal ribbon in the bottom-left corner of the backend, with a text and
 colors taken from system parameters. Empty text means no ribbon at all, so a
 restored production database never shows one by mistake.
 """,
@@ -12,6 +12,12 @@ restored production database never shows one by mistake.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_list.png",
+        "static/description/screenshot_02_phone.png",
+        "static/description/screenshot_03_parameters.png",
+    ],
     "depends": ["web"],
     "data": ["data/ir_config_parameter.xml"],
     "assets": {

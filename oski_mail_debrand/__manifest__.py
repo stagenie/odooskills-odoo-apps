@@ -12,6 +12,12 @@ name, logo, contact details and unfollow link stay in place.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_email_debranded.png",
+        "static/description/screenshot_02_email_standard.png",
+        "static/description/screenshot_03_settings.png",
+    ],
     "depends": ["mail", "portal", "base_setup"],
     "data": [
         "views/res_config_settings_views.xml",

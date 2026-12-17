@@ -1,6 +1,7 @@
 # Environment Ribbon
 
-Diagonal ribbon in the top-left corner of the backend, driven by system parameters
+Diagonal ribbon in the bottom-left corner of the backend (bottom-right in right-to-left
+languages, a small tag at the bottom on phones), driven by system parameters
 (Settings > Technical > System Parameters, developer mode):
 
 | Key | Meaning |

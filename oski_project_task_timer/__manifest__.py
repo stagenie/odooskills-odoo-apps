@@ -17,6 +17,14 @@ receives an activity instead.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_kanban.png",
+        "static/description/screenshot_02_running.png",
+        "static/description/screenshot_03_stop.png",
+        "static/description/screenshot_04_timesheet.png",
+        "static/description/screenshot_05_timers.png",
+    ],
     "depends": ["hr_timesheet"],
     "data": [
         "security/ir.model.access.csv",
