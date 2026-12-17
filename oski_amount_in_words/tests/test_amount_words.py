@@ -110,3 +110,31 @@ class TestAmountWords(TransactionCase):
         html = self._html(self._invoice(self.partner_en))
         self.assertNotIn("Total amount in words", html)
         self.assertNotIn("Amount in words", html)
+
+    def test_installed_lang_unknown_to_num2words_empty(self):
+        # Greek: installed, but num2words has no converter (core falls back to English words).
+        self.env["res.lang"]._activate_lang("el_GR")
+        self.assertTrue(self.eur.with_context(lang="el_GR").amount_to_text(10.0))
+        self.assertEqual(self.eur._oski_amount_words(10.0, "el_GR"), "")
+        iso = self.env["res.lang"]._lang_get("el_GR").iso_code
+        self.assertFalse(self.env["res.currency"]._oski_num2words_supports(iso))
+        partner_el = self.env["res.partner"].create({"name": "Client EL", "lang": "el_GR"})
+        self.company.oski_amount_words_mode = "document_ar"
+        move = self._invoice(partner_el)
+        self.assertEqual(move.oski_amount_words, "")
+
+    def test_settings_arabic_mode_installs_arabic(self):
+        arabic = self.env["res.lang"].with_context(active_test=False).search([("code", "=", "ar_001")])
+        self.env["res.partner"].with_context(active_test=False).search(
+            [("lang", "=", "ar_001")]).lang = "en_US"
+        self.env["res.users"].with_context(active_test=False).search(
+            [("lang", "=", "ar_001")]).lang = "en_US"
+        arabic.active = False
+        self.company.oski_amount_words_mode = "document"
+        self.assertEqual(self.eur._oski_amount_words(10.0, "ar_001"), "")
+        settings = self.env["res.config.settings"].create({"oski_amount_words_mode": "document_ar"})
+        settings.execute()
+        self.assertEqual(self.company.oski_amount_words_mode, "document_ar")
+        self.assertTrue(arabic.active)
+        _words, arabic_words = self._invoice(self.partner_en)._oski_amount_words_parts()
+        self.assertTrue(any("ا" <= c <= "ي" for c in arabic_words), arabic_words)

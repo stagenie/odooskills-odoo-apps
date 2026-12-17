@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 07:28+0000\n"
-"PO-Revision-Date: 2026-12-17 07:28+0000\n"
+"POT-Creation-Date: 2026-12-17 09:11+0000\n"
+"PO-Revision-Date: 2026-12-17 09:11+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -67,11 +67,6 @@ msgid "Disc.%"
 msgstr ""
 
 #. module: oski_delivery_slip_valued
-#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_discount
-msgid "Discount (%)"
-msgstr ""
-
-#. module: oski_delivery_slip_valued
 #: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_company__display_name
 #: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_res_partner__display_name
@@ -116,18 +111,36 @@ msgid "Slip Currency"
 msgstr ""
 
 #. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_discount
+msgid "Slip Discount (%)"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_subtotal
+msgid "Slip Subtotal"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_tax_amount
+msgid "Slip Taxes"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
+#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_price_unit
+msgid "Slip Unit Price"
+msgstr ""
+
+#. module: oski_delivery_slip_valued
 #: model:ir.model,name:oski_delivery_slip_valued.model_stock_move
 msgid "Stock Move"
 msgstr ""
 
 #. module: oski_delivery_slip_valued
-#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_subtotal
 #: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.report_delivery_document_valued
 msgid "Subtotal"
 msgstr ""
 
 #. module: oski_delivery_slip_valued
-#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_tax_amount
 #: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_picking__oski_amount_tax
 #: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.report_delivery_document_valued
 msgid "Taxes"
@@ -144,7 +157,6 @@ msgid "Transfer"
 msgstr ""
 
 #. module: oski_delivery_slip_valued
-#: model:ir.model.fields,field_description:oski_delivery_slip_valued.field_stock_move__oski_price_unit
 #: model_terms:ir.ui.view,arch_db:oski_delivery_slip_valued.report_delivery_document_valued
 msgid "Unit Price"
 msgstr ""

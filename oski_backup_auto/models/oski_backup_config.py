@@ -83,6 +83,21 @@ class OskiBackupConfig(models.Model):
             if _has_parent_reference(folder):
                 raise ValidationError(_("The backup folder must not contain '..'."))
 
+    @api.constrains("folder", "backup_format", "active")
+    def _check_folder_unique(self):
+        """Two active configurations writing the same format into the same
+        folder would rotate each other's backups."""
+        actives = self.search([("active", "=", True)])
+        for config in self.filtered("active"):
+            real = os.path.realpath(config.folder or "")
+            for other in actives - config:
+                if (other.backup_format == config.backup_format
+                        and os.path.realpath(other.folder or "") == real):
+                    raise ValidationError(_(
+                        "The active configuration %(other)s already writes %(format)s backups "
+                        "into this folder. Use another folder or another format.",
+                        other=other.name, format=config.backup_format))
+
     @api.constrains("sftp_path")
     def _check_sftp_path(self):
         for config in self:
@@ -150,7 +165,10 @@ class OskiBackupConfig(models.Model):
         }
 
     def _oski_file_pattern(self):
-        return re.compile(r"^%s_\d{8}_\d{6}\.(zip|dump)$" % re.escape(self.env.cr.dbname))
+        """Backups of this database in this configuration's format only: a zip
+        configuration never rotates the dumps of another one, and the reverse."""
+        return re.compile(r"^%s_\d{8}_\d{6}\.%s$" % (
+            re.escape(self.env.cr.dbname), re.escape(EXTENSIONS[self.backup_format])))
 
     def _oski_redact(self, text):
         """Remove the SFTP password from any text stored or mailed."""
@@ -295,8 +313,9 @@ class OskiBackupConfig(models.Model):
     # Rotation
     # ------------------------------------------------------------------
     def _oski_rotate(self):
-        """Delete the backups of this database beyond keep_count, and this
-        database's .part files older than 24 h. Returns the deleted names."""
+        """Delete the backups of this database in this configuration's format
+        beyond keep_count, and the matching .part files older than 24 h.
+        Returns the deleted names."""
         self.ensure_one()
         pattern = self._oski_file_pattern()
         part_pattern = re.compile(pattern.pattern[:-1] + r"\.part$")

@@ -9,23 +9,31 @@ class StockMove(models.Model):
         "res.currency", compute="_compute_oski_values", string="Slip Currency")
     oski_price_unit = fields.Monetary(
         compute="_compute_oski_values", currency_field="oski_currency_id",
-        string="Unit Price")
-    oski_discount = fields.Float(compute="_compute_oski_values", string="Discount (%)")
+        string="Slip Unit Price")
+    oski_discount = fields.Float(compute="_compute_oski_values", string="Slip Discount (%)")
     oski_subtotal = fields.Monetary(
         compute="_compute_oski_values", currency_field="oski_currency_id",
-        string="Subtotal")
+        string="Slip Subtotal")
     oski_tax_amount = fields.Monetary(
         compute="_compute_oski_values", currency_field="oski_currency_id",
-        string="Taxes")
+        string="Slip Taxes")
+
+    def _oski_is_priced(self):
+        """True when this move is valued from its sale line. A kit component
+        (phantom bill of materials) carries the kit's sale line but another
+        product: it is listed without prices and kept out of the totals."""
+        self.ensure_one()
+        line = self.sale_line_id
+        return bool(line) and self.product_id == line.product_id
 
     def _oski_amounts(self, qty):
         """Return (subtotal, tax) of `qty` (in the move unit) at the sale line price."""
         self.ensure_one()
-        line = self.sale_line_id
-        if not line:
+        if not self._oski_is_priced():
             return 0.0, 0.0
+        line = self.sale_line_id
         if line.product_uom and self.product_uom and line.product_uom != self.product_uom:
-            qty = self.product_uom._compute_quantity(qty, line.product_uom)
+            qty = self.product_uom._compute_quantity(qty, line.product_uom, raise_if_failure=False)
         currency = line.currency_id
         if not line.product_uom_qty:
             return 0.0, 0.0
@@ -33,14 +41,15 @@ class StockMove(models.Model):
         return (currency.round(line.price_subtotal * ratio),
                 currency.round(line.price_tax * ratio))
 
-    @api.depends("quantity", "sale_line_id", "sale_line_id.price_unit",
+    @api.depends("quantity", "product_id", "sale_line_id", "sale_line_id.product_id",
+                 "sale_line_id.price_unit",
                  "sale_line_id.discount", "sale_line_id.tax_id",
                  "sale_line_id.price_subtotal", "sale_line_id.price_tax",
                  "sale_line_id.product_uom_qty", "sale_line_id.currency_id")
     def _compute_oski_values(self):
         for move in self:
             line = move.sale_line_id
-            if line:
+            if move._oski_is_priced():
                 subtotal, tax = move._oski_amounts(move.quantity)
                 move.oski_currency_id = line.currency_id
                 move.oski_price_unit = line.price_unit
@@ -57,7 +66,7 @@ class StockMove(models.Model):
     def _oski_row_values(self, qty):
         """Price cells of a report row for `qty` of this move (per-serial rows)."""
         self.ensure_one()
-        if not self.sale_line_id:
+        if not self._oski_is_priced():
             return {}
         return {
             "price_unit": self.oski_price_unit,

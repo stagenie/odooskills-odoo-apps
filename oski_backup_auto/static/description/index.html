@@ -15,7 +15,7 @@
     <li style="line-height: 1.6; color: #374151;">&#127769; <strong>Daily, scheduled</strong> &#8212; one scheduled action runs every active configuration; a Back up now button runs one at once.</li>
     <li style="line-height: 1.6; color: #374151;">&#128476;&#65039; <strong>Two formats</strong> &#8212; database + files as a zip (the same layout as Odoo&#x27;s database manager), or database only as a dump.</li>
     <li style="line-height: 1.6; color: #374151;">&#128193; <strong>A folder of your server</strong> &#8212; an absolute path, created if needed; files named database_date_time.</li>
-    <li style="line-height: 1.6; color: #374151;">&#9851;&#65039; <strong>Rotation</strong> &#8212; keeps the newest backups you ask for, and never deletes a file it did not write.</li>
+    <li style="line-height: 1.6; color: #374151;">&#9851;&#65039; <strong>Rotation</strong> &#8212; keeps the newest backups you ask for, counted per format, and never deletes a file it did not write. Two active configurations cannot share a folder and a format.</li>
     <li style="line-height: 1.6; color: #374151;">&#128203; <strong>A log of every run</strong> &#8212; date, state, file, size and message; failed runs in red.</li>
     <li style="line-height: 1.6; color: #374151;">&#9993;&#65039; <strong>A mail on failure</strong> &#8212; to the alert address, or the company email; no partial file is left behind.</li>
     <li style="line-height: 1.6; color: #374151;">&#128272; <strong>SFTP copy, optional</strong> &#8212; each backup copied to an SFTP server when the paramiko library is installed; unknown server keys refused by default.</li>
