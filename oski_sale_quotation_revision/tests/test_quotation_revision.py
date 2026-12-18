@@ -24,6 +24,17 @@ class TestQuotationRevision(TransactionCase):
         cls.product_b = cls.env["product.product"].create(
             {"name": "Rev Product B", "list_price": 50.0})
         cls.order = cls._make_order(cls)
+        cls.combo_item_product = cls.env["product.product"].create(
+            {"name": "Rev Combo Item", "list_price": 20.0})
+        cls.combo = cls.env["product.combo"].create({
+            "name": "Rev Combo",
+            "combo_item_ids": [Command.create({
+                "product_id": cls.combo_item_product.id})],
+        })
+        cls.combo_product = cls.env["product.product"].create({
+            "name": "Rev Combo Product", "type": "combo", "list_price": 30.0,
+            "combo_ids": [Command.link(cls.combo.id)],
+        })
 
     def _make_order(self, user=None):
         env = self.env if user is None else self.env(user=user)
@@ -80,9 +91,15 @@ class TestQuotationRevision(TransactionCase):
 
     def test_restore_puts_lines_back(self):
         order = self.order
+        section = order.order_line.filtered(
+            lambda l: l.display_type == "line_section")
+        section.write({"collapse_prices": True, "collapse_composition": True})
+        order.note = "<p>Original terms</p>"
         before = self._signature(order)
         total = order.amount_total
         order.action_oski_new_revision()
+        order.note = "<p>Changed terms</p>"
+        section.write({"collapse_prices": False, "collapse_composition": False})
         order.order_line.filtered("product_id")[0].write(
             {"price_unit": 1.0, "discount": 0.0, "tax_ids": [Command.clear()]})
         order.order_line.filtered(lambda l: l.display_type).unlink()
@@ -91,6 +108,11 @@ class TestQuotationRevision(TransactionCase):
             lambda r: r.revision_number == 0).action_restore()
         self.assertEqual(self._signature(order), before)
         self.assertEqual(order.amount_total, total)
+        section = order.order_line.filtered(
+            lambda l: l.display_type == "line_section")
+        self.assertTrue(section.collapse_prices)
+        self.assertTrue(section.collapse_composition)
+        self.assertIn("Original terms", order.note)
         self.assertEqual(
             order.order_line.filtered("display_type").mapped("display_type"),
             ["line_section", "line_note"])
@@ -165,3 +187,25 @@ class TestQuotationRevision(TransactionCase):
         })
         self.assertFalse(self.env["oski.sale.order.revision"].with_user(other).search(
             [("order_id", "=", order.id)]))
+
+    def test_restore_keeps_combo_links(self):
+        order = self.env["sale.order"].create({"partner_id": self.partner.id})
+        parent = self.env["sale.order.line"].create({
+            "order_id": order.id, "product_id": self.combo_product.id,
+            "product_uom_qty": 2})
+        item = self.env["sale.order.line"].create({
+            "order_id": order.id, "product_id": self.combo_item_product.id,
+            "product_uom_qty": 2, "linked_line_id": parent.id,
+            "combo_item_id": self.combo.combo_item_ids.id})
+        total = order.amount_total
+        order.action_oski_new_revision()
+        order.order_line.unlink()
+        self.assertFalse(order.order_line)
+        order.oski_revision_ids.action_restore()
+        parent = order.order_line.filtered(
+            lambda l: l.product_id == self.combo_product)
+        item = order.order_line.filtered(
+            lambda l: l.product_id == self.combo_item_product)
+        self.assertEqual(item.linked_line_id, parent)
+        self.assertEqual(item.combo_item_id, self.combo.combo_item_ids)
+        self.assertEqual(order.amount_total, total)

@@ -35,21 +35,7 @@ class SaleOrder(models.Model):
         """Save the current state of the quotation and return the revision."""
         self.ensure_one()
         self._oski_check_revisable()
-        line_vals = []
-        for line in self.order_line.sorted(lambda l: (l.sequence, l.id)):
-            line_vals.append(Command.create({
-                "sequence": line.sequence,
-                "display_type": line.display_type,
-                "product_id": line.product_id.id,
-                "name": line.name,
-                "product_uom_qty": line.product_uom_qty,
-                "product_uom_id": line.product_uom_id.id,
-                "price_unit": line.price_unit,
-                "discount": line.discount,
-                "tax_ids": [Command.set(line.tax_ids.ids)],
-                "price_subtotal": line.price_subtotal,
-            }))
-        return self.env["oski.sale.order.revision"].create({
+        revision = self.env["oski.sale.order.revision"].create({
             "order_id": self.id,
             "revision_number": self.oski_revision_number,
             "user_id": self.env.user.id,
@@ -59,9 +45,31 @@ class SaleOrder(models.Model):
             "currency_id": self.currency_id.id,
             "pricelist_id": self.pricelist_id.id,
             "payment_term_id": self.payment_term_id.id,
+            "terms_note": self.note,
             "note": note or self.env.context.get("oski_revision_note") or False,
-            "line_ids": line_vals,
         })
+        order_lines = self.order_line.sorted(lambda l: (l.sequence, l.id))
+        rev_lines = self.env["oski.sale.order.revision.line"].create([{
+            "revision_id": revision.id,
+            "sequence": line.sequence,
+            "display_type": line.display_type,
+            "collapse_prices": line.collapse_prices,
+            "collapse_composition": line.collapse_composition,
+            "product_id": line.product_id.id,
+            "name": line.name,
+            "product_uom_qty": line.product_uom_qty,
+            "product_uom_id": line.product_uom_id.id,
+            "price_unit": line.price_unit,
+            "discount": line.discount,
+            "tax_ids": [Command.set(line.tax_ids.ids)],
+            "price_subtotal": line.price_subtotal,
+            "combo_item_id": line.combo_item_id.id,
+        } for line in order_lines])
+        rev_by_line = dict(zip(order_lines.ids, rev_lines))
+        for line, rev_line in zip(order_lines, rev_lines):
+            if line.linked_line_id:
+                rev_line.linked_line_id = rev_by_line[line.linked_line_id.id]
+        return revision
 
     def action_oski_new_revision(self):
         for order in self:

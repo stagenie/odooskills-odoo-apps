@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import Command, _, fields, models
-from odoo.exceptions import UserError
+from odoo import Command, _, api, fields, models
 
 
 class OskiSaleOrderRevision(models.Model):
@@ -31,11 +30,13 @@ class OskiSaleOrderRevision(models.Model):
         "product.pricelist", string="Saved Pricelist", readonly=True)
     payment_term_id = fields.Many2one(
         "account.payment.term", string="Saved Payment Terms", readonly=True)
+    terms_note = fields.Html(string="Saved Terms", readonly=True)
     note = fields.Char(string="Reason", readonly=True)
     line_ids = fields.One2many(
         "oski.sale.order.revision.line", "revision_id", string="Saved Lines",
         readonly=True)
 
+    @api.depends("order_id.name", "revision_number")
     def _compute_display_name(self):
         for rec in self:
             rec.display_name = _(
@@ -49,22 +50,30 @@ class OskiSaleOrderRevision(models.Model):
         order._oski_snapshot(note=_(
             "Before restoring Rev. %s", self.revision_number))
         order.oski_revision_number += 1
-        order.write({
-            "pricelist_id": self.pricelist_id.id,
-            "payment_term_id": self.payment_term_id.id,
-        })
+        vals = {"note": self.terms_note}
+        if self.pricelist_id:
+            vals["pricelist_id"] = self.pricelist_id.id
+        vals["payment_term_id"] = self.payment_term_id.id
+        order.write(vals)
         order.order_line.unlink()
-        order.write({"order_line": [
-            Command.create({
-                "sequence": line.sequence,
-                "display_type": line.display_type,
-                "product_id": line.product_id.id,
-                "name": line.name,
-                "product_uom_qty": line.product_uom_qty,
-                "product_uom_id": line.product_uom_id.id,
-                "price_unit": line.price_unit,
-                "discount": line.discount,
-                "tax_ids": [Command.set(line.tax_ids.ids)],
-            }) for line in self.line_ids.sorted(lambda l: (l.sequence, l.id))
-        ]})
+        rev_lines = self.line_ids.sorted(lambda l: (l.sequence, l.id))
+        new_lines = self.env["sale.order.line"].create([{
+            "order_id": order.id,
+            "sequence": line.sequence,
+            "display_type": line.display_type,
+            "collapse_prices": line.collapse_prices,
+            "collapse_composition": line.collapse_composition,
+            "product_id": line.product_id.id,
+            "name": line.name,
+            "product_uom_qty": line.product_uom_qty,
+            "product_uom_id": line.product_uom_id.id,
+            "price_unit": line.price_unit,
+            "discount": line.discount,
+            "tax_ids": [Command.set(line.tax_ids.ids)],
+        } for line in rev_lines])
+        new_by_rev = dict(zip(rev_lines.ids, new_lines))
+        for line, new in zip(rev_lines, new_lines):
+            if line.linked_line_id:
+                new.linked_line_id = new_by_rev[line.linked_line_id.id]
+                new.combo_item_id = line.combo_item_id
         return True

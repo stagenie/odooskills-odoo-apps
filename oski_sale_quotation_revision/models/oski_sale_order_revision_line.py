@@ -17,6 +17,12 @@ class OskiSaleOrderRevisionLine(models.Model):
     display_type = fields.Selection(
         [("line_section", "Section"), ("line_subsection", "Subsection"),
          ("line_note", "Note")], default=False)
+    collapse_prices = fields.Boolean(string="Collapsed Prices")
+    collapse_composition = fields.Boolean(string="Collapsed Composition")
+    linked_line_id = fields.Many2one(
+        "oski.sale.order.revision.line", string="Saved Parent Line",
+        ondelete="cascade", index=True)
+    combo_item_id = fields.Many2one("product.combo.item", string="Saved Combo Item")
     product_id = fields.Many2one("product.product", string="Product")
     name = fields.Text(string="Description")
     product_uom_qty = fields.Float(
