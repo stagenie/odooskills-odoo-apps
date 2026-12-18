@@ -49,26 +49,41 @@ class SaleOrder(models.Model):
             "note": note or self.env.context.get("oski_revision_note") or False,
         })
         order_lines = self.order_line.sorted(lambda l: (l.sequence, l.id))
-        rev_lines = self.env["oski.sale.order.revision.line"].create([{
-            "revision_id": revision.id,
-            "sequence": line.sequence,
-            "display_type": line.display_type,
-            "collapse_prices": line.collapse_prices,
-            "collapse_composition": line.collapse_composition,
-            "product_id": line.product_id.id,
-            "name": line.name,
-            "product_uom_qty": line.product_uom_qty,
-            "product_uom_id": line.product_uom_id.id,
-            "price_unit": line.price_unit,
-            "discount": line.discount,
-            "tax_ids": [Command.set(line.tax_ids.ids)],
-            "price_subtotal": line.price_subtotal,
-            "combo_item_id": line.combo_item_id.id,
-        } for line in order_lines])
-        rev_by_line = dict(zip(order_lines.ids, rev_lines))
-        for line, rev_line in zip(order_lines, rev_lines):
-            if line.linked_line_id:
-                rev_line.linked_line_id = rev_by_line[line.linked_line_id.id]
+        # Lines are created in order, in batches: a batch is flushed before a
+        # line whose parent is still in it, so linked_line_id is set at
+        # creation. Saved versions stay read-only (salesmen have no write).
+        rev_by_line = {}
+        batch = []
+
+        def flush():
+            rev_lines = self.env["oski.sale.order.revision.line"].create([{
+                "revision_id": revision.id,
+                "sequence": line.sequence,
+                "display_type": line.display_type,
+                "collapse_prices": line.collapse_prices,
+                "collapse_composition": line.collapse_composition,
+                "product_id": line.product_id.id,
+                "name": line.name,
+                "product_uom_qty": line.product_uom_qty,
+                "product_uom_id": line.product_uom_id.id,
+                "price_unit": line.price_unit,
+                "technical_price_unit": line.technical_price_unit,
+                "discount": line.discount,
+                "tax_ids": [Command.set(line.tax_ids.ids)],
+                "price_subtotal": line.price_subtotal,
+                "combo_item_id": line.combo_item_id.id,
+                "linked_line_id": rev_by_line[line.linked_line_id.id].id
+                if line.linked_line_id.id in rev_by_line else False,
+            } for line in batch])
+            rev_by_line.update(zip((line.id for line in batch), rev_lines))
+            batch.clear()
+
+        for line in order_lines:
+            if line.linked_line_id and line.linked_line_id in batch:
+                flush()
+            batch.append(line)
+        if batch:
+            flush()
         return revision
 
     def action_oski_new_revision(self):

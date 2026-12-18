@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+from lxml import etree
+
 from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase, tagged
@@ -214,3 +216,84 @@ class TestQuotationRevision(TransactionCase):
         self.assertEqual(order.amount_total, total)
         for line in order.order_line:
             self.assertEqual(line.name, names[line.product_id])
+
+    def _user(self, login, groups):
+        return self.env["res.users"].create({
+            "name": login, "login": login,
+            "group_ids": [Command.set(
+                [self.env.ref("base.group_user").id]
+                + [self.env.ref(g).id for g in groups])],
+        })
+
+    def _form_fields(self, user):
+        """Fields of sale.order that the form sent to this user reads."""
+        arch = self.env["sale.order"].with_user(user).get_views(
+            [(False, "form")])["views"]["form"]["arch"]
+        names = etree.fromstring(arch).xpath(
+            "//field[not(ancestor::field)]/@name")
+        return arch, {n for n in names if n in self.env["sale.order"]._fields}
+
+    def test_billing_user_opens_revised_order(self):
+        # accountants open orders from invoices: the revision tab must not
+        # stop the form from loading
+        order = self.order
+        order.action_oski_new_revision()
+        billing = self._user("rev_billing", ["account.group_account_invoice"])
+        arch, fields = self._form_fields(billing)
+        self.assertFalse("oski_revision_ids" in fields)
+        self.assertNotIn("action_oski_new_revision", arch)
+        data = order.with_user(billing).web_read(
+            {name: {} for name in fields})
+        self.assertEqual(data[0]["id"], order.id)
+        salesman = self._user(
+            "rev_seller_view", ["sales_team.group_sale_salesman"])
+        arch, fields = self._form_fields(salesman)
+        self.assertTrue("oski_revision_ids" in fields)
+        self.assertIn("action_oski_new_revision", arch)
+
+    def test_salesman_revises_and_restores_combo(self):
+        salesman = self._user(
+            "rev_combo_seller", ["sales_team.group_sale_salesman"])
+        env = self.env(user=salesman)
+        order = env["sale.order"].create(
+            {"partner_id": self.partner.id, "user_id": salesman.id})
+        parent = env["sale.order.line"].create({
+            "order_id": order.id, "product_id": self.combo_product.id,
+            "product_uom_qty": 2})
+        env["sale.order.line"].create({
+            "order_id": order.id, "product_id": self.combo_item_product.id,
+            "product_uom_qty": 2, "linked_line_id": parent.id,
+            "combo_item_id": self.combo.combo_item_ids.id})
+        total = order.amount_total
+        order.action_oski_new_revision()
+        rev = order.oski_revision_ids
+        saved_item = rev.line_ids.filtered(
+            lambda l: l.product_id == self.combo_item_product)
+        self.assertEqual(saved_item.linked_line_id.product_id, self.combo_product)
+        order.order_line.unlink()
+        rev.action_restore()
+        parent = order.order_line.filtered(
+            lambda l: l.product_id == self.combo_product)
+        item = order.order_line.filtered(
+            lambda l: l.product_id == self.combo_item_product)
+        self.assertEqual(item.linked_line_id, parent)
+        self.assertEqual(order.amount_total, total)
+
+    def test_restore_keeps_manual_price(self):
+        order = self.env["sale.order"].create({
+            "partner_id": self.partner.id,
+            "order_line": [Command.create({
+                "product_id": self.product_a.id, "product_uom_qty": 1})],
+        })
+        line = order.order_line
+        list_price = line.price_unit
+        self.assertNotEqual(list_price, 80.0)
+        line.price_unit = 80.0  # negotiated by hand
+        line.product_uom_qty = 2
+        self.assertEqual(line.price_unit, 80.0)
+        order.action_oski_new_revision()
+        order.oski_revision_ids.action_restore()
+        line = order.order_line
+        self.assertEqual(line.price_unit, 80.0)
+        line.product_uom_qty = 5
+        self.assertEqual(line.price_unit, 80.0)
