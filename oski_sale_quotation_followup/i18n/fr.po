@@ -81,6 +81,16 @@ msgid "First follow-up"
 msgstr "Première relance"
 
 #. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_sale_order__oski_followup_message_ids
+msgid "Follow-up Messages"
+msgstr "Messages de relance"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_sale_order__oski_followup_pending
+msgid "Follow-up Pending"
+msgstr "Relance à venir"
+
+#. module: oski_sale_quotation_followup
 #. odoo-python
 #: code:addons/oski_sale_quotation_followup/models/sale_order.py:0
 msgid "Follow-up skipped: the customer has no email address."
@@ -176,6 +186,15 @@ msgstr "Commande client"
 #: model:oski.quotation.followup.step,name:oski_sale_quotation_followup.oski_quotation_followup_step_2
 msgid "Second follow-up"
 msgstr "Deuxième relance"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,help:oski_sale_quotation_followup.field_sale_order__oski_followup_pending
+msgid ""
+"Sent quotation, not expired, not flagged \"No follow-up\", with follow-up "
+"steps left to send."
+msgstr ""
+"Devis envoyé, non expiré, sans « Aucun suivi » coché, avec encore des étapes"
+" de relance à envoyer."
 
 #. module: oski_sale_quotation_followup
 #: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__sequence

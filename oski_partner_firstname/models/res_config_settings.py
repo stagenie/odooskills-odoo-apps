@@ -22,7 +22,7 @@ class ResConfigSettings(models.TransientModel):
         previous = self.env["ir.config_parameter"].sudo().get_param(PARAM, DEFAULT_ORDER)
         res = super().set_values()
         if self.oski_partner_name_order and self.oski_partner_name_order != previous:
-            companies = self.env["res.company"].sudo().search([])
-            self.env["res.partner"].with_context(
-                allowed_company_ids=companies.ids)._oski_recompose_all()
+            # superuser inside: the partners of every company, whatever the
+            # companies of the administrator
+            self.env["res.partner"]._oski_recompose_all(previous or DEFAULT_ORDER)
         return res

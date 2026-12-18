@@ -9,7 +9,7 @@
                 <setting id="oski_partner_name_order"
                          string="Contact Name Order"
                          help="How the name of an individual contact is built from its given and family names">
-                    <field name="oski_partner_name_order"/>
+                    <field name="oski_partner_name_order" class="w-100"/>
                 </setting>
             </xpath>
         </field>

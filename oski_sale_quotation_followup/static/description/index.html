@@ -14,9 +14,9 @@
   <ul style="padding-left: 20px;">
     <li style="line-height: 1.6; color: #374151;">&#128231; <strong>Follow-up steps</strong> &#8212; a name, a number of days after sending and an email template for each step; two are delivered (3 and 7 days), add or reorder as you like.</li>
     <li style="line-height: 1.6; color: #374151;">&#9200; <strong>Daily scheduled action</strong> &#8212; at most one email per quotation and per day, counted from the day the quotation was sent or sent again.</li>
-    <li style="line-height: 1.6; color: #374151;">&#129534; <strong>Kept in the chatter</strong> &#8212; each follow-up is a message of the quotation, sent from the address of the salesperson.</li>
+    <li style="line-height: 1.6; color: #374151;">&#129534; <strong>Kept in the chatter</strong> &#8212; each follow-up is a message of the quotation, sent from the address of the salesperson (or of the company when there is none).</li>
     <li style="line-height: 1.6; color: #374151;">&#128721; <strong>Stops by itself</strong> &#8212; quotation confirmed, cancelled or expired, customer replied in the chatter, or No Follow-up ticked.</li>
-    <li style="line-height: 1.6; color: #374151;">&#128202; <strong>Level on the quotation</strong> &#8212; Quotation Sent On, Follow-ups Sent and Last Follow-up On, and a To follow up filter in the quotations list.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128202; <strong>Level on the quotation</strong> &#8212; Quotation Sent On, Follow-ups Sent and Last Follow-up On, and a To follow up filter that lists the quotations with a follow-up still to come.</li>
     <li style="line-height: 1.6; color: #374151;">&#127970; <strong>One list per company</strong> &#8212; a step can be left for every company or kept for a single one.</li>
   </ul>
 
@@ -37,8 +37,9 @@
   <ul style="padding-left: 20px;">
     <li style="line-height: 1.6; color: #374151;">It writes to the customer. To warn the salesperson before the validity date and cancel the expired quotations, use the free Quotation Auto-Expiry: the two work side by side.</li>
     <li style="line-height: 1.6; color: #374151;">Email only: no SMS, no phone call and no reminder for invoices. A quotation whose customer has no email address gets one note in the chatter and no email.</li>
-    <li style="line-height: 1.6; color: #374151;">A reply counts when it comes into the chatter from someone who is not an internal user; an answer that stays in a mailbox outside Odoo is not seen, so tick No Follow-up by hand.</li>
+    <li style="line-height: 1.6; color: #374151;">A reply counts when an email comes into the chatter, or when a contact of the customer&#x27;s company writes in it; an answer that stays in a mailbox outside Odoo is not seen, so tick No Follow-up by hand.</li>
     <li style="line-height: 1.6; color: #374151;">The delay counts from the day the quotation was sent, or sent again: sending it again starts the steps over. A quotation past its expiration date is not followed up.</li>
+    <li style="line-height: 1.6; color: #374151;">Quotations sent before installation are followed up once they are sent again.</li>
     <li style="line-height: 1.6; color: #374151;">The emails leave through the outgoing mail server of Odoo, and the default template is a short text you can edit or replace for each step.</li>
   </ul>
 

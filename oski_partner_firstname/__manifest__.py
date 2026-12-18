@@ -7,8 +7,11 @@
     "description": """
 Adds a first name and a last name to individual contacts. The contact name is
 composed from them in the order chosen in the settings (First Last, Last First
-or Last, First). A contact created with a name only is split automatically,
-companies are left untouched, and existing contacts are split at installation.
+or Last, First). The contacts of a company and the partners of users created
+with a name only are split automatically, also at installation; a standalone
+person is managed once its given and family names are typed. Company names are
+never touched, and changing the order only rewrites the names still in the
+module's format.
 """,
     "author": "OdooSkills",
     "website": "https://apps.odooskills.com",

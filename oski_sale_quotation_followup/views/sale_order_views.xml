@@ -25,7 +25,7 @@
             <xpath expr="//filter[@name='my_quotation']" position="after">
                 <separator/>
                 <filter name="oski_to_follow_up" string="To follow up"
-                        domain="[('state', '=', 'sent'), ('oski_no_followup', '=', False)]"/>
+                        domain="[('oski_followup_pending', '=', True)]"/>
             </xpath>
         </field>
     </record>
