@@ -9,9 +9,43 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: oski_web_auto_refresh
+#: model:ir.module.module,description:base.module_oski_web_auto_refresh
+msgid ""
+"\n"
+"Auto refresh of list and kanban views\n"
+"=====================================\n"
+"\n"
+"Set a number of seconds (at least 10) on a window action and its list and\n"
+"kanban views reload by themselves at that interval, keeping the filters, the\n"
+"grouping and the page.\n"
+"\n"
+"- The reload is skipped while the browser tab is hidden, while a record is being edited and while records are selected, so nothing typed or selected is ever lost.\n"
+"- The timer stops when you leave the view.\n"
+"- 0 means no refresh, which is the default for every action.\n"
+"- Administrators manage the refreshed views in Settings > Auto-refreshed views.\n"
+msgstr ""
+"\n"
+"Actualisation automatique des vues liste et kanban\n"
+"==================================================\n"
+"\n"
+"Réglez un nombre de secondes (au moins 10) sur une action de fenêtre et ses vues\n"
+"liste et kanban se rechargent d'elles-mêmes à cet intervalle, en gardant les\n"
+"filtres, le regroupement et la page.\n"
+"\n"
+"- Le rechargement est ignoré tant que l'onglet du navigateur est masqué, qu'un enregistrement est en cours de modification ou que des enregistrements sont sélectionnés : rien de saisi ni de sélectionné n'est perdu.\n"
+"- Le minuteur s'arrête quand vous quittez la vue.\n"
+"- 0 signifie aucune actualisation, valeur par défaut de toutes les actions.\n"
+"- Les administrateurs gèrent les vues actualisées dans Réglages > Vues actualisées automatiquement.\n"
+
+#. module: oski_web_auto_refresh
 #: model:ir.model,name:oski_web_auto_refresh.model_ir_actions_act_window
 msgid "Action Window"
 msgstr "Fenêtre d'action"
+
+#. module: oski_web_auto_refresh
+#: model:ir.module.module,shortdesc:base.module_oski_web_auto_refresh
+msgid "Auto Refresh Views"
+msgstr "Actualisation automatique des vues"
 
 #. module: oski_web_auto_refresh
 #: model:ir.model.fields,field_description:oski_web_auto_refresh.field_ir_actions_act_window__oski_auto_refresh_seconds
@@ -41,6 +75,11 @@ msgid "ID"
 msgstr "ID"
 
 #. module: oski_web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:oski_web_auto_refresh.view_oski_auto_refresh_list
+msgid "Interval (s)"
+msgstr "Intervalle (s)"
+
+#. module: oski_web_auto_refresh
 #: model:ir.model.fields,help:oski_web_auto_refresh.field_ir_actions_act_window__oski_auto_refresh_seconds
 msgid ""
 "List and kanban views of this action reload by themselves at this interval. "
@@ -63,14 +102,13 @@ msgid "No auto-refreshed view yet"
 msgstr "Aucune vue actualisée automatiquement pour le moment"
 
 #. module: oski_web_auto_refresh
-#: model_terms:ir.actions.act_window,help:oski_web_auto_refresh.action_oski_auto_refresh
+#: model:ir.module.module,summary:base.module_oski_web_auto_refresh
 msgid ""
-"Remove the filter, then set a number of seconds (at least 10) on a window "
-"action to make its list and kanban views reload by themselves."
+"Reload list and kanban views by themselves at an interval set per window "
+"action."
 msgstr ""
-"Retirez le filtre, puis indiquez un nombre de secondes (au moins 10) sur une"
-" action de fenêtre pour que ses vues liste et kanban se rechargent d'elles-"
-"mêmes."
+"Rechargement automatique des vues liste et kanban à un intervalle réglé par "
+"action de fenêtre."
 
 #. module: oski_web_auto_refresh
 #. odoo-python
@@ -81,3 +119,14 @@ msgid ""
 msgstr ""
 "L'intervalle d'actualisation automatique doit être 0 (aucune actualisation) "
 "ou d'au moins %(min)s secondes."
+
+#. module: oski_web_auto_refresh
+#: model_terms:ir.actions.act_window,help:oski_web_auto_refresh.action_oski_auto_refresh
+msgid ""
+"To refresh a view, remove the filter, find its window action and set a "
+"number of seconds (at least 10) on its line: its list and kanban views then "
+"reload by themselves."
+msgstr ""
+"Pour actualiser une vue, retirez le filtre, trouvez son action de fenêtre et"
+" indiquez un nombre de secondes (au moins 10) sur sa ligne : ses vues liste "
+"et kanban se rechargent alors d'elles-mêmes."

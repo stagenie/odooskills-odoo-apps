@@ -4,16 +4,29 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:05+0000\n"
-"PO-Revision-Date: 2026-12-18 14:05+0000\n"
+"POT-Creation-Date: 2026-12-18 15:56+0000\n"
+"PO-Revision-Date: 2026-12-18 15:56+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: oski_partner_firstname
+#: model:ir.module.module,description:base.module_oski_partner_firstname
+msgid ""
+"\n"
+"Adds a first name and a last name to individual contacts. The contact name is\n"
+"composed from them in the order chosen in the settings (First Last, Last First\n"
+"or Last, First). The contacts of a company and the partners of users created\n"
+"with a name only are split automatically, also at installation; a standalone\n"
+"person is managed once its given and family names are typed. Company names are\n"
+"never touched, and changing the order only rewrites the names still in the\n"
+"module's format.\n"
+msgstr ""
 
 #. module: oski_partner_firstname
 #. odoo-python
@@ -30,6 +43,11 @@ msgstr ""
 #. module: oski_partner_firstname
 #: model:ir.model,name:oski_partner_firstname.model_res_partner
 msgid "Contact"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model:ir.module.module,shortdesc:base.module_oski_partner_firstname
+msgid "Contact First/Last Name"
 msgstr ""
 
 #. module: oski_partner_firstname
@@ -59,6 +77,13 @@ msgstr ""
 #. module: oski_partner_firstname
 #: model:ir.model.fields.selection,name:oski_partner_firstname.selection__res_config_settings__oski_partner_name_order__first_last
 msgid "First Last (John Smith)"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model:ir.module.module,summary:base.module_oski_partner_firstname
+msgid ""
+"First name and last name on individual contacts, with a configurable name "
+"order."
 msgstr ""
 
 #. module: oski_partner_firstname

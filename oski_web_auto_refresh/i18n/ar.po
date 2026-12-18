@@ -9,9 +9,42 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #. module: oski_web_auto_refresh
+#: model:ir.module.module,description:base.module_oski_web_auto_refresh
+msgid ""
+"\n"
+"Auto refresh of list and kanban views\n"
+"=====================================\n"
+"\n"
+"Set a number of seconds (at least 10) on a window action and its list and\n"
+"kanban views reload by themselves at that interval, keeping the filters, the\n"
+"grouping and the page.\n"
+"\n"
+"- The reload is skipped while the browser tab is hidden, while a record is being edited and while records are selected, so nothing typed or selected is ever lost.\n"
+"- The timer stops when you leave the view.\n"
+"- 0 means no refresh, which is the default for every action.\n"
+"- Administrators manage the refreshed views in Settings > Auto-refreshed views.\n"
+msgstr ""
+"\n"
+"التحديث التلقائي لعروض القائمة والكانبان\n"
+"============================================\n"
+"\n"
+"اضبط عددًا من الثواني (10 على الأقل) في إجراء نافذة فتُعاد تحميل عروض القائمة والكانبان\n"
+"الخاصة به تلقائيًا بهذه الفترة، مع الاحتفاظ بعوامل التصفية والتجميع والصفحة.\n"
+"\n"
+"- يُتخطى إعادة التحميل أثناء إخفاء علامة تبويب المتصفح أو تعديل سجل أو تحديد سجلات، فلا يضيع شيء مما أُدخل أو حُدد.\n"
+"- يتوقف المؤقت عند مغادرة العرض.\n"
+"- القيمة 0 تعني عدم التحديث، وهي الافتراضية لكل إجراء.\n"
+"- يدير المسؤولون العروض المحدّثة في الإعدادات > العروض المحدّثة تلقائيًا.\n"
+
+#. module: oski_web_auto_refresh
 #: model:ir.model,name:oski_web_auto_refresh.model_ir_actions_act_window
 msgid "Action Window"
 msgstr "نافذة الإجراء"
+
+#. module: oski_web_auto_refresh
+#: model:ir.module.module,shortdesc:base.module_oski_web_auto_refresh
+msgid "Auto Refresh Views"
+msgstr "التحديث التلقائي للعروض"
 
 #. module: oski_web_auto_refresh
 #: model:ir.model.fields,field_description:oski_web_auto_refresh.field_ir_actions_act_window__oski_auto_refresh_seconds
@@ -41,6 +74,11 @@ msgid "ID"
 msgstr "المُعرف"
 
 #. module: oski_web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:oski_web_auto_refresh.view_oski_auto_refresh_list
+msgid "Interval (s)"
+msgstr "الفترة (ث)"
+
+#. module: oski_web_auto_refresh
 #: model:ir.model.fields,help:oski_web_auto_refresh.field_ir_actions_act_window__oski_auto_refresh_seconds
 msgid ""
 "List and kanban views of this action reload by themselves at this interval. "
@@ -62,13 +100,12 @@ msgid "No auto-refreshed view yet"
 msgstr "لا توجد عروض محدّثة تلقائيًا بعد"
 
 #. module: oski_web_auto_refresh
-#: model_terms:ir.actions.act_window,help:oski_web_auto_refresh.action_oski_auto_refresh
+#: model:ir.module.module,summary:base.module_oski_web_auto_refresh
 msgid ""
-"Remove the filter, then set a number of seconds (at least 10) on a window "
-"action to make its list and kanban views reload by themselves."
+"Reload list and kanban views by themselves at an interval set per window "
+"action."
 msgstr ""
-"أزل عامل التصفية، ثم حدّد عددًا من الثواني (10 على الأقل) في إجراء نافذة لكي"
-" تُعاد تحميل عروض القائمة والكانبان الخاصة به تلقائيًا."
+"إعادة تحميل عروض القائمة والكانبان تلقائيًا بفترة تُضبط لكل إجراء نافذة."
 
 #. module: oski_web_auto_refresh
 #. odoo-python
@@ -78,3 +115,14 @@ msgid ""
 "seconds."
 msgstr ""
 "يجب أن تكون فترة التحديث التلقائي 0 (بدون تحديث) أو %(min)s ثوانٍ على الأقل."
+
+#. module: oski_web_auto_refresh
+#: model_terms:ir.actions.act_window,help:oski_web_auto_refresh.action_oski_auto_refresh
+msgid ""
+"To refresh a view, remove the filter, find its window action and set a "
+"number of seconds (at least 10) on its line: its list and kanban views then "
+"reload by themselves."
+msgstr ""
+"لتحديث عرض تلقائيًا، أزل عامل التصفية وابحث عن إجراء النافذة الخاص به، ثم "
+"حدّد عددًا من الثواني (10 على الأقل) في سطره: فتُعاد تحميل عروض القائمة "
+"والكانبان الخاصة به تلقائيًا."

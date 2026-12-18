@@ -9,6 +9,27 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: oski_partner_firstname
+#: model:ir.module.module,description:base.module_oski_partner_firstname
+msgid ""
+"\n"
+"Adds a first name and a last name to individual contacts. The contact name is\n"
+"composed from them in the order chosen in the settings (First Last, Last First\n"
+"or Last, First). The contacts of a company and the partners of users created\n"
+"with a name only are split automatically, also at installation; a standalone\n"
+"person is managed once its given and family names are typed. Company names are\n"
+"never touched, and changing the order only rewrites the names still in the\n"
+"module's format.\n"
+msgstr ""
+"\n"
+"Ajoute un prénom et un nom de famille aux contacts individuels. Le nom du\n"
+"contact en est composé dans l'ordre choisi dans les réglages (Prénom Nom,\n"
+"Nom Prénom ou Nom, Prénom). Les contacts d'une société et les partenaires des\n"
+"utilisateurs créés avec un nom seul sont découpés automatiquement, y compris à\n"
+"l'installation ; une personne isolée est gérée dès que son prénom et son nom\n"
+"de famille sont saisis. Le nom des sociétés n'est jamais touché, et changer\n"
+"l'ordre ne réécrit que les noms encore au format du module.\n"
+
+#. module: oski_partner_firstname
 #. odoo-python
 #: code:addons/oski_partner_firstname/models/res_partner.py:0
 #: code:addons/oski_partner_firstname/models/res_users.py:0
@@ -24,6 +45,11 @@ msgstr "Paramètres de configuration"
 #: model:ir.model,name:oski_partner_firstname.model_res_partner
 msgid "Contact"
 msgstr "Contact"
+
+#. module: oski_partner_firstname
+#: model:ir.module.module,shortdesc:base.module_oski_partner_firstname
+msgid "Contact First/Last Name"
+msgstr "Prénom et nom des contacts"
 
 #. module: oski_partner_firstname
 #: model:ir.model.fields,field_description:oski_partner_firstname.field_res_config_settings__oski_partner_name_order
@@ -53,6 +79,15 @@ msgstr "Nom de famille"
 #: model:ir.model.fields.selection,name:oski_partner_firstname.selection__res_config_settings__oski_partner_name_order__first_last
 msgid "First Last (John Smith)"
 msgstr "Prénom Nom (Jean Dupont)"
+
+#. module: oski_partner_firstname
+#: model:ir.module.module,summary:base.module_oski_partner_firstname
+msgid ""
+"First name and last name on individual contacts, with a configurable name "
+"order."
+msgstr ""
+"Prénom et nom de famille sur les contacts individuels, avec un ordre "
+"d'affichage du nom configurable."
 
 #. module: oski_partner_firstname
 #: model:ir.model.fields,field_description:oski_partner_firstname.field_res_partner__oski_firstname

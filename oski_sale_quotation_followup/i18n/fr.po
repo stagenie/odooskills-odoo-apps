@@ -9,6 +9,29 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: oski_sale_quotation_followup
+#: model:ir.module.module,description:base.module_oski_sale_quotation_followup
+msgid ""
+"\n"
+"A quotation sent to a customer and left without an answer is the most common\n"
+"leak in a sales funnel. This module sends the customer a short follow-up\n"
+"email at the delays you choose (by default 3 and 7 days after the quotation\n"
+"was sent) and stops by itself as soon as the quotation is confirmed,\n"
+"cancelled, expired, answered by the customer, or flagged \"No follow-up\".\n"
+"\n"
+"It writes to the customer. To remind the salesperson before the validity\n"
+"date, use the separate quotation auto-expiry module: the two coexist.\n"
+msgstr ""
+"\n"
+"Un devis envoyé à un client et resté sans réponse est la fuite la plus courante\n"
+"d'un entonnoir de vente. Ce module envoie au client un court e-mail de relance\n"
+"aux délais que vous choisissez (par défaut 3 et 7 jours après l'envoi du devis)\n"
+"et s'arrête de lui-même dès que le devis est confirmé, annulé, expiré, qu'il a\n"
+"reçu une réponse du client ou que « Aucun suivi » est coché.\n"
+"\n"
+"Il écrit au client. Pour prévenir le vendeur avant la date de validité, utilisez\n"
+"le module séparé d'expiration automatique des devis : les deux coexistent.\n"
+
+#. module: oski_sale_quotation_followup
 #: model:mail.template,body_html:oski_sale_quotation_followup.mail_template_oski_quotation_followup
 msgid ""
 "<div style=\"margin: 0; padding: 0; font-size: 13px;\">\n"
@@ -45,6 +68,14 @@ msgid "Active"
 msgstr "Actif"
 
 #. module: oski_sale_quotation_followup
+#: model:ir.module.module,summary:base.module_oski_sale_quotation_followup
+msgid ""
+"Automatic customer follow-up emails for quotations that stay unanswered."
+msgstr ""
+"Relances automatiques par e-mail des clients dont le devis reste sans "
+"réponse."
+
+#. module: oski_sale_quotation_followup
 #: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__company_id
 msgid "Company"
 msgstr "Société"
@@ -79,6 +110,16 @@ msgstr "Modèle d'e-mail"
 #: model:oski.quotation.followup.step,name:oski_sale_quotation_followup.oski_quotation_followup_step_1
 msgid "First follow-up"
 msgstr "Première relance"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_sale_order__oski_followup_message_ids
+msgid "Follow-up Messages"
+msgstr "Messages de relance"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_sale_order__oski_followup_pending
+msgid "Follow-up Pending"
+msgstr "Relance à venir"
 
 #. module: oski_sale_quotation_followup
 #. odoo-python
@@ -138,6 +179,7 @@ msgid "Number of follow-up emails already sent for this quotation."
 msgstr "Nombre de relances par e-mail déjà envoyées pour ce devis."
 
 #. module: oski_sale_quotation_followup
+#: model:ir.module.module,shortdesc:base.module_oski_sale_quotation_followup
 #: model:ir.ui.menu,name:oski_sale_quotation_followup.oski_quotation_followup_step_menu
 msgid "Quotation Follow-up"
 msgstr "Relance des devis"
@@ -176,6 +218,15 @@ msgstr "Commande client"
 #: model:oski.quotation.followup.step,name:oski_sale_quotation_followup.oski_quotation_followup_step_2
 msgid "Second follow-up"
 msgstr "Deuxième relance"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,help:oski_sale_quotation_followup.field_sale_order__oski_followup_pending
+msgid ""
+"Sent quotation, not expired, not flagged \"No follow-up\", with follow-up "
+"steps left to send."
+msgstr ""
+"Devis envoyé, non expiré, sans « Aucun suivi » coché, avec encore des étapes"
+" de relance à envoyer."
 
 #. module: oski_sale_quotation_followup
 #: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__sequence

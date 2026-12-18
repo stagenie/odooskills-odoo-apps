@@ -2,6 +2,7 @@ import { advanceTime, animationFrame, expect, test } from "@odoo/hoot";
 import {
     contains,
     defineModels,
+    makeServerError,
     fields,
     mockService,
     models,
@@ -60,6 +61,11 @@ async function mountRefreshed(type, seconds = INTERVAL, extra = {}) {
     });
     expect.verifySteps(["web_search_read"]);
     return view;
+}
+
+/** console.warn of the module becomes a "warn" step (keeps the test log clean). */
+function captureWarnings() {
+    patchWithCleanup(console, { warn: () => expect.step("warn") });
 }
 
 async function tick(seconds = INTERVAL) {
@@ -127,19 +133,68 @@ test("list: skips with selection", async () => {
     expect(".o_selection_box").toHaveCount(1);
 });
 
-test("list: a failing load does not raise and stops the timer", async () => {
-    patchWithCleanup(console, {
-        warn: (message) => expect.step(`warn: ${message}`),
-    });
+test("list: a failing load skips the next tick, then retries", async () => {
     await mountRefreshed("list");
+    captureWarnings();
     loadHook = () => {
         throw new Error("offline");
     };
-    await tick();
-    expect.verifySteps(["web_search_read", "warn: Auto refresh stopped:"]);
-    await tick();
-    await tick();
+    await tick(); // t=10: fails, next try in 20 s
+    expect.verifySteps(["web_search_read", "warn"]);
+    loadHook = () => {};
+    await tick(); // t=20: skipped (back off)
     expect.verifySteps([]);
+    await tick(); // t=30: retried, works
+    expect.verifySteps(["web_search_read"]);
+    await tick(); // t=40: normal interval again
+    expect.verifySteps(["web_search_read"]);
+});
+
+test("list: repeated failures double the wait", async () => {
+    await mountRefreshed("list");
+    captureWarnings();
+    loadHook = () => {
+        throw new Error("offline");
+    };
+    await tick(); // t=10: fails, wait 20
+    expect.verifySteps(["web_search_read", "warn"]);
+    await tick(20); // t=30: fails, wait 40
+    expect.verifySteps(["web_search_read", "warn"]);
+    await tick(30); // t=60: nothing
+    expect.verifySteps([]);
+    loadHook = () => {};
+    await tick(10); // t=70: retried, works
+    expect.verifySteps(["web_search_read"]);
+    await tick(); // t=80: normal interval again
+    expect.verifySteps(["web_search_read"]);
+});
+
+test("list: an expired session stops the refresh", async () => {
+    await mountRefreshed("list");
+    captureWarnings();
+    loadHook = () => {
+        throw makeServerError({ errorName: "odoo.http.session.SessionExpiredException" });
+    };
+    await tick();
+    expect.verifySteps(["web_search_read", "warn"]);
+    loadHook = () => {};
+    await tick(600);
+    expect.verifySteps([]);
+});
+
+test("list: a load that never answers does not stop the refresh", async () => {
+    await mountRefreshed("list");
+    captureWarnings();
+    loadHook = () => new Promise(() => {});
+    await tick(); // t=10: hangs
+    expect.verifySteps(["web_search_read"]);
+    await tick(50); // t=60: still waiting
+    expect.verifySteps([]);
+    loadHook = () => {};
+    await tick(); // t=70: given up after 60 s, next try in 20 s
+    expect.verifySteps(["warn"]);
+    await tick(20); // t=90: retried
+    expect.verifySteps(["web_search_read"]);
 });
 
 test("list: no second load while one is pending", async () => {

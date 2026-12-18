@@ -240,3 +240,78 @@ class TestQuotationFollowup(TransactionCase):
             self.Step.create({
                 "name": "Bad", "days_after_sent": 0,
                 "mail_template_id": self.seed_steps[:1].mail_template_id.id})
+
+    def test_no_salesperson_both_steps_sent(self):
+        # without salesperson the email leaves from the company address: the
+        # module's own follow-up must not count as a customer reply
+        self.company.email = "sales@oski-company.example"
+        order = self._order(days_ago=7, user_id=False)
+        self.assertFalse(order.user_id)
+        self._run()
+        self.assertEqual(order.oski_followup_level, 1)
+        order.oski_last_followup_date = self.today - timedelta(days=1)
+        self._run()
+        self.assertEqual(order.oski_followup_level, 2)
+        self.assertEqual(len(self._followups(order)), 2)
+
+    def test_reply_from_customer_colleague_stops(self):
+        firm = self.env["res.partner"].create({
+            "name": "Followup Firm", "vat": "OSKI-FAKE-010",
+            "email": "firm@example.com", "lang": "en_US"})
+        buyer = self.env["res.partner"].create({
+            "name": "Followup Buyer", "parent_id": firm.id,
+            "email": "buyer@example.com", "lang": "en_US"})
+        colleague = self.env["res.partner"].create({
+            "name": "Followup Colleague", "parent_id": firm.id,
+            "email": "colleague@example.com", "lang": "en_US"})
+        stranger = self.env["res.partner"].create({
+            "name": "Followup Stranger", "email": "stranger@example.com"})
+        order = self._order(days_ago=5, partner=buyer)
+        order.message_post(body="Seen", author_id=colleague.id,
+                           message_type="comment", subtype_xmlid="mail.mt_comment")
+        other = self._order(days_ago=5, partner=buyer)
+        other.message_post(body="Spam", author_id=stranger.id,
+                           message_type="comment", subtype_xmlid="mail.mt_comment")
+        self._run()
+        self.assertFalse(self._followups(order))
+        self.assertEqual(len(self._followups(other)), 1)
+
+    def test_incoming_email_stops(self):
+        order = self._order(days_ago=5)
+        order.message_post(body="Answer from another address",
+                           email_from="someone@elsewhere.example",
+                           author_id=False, message_type="email",
+                           subtype_xmlid="mail.mt_comment")
+        self._run()
+        self.assertFalse(self._followups(order))
+
+    def test_to_follow_up_filter(self):
+        running = self._order(days_ago=1)
+        expired = self._order(
+            days_ago=1, validity_date=self.today - timedelta(days=1))
+        flagged = self._order(days_ago=1, oski_no_followup=True)
+        done = self._order(days_ago=1)
+        done.oski_followup_level = len(self.seed_steps)
+        draft = self.env["sale.order"].create({
+            "partner_id": self.customer.id,
+            "order_line": [(0, 0, {
+                "product_id": self.product.id, "product_uom_qty": 1})]})
+        orders = running | expired | flagged | done | draft
+        found = self.env["sale.order"].search(
+            [("id", "in", orders.ids), ("oski_followup_pending", "=", True)])
+        self.assertEqual(found, running)
+        not_found = self.env["sale.order"].search(
+            [("id", "in", orders.ids), ("oski_followup_pending", "=", False)])
+        self.assertEqual(not_found, orders - running)
+        self.assertEqual(self.env["sale.order"].search(
+            [("id", "in", orders.ids), ("oski_followup_pending", "in", [False])]),
+            orders - running)
+        self.assertEqual(orders.filtered("oski_followup_pending"), running)
+        view = self.env.ref("oski_sale_quotation_followup.view_sales_order_filter_oski_followup")
+        self.assertIn("oski_followup_pending", view.arch_db)
+
+    def test_cron_is_noupdate(self):
+        data = self.env["ir.model.data"].search([
+            ("module", "=", "oski_sale_quotation_followup"),
+            ("name", "=", "ir_cron_oski_quotation_followup")])
+        self.assertTrue(data.noupdate)

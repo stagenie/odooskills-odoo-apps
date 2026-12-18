@@ -9,6 +9,25 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #. module: oski_partner_firstname
+#: model:ir.module.module,description:base.module_oski_partner_firstname
+msgid ""
+"\n"
+"Adds a first name and a last name to individual contacts. The contact name is\n"
+"composed from them in the order chosen in the settings (First Last, Last First\n"
+"or Last, First). The contacts of a company and the partners of users created\n"
+"with a name only are split automatically, also at installation; a standalone\n"
+"person is managed once its given and family names are typed. Company names are\n"
+"never touched, and changing the order only rewrites the names still in the\n"
+"module's format.\n"
+msgstr ""
+"\n"
+"تضيف اسمًا أول واسم عائلة لجهات الاتصال الفردية. ويُكوَّن اسم جهة الاتصال منهما\n"
+"بالترتيب المختار في الإعدادات (الاسم الأول ثم العائلة، أو العكس، أو العائلة، الاسم الأول).\n"
+"وتُقسَّم تلقائيًا جهات اتصال الشركات وشركاء المستخدمين المنشأة باسم فقط، وكذلك عند التثبيت؛\n"
+"ويُدار الشخص المستقل بمجرد كتابة اسمه الأول واسم عائلته. ولا تُمَسّ أسماء الشركات أبدًا،\n"
+"وتغيير الترتيب لا يعيد كتابة إلا الأسماء التي ما زالت بصيغة الوحدة.\n"
+
+#. module: oski_partner_firstname
 #. odoo-python
 #: code:addons/oski_partner_firstname/models/res_partner.py:0
 #: code:addons/oski_partner_firstname/models/res_users.py:0
@@ -24,6 +43,11 @@ msgstr "تهيئة الإعدادات"
 #: model:ir.model,name:oski_partner_firstname.model_res_partner
 msgid "Contact"
 msgstr "جهة الاتصال"
+
+#. module: oski_partner_firstname
+#: model:ir.module.module,shortdesc:base.module_oski_partner_firstname
+msgid "Contact First/Last Name"
+msgstr "الاسم الأول واسم العائلة لجهات الاتصال"
 
 #. module: oski_partner_firstname
 #: model:ir.model.fields,field_description:oski_partner_firstname.field_res_config_settings__oski_partner_name_order
@@ -53,6 +77,15 @@ msgstr "اسم العائلة"
 #: model:ir.model.fields.selection,name:oski_partner_firstname.selection__res_config_settings__oski_partner_name_order__first_last
 msgid "First Last (John Smith)"
 msgstr "الاسم الأول ثم اسم العائلة (أحمد سمير)"
+
+#. module: oski_partner_firstname
+#: model:ir.module.module,summary:base.module_oski_partner_firstname
+msgid ""
+"First name and last name on individual contacts, with a configurable name "
+"order."
+msgstr ""
+"الاسم الأول واسم العائلة لجهات الاتصال الفردية، مع ترتيب قابل للضبط لعرض "
+"الاسم."
 
 #. module: oski_partner_firstname
 #: model:ir.model.fields,field_description:oski_partner_firstname.field_res_partner__oski_firstname

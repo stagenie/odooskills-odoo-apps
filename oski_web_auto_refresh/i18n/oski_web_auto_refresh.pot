@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:05+0000\n"
-"PO-Revision-Date: 2026-12-18 14:05+0000\n"
+"POT-Creation-Date: 2026-12-18 15:56+0000\n"
+"PO-Revision-Date: 2026-12-18 15:56+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,8 +16,30 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: oski_web_auto_refresh
+#: model:ir.module.module,description:base.module_oski_web_auto_refresh
+msgid ""
+"\n"
+"Auto refresh of list and kanban views\n"
+"=====================================\n"
+"\n"
+"Set a number of seconds (at least 10) on a window action and its list and\n"
+"kanban views reload by themselves at that interval, keeping the filters, the\n"
+"grouping and the page.\n"
+"\n"
+"- The reload is skipped while the browser tab is hidden, while a record is being edited and while records are selected, so nothing typed or selected is ever lost.\n"
+"- The timer stops when you leave the view.\n"
+"- 0 means no refresh, which is the default for every action.\n"
+"- Administrators manage the refreshed views in Settings > Auto-refreshed views.\n"
+msgstr ""
+
+#. module: oski_web_auto_refresh
 #: model:ir.model,name:oski_web_auto_refresh.model_ir_actions_act_window
 msgid "Action Window"
+msgstr ""
+
+#. module: oski_web_auto_refresh
+#: model:ir.module.module,shortdesc:base.module_oski_web_auto_refresh
+msgid "Auto Refresh Views"
 msgstr ""
 
 #. module: oski_web_auto_refresh
@@ -48,6 +70,11 @@ msgid "ID"
 msgstr ""
 
 #. module: oski_web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:oski_web_auto_refresh.view_oski_auto_refresh_list
+msgid "Interval (s)"
+msgstr ""
+
+#. module: oski_web_auto_refresh
 #: model:ir.model.fields,help:oski_web_auto_refresh.field_ir_actions_act_window__oski_auto_refresh_seconds
 msgid ""
 "List and kanban views of this action reload by themselves at this interval. "
@@ -66,10 +93,10 @@ msgid "No auto-refreshed view yet"
 msgstr ""
 
 #. module: oski_web_auto_refresh
-#: model_terms:ir.actions.act_window,help:oski_web_auto_refresh.action_oski_auto_refresh
+#: model:ir.module.module,summary:base.module_oski_web_auto_refresh
 msgid ""
-"Remove the filter, then set a number of seconds (at least 10) on a window "
-"action to make its list and kanban views reload by themselves."
+"Reload list and kanban views by themselves at an interval set per window "
+"action."
 msgstr ""
 
 #. module: oski_web_auto_refresh
@@ -78,4 +105,12 @@ msgstr ""
 msgid ""
 "The auto refresh interval must be 0 (no refresh) or at least %(min)s "
 "seconds."
+msgstr ""
+
+#. module: oski_web_auto_refresh
+#: model_terms:ir.actions.act_window,help:oski_web_auto_refresh.action_oski_auto_refresh
+msgid ""
+"To refresh a view, remove the filter, find its window action and set a "
+"number of seconds (at least 10) on its line: its list and kanban views then "
+"reload by themselves."
 msgstr ""

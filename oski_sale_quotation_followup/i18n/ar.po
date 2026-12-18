@@ -9,6 +9,28 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #. module: oski_sale_quotation_followup
+#: model:ir.module.module,description:base.module_oski_sale_quotation_followup
+msgid ""
+"\n"
+"A quotation sent to a customer and left without an answer is the most common\n"
+"leak in a sales funnel. This module sends the customer a short follow-up\n"
+"email at the delays you choose (by default 3 and 7 days after the quotation\n"
+"was sent) and stops by itself as soon as the quotation is confirmed,\n"
+"cancelled, expired, answered by the customer, or flagged \"No follow-up\".\n"
+"\n"
+"It writes to the customer. To remind the salesperson before the validity\n"
+"date, use the separate quotation auto-expiry module: the two coexist.\n"
+msgstr ""
+"\n"
+"عرض السعر المرسل إلى عميل والذي يبقى دون رد هو أشيع تسرّب في مسار المبيعات.\n"
+"ترسل هذه الوحدة إلى العميل رسالة متابعة قصيرة بالمهل التي تختارها (افتراضيًا بعد 3 و7 أيام\n"
+"من إرسال عرض السعر)، وتتوقف من تلقاء نفسها بمجرد تأكيد عرض السعر أو إلغائه أو انتهاء\n"
+"صلاحيته أو رد العميل عليه أو تحديد «لا متابعة».\n"
+"\n"
+"تكتب إلى العميل. ولتذكير مسؤول المبيعات قبل تاريخ الصلاحية استخدم الوحدة المستقلة\n"
+"للانتهاء التلقائي لعروض الأسعار: تتعايش الوحدتان.\n"
+
+#. module: oski_sale_quotation_followup
 #: model:mail.template,body_html:oski_sale_quotation_followup.mail_template_oski_quotation_followup
 msgid ""
 "<div style=\"margin: 0; padding: 0; font-size: 13px;\">\n"
@@ -45,6 +67,13 @@ msgid "Active"
 msgstr "نشط"
 
 #. module: oski_sale_quotation_followup
+#: model:ir.module.module,summary:base.module_oski_sale_quotation_followup
+msgid ""
+"Automatic customer follow-up emails for quotations that stay unanswered."
+msgstr ""
+"رسائل متابعة إلكترونية تلقائية للعملاء الذين بقي عرض السعر الخاص بهم دون رد."
+
+#. module: oski_sale_quotation_followup
 #: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__company_id
 msgid "Company"
 msgstr "الشركة"
@@ -79,6 +108,16 @@ msgstr "قالب البريد الإلكتروني"
 #: model:oski.quotation.followup.step,name:oski_sale_quotation_followup.oski_quotation_followup_step_1
 msgid "First follow-up"
 msgstr "المتابعة الأولى"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_sale_order__oski_followup_message_ids
+msgid "Follow-up Messages"
+msgstr "رسائل المتابعة"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_sale_order__oski_followup_pending
+msgid "Follow-up Pending"
+msgstr "متابعة قادمة"
 
 #. module: oski_sale_quotation_followup
 #. odoo-python
@@ -138,6 +177,7 @@ msgid "Number of follow-up emails already sent for this quotation."
 msgstr "عدد رسائل المتابعة الإلكترونية التي أُرسلت بالفعل لعرض السعر هذا."
 
 #. module: oski_sale_quotation_followup
+#: model:ir.module.module,shortdesc:base.module_oski_sale_quotation_followup
 #: model:ir.ui.menu,name:oski_sale_quotation_followup.oski_quotation_followup_step_menu
 msgid "Quotation Follow-up"
 msgstr "متابعة عروض الأسعار"
@@ -176,6 +216,15 @@ msgstr "أمر البيع"
 #: model:oski.quotation.followup.step,name:oski_sale_quotation_followup.oski_quotation_followup_step_2
 msgid "Second follow-up"
 msgstr "المتابعة الثانية"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,help:oski_sale_quotation_followup.field_sale_order__oski_followup_pending
+msgid ""
+"Sent quotation, not expired, not flagged \"No follow-up\", with follow-up "
+"steps left to send."
+msgstr ""
+"عرض سعر مُرسل وغير منتهي الصلاحية ولم يُحدَّد فيه «لا متابعة»، وما زالت له "
+"خطوات متابعة لم تُرسل."
 
 #. module: oski_sale_quotation_followup
 #: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__sequence
