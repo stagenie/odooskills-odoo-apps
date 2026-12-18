@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_oski_sale_order_revision_own,Quotation Revision: own documents,oski.sale.order.revision,sales_team.group_sale_salesman,cr,"['|', ('order_id.user_id', '=', user.id), ('order_id.user_id', '=', False)]"
+access_oski_sale_order_revision_all,Quotation Revision: all documents,oski.sale.order.revision,sales_team.group_sale_salesman_all_leads,cr,
+access_oski_sale_order_revision_manager,Quotation Revision: manager,oski.sale.order.revision,sales_team.group_sale_manager,crud,
+rule_oski_sale_order_revision_company,Quotation Revision: multi-company,oski.sale.order.revision,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_oski_sale_order_revision_line_own,Quotation Revision Line: own documents,oski.sale.order.revision.line,sales_team.group_sale_salesman,cr,"['|', ('revision_id.order_id.user_id', '=', user.id), ('revision_id.order_id.user_id', '=', False)]"
+access_oski_sale_order_revision_line_all,Quotation Revision Line: all documents,oski.sale.order.revision.line,sales_team.group_sale_salesman_all_leads,cr,
+access_oski_sale_order_revision_line_manager,Quotation Revision Line: manager,oski.sale.order.revision.line,sales_team.group_sale_manager,crud,
+rule_oski_sale_order_revision_line_company,Quotation Revision Line: multi-company,oski.sale.order.revision.line,,crud,"[('company_id', 'in', company_ids + [False])]"

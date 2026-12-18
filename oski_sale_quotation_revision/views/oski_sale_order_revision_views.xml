@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_oski_sale_order_revision_form" model="ir.ui.view">
+        <field name="name">oski.sale.order.revision.form</field>
+        <field name="model">oski.sale.order.revision</field>
+        <field name="arch" type="xml">
+            <form string="Quotation Revision" create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_restore" type="object" string="Restore"
+                            class="btn-primary"
+                            invisible="order_state not in ('draft', 'sent')"
+                            confirm="The current quotation is saved as a new revision, then replaced by this version. Continue?"/>
+                </header>
+                <sheet>
+                    <field name="order_state" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="order_id"/>
+                            <field name="revision_number"/>
+                            <field name="date"/>
+                            <field name="user_id"/>
+                            <field name="note"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="pricelist_id" invisible="not pricelist_id"/>
+                            <field name="payment_term_id" invisible="not payment_term_id"/>
+                            <field name="amount_untaxed"/>
+                            <field name="amount_tax"/>
+                            <field name="amount_total"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list decoration-bf="display_type in ('line_section', 'line_subsection')" decoration-it="display_type == 'line_note'">
+                            <field name="sequence" widget="handle"/>
+                            <field name="display_type" column_invisible="1"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="product_id" invisible="display_type"/>
+                            <field name="name"/>
+                            <field name="product_uom_qty" invisible="display_type"/>
+                            <field name="product_uom_id" invisible="display_type"/>
+                            <field name="price_unit" invisible="display_type"/>
+                            <field name="discount" invisible="display_type"/>
+                            <field name="tax_ids" widget="many2many_tags" invisible="display_type"/>
+                            <field name="price_subtotal" invisible="display_type"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_oski_sale_order_revision_list" model="ir.ui.view">
+        <field name="name">oski.sale.order.revision.list</field>
+        <field name="model">oski.sale.order.revision</field>
+        <field name="arch" type="xml">
+            <list string="Quotation Revisions" create="0" edit="0" delete="0">
+                <field name="revision_number"/>
+                <field name="date"/>
+                <field name="user_id"/>
+                <field name="note"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount_total"/>
+            </list>
+        </field>
+    </record>
+</odoo>
