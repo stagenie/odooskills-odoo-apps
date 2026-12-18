@@ -41,6 +41,10 @@ class TestDbSizeMonitor(TransactionCase):
         with self.assertRaises(Exception), self.cr.savepoint(), mute_logger("odoo.sql_db"):
             self.Snapshot.create({"date": self.today})
 
+    def test_report_has_a_readable_title(self):
+        report = self.Report.action_create_report()
+        self.assertEqual(report.display_name, "Database Size")
+
     def test_real_measure(self):
         self.Snapshot._cron_snapshot()
         row = self.Snapshot.search([])

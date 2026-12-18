@@ -20,6 +20,11 @@ class OskiDbSizeReport(models.TransientModel):
     attachment_ids = fields.One2many("oski.db.size.report.attachment", "report_id",
                                      string="Attachments by Model", readonly=True)
 
+    @api.depends_context("lang")
+    def _compute_display_name(self):
+        for report in self:
+            report.display_name = self.env._("Database Size")
+
     @api.model
     def _top_tables(self):
         cr = self.env.cr
