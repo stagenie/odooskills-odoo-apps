@@ -23,26 +23,26 @@
                         </group>
                         <group>
                             <field name="currency_id" invisible="1"/>
-                            <field name="pricelist_id"/>
-                            <field name="payment_term_id"/>
+                            <field name="pricelist_id" invisible="not pricelist_id"/>
+                            <field name="payment_term_id" invisible="not payment_term_id"/>
                             <field name="amount_untaxed"/>
                             <field name="amount_tax"/>
                             <field name="amount_total"/>
                         </group>
                     </group>
                     <field name="line_ids">
-                        <list>
+                        <list decoration-bf="display_type in ('line_section', 'line_subsection')" decoration-it="display_type == 'line_note'">
                             <field name="sequence" widget="handle"/>
                             <field name="display_type" column_invisible="1"/>
                             <field name="currency_id" column_invisible="1"/>
-                            <field name="product_id"/>
+                            <field name="product_id" invisible="display_type"/>
                             <field name="name"/>
-                            <field name="product_uom_qty"/>
-                            <field name="product_uom_id"/>
-                            <field name="price_unit"/>
-                            <field name="discount"/>
-                            <field name="tax_ids" widget="many2many_tags"/>
-                            <field name="price_subtotal"/>
+                            <field name="product_uom_qty" invisible="display_type"/>
+                            <field name="product_uom_id" invisible="display_type"/>
+                            <field name="price_unit" invisible="display_type"/>
+                            <field name="discount" invisible="display_type"/>
+                            <field name="tax_ids" widget="many2many_tags" invisible="display_type"/>
+                            <field name="price_subtotal" invisible="display_type"/>
                         </list>
                     </field>
                 </sheet>

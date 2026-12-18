@@ -8,11 +8,11 @@
             <xpath expr="//group[@name='group_lots_and_weight']" position="inside">
                 <label for="oski_length" invisible="product_variant_count &gt; 1 and not is_product_variant"/>
                 <div class="o_row" name="oski_dimensions" invisible="product_variant_count &gt; 1 and not is_product_variant">
-                    <field name="oski_length" class="oe_inline" style="max-width: 5rem;" placeholder="Length"/>
+                    <field name="oski_length" class="oe_inline" style="width: 6.5rem; min-width: 6.5rem; flex: 0 0 auto;" placeholder="Length"/>
                     <span>x</span>
-                    <field name="oski_width" class="oe_inline" style="max-width: 5rem;" placeholder="Width"/>
+                    <field name="oski_width" class="oe_inline" style="width: 6.5rem; min-width: 6.5rem; flex: 0 0 auto;" placeholder="Width"/>
                     <span>x</span>
-                    <field name="oski_height" class="oe_inline" style="max-width: 5rem;" placeholder="Height"/>
+                    <field name="oski_height" class="oe_inline" style="width: 6.5rem; min-width: 6.5rem; flex: 0 0 auto;" placeholder="Height"/>
                     <field name="oski_length_uom_name"/>
                 </div>
             </xpath>
@@ -27,11 +27,11 @@
             <xpath expr="//group[@name='weight']" position="inside">
                 <label for="oski_length"/>
                 <div class="d-flex">
-                    <field name="oski_length" class="oe_inline" style="max-width: 5rem;" placeholder="Length"/>
+                    <field name="oski_length" class="oe_inline" style="width: 6.5rem; min-width: 6.5rem; flex: 0 0 auto;" placeholder="Length"/>
                     <span class="px-1">x</span>
-                    <field name="oski_width" class="oe_inline" style="max-width: 5rem;" placeholder="Width"/>
+                    <field name="oski_width" class="oe_inline" style="width: 6.5rem; min-width: 6.5rem; flex: 0 0 auto;" placeholder="Width"/>
                     <span class="px-1">x</span>
-                    <field name="oski_height" class="oe_inline" style="max-width: 5rem;" placeholder="Height"/>
+                    <field name="oski_height" class="oe_inline" style="width: 6.5rem; min-width: 6.5rem; flex: 0 0 auto;" placeholder="Height"/>
                     <field name="oski_length_uom_name" class="ms-1"/>
                 </div>
             </xpath>
