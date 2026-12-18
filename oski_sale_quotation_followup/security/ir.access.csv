@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_oski_quotation_followup_step_salesman,Quotation follow-up steps: read,oski.quotation.followup.step,sales_team.group_sale_salesman,r,
+access_oski_quotation_followup_step_manager,Quotation follow-up steps: sales managers,oski.quotation.followup.step,sales_team.group_sale_manager,crud,
+rule_oski_quotation_followup_step_company,Quotation follow-up steps: multi-company,oski.quotation.followup.step,,crud,"[('company_id', 'in', company_ids + [False])]"

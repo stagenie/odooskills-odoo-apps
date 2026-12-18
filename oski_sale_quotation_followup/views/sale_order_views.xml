@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_oski_followup" model="ir.ui.view">
+        <field name="name">sale.order.form.oski.followup</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='client_order_ref']" position="after">
+                <field name="oski_sent_date" invisible="not oski_sent_date"/>
+                <field name="oski_no_followup"
+                       invisible="state not in ('draft', 'sent')"/>
+                <field name="oski_followup_level"
+                       invisible="not oski_followup_level"/>
+                <field name="oski_last_followup_date"
+                       invisible="not oski_last_followup_date"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sales_order_filter_oski_followup" model="ir.ui.view">
+        <field name="name">sale.order.search.oski.followup</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_quotation']" position="after">
+                <separator/>
+                <filter name="oski_to_follow_up" string="To follow up"
+                        domain="[('state', '=', 'sent'), ('oski_no_followup', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

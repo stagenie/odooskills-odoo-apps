@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="oski_quotation_followup_step_1" model="oski.quotation.followup.step">
+        <field name="sequence">10</field>
+        <field name="name">First follow-up</field>
+        <field name="days_after_sent">3</field>
+        <field name="mail_template_id" ref="mail_template_oski_quotation_followup"/>
+    </record>
+    <record id="oski_quotation_followup_step_2" model="oski.quotation.followup.step">
+        <field name="sequence">20</field>
+        <field name="name">Second follow-up</field>
+        <field name="days_after_sent">7</field>
+        <field name="mail_template_id" ref="mail_template_oski_quotation_followup"/>
+    </record>
+</odoo>

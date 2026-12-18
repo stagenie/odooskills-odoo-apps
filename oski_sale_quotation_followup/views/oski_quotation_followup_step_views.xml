@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oski_quotation_followup_step_view_list" model="ir.ui.view">
+        <field name="name">oski.quotation.followup.step.list</field>
+        <field name="model">oski.quotation.followup.step</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="days_after_sent"/>
+                <field name="mail_template_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oski_quotation_followup_step_action" model="ir.actions.act_window">
+        <field name="name">Quotation Follow-up Steps</field>
+        <field name="res_model">oski.quotation.followup.step</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="oski_quotation_followup_step_menu"
+              name="Quotation Follow-up"
+              parent="sale.menu_sale_config"
+              action="oski_quotation_followup_step_action"
+              groups="sales_team.group_sale_salesman"
+              sequence="40"/>
+</odoo>

@@ -1,0 +1,222 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: oski_sale_quotation_followup
+#: model:mail.template,body_html:oski_sale_quotation_followup.mail_template_oski_quotation_followup
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-size: 13px;\">\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"    <p>\n"
+"        We sent you quotation <strong t-out=\"object.name or ''\"/> a few days ago\n"
+"        and wanted to know whether you had a chance to look at it.\n"
+"    </p>\n"
+"    <p>\n"
+"        <a t-att-href=\"object.get_portal_url()\" style=\"background-color: #875A7B; color: #FFFFFF; padding: 8px 16px; text-decoration: none; border-radius: 3px;\">View the quotation</a>\n"
+"    </p>\n"
+"    <p>If you have any question, just reply to this email.</p>\n"
+"    <p>Best regards,<br/><t t-out=\"object.user_id.name or object.company_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0; padding: 0; font-size: 13px;\">\n"
+"    <p>Bonjour <t t-out=\"object.partner_id.name or ''\"/>,</p>\n"
+"    <p>\n"
+"        Nous vous avons envoyé le devis <strong t-out=\"object.name or ''\"/> il y a quelques jours\n"
+"        et souhaitions savoir si vous aviez pu le consulter.\n"
+"    </p>\n"
+"    <p>\n"
+"        <a t-att-href=\"object.get_portal_url()\" style=\"background-color: #875A7B; color: #FFFFFF; padding: 8px 16px; text-decoration: none; border-radius: 3px;\">Consulter le devis</a>\n"
+"    </p>\n"
+"    <p>Pour toute question, répondez simplement à cet e-mail.</p>\n"
+"    <p>Cordialement,<br/><t t-out=\"object.user_id.name or object.company_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__days_after_sent
+msgid "Days After Sending"
+msgstr "Jours après l'envoi"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__display_name
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_sale_order__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__mail_template_id
+msgid "Email Template"
+msgstr "Modèle d'e-mail"
+
+#. module: oski_sale_quotation_followup
+#: model:oski.quotation.followup.step,name:oski_sale_quotation_followup.oski_quotation_followup_step_1
+msgid "First follow-up"
+msgstr "Première relance"
+
+#. module: oski_sale_quotation_followup
+#. odoo-python
+#: code:addons/oski_sale_quotation_followup/models/sale_order.py:0
+msgid "Follow-up skipped: the customer has no email address."
+msgstr "Relance ignorée : le client n'a pas d'adresse e-mail."
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_sale_order__oski_followup_level
+msgid "Follow-ups Sent"
+msgstr "Relances envoyées"
+
+#. module: oski_sale_quotation_followup
+#: model:mail.template,subject:oski_sale_quotation_followup.mail_template_oski_quotation_followup
+msgid "Following up on quotation {{ object.name }}"
+msgstr "Relance du devis {{ object.name }}"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__id
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_sale_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_sale_order__oski_last_followup_date
+msgid "Last Follow-up On"
+msgstr "Dernière relance le"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__write_uid
+msgid "Last Updated by"
+msgstr "Mis à jour par"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__write_date
+msgid "Last Updated on"
+msgstr "Mis à jour le"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,help:oski_sale_quotation_followup.field_oski_quotation_followup_step__company_id
+msgid "Leave empty to use this step for every company."
+msgstr "Laissez vide pour utiliser cette étape pour toutes les sociétés."
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_sale_order__oski_no_followup
+msgid "No Follow-up"
+msgstr "Aucun suivi"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_sale_order__oski_no_email_noted
+msgid "No-Email Note Posted"
+msgstr "Note d'absence d'e-mail publiée"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,help:oski_sale_quotation_followup.field_sale_order__oski_followup_level
+msgid "Number of follow-up emails already sent for this quotation."
+msgstr "Nombre de relances par e-mail déjà envoyées pour ce devis."
+
+#. module: oski_sale_quotation_followup
+#: model:ir.ui.menu,name:oski_sale_quotation_followup.oski_quotation_followup_step_menu
+msgid "Quotation Follow-up"
+msgstr "Relance des devis"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model,name:oski_sale_quotation_followup.model_oski_quotation_followup_step
+msgid "Quotation Follow-up Step"
+msgstr "Étape de relance de devis"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.actions.act_window,name:oski_sale_quotation_followup.oski_quotation_followup_step_action
+msgid "Quotation Follow-up Steps"
+msgstr "Étapes de relance de devis"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_sale_order__oski_sent_date
+msgid "Quotation Sent On"
+msgstr "Devis envoyé le"
+
+#. module: oski_sale_quotation_followup
+#: model:mail.template,name:oski_sale_quotation_followup.mail_template_oski_quotation_followup
+msgid "Quotation: customer follow-up"
+msgstr "Devis : relance du client"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.actions.server,name:oski_sale_quotation_followup.ir_cron_oski_quotation_followup_ir_actions_server
+msgid "Quotations: customer follow-up"
+msgstr "Devis : relance des clients"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model,name:oski_sale_quotation_followup.model_sale_order
+msgid "Sales Order"
+msgstr "Commande client"
+
+#. module: oski_sale_quotation_followup
+#: model:oski.quotation.followup.step,name:oski_sale_quotation_followup.oski_quotation_followup_step_2
+msgid "Second follow-up"
+msgstr "Deuxième relance"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_oski_quotation_followup_step__name
+msgid "Step"
+msgstr "Étape"
+
+#. module: oski_sale_quotation_followup
+#. odoo-python
+#: code:addons/oski_sale_quotation_followup/models/oski_quotation_followup_step.py:0
+msgid "The delay of a follow-up step must be at least one day."
+msgstr "Le délai d'une étape de relance doit être d'au moins un jour."
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,help:oski_sale_quotation_followup.field_oski_quotation_followup_step__days_after_sent
+msgid ""
+"The email is sent when this number of days has passed since the quotation "
+"was sent (or sent again)."
+msgstr ""
+"L'e-mail est envoyé quand ce nombre de jours s'est écoulé depuis l'envoi (ou"
+" le nouvel envoi) du devis."
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,help:oski_sale_quotation_followup.field_sale_order__oski_no_followup
+msgid "Tick to stop the automatic customer follow-up of this quotation."
+msgstr "Cochez pour arrêter la relance automatique du client pour ce devis."
+
+#. module: oski_sale_quotation_followup
+#: model_terms:ir.ui.view,arch_db:oski_sale_quotation_followup.view_sales_order_filter_oski_followup
+msgid "To follow up"
+msgstr "À relancer"
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,help:oski_sale_quotation_followup.field_sale_order__oski_sent_date
+msgid ""
+"When the quotation was sent to the customer, or sent again. The follow-up "
+"delays count from this moment."
+msgstr ""
+"Moment où le devis a été envoyé au client, ou renvoyé. Les délais de relance"
+" se comptent à partir de cet instant."
