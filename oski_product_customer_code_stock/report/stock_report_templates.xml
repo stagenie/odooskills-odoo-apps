@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ===== Delivery slip ===== -->
+    <template id="report_delivery_document_oski_customer_code"
+              inherit_id="stock.report_delivery_document">
+        <!-- Transfer not done: one row per move. -->
+        <xpath expr="//table[@name='stock_move_table']//th[@name='th_sm_product']" position="after">
+            <th name="th_oski_customer_code"><strong>Customer Ref.</strong></th>
+        </xpath>
+        <xpath expr="//table[@name='stock_move_table']//span[@t-field='move.product_id']/.." position="after">
+            <td name="td_oski_customer_code">
+                <span t-out="move.oski_customer_code"/>
+            </td>
+        </xpath>
+
+        <!-- Transfer done: rows come from the two shared row templates below. -->
+        <xpath expr="//table[@name='stock_move_line_table']/thead" position="before">
+            <t t-set="oski_code_picking" t-value="o"/>
+        </xpath>
+        <xpath expr="//table[@name='stock_move_line_table']//th[@name='th_sml_product']" position="after">
+            <th name="th_oski_customer_code">Customer Ref.</th>
+        </xpath>
+        <xpath expr="//table[@name='stock_move_line_table']/tbody" position="after">
+            <t t-set="oski_code_picking" t-value="False"/>
+        </xpath>
+    </template>
+
+    <!-- Lot / serial rows. -->
+    <template id="stock_report_delivery_has_serial_move_line_oski_customer_code"
+              inherit_id="stock.stock_report_delivery_has_serial_move_line">
+        <xpath expr="//td[span[@t-field='move_line.product_id']]" position="after">
+            <td t-if="oski_code_picking" name="td_oski_customer_code">
+                <span t-out="move_line.move_id.oski_customer_code"/>
+            </td>
+        </xpath>
+    </template>
+
+    <!-- Grouped rows (product + description + unit): code of the first move of the group. -->
+    <template id="stock_report_delivery_aggregated_move_lines_oski_customer_code"
+              inherit_id="stock.stock_report_delivery_aggregated_move_lines">
+        <xpath expr="//tr[@t-foreach='aggregated_lines']/td[1]" position="after">
+            <td t-if="oski_code_picking" name="td_oski_customer_code">
+                <t t-set="oski_code_move" t-value="aggregated_lines[line].get('move')"/>
+                <span t-if="oski_code_move" t-out="oski_code_move.oski_customer_code"/>
+            </td>
+        </xpath>
+    </template>
+
+    <!-- ===== Picking operations ===== -->
+    <template id="report_picking_oski_customer_code" inherit_id="stock.report_picking">
+        <xpath expr="//th[@name='th_product']" position="after">
+            <th name="th_oski_customer_code" class="text-start"><strong>Customer Ref.</strong></th>
+        </xpath>
+        <!-- Move row. -->
+        <xpath expr="//span[@t-field='move.product_id.display_name']/.." position="after">
+            <td class="text-start" name="td_oski_customer_code">
+                <span t-out="move.oski_customer_code"/>
+            </td>
+        </xpath>
+        <!-- Breakdown rows (lots, several locations) under their move row. -->
+        <xpath expr="//span[@t-if='line.lot_id or line.lot_name']/.." position="after">
+            <td name="td_oski_customer_code_detail"/>
+        </xpath>
+    </template>
+
+</odoo>
