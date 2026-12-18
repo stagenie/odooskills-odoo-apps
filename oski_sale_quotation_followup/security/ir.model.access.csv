@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_oski_quotation_followup_step_salesman,oski.quotation.followup.step salesman,model_oski_quotation_followup_step,sales_team.group_sale_salesman,1,0,0,0
+access_oski_quotation_followup_step_manager,oski.quotation.followup.step manager,model_oski_quotation_followup_step,sales_team.group_sale_manager,1,1,1,1

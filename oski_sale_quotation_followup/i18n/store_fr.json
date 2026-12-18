@@ -1,0 +1,5 @@
+{
+ "name": "Relance des devis",
+ "summary": "Relances automatiques par e-mail des clients dont le devis reste sans réponse.",
+ "description": "Un devis envoyé au client et resté sans réponse est la fuite la plus courante d'un entonnoir de vente. Ce module envoie au client un court e-mail de relance aux délais que vous choisissez (par défaut 3 et 7 jours après l'envoi du devis) et s'arrête de lui-même dès que le devis est confirmé, annulé, expiré, qu'il a reçu une réponse du client ou qu'il est marqué « Aucun suivi ».\n\nIl écrit au client. Pour rappeler le commercial avant la date de validité, utilisez le module distinct d'expiration automatique des devis : les deux coexistent."
+}

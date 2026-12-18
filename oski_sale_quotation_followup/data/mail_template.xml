@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_oski_quotation_followup" model="mail.template">
+        <field name="name">Quotation: customer follow-up</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="subject">Following up on quotation {{ object.name }}</field>
+        <field name="email_from">{{ (object.user_id.email_formatted or object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 13px;">
+    <p>Hello <t t-out="object.partner_id.name or ''"/>,</p>
+    <p>
+        We sent you quotation <strong t-out="object.name or ''"/> a few days ago
+        and wanted to know whether you had a chance to look at it.
+    </p>
+    <p>
+        <a t-att-href="object.get_portal_url()"
+           style="background-color: #875A7B; color: #FFFFFF; padding: 8px 16px; text-decoration: none; border-radius: 3px;">View the quotation</a>
+    </p>
+    <p>If you have any question, just reply to this email.</p>
+    <p>Best regards,<br/><t t-out="object.user_id.name or object.company_id.name or ''"/></p>
+</div>
+        </field>
+    </record>
+</odoo>
