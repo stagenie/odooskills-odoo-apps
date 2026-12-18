@@ -1,0 +1,59 @@
+<section style="max-width: 860px; margin: 0 auto; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; color: #111827;">
+
+  <!-- 1. HERO -->
+  <div style="text-align: center; padding: 28px 16px;">
+    <h1 style="font-size: 30px; font-weight: 700; margin-bottom: 8px;">Products Bought</h1>
+    <p style="color: #6b7280; font-size: 17px;">One click on a customer: every product bought, with quantity, amount, number of orders, last date and last price.</p>
+  </div>
+
+  <!-- 2. THE PROBLEM -->
+  <p style="line-height: 1.6; color: #374151;">Before a call or a quotation, the salesperson wants to know what this customer already buys. Odoo lists the orders one by one, or asks for a report to build and filter. Here a Products Bought button on the customer form opens one line per product: total quantity, amount, number of orders, date of the last order and last net unit price, over the confirmed sales orders of the customer and of the contacts of its company. A pivot view is one click away.</p>
+
+  <!-- 3. FEATURES -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">What it does</h2>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">&#129521; <strong>Products Bought button</strong> &#8212; on the customer form, with the number of distinct products bought.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128202; <strong>One line per product</strong> &#8212; total quantity, amount, number of orders, last order date and Last Net Price.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128101; <strong>The whole company</strong> &#8212; the orders of its contact persons and addresses count for the company.</li>
+    <li style="line-height: 1.6; color: #374151;">&#9989; <strong>Confirmed orders only</strong> &#8212; quotations and cancelled orders are ignored, and so are down payments, sections, notes and combo parent lines.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128272; <strong>Your own access rights</strong> &#8212; the table is computed for the current user.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128182; <strong>Company currency</strong> &#8212; amounts and prices converted at the order date; quantities in the unit of the product.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128256; <strong>Pivot view</strong> &#8212; quantity and amount by product, as a pivot table.</li>
+  </ul>
+
+  <!-- 4. REAL SCREENSHOTS -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">In screenshots</h2>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">1. A button on the customer</h3>
+  <p style="line-height: 1.6; color: #374151;">The customer form: next to the Sales and Customer Codes buttons, Products Bought shows how many distinct products the customer has bought.</p>
+  <p><img src="screenshot_01_customer.png" alt="Customer form with the Products Bought button" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">2. What the customer buys</h3>
+  <p style="line-height: 1.6; color: #374151;">One line per product over five confirmed orders: quantity, amount, number of orders, last date and last net price.</p>
+  <p><img src="screenshot_02_products.png" alt="Products bought by a customer" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <!-- 5. VALUE -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Good to know before you install</h2>
+  <p style="line-height: 1.6; color: #374151; margin-bottom: 4px;"><strong>What it does not do</strong></p>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">Sales order lines only: invoices and credit notes are not read, so a credit note does not reduce the quantity or the amount.</li>
+    <li style="line-height: 1.6; color: #374151;">Amounts are shown in the currency of the current company, converted at the date of each order.</li>
+    <li style="line-height: 1.6; color: #374151;">Last Net Price is the unit price of the most recent order line after its discount, without tax.</li>
+    <li style="line-height: 1.6; color: #374151;">A salesperson limited to his own documents sees only the products of his own orders; companies not selected in the company switcher are left out.</li>
+    <li style="line-height: 1.6; color: #374151;">The table is calculated each time you open it: it is not a stored report and keeps no history.</li>
+  </ul>
+
+  <!-- 6. GOING FURTHER -->
+  <div style="background: #f8f9fb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; margin: 28px 0;">
+    <h3 style="font-size: 17px; font-weight: 700; margin: 0 0 8px; color: #714B67;">Going further with OdooSkills</h3>
+    <ul style="padding-left: 20px; margin: 8px 0 0;">
+      <li style="line-height: 1.6; color: #374151;"><strong>Partner Balance Suite</strong> (oski_partner_balance_suite) &#8212; statements, aged balance, follow-up levels and the customer balance recalled on invoices and quotations.</li>
+      <li style="line-height: 1.6; color: #374151;"><strong>Sales Commissions</strong> (oski_sale_commission) &#8212; salesperson and agent commissions on order, invoice or payment, settled as vendor bills.</li>
+    </ul>
+  </div>
+
+  <!-- 7. COMPATIBILITY -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Compatibility and license</h2>
+  <p style="line-height: 1.6; color: #374151;">Odoo 18, Community and Enterprise. Free and open source, LGPL-3 license. Interface available in English, French and Arabic. Questions or a specific need: apps@odooskills.com.</p>
+
+</section>
