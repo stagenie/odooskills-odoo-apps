@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_oski_lead_product" model="ir.ui.view">
+        <field name="name">crm.lead.form.oski.lead.product</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[@name='internal_notes']" position="before">
+                <page string="Products" name="oski_lead_products" groups="sales_team.group_sale_salesman">
+                    <field name="oski_line_ids" context="{'default_lead_id': id}">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="product_id"/>
+                            <field name="name" optional="show"/>
+                            <field name="allowed_uom_ids" column_invisible="True"/>
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="product_uom_qty"/>
+                            <field name="product_uom_id" groups="uom.group_uom"/>
+                            <field name="price_unit"/>
+                            <field name="discount"/>
+                            <field name="price_subtotal"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_list_oski_lead_product" model="ir.ui.view">
+        <field name="name">crm.lead.list.oski.lead.product</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <field name="expected_revenue" position="after">
+                <field name="oski_line_count" optional="hide" groups="sales_team.group_sale_salesman"/>
+            </field>
+        </field>
+    </record>
+</odoo>

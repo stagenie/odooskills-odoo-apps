@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_oski_crm_lead_line_salesman,oski.crm.lead.line salesman,model_oski_crm_lead_line,sales_team.group_sale_salesman,1,1,1,1
+access_oski_crm_lead_line_manager,oski.crm.lead.line manager,model_oski_crm_lead_line,sales_team.group_sale_manager,1,1,1,1
