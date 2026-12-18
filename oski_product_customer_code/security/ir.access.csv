@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_oski_product_customer_code_salesman,Customer Product Code: salesman,oski.product.customer.code,sales_team.group_sale_salesman,r,
+access_oski_product_customer_code_manager,Customer Product Code: manager,oski.product.customer.code,sales_team.group_sale_manager,crud,
+rule_oski_product_customer_code_company,Customer Product Code: multi-company,oski.product.customer.code,,crud,"[('company_id', 'in', company_ids + [False])]"
