@@ -1,0 +1,5 @@
+{
+ "name": "Codes clients - Stock",
+ "summary": "Imprimez le code produit du client sur le bon de livraison et sur le PDF des opérations de transfert.",
+ "description": "\nPasserelle entre Codes produits clients et Inventaire. Elle ajoute une colonne « Réf. client » au bon de livraison (avant et après validation, lignes regroupées comprises) et au PDF des opérations de transfert, à partir de la ligne de commande de chaque mouvement. Rien à configurer.\n"
+}

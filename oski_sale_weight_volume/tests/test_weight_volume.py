@@ -9,8 +9,9 @@ class TestOskiSaleWeightVolume(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env["res.lang"]._activate_lang("en_US")
         cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
-        cls.partner = cls.env["res.partner"].create({"name": "Client WV"})
+        cls.partner = cls.env["res.partner"].create({"name": "Client WV", "lang": "en_US"})
         Product = cls.env["product.product"]
         cls.goods = Product.create({"name": "Goods WV", "type": "consu", "weight": 2.0, "volume": 0.5})
         cls.goods2 = Product.create({"name": "Goods2 WV", "type": "consu", "weight": 1.0, "volume": 0.25})

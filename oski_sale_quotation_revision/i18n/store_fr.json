@@ -1,0 +1,5 @@
+{
+ "name": "Révisions de devis",
+ "summary": "Gardez un historique numéroté de chaque version d'un devis et restaurez-en une à tout moment, avec le numéro de révision sur le PDF.",
+ "description": "\nGardez la trace de chaque version de vos devis, de la première proposition à l'accord final.\n\n- Bouton « Nouvelle révision » : sur un devis brouillon ou envoyé, il enregistre un instantané du devis (lignes, sections, notes, remises, taxes, totaux, liste de prix, conditions de paiement) et incrémente le numéro de révision.\n- Onglet « Révisions » : liste en lecture seule de toutes les versions enregistrées.\n- Restaurer : remet une version enregistrée dans le devis, après avoir enregistré l'état actuel : rien n'est jamais perdu.\n- PDF du devis : le titre affiche le numéro de révision (« - Rév. 2 ») dès que le devis a été révisé.\n- Les commandes confirmées ou annulées ne peuvent ni être révisées ni être restaurées.\n"
+}

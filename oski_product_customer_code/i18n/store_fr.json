@@ -1,0 +1,5 @@
+{
+ "name": "Codes produits clients",
+ "summary": "Gardez le code et la désignation que chaque client donne à vos produits : ils s'affichent sur la ligne de commande et sur la facture.",
+ "description": "\nBeaucoup de clients commandent avec leur propre référence. Ce module les conserve.\n\n- Table « Codes clients » : client, produit (modèle, éventuellement une seule variante), code et désignation chez le client, société.\n- La description de la ligne de commande devient « [code client] désignation client », comme Odoo le fait pour les fournisseurs sur les commandes d'achat. La facture, le portail et les courriels reprennent la description de la ligne telle quelle.\n- Le code de l'entité commerciale s'applique à ses contacts et à ses adresses de livraison. Un code de variante l'emporte sur un code de modèle. Le code d'une autre société n'est jamais utilisé.\n- Changer le client d'un devis met à jour les descriptions qui n'ont pas été modifiées à la main.\n- Un onglet « Codes clients » sur la fiche produit et un bouton intelligent sur la fiche client.\n"
+}

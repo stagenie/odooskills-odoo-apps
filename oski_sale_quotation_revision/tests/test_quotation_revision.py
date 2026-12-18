@@ -10,9 +10,10 @@ class TestQuotationRevision(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env["res.lang"]._activate_lang("en_US")
         cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.company = cls.env.company
-        cls.partner = cls.env["res.partner"].create({"name": "Revision Customer"})
+        cls.partner = cls.env["res.partner"].create({"name": "Revision Customer", "lang": "en_US"})
         cls.tax_a = cls.env["account.tax"].create({
             "name": "Rev Tax A", "amount": 10, "amount_type": "percent",
             "type_tax_use": "sale", "company_id": cls.company.id})

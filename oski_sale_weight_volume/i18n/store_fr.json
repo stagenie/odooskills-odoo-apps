@@ -1,0 +1,5 @@
+{
+ "name": "Poids et volume des devis",
+ "summary": "Poids et volume totaux de chaque devis et commande client, à l'écran et sur le PDF.",
+ "description": "\nAffiche le poids total et le volume total d'un devis ou d'une commande client, sous les totaux à l'écran et sur le PDF imprimé.\n\n- Seuls les biens physiques comptent : services, sections, notes et lignes parentes de combo sont ignorés (les éléments d'un combo sont comptés).\n- Les quantités sont converties dans l'unité de mesure du produit : une ligne vendue à la douzaine pèse douze unités.\n- Les totaux utilisent les unités de poids et de volume choisies dans les réglages (kg ou lb, m³ ou ft³).\n- Colonnes facultatives dans la liste des devis.\n"
+}

@@ -1,0 +1,5 @@
+{
+ "name": "Dimensions des produits",
+ "summary": "Longueur, largeur et hauteur sur le produit ; le volume en est calculé.",
+ "description": "\nOdoo conserve un poids et un volume sur le produit, mais pas de dimensions. Ce module ajoute une longueur, une largeur et une hauteur à côté.\n\n- Les trois dimensions sont saisies dans l'unité de longueur des réglages d'Odoo (millimètres, ou pieds quand le volume est en pieds cubes).\n- Quand les trois sont renseignées, le volume est calculé (mètres cubes ou pieds cubes). Tant qu'il en manque une, le volume reste tel qu'il a été saisi.\n- Disponible sur la fiche produit et sur la fiche variante.\n"
+}

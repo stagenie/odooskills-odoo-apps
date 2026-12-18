@@ -1,0 +1,307 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_sale_quotation_revision
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 05:27+0000\n"
+"PO-Revision-Date: 2026-12-18 05:27+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: oski_sale_quotation_revision
+#. odoo-python
+#: code:addons/oski_sale_quotation_revision/models/oski_sale_order_revision.py:0
+msgid "%(order)s - Rev. %(number)s"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model_terms:ir.ui.view,arch_db:oski_sale_quotation_revision.report_saleorder_document_oski_revision
+msgid "- Rev."
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#. odoo-python
+#: code:addons/oski_sale_quotation_revision/models/oski_sale_order_revision.py:0
+msgid "Before restoring Rev. %s"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__collapse_composition
+msgid "Collapsed Composition"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__collapse_prices
+msgid "Collapsed Prices"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__company_id
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__create_uid
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__create_date
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__currency_id
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__name
+msgid "Description"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__discount
+msgid "Discount (%)"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__display_name
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__display_name
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_sale_order__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__display_type
+msgid "Display Type"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__amount_total
+msgid "Grand Total"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__id
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__id
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_sale_order__id
+msgid "ID"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__write_uid
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__write_date
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model_terms:ir.ui.view,arch_db:oski_sale_quotation_revision.view_order_form_oski_revision
+msgid "New Revision"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields.selection,name:oski_sale_quotation_revision.selection__oski_sale_order_revision_line__display_type__line_note
+msgid "Note"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,help:oski_sale_quotation_revision.field_sale_order__oski_revision_number
+msgid "Number of times this quotation was revised. 0 = original."
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#. odoo-python
+#: code:addons/oski_sale_quotation_revision/models/sale_order.py:0
+msgid "Only draft or sent quotations can be revised. %s is not."
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__product_uom_qty
+msgid "Ordered Quantity"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__product_id
+msgid "Product"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__order_id
+msgid "Quotation"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model,name:oski_sale_quotation_revision.model_oski_sale_order_revision
+#: model_terms:ir.ui.view,arch_db:oski_sale_quotation_revision.view_oski_sale_order_revision_form
+msgid "Quotation Revision"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model,name:oski_sale_quotation_revision.model_oski_sale_order_revision_line
+msgid "Quotation Revision Line"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model_terms:ir.ui.view,arch_db:oski_sale_quotation_revision.view_oski_sale_order_revision_list
+msgid "Quotation Revisions"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__order_state
+msgid "Quotation Status"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_sale_order__oski_revision_number
+msgid "Quotation Version"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__note
+msgid "Reason"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model_terms:ir.ui.view,arch_db:oski_sale_quotation_revision.view_oski_sale_order_revision_form
+msgid "Restore"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__revision_id
+msgid "Revision"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model_terms:ir.ui.view,arch_db:oski_sale_quotation_revision.view_order_form_oski_revision
+msgid "Revisions"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model,name:oski_sale_quotation_revision.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model_terms:ir.ui.view,arch_db:oski_sale_quotation_revision.view_order_form_oski_revision
+msgid "Save the current version of this quotation and start a new revision?"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__user_id
+msgid "Saved By"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__combo_item_id
+msgid "Saved Combo Item"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__line_ids
+msgid "Saved Lines"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__date
+msgid "Saved On"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__linked_line_id
+msgid "Saved Parent Line"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__payment_term_id
+msgid "Saved Payment Terms"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__pricelist_id
+msgid "Saved Pricelist"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__terms_note
+msgid "Saved Terms"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_sale_order__oski_revision_ids
+msgid "Saved Versions"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields.selection,name:oski_sale_quotation_revision.selection__oski_sale_order_revision_line__display_type__line_section
+msgid "Section"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields.selection,name:oski_sale_quotation_revision.selection__oski_sale_order_revision_line__display_type__line_subsection
+msgid "Subsection"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__price_subtotal
+msgid "Subtotal"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__amount_tax
+msgid "Tax Amount"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__tax_ids
+msgid "Taxes"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model_terms:ir.ui.view,arch_db:oski_sale_quotation_revision.view_oski_sale_order_revision_form
+msgid ""
+"The current quotation is saved as a new revision, then replaced by this "
+"version. Continue?"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__price_unit
+msgid "Unit Price"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__product_uom_id
+msgid "Unit of Measure"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__amount_untaxed
+msgid "Untaxed Amount"
+msgstr ""
+
+#. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__revision_number
+msgid "Version No."
+msgstr ""
