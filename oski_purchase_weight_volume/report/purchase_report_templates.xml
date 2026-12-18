@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_purchaseorder_document_oski_weight_volume"
+              inherit_id="purchase.report_purchaseorder_document">
+        <xpath expr="//div[@id='total']" position="after">
+            <t t-call="oski_purchase_weight_volume.oski_weight_volume_block"/>
+        </xpath>
+    </template>
+
+    <template id="report_purchasequotation_document_oski_weight_volume"
+              inherit_id="purchase.report_purchasequotation_document">
+        <xpath expr="//p[@t-field='o.notes']" position="before">
+            <t t-call="oski_purchase_weight_volume.oski_weight_volume_block"/>
+        </xpath>
+    </template>
+
+    <template id="oski_weight_volume_block">
+        <div t-if="o.oski_total_weight or o.oski_total_volume"
+             id="oski_total_weight_volume" class="row justify-content-end mb-3">
+            <div class="col-4">
+                <table class="table table-sm table-borderless">
+                    <tr t-if="o.oski_total_weight">
+                        <td>Total Weight</td>
+                        <td class="text-end">
+                            <span t-out="o.oski_total_weight" t-options="{'widget': 'float', 'precision': 2}"/>
+                            <span t-out="o.oski_weight_uom_name"/>
+                        </td>
+                    </tr>
+                    <tr t-if="o.oski_total_volume">
+                        <td>Total Volume</td>
+                        <td class="text-end">
+                            <span t-out="o.oski_total_volume" t-options="{'widget': 'float', 'precision': 3}"/>
+                            <span t-out="o.oski_volume_uom_name"/>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </template>
+
+</odoo>

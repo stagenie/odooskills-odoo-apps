@@ -1,0 +1,64 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: oski_purchase_weight_volume
+#: model:ir.model.fields,field_description:oski_purchase_weight_volume.field_purchase_order__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: oski_purchase_weight_volume
+#: model:ir.model.fields,field_description:oski_purchase_weight_volume.field_purchase_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: oski_purchase_weight_volume
+#: model:ir.model,name:oski_purchase_weight_volume.model_purchase_order
+msgid "Purchase Order"
+msgstr "Bon de commande fournisseur"
+
+#. module: oski_purchase_weight_volume
+#: model:ir.model.fields,field_description:oski_purchase_weight_volume.field_purchase_order__oski_total_volume
+#: model_terms:ir.ui.view,arch_db:oski_purchase_weight_volume.oski_weight_volume_block
+msgid "Total Volume"
+msgstr "Volume total"
+
+#. module: oski_purchase_weight_volume
+#: model:ir.model.fields,field_description:oski_purchase_weight_volume.field_purchase_order__oski_total_weight
+#: model_terms:ir.ui.view,arch_db:oski_purchase_weight_volume.oski_weight_volume_block
+msgid "Total Weight"
+msgstr "Poids total"
+
+#. module: oski_purchase_weight_volume
+#: model:ir.model.fields,field_description:oski_purchase_weight_volume.field_purchase_order__oski_volume_uom_name
+msgid "Volume Unit"
+msgstr "Unité de volume"
+
+#. module: oski_purchase_weight_volume
+#: model:ir.model.fields,help:oski_purchase_weight_volume.field_purchase_order__oski_total_volume
+msgid ""
+"Volume of the physical goods of the order, in the unit chosen in the "
+"settings."
+msgstr ""
+"Volume des articles physiques de la commande, dans l'unité choisie dans les "
+"réglages."
+
+#. module: oski_purchase_weight_volume
+#: model:ir.model.fields,field_description:oski_purchase_weight_volume.field_purchase_order__oski_weight_uom_name
+msgid "Weight Unit"
+msgstr "Unité de poids"
+
+#. module: oski_purchase_weight_volume
+#: model:ir.model.fields,help:oski_purchase_weight_volume.field_purchase_order__oski_total_weight
+msgid ""
+"Weight of the physical goods of the order, in the unit chosen in the "
+"settings."
+msgstr ""
+"Poids des articles physiques de la commande, dans l'unité choisie dans les "
+"réglages."
