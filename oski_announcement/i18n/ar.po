@@ -1,0 +1,151 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__body
+msgid "Announcement text"
+msgstr "نص الإعلان"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__name
+msgid "Announcement title"
+msgstr "عنوان الإعلان"
+
+#. module: oski_announcement
+#: model:ir.actions.act_window,name:oski_announcement.oski_announcement_action
+#: model:ir.ui.menu,name:oski_announcement.oski_announcement_menu
+msgid "Announcements"
+msgstr "الإعلانات"
+
+#. module: oski_announcement
+#: model_terms:ir.ui.view,arch_db:oski_announcement.oski_announcement_view_form
+#: model_terms:ir.ui.view,arch_db:oski_announcement.oski_announcement_view_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__color
+msgid "Banner color"
+msgstr "لون الشريط"
+
+#. module: oski_announcement
+#. odoo-javascript
+#: code:addons/oski_announcement/static/src/banner/banner.xml:0
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_announcement
+#: model:ir.model.fields,help:oski_announcement.field_oski_announcement__company_ids
+msgid ""
+"Empty: all companies. Otherwise only users whose current company is listed."
+msgstr ""
+"فارغ: جميع الشركات. وإلا فالمستخدمون الذين تكون شركتهم الحالية مدرجة فقط."
+
+#. module: oski_announcement
+#: model:ir.model.fields,help:oski_announcement.field_oski_announcement__group_ids
+msgid ""
+"Empty: all internal users. Otherwise only members of one of these groups."
+msgstr "فارغ: جميع المستخدمين الداخليين. وإلا فأعضاء إحدى هذه المجموعات فقط."
+
+#. module: oski_announcement
+#: model:ir.model.fields,help:oski_announcement.field_oski_announcement__date_start
+msgid "Empty: shown as soon as saved."
+msgstr "فارغ: يظهر فور الحفظ."
+
+#. module: oski_announcement
+#: model:ir.model.fields,help:oski_announcement.field_oski_announcement__date_end
+msgid "Empty: shown until archived."
+msgstr "فارغ: يظهر حتى الأرشفة."
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: oski_announcement
+#: model:ir.model.fields.selection,name:oski_announcement.selection__oski_announcement__color__info
+msgid "Information"
+msgstr "معلومات"
+
+#. module: oski_announcement
+#: model:ir.model,name:oski_announcement.model_oski_announcement
+msgid "Internal announcement"
+msgstr "إعلان داخلي"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__date_start
+msgid "Shown from"
+msgstr "يظهر من"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__date_end
+msgid "Shown until"
+msgstr "يظهر حتى"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__company_ids
+msgid "Targeted companies"
+msgstr "الشركات المستهدفة"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__group_ids
+msgid "Targeted groups"
+msgstr "المجموعات المستهدفة"
+
+#. module: oski_announcement
+#. odoo-python
+#: code:addons/oski_announcement/models/oski_announcement.py:0
+msgid "The end of an announcement cannot be before its start."
+msgstr "لا يمكن أن يسبق انتهاء الإعلان بدايته."
+
+#. module: oski_announcement
+#: model:ir.model.fields.selection,name:oski_announcement.selection__oski_announcement__color__danger
+msgid "Urgent"
+msgstr "عاجل"
+
+#. module: oski_announcement
+#: model:ir.model.fields.selection,name:oski_announcement.selection__oski_announcement__color__warning
+msgid "Warning"
+msgstr "تحذير"
+
+#. module: oski_announcement
+#: model_terms:ir.ui.view,arch_db:oski_announcement.oski_announcement_view_form
+msgid "Write the announcement here..."
+msgstr "اكتب الإعلان هنا..."

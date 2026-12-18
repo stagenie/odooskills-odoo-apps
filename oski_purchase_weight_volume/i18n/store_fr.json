@@ -1,0 +1,5 @@
+{
+ "name": "Poids et volume des achats",
+ "summary": "Poids et volume totaux de chaque demande de prix et commande d'achat, à l'écran et sur le PDF.",
+ "description": "\nPoids et volume totaux de chaque demande de prix et commande d'achat, à l'écran et sur le PDF.\n\n- Seuls les articles physiques sont comptés : les services, sections et notes sont ignorés.\n- Les quantités sont converties dans l'unité de mesure du produit : une ligne achetée à la douzaine pèse douze unités.\n- Les totaux utilisent l'unité de poids et de volume choisie dans les réglages (kg ou lb, m3 ou ft3).\n- Colonnes facultatives dans les listes des commandes d'achat.\n"
+}

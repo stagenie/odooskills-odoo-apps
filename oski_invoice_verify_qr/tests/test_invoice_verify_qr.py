@@ -2,6 +2,9 @@ from odoo.addons.account.tests.common import AccountTestInvoicingHttpCommon
 from odoo.tests.common import tagged
 
 
+EN = {"Accept-Language": "en-US,en;q=0.9"}
+
+
 @tagged("post_install", "-at_install", "oski_invoice_verify_qr")
 class TestInvoiceVerifyQr(AccountTestInvoicingHttpCommon):
 
@@ -9,6 +12,8 @@ class TestInvoiceVerifyQr(AccountTestInvoicingHttpCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
+        cls.env["res.lang"]._activate_lang("en_US")
+        cls.partner_a.lang = "en_US"
         cls.partner_a.name = "Verify Customer SA"
         cls.partner_a.street = "12 Secret Street"
 
@@ -48,7 +53,7 @@ class TestInvoiceVerifyQr(AccountTestInvoicingHttpCommon):
 
     def test_verify_page_shows_minimal_data(self):
         move = self._invoice()
-        res = self.url_open("/invoice/verify/" + move.oski_verify_token)
+        res = self.url_open("/invoice/verify/" + move.oski_verify_token, headers=EN)
         self.assertEqual(res.status_code, 200)
         body = res.text
         self.assertIn(move.name, body)
@@ -69,7 +74,7 @@ class TestInvoiceVerifyQr(AccountTestInvoicingHttpCommon):
         token = move.oski_verify_token
         move.button_draft()
         move.button_cancel()
-        res = self.url_open("/invoice/verify/" + token)
+        res = self.url_open("/invoice/verify/" + token, headers=EN)
         self.assertEqual(res.status_code, 200)
         self.assertIn("Cancelled", res.text)
 

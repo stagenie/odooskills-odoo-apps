@@ -1,0 +1,416 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__message_needaction
+msgid "Action Needed"
+msgstr "Nécessite une action"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__activity_ids
+msgid "Activities"
+msgstr "Activités"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Indicateur d’exception d’activité"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__activity_state
+msgid "Activity State"
+msgstr "Statut de l'activité"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icône de type d'activité"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_attachment__res_model
+msgid "Attached To Model"
+msgstr "Modèle rattaché"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report__attachment_count
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__attachment_count
+msgid "Attachment Files"
+msgstr "Fichiers joints"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report__attachment_size_mb
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__attachment_size_mb
+msgid "Attachments (MB)"
+msgstr "Pièces jointes (Mo)"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report__attachment_ids
+#: model_terms:ir.ui.view,arch_db:oski_db_size_monitor.oski_db_size_report_view_form
+msgid "Attachments by Model"
+msgstr "Pièces jointes par modèle"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report__table_ids
+#: model_terms:ir.ui.view,arch_db:oski_db_size_monitor.oski_db_size_report_view_form
+msgid "Biggest Tables"
+msgstr "Plus grosses tables"
+
+#. module: oski_db_size_monitor
+#: model:ir.model,name:oski_db_size_monitor.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: oski_db_size_monitor
+#: model_terms:ir.ui.view,arch_db:oski_db_size_monitor.res_config_settings_view_form_oski_db_size
+msgid ""
+"Create an activity for the administrator when the daily snapshot exceeds "
+"this size. 0 switches the alert off."
+msgstr ""
+"Crée une activité pour l'administrateur quand l'instantané quotidien dépasse"
+" cette taille. 0 désactive l'alerte."
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report__create_uid
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_attachment__create_uid
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_table__create_uid
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report__create_date
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_attachment__create_date
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_table__create_date
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: oski_db_size_monitor
+#: model:ir.ui.menu,name:oski_db_size_monitor.oski_db_size_menu_report
+msgid "Current Size"
+msgstr "Taille actuelle"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report__db_size_mb
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__db_size_mb
+msgid "Database (MB)"
+msgstr "Base de données (Mo)"
+
+#. module: oski_db_size_monitor
+#. odoo-python
+#: code:addons/oski_db_size_monitor/models/oski_db_size_report.py:0
+#: model:ir.actions.server,name:oski_db_size_monitor.oski_db_size_report_server_action
+#: model:ir.ui.menu,name:oski_db_size_monitor.oski_db_size_menu_root
+#: model_terms:ir.ui.view,arch_db:oski_db_size_monitor.oski_db_size_report_view_form
+#: model_terms:ir.ui.view,arch_db:oski_db_size_monitor.res_config_settings_view_form_oski_db_size
+msgid "Database Size"
+msgstr "Taille de la base de données"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_res_config_settings__oski_db_size_threshold_mb
+msgid "Database Size Alert (MB)"
+msgstr "Seuil d'alerte de taille de la base (Mo)"
+
+#. module: oski_db_size_monitor
+#: model_terms:ir.ui.view,arch_db:oski_db_size_monitor.oski_db_size_snapshot_view_graph
+#: model_terms:ir.ui.view,arch_db:oski_db_size_monitor.oski_db_size_snapshot_view_list
+msgid "Database Size History"
+msgstr "Historique de la taille de la base de données"
+
+#. module: oski_db_size_monitor
+#: model:ir.model,name:oski_db_size_monitor.model_oski_db_size_report
+msgid "Database Size Report"
+msgstr "Rapport de taille de la base"
+
+#. module: oski_db_size_monitor
+#: model:ir.model,name:oski_db_size_monitor.model_oski_db_size_report_attachment
+msgid "Database Size Report Attachments"
+msgstr "Pièces jointes du rapport de taille de la base"
+
+#. module: oski_db_size_monitor
+#: model:ir.model,name:oski_db_size_monitor.model_oski_db_size_report_table
+msgid "Database Size Report Table"
+msgstr "Table du rapport de taille de la base"
+
+#. module: oski_db_size_monitor
+#: model:ir.model,name:oski_db_size_monitor.model_oski_db_size_snapshot
+#: model_terms:ir.ui.view,arch_db:oski_db_size_monitor.oski_db_size_snapshot_view_form
+msgid "Database Size Snapshot"
+msgstr "Instantané de la taille de la base"
+
+#. module: oski_db_size_monitor
+#: model:ir.actions.server,name:oski_db_size_monitor.ir_cron_oski_db_size_snapshot_ir_actions_server
+msgid "Database Size: daily snapshot"
+msgstr "Taille de la base de données : instantané quotidien"
+
+#. module: oski_db_size_monitor
+#. odoo-python
+#: code:addons/oski_db_size_monitor/models/oski_db_size_snapshot.py:0
+msgid "Database size above the threshold"
+msgstr "Taille de la base supérieure au seuil"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report__display_name
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_attachment__display_name
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_table__display_name
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__display_name
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_table__row_estimate
+msgid "Estimated Rows"
+msgstr "Lignes estimées"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_attachment__attachment_count
+msgid "Files"
+msgstr "Fichiers"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_attachment__size_mb
+msgid "Files Size (MB)"
+msgstr "Taille des fichiers (Mo)"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report__attachment_other_count
+msgid "Files in Other Models"
+msgstr "Fichiers des autres modèles"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Abonnés (Partenaires)"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,help:oski_db_size_monitor.field_oski_db_size_snapshot__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icône Font Awesome par ex. fa-tasks"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report__id
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_attachment__id
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_table__id
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__id
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__activity_exception_icon
+msgid "Icon"
+msgstr "Icône"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,help:oski_db_size_monitor.field_oski_db_size_snapshot__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icône pour indiquer une activité d'exception."
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,help:oski_db_size_monitor.field_oski_db_size_snapshot__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si coché, de nouveaux messages demandent votre attention."
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,help:oski_db_size_monitor.field_oski_db_size_snapshot__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages ont une erreur de livraison."
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__message_is_follower
+msgid "Is Follower"
+msgstr "Est un abonné"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report__write_uid
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_attachment__write_uid
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_table__write_uid
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__write_uid
+msgid "Last Updated by"
+msgstr "Mis à jour par"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report__write_date
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_attachment__write_date
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_table__write_date
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__write_date
+msgid "Last Updated on"
+msgstr "Mis à jour le"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur d'envoi du message"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Échéance de mon activité"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Activité suivante de l'événement du calendrier"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Date limite de l'activité à venir"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__activity_summary
+msgid "Next Activity Summary"
+msgstr "Résumé de l'activité suivante"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type d'activités à venir"
+
+#. module: oski_db_size_monitor
+#: model_terms:ir.actions.act_window,help:oski_db_size_monitor.oski_db_size_snapshot_action
+msgid "No snapshot yet"
+msgstr "Aucun instantané pour le moment"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,help:oski_db_size_monitor.field_oski_db_size_snapshot__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages nécessitant une action"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,help:oski_db_size_monitor.field_oski_db_size_snapshot__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec des erreurs d'envoi"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_table__model_name
+msgid "Odoo Model"
+msgstr "Modèle Odoo"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report__attachment_other_mb
+msgid "Other Models (MB)"
+msgstr "Autres modèles (Mo)"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_table__table_name
+msgid "PostgreSQL Table"
+msgstr "Table PostgreSQL"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_attachment__report_id
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_table__report_id
+msgid "Report"
+msgstr "Rapport"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__activity_user_id
+msgid "Responsible User"
+msgstr "Utilisateur responsable"
+
+#. module: oski_db_size_monitor
+#: model:ir.actions.act_window,name:oski_db_size_monitor.oski_db_size_snapshot_action
+#: model:ir.ui.menu,name:oski_db_size_monitor.oski_db_size_menu_history
+msgid "Size History"
+msgstr "Historique des tailles"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_snapshot__date
+msgid "Snapshot Date"
+msgstr "Date de l'instantané"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,help:oski_db_size_monitor.field_oski_db_size_snapshot__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Statut basé sur les activités\n"
+"En retard : la date d'échéance est déjà dépassée\n"
+"Aujourd'hui : la date d'activité est aujourd'hui\n"
+"Planifiée : activités futures"
+
+#. module: oski_db_size_monitor
+#: model_terms:ir.actions.act_window,help:oski_db_size_monitor.oski_db_size_snapshot_action
+msgid "The daily scheduled action records the size of the database here."
+msgstr ""
+"L'action planifiée quotidienne enregistre ici la taille de la base de "
+"données."
+
+#. module: oski_db_size_monitor
+#. odoo-python
+#: code:addons/oski_db_size_monitor/models/oski_db_size_snapshot.py:0
+msgid ""
+"The database is %(size).2f MB, the alert threshold is %(threshold).2f MB."
+msgstr ""
+"La base de données fait %(size).2f Mo, le seuil d'alerte est de "
+"%(threshold).2f Mo."
+
+#. module: oski_db_size_monitor
+#: model:ir.model.constraint,message:oski_db_size_monitor.constraint_oski_db_size_snapshot_date_uniq
+msgid "There is already a snapshot for this day."
+msgstr "Il existe déjà un instantané pour ce jour."
+
+#. module: oski_db_size_monitor
+#: model_terms:ir.ui.view,arch_db:oski_db_size_monitor.oski_db_size_snapshot_view_list
+msgid "Total"
+msgstr "Total"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,field_description:oski_db_size_monitor.field_oski_db_size_report_table__size_mb
+msgid "Total Size (MB)"
+msgstr "Taille totale (Mo)"
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,help:oski_db_size_monitor.field_oski_db_size_snapshot__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type d'activité d'exception enregistrée."
+
+#. module: oski_db_size_monitor
+#: model:ir.model.fields,help:oski_db_size_monitor.field_res_config_settings__oski_db_size_threshold_mb
+msgid ""
+"When the daily snapshot exceeds this size, an activity is created for the "
+"administrator. 0 switches the alert off."
+msgstr ""
+"Quand l'instantané quotidien dépasse cette taille, une activité est créée "
+"pour l'administrateur. 0 désactive l'alerte."

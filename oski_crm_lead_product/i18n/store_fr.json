@@ -1,0 +1,5 @@
+{
+ "name": "Produits des opportunités",
+ "summary": "Produits sur les opportunités : quantité, unité, prix, remise et sous-total, le revenu attendu suivant les lignes.",
+ "description": "\nProduits sur les opportunités : quantité, unité, prix, remise et sous-total, le revenu attendu suivant les lignes.\n\n- Prix dans la devise de la société de l'opportunité (une opportunité n'a pas de liste de prix) ; le prix unitaire par défaut est le prix de vente du produit.\n- Taxes non gérées : le sous-total est hors taxes.\n- Dès qu'une opportunité a au moins une ligne, son revenu attendu suit le total hors taxes des lignes. Sans ligne, le revenu attendu reste un montant libre, comme dans Odoo.\n- Quand la dernière ligne est supprimée, le revenu attendu garde sa dernière valeur et redevient modifiable.\n- Une colonne facultative du nombre de lignes est disponible dans la liste du pipeline.\n- Les commerciaux voient et modifient les lignes des opportunités qu'ils peuvent ouvrir ; les responsables des ventes ont un accès complet.\n"
+}

@@ -1,0 +1,5 @@
+{
+ "name": "QR de vérification des factures",
+ "summary": "Un code QR sur les factures et avoirs comptabilisés, qui ouvre une page publique confirmant l'authenticité du document.",
+ "description": "\nUn code QR sur les factures et avoirs comptabilisés, qui ouvre une page publique confirmant l'authenticité du document.\n\n- La page affiche la société, le numéro du document, la date, le nom du client, le montant total et l'état (Comptabilisé, Payé ou Annulé). Rien d'autre : ni adresse, ni lignes, ni lien vers le portail.\n- Le lien utilise un jeton aléatoire généré par ce module à la comptabilisation du document. Ce n'est pas le jeton d'accès du portail, qui ouvre le document entier.\n- Le jeton est conservé si le document repasse en brouillon puis est comptabilisé de nouveau.\n- Les brouillons n'ont ni jeton ni code QR.\n- L'option se désactive par société dans Réglages > Facturation.\n- La page demande aux moteurs de recherche de ne pas l'indexer.\n"
+}

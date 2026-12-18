@@ -1,0 +1,5 @@
+{
+ "name": "Produits des opportunités - Ventes",
+ "summary": "Nouveau devis depuis une opportunité : les produits de l'opportunité sont copiés dans le devis.",
+ "description": "\nNouveau devis depuis une opportunité : les produits de l'opportunité sont copiés dans le devis.\n\n- Une opportunité sans ligne se comporte comme dans Odoo standard.\n- Les prix sont copiés tels que saisis sur l'opportunité (devise de la société) ; ils ne sont pas recalculés d'après une liste de prix.\n- Les taxes suivent le produit et la position fiscale du devis, comme pour toute ligne de devis.\n"
+}

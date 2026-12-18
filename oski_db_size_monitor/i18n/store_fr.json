@@ -1,0 +1,5 @@
+{
+ "name": "Suivi de la taille de la base",
+ "summary": "Taille de PostgreSQL, des pièces jointes et des plus grosses tables, un historique quotidien et un seuil d'alerte.",
+ "description": "\nTaille de PostgreSQL, des pièces jointes et des plus grosses tables, un historique quotidien et un seuil d'alerte.\n\n- Un écran réservé aux administrateurs (Réglages > Taille de la base) avec la taille de la base PostgreSQL, celle des pièces jointes, les 20 plus grosses tables et les pièces jointes par modèle.\n- Une action planifiée quotidienne garde un instantané par jour (un second passage le même jour le met à jour) pendant un an, affiché sous forme de graphique.\n- Un seuil d'alerte en Mo (Réglages > Paramètres généraux) crée une activité pour l'administrateur quand la base le dépasse.\n- Lecture seule : le module ne fait que lire les tailles, il ne supprime ni ne nettoie rien.\n"
+}

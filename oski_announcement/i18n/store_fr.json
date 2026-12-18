@@ -1,0 +1,5 @@
+{
+ "name": "Annonces internes",
+ "summary": "Bannière d'annonce en haut du client web pour les utilisateurs internes, fermable, sans suivi de lecture.",
+ "description": "\nBannière d'annonce en haut du client web pour les utilisateurs internes, fermable, sans suivi de lecture.\n\n- Chaque utilisateur peut fermer une bannière. Ce choix est gardé dans le navigateur seulement (stockage local) ; modifier l'annonce la réaffiche.\n- Rien n'est enregistré en base sur qui a vu ou fermé une annonce : il n'y a pas de suivi de lecture.\n- Groupes cibles vides : tous les utilisateurs internes ; sociétés vides : toutes les sociétés.\n- Les utilisateurs du portail et publics ne reçoivent jamais d'annonce.\n- Les annonces se gèrent dans Réglages > Utilisateurs et sociétés > Annonces (administrateurs seulement).\n"
+}

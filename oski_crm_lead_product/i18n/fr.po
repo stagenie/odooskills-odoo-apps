@@ -1,0 +1,137 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__allowed_uom_ids
+msgid "Allowed Uom"
+msgstr "Unités autorisées"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__discount
+msgid "Discount (%)"
+msgstr "Remise (%)"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_crm_lead__expected_revenue
+msgid "Expected Revenue"
+msgstr "Revenu attendu"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_crm_lead__id
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__product_id
+msgid "Item"
+msgstr "Article"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__write_uid
+msgid "Last Updated by"
+msgstr "Mis à jour par"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__write_date
+msgid "Last Updated on"
+msgstr "Mis à jour le"
+
+#. module: oski_crm_lead_product
+#: model:ir.model,name:oski_crm_lead_product.model_crm_lead
+msgid "Lead"
+msgstr "Piste"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__company_id
+msgid "Lead company"
+msgstr "Société de la piste"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__currency_id
+msgid "Line currency"
+msgstr "Devise de la ligne"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__name
+msgid "Line description"
+msgstr "Description de la ligne"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__price_subtotal
+msgid "Line total"
+msgstr "Total de la ligne"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__product_uom_id
+msgid "Measure unit"
+msgstr "Unité de mesure"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__lead_id
+msgid "Opportunity"
+msgstr "Opportunité"
+
+#. module: oski_crm_lead_product
+#: model:ir.model,name:oski_crm_lead_product.model_oski_crm_lead_line
+msgid "Opportunity product line"
+msgstr "Ligne de produit d'opportunité"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__sequence
+msgid "Order"
+msgstr "Ordre"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__product_uom_qty
+msgid "Ordered quantity"
+msgstr "Quantité commandée"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__price_unit
+msgid "Price per unit"
+msgstr "Prix unitaire"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_crm_lead__oski_line_count
+msgid "Product lines"
+msgstr "Lignes de produits"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_crm_lead__oski_line_ids
+#: model_terms:ir.ui.view,arch_db:oski_crm_lead_product.crm_lead_view_form_oski_lead_product
+msgid "Products"
+msgstr "Produits"
+
+#. module: oski_crm_lead_product
+#. odoo-python
+#: code:addons/oski_crm_lead_product/models/oski_crm_lead_line.py:0
+msgid ""
+"The unit %(uom)s cannot be used for %(product)s: choose a unit of the same "
+"family."
+msgstr ""
+"L'unité %(uom)s ne peut pas être utilisée pour %(product)s : choisissez une "
+"unité de la même famille."

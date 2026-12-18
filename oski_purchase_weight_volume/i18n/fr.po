@@ -1,16 +1,8 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* oski_purchase_weight_volume
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 05:27+0000\n"
-"PO-Revision-Date: 2026-12-18 05:27+0000\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: fr_FR\n"
+"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -29,7 +21,7 @@ msgstr "ID"
 #. module: oski_purchase_weight_volume
 #: model:ir.model,name:oski_purchase_weight_volume.model_purchase_order
 msgid "Purchase Order"
-msgstr "Commande d'achat"
+msgstr "Bon de commande fournisseur"
 
 #. module: oski_purchase_weight_volume
 #: model:ir.model.fields,field_description:oski_purchase_weight_volume.field_purchase_order__oski_total_volume
@@ -54,7 +46,7 @@ msgid ""
 "Volume of the physical goods of the order, in the unit chosen in the "
 "settings."
 msgstr ""
-"Volume des biens physiques de la commande, dans l'unité choisie dans les "
+"Volume des articles physiques de la commande, dans l'unité choisie dans les "
 "réglages."
 
 #. module: oski_purchase_weight_volume
@@ -68,5 +60,5 @@ msgid ""
 "Weight of the physical goods of the order, in the unit chosen in the "
 "settings."
 msgstr ""
-"Poids des biens physiques de la commande, dans l'unité choisie dans les "
+"Poids des articles physiques de la commande, dans l'unité choisie dans les "
 "réglages."
