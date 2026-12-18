@@ -1,0 +1,161 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_product_customer_code
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 05:27+0000\n"
+"PO-Revision-Date: 2026-12-18 05:27+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_product_customer_code
+#: model_terms:ir.actions.act_window,help:oski_product_customer_code.action_oski_product_customer_code
+msgid "Add your first customer code"
+msgstr "أضف أول رمز عميل لك"
+
+#. module: oski_product_customer_code
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_oski_product_customer_code__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: oski_product_customer_code
+#: model:ir.model,name:oski_product_customer_code.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: oski_product_customer_code
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_oski_product_customer_code__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_product_customer_code
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_oski_product_customer_code__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_product_customer_code
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_oski_product_customer_code__partner_id
+#: model_terms:ir.ui.view,arch_db:oski_product_customer_code.view_oski_product_customer_code_search
+msgid "Customer"
+msgstr "العميل"
+
+#. module: oski_product_customer_code
+#: model_terms:ir.ui.view,arch_db:oski_product_customer_code.view_oski_product_customer_code_form
+msgid "Customer Code"
+msgstr "رمز العميل"
+
+#. module: oski_product_customer_code
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_res_partner__oski_customer_code_count
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_res_users__oski_customer_code_count
+msgid "Customer Code Count"
+msgstr "عدد رموز العملاء"
+
+#. module: oski_product_customer_code
+#. odoo-python
+#: code:addons/oski_product_customer_code/models/res_partner.py:0
+#: model:ir.actions.act_window,name:oski_product_customer_code.action_oski_product_customer_code
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_product_product__oski_customer_code_ids
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_product_template__oski_customer_code_ids
+#: model:ir.ui.menu,name:oski_product_customer_code.menu_oski_product_customer_code
+#: model_terms:ir.ui.view,arch_db:oski_product_customer_code.product_template_form_view_oski_customer_code
+#: model_terms:ir.ui.view,arch_db:oski_product_customer_code.res_partner_view_buttons_oski_customer_code
+#: model_terms:ir.ui.view,arch_db:oski_product_customer_code.view_oski_product_customer_code_list
+#: model_terms:ir.ui.view,arch_db:oski_product_customer_code.view_oski_product_customer_code_search
+msgid "Customer Codes"
+msgstr "رموز العملاء"
+
+#. module: oski_product_customer_code
+#: model:ir.model,name:oski_product_customer_code.model_oski_product_customer_code
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_oski_product_customer_code__code
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_sale_order_line__oski_customer_code
+msgid "Customer Product Code"
+msgstr "رمز منتج العميل"
+
+#. module: oski_product_customer_code
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_oski_product_customer_code__name
+msgid "Customer Product Name"
+msgstr "اسم منتج العميل"
+
+#. module: oski_product_customer_code
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_oski_product_customer_code__display_name
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_product_template__display_name
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_res_partner__display_name
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_sale_order__display_name
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_product_customer_code
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_oski_product_customer_code__id
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_product_template__id
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_res_partner__id
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_sale_order__id
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_sale_order_line__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: oski_product_customer_code
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_oski_product_customer_code__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_product_customer_code
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_oski_product_customer_code__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_product_customer_code
+#: model:ir.model.fields,help:oski_product_customer_code.field_oski_product_customer_code__product_id
+msgid "Leave empty to apply to every variant of the product."
+msgstr "اتركه فارغًا لتطبيقه على جميع متغيرات المنتج."
+
+#. module: oski_product_customer_code
+#: model:ir.model,name:oski_product_customer_code.model_product_template
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_oski_product_customer_code__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:oski_product_customer_code.view_oski_product_customer_code_search
+msgid "Product"
+msgstr "المنتج"
+
+#. module: oski_product_customer_code
+#: model:ir.model.fields,field_description:oski_product_customer_code.field_oski_product_customer_code__product_id
+msgid "Product Variant"
+msgstr "متغير المنتج"
+
+#. module: oski_product_customer_code
+#: model:ir.model,name:oski_product_customer_code.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: oski_product_customer_code
+#: model:ir.model,name:oski_product_customer_code.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "بند أمر المبيعات"
+
+#. module: oski_product_customer_code
+#: model_terms:ir.actions.act_window,help:oski_product_customer_code.action_oski_product_customer_code
+msgid ""
+"Store the reference and the name your customer uses for a product. They are "
+"printed in the sale order line description."
+msgstr ""
+"احتفظ بالمرجع والاسم اللذين يستخدمهما عميلك لمنتج ما. يُطبعان في وصف بند أمر"
+" البيع."
+
+#. module: oski_product_customer_code
+#. odoo-python
+#: code:addons/oski_product_customer_code/models/oski_product_customer_code.py:0
+msgid "The variant does not belong to the selected product."
+msgstr "المتغير لا ينتمي إلى المنتج المحدد."
+
+#. module: oski_product_customer_code
+#. odoo-python
+#: code:addons/oski_product_customer_code/models/res_partner.py:0
+msgid "partner_id"
+msgstr "partner_id"
