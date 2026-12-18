@@ -16,6 +16,11 @@ contacts that already carry them.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_form.png",
+        "static/description/screenshot_02_contacts.png",
+    ],
     "depends": ["contacts"],
     "data": [
         "security/ir.access.csv",

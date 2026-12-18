@@ -14,6 +14,11 @@ companies are left untouched, and existing contacts are split at installation.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_form.png",
+        "static/description/screenshot_02_settings.png",
+    ],
     "depends": ["contacts"],
     "data": [
         "views/res_partner_views.xml",
