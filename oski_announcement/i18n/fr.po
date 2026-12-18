@@ -1,0 +1,154 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__body
+msgid "Announcement text"
+msgstr "Texte de l'annonce"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__name
+msgid "Announcement title"
+msgstr "Titre de l'annonce"
+
+#. module: oski_announcement
+#: model:ir.actions.act_window,name:oski_announcement.oski_announcement_action
+#: model:ir.ui.menu,name:oski_announcement.oski_announcement_menu
+msgid "Announcements"
+msgstr "Annonces"
+
+#. module: oski_announcement
+#: model_terms:ir.ui.view,arch_db:oski_announcement.oski_announcement_view_form
+#: model_terms:ir.ui.view,arch_db:oski_announcement.oski_announcement_view_search
+msgid "Archived"
+msgstr "Archivé"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__color
+msgid "Banner color"
+msgstr "Couleur de la bannière"
+
+#. module: oski_announcement
+#. odoo-javascript
+#: code:addons/oski_announcement/static/src/banner/banner.xml:0
+msgid "Close"
+msgstr "Fermer"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: oski_announcement
+#: model:ir.model.fields,help:oski_announcement.field_oski_announcement__company_ids
+msgid ""
+"Empty: all companies. Otherwise only users whose current company is listed."
+msgstr ""
+"Vide : toutes les sociétés. Sinon, seuls les utilisateurs dont la société "
+"actuelle figure dans la liste."
+
+#. module: oski_announcement
+#: model:ir.model.fields,help:oski_announcement.field_oski_announcement__group_ids
+msgid ""
+"Empty: all internal users. Otherwise only members of one of these groups."
+msgstr ""
+"Vide : tous les utilisateurs internes. Sinon, seuls les membres de l'un de "
+"ces groupes."
+
+#. module: oski_announcement
+#: model:ir.model.fields,help:oski_announcement.field_oski_announcement__date_start
+msgid "Empty: shown as soon as saved."
+msgstr "Vide : affichée dès l'enregistrement."
+
+#. module: oski_announcement
+#: model:ir.model.fields,help:oski_announcement.field_oski_announcement__date_end
+msgid "Empty: shown until archived."
+msgstr "Vide : affichée jusqu'à l'archivage."
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__id
+msgid "ID"
+msgstr "ID"
+
+#. module: oski_announcement
+#: model:ir.model.fields.selection,name:oski_announcement.selection__oski_announcement__color__info
+msgid "Information"
+msgstr "Information"
+
+#. module: oski_announcement
+#: model:ir.model,name:oski_announcement.model_oski_announcement
+msgid "Internal announcement"
+msgstr "Annonce interne"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__write_uid
+msgid "Last Updated by"
+msgstr "Mis à jour par"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__write_date
+msgid "Last Updated on"
+msgstr "Mis à jour le"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__date_start
+msgid "Shown from"
+msgstr "Affichée à partir du"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__date_end
+msgid "Shown until"
+msgstr "Affichée jusqu'au"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__company_ids
+msgid "Targeted companies"
+msgstr "Sociétés ciblées"
+
+#. module: oski_announcement
+#: model:ir.model.fields,field_description:oski_announcement.field_oski_announcement__group_ids
+msgid "Targeted groups"
+msgstr "Groupes ciblés"
+
+#. module: oski_announcement
+#. odoo-python
+#: code:addons/oski_announcement/models/oski_announcement.py:0
+msgid "The end of an announcement cannot be before its start."
+msgstr "La fin d'une annonce ne peut pas précéder son début."
+
+#. module: oski_announcement
+#: model:ir.model.fields.selection,name:oski_announcement.selection__oski_announcement__color__danger
+msgid "Urgent"
+msgstr "Urgent"
+
+#. module: oski_announcement
+#: model:ir.model.fields.selection,name:oski_announcement.selection__oski_announcement__color__warning
+msgid "Warning"
+msgstr "Avertissement"
+
+#. module: oski_announcement
+#: model_terms:ir.ui.view,arch_db:oski_announcement.oski_announcement_view_form
+msgid "Write the announcement here..."
+msgstr "Rédigez l'annonce ici..."
