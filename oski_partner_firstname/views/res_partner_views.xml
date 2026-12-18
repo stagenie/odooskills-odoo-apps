@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_oski_firstname" model="ir.ui.view">
+        <field name="name">res.partner.form.oski.firstname</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- the full name is built from the two fields as soon as one is set -->
+            <xpath expr="(//h1//field[@name='name'])[2]" position="attributes">
+                <attribute name="readonly">oski_firstname or oski_lastname</attribute>
+            </xpath>
+            <xpath expr="//h1" position="after">
+                <div class="d-flex gap-2 w-md-75" invisible="is_company">
+                    <field name="oski_firstname" class="w-50" placeholder="Given name"/>
+                    <field name="oski_lastname" class="w-50" placeholder="Family name"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_res_partner_filter_oski_firstname" model="ir.ui.view">
+        <field name="name">res.partner.select.oski.firstname</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="oski_lastname"/>
+                <field name="oski_firstname"/>
+            </field>
+        </field>
+    </record>
+</odoo>
