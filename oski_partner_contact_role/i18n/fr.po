@@ -1,0 +1,136 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: oski_partner_contact_role
+#. odoo-python
+#: code:addons/oski_partner_contact_role/models/oski_partner_role.py:0
+#: model:ir.model.constraint,message:oski_partner_contact_role.constraint_oski_partner_role_name_uniq
+msgid "A contact role with this name already exists."
+msgstr "Un rôle de contact portant ce nom existe déjà."
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: oski_partner_contact_role
+#: model_terms:ir.ui.view,arch_db:oski_partner_contact_role.oski_partner_role_view_search
+msgid "Archived"
+msgstr "Archivé"
+
+#. module: oski_partner_contact_role
+#: model:oski.partner.role,name:oski_partner_contact_role.role_billing
+msgid "Billing"
+msgstr "Facturation"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__color
+msgid "Colour"
+msgstr "Couleur"
+
+#. module: oski_partner_contact_role
+#: model:ir.model,name:oski_partner_contact_role.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: oski_partner_contact_role
+#: model:ir.model,name:oski_partner_contact_role.model_oski_partner_role
+msgid "Contact Role"
+msgstr "Rôle de contact"
+
+#. module: oski_partner_contact_role
+#: model:ir.actions.act_window,name:oski_partner_contact_role.oski_partner_role_action
+#: model:ir.ui.menu,name:oski_partner_contact_role.oski_partner_role_menu
+#: model_terms:ir.ui.view,arch_db:oski_partner_contact_role.oski_partner_role_view_list
+msgid "Contact Roles"
+msgstr "Rôles de contact"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_res_partner__oski_role_ids
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_res_users__oski_role_ids
+#: model_terms:ir.ui.view,arch_db:oski_partner_contact_role.view_res_partner_filter_oski_roles
+msgid "Contact roles"
+msgstr "Rôles de contact"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: oski_partner_contact_role
+#: model:oski.partner.role,name:oski_partner_contact_role.role_decision_maker
+msgid "Decision maker"
+msgstr "Décideur"
+
+#. module: oski_partner_contact_role
+#: model:oski.partner.role,name:oski_partner_contact_role.role_delivery
+msgid "Delivery"
+msgstr "Livraison"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__display_name
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__id
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__write_uid
+msgid "Last Updated by"
+msgstr "Mis à jour par"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__write_date
+msgid "Last Updated on"
+msgstr "Mis à jour le"
+
+#. module: oski_partner_contact_role
+#: model:oski.partner.role,name:oski_partner_contact_role.role_purchasing
+msgid "Purchasing"
+msgstr "Achats"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__name
+msgid "Role"
+msgstr "Rôle"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,help:oski_partner_contact_role.field_res_partner__oski_role_ids
+#: model:ir.model.fields,help:oski_partner_contact_role.field_res_users__oski_role_ids
+msgid ""
+"Roles this contact plays for the company, such as decision maker or billing."
+msgstr ""
+"Rôles que ce contact joue pour la société, par exemple décideur ou "
+"facturation."
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: oski_partner_contact_role
+#: model:oski.partner.role,name:oski_partner_contact_role.role_technical
+msgid "Technical"
+msgstr "Technique"
+
+#. module: oski_partner_contact_role
+#: model_terms:ir.ui.view,arch_db:oski_partner_contact_role.view_partner_form_oski_roles
+msgid "e.g. \"Billing\", \"Decision maker\", ..."
+msgstr "p. ex. « Facturation », « Décideur », ..."
