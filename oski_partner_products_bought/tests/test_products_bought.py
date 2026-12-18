@@ -218,3 +218,11 @@ class TestOskiProductsBought(TransactionCase):
         with self.assertRaises(AccessError):
             rows_b.unlink()
         self.assertEqual(rows.with_env(self.env(user=user_a)).qty, 1)
+
+    def test_quantity_has_no_total(self):
+        # rows mix products and units: a quantity total means nothing
+        Bought = self.env["oski.partner.product.bought"]
+        self.assertFalse(Bought.fields_get(["qty"])["qty"].get("aggregator"))
+        views = Bought.get_views([(False, "list"), (False, "pivot")])["views"]
+        self.assertNotIn('name="qty" sum=', views["list"]["arch"])
+        self.assertNotIn('name="qty"', views["pivot"]["arch"])

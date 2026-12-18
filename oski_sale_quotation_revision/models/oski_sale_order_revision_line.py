@@ -26,6 +26,7 @@ class OskiSaleOrderRevisionLine(models.Model):
         string="Ordered Quantity", digits="Product Unit")
     product_uom_id = fields.Many2one("uom.uom", string="Unit of Measure")
     price_unit = fields.Float(string="Unit Price", digits="Product Price")
+    technical_price_unit = fields.Float(string="Saved Computed Price")
     discount = fields.Float(string="Discount (%)", digits="Discount")
     tax_ids = fields.Many2many("account.tax", string="Taxes")
     price_subtotal = fields.Monetary(

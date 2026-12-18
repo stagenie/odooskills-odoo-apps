@@ -66,6 +66,8 @@ class OskiSaleOrderRevision(models.Model):
             "product_uom_qty": line.product_uom_qty,
             "product_uom": line.product_uom_id.id,
             "price_unit": line.price_unit,
+            # keeps a price typed by hand "manual" (core compares the two)
+            "technical_price_unit": line.technical_price_unit,
             "discount": line.discount,
             "tax_id": [Command.set(line.tax_ids.ids)],
         } for line in rev_lines])

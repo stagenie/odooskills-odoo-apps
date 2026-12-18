@@ -12,7 +12,10 @@ class OskiPartnerProductBought(models.TransientModel):
     partner_id = fields.Many2one("res.partner", string="Customer", required=True, readonly=True)
     product_id = fields.Many2one("product.product", string="Product", readonly=True)
     product_uom_id = fields.Many2one("uom.uom", string="Unit of Measure", readonly=True)
-    qty = fields.Float(string="Quantity Bought", readonly=True, digits="Product Unit")
+    # no total: rows mix products and units
+    qty = fields.Float(
+        string="Quantity Bought", readonly=True, digits="Product Unit",
+        aggregator=None)
     currency_id = fields.Many2one("res.currency", string="Currency", readonly=True)
     amount = fields.Monetary(string="Amount Bought", currency_field="currency_id", readonly=True)
     order_count = fields.Integer(string="Number of Orders", readonly=True)

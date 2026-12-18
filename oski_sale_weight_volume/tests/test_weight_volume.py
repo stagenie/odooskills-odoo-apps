@@ -97,3 +97,9 @@ class TestOskiSaleWeightVolume(TransactionCase):
         self.assertEqual(order.oski_total_weight, 0.0)
         html = self._render(order)
         self.assertNotIn("oski_total_weight_volume", html)
+
+    def test_form_hides_zero_totals(self):
+        # same rule as the PDF: a services-only order shows no weight block
+        arch = self.env["sale.order"].get_views([(False, "form")])["views"]["form"]["arch"]
+        self.assertIn(
+            'invisible="not oski_total_weight and not oski_total_volume"', arch)

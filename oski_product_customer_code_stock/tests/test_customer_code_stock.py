@@ -105,3 +105,12 @@ class TestOskiCustomerCodeStock(TransactionCase):
         doc = self._doc("stock.action_report_delivery", picking)
         self.assertFalse(doc.xpath("//th[@name='th_oski_customer_code']"))
         self.assertFalse(doc.xpath("//td[@name='td_oski_customer_code']"))
+
+    def test_component_move_has_no_code(self):
+        # kit components point to the kit's sale line: they must not get its code
+        picking = self._picking()
+        coded = picking.move_ids.filtered(lambda m: m.product_id == self.product)
+        other = picking.move_ids - coded
+        other.sale_line_id = coded.sale_line_id
+        self.assertEqual(coded.oski_customer_code, "CUST-STK-1")
+        self.assertFalse(other.oski_customer_code)
