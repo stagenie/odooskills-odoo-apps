@@ -15,7 +15,8 @@ class TestQuotationFollowup(TransactionCase):
         cls.env = cls.env(context=dict(cls.env.context, lang="en_US"))
         cls.company = cls.env.company
         cls.customer = cls.env["res.partner"].create({
-            "name": "Followup Customer", "email": "customer@example.com"})
+            "name": "Followup Customer", "email": "customer@example.com",
+            "lang": "en_US"})
         cls.product = cls.env["product.product"].create({
             "name": "Followup Product", "list_price": 100.0, "type": "consu"})
         cls.today = fields.Date.context_today(cls.env["sale.order"])
@@ -201,7 +202,7 @@ class TestQuotationFollowup(TransactionCase):
         self.assertNotIn("other company", self._followups(mine).subject)
 
     def test_partner_without_email(self):
-        nobody = self.env["res.partner"].create({"name": "No Mail"})
+        nobody = self.env["res.partner"].create({"name": "No Mail", "lang": "en_US"})
         order = self._order(days_ago=5, partner=nobody)
         self._run()
         self._run()

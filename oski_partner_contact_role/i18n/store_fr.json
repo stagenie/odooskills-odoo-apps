@@ -1,0 +1,5 @@
+{
+ "name": "Rôles des contacts",
+ "summary": "Étiquetez les contacts avec des rôles (décideur, facturation, livraison...) et filtrez par rôle.",
+ "description": "Ajoute une liste de rôles que l'on peut mettre sur n'importe quel contact, par exemple décideur, facturation, achats, technique ou livraison. Les rôles s'affichent en étiquettes colorées sur la fiche du contact, sur les cartes de contact d'une société et dans la liste des contacts, et servent à filtrer et à regrouper les contacts. La liste des rôles est modifiable et traduisible ; les rôles archivés disparaissent du sélecteur mais restent sur les contacts qui les portent déjà."
+}

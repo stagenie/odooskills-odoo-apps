@@ -1,0 +1,83 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: oski_web_auto_refresh
+#: model:ir.model,name:oski_web_auto_refresh.model_ir_actions_act_window
+msgid "Action Window"
+msgstr "Fenêtre d'action"
+
+#. module: oski_web_auto_refresh
+#: model:ir.model.fields,field_description:oski_web_auto_refresh.field_ir_actions_act_window__oski_auto_refresh_seconds
+msgid "Auto refresh (seconds)"
+msgstr "Actualisation automatique (secondes)"
+
+#. module: oski_web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:oski_web_auto_refresh.view_oski_auto_refresh_search
+msgid "Auto-refreshed"
+msgstr "Actualisée automatiquement"
+
+#. module: oski_web_auto_refresh
+#: model:ir.actions.act_window,name:oski_web_auto_refresh.action_oski_auto_refresh
+#: model:ir.ui.menu,name:oski_web_auto_refresh.menu_oski_auto_refresh
+#: model_terms:ir.ui.view,arch_db:oski_web_auto_refresh.view_oski_auto_refresh_list
+msgid "Auto-refreshed views"
+msgstr "Vues actualisées automatiquement"
+
+#. module: oski_web_auto_refresh
+#: model:ir.model.fields,field_description:oski_web_auto_refresh.field_ir_actions_act_window__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: oski_web_auto_refresh
+#: model:ir.model.fields,field_description:oski_web_auto_refresh.field_ir_actions_act_window__id
+msgid "ID"
+msgstr "ID"
+
+#. module: oski_web_auto_refresh
+#: model:ir.model.fields,help:oski_web_auto_refresh.field_ir_actions_act_window__oski_auto_refresh_seconds
+msgid ""
+"List and kanban views of this action reload by themselves at this interval. "
+"0 means no refresh, otherwise at least 10 seconds. The reload is skipped "
+"while the tab is hidden, a record is being edited or records are selected."
+msgstr ""
+"Les vues liste et kanban de cette action se rechargent d'elles-mêmes à cet "
+"intervalle. 0 : aucune actualisation, sinon au moins 10 secondes. Le "
+"rechargement est ignoré tant que l'onglet est masqué, qu'un enregistrement "
+"est en cours de modification ou que des enregistrements sont sélectionnés."
+
+#. module: oski_web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:oski_web_auto_refresh.view_oski_auto_refresh_list
+msgid "Model"
+msgstr "Modèle"
+
+#. module: oski_web_auto_refresh
+#: model_terms:ir.actions.act_window,help:oski_web_auto_refresh.action_oski_auto_refresh
+msgid "No auto-refreshed view yet"
+msgstr "Aucune vue actualisée automatiquement pour le moment"
+
+#. module: oski_web_auto_refresh
+#: model_terms:ir.actions.act_window,help:oski_web_auto_refresh.action_oski_auto_refresh
+msgid ""
+"Remove the filter, then set a number of seconds (at least 10) on a window "
+"action to make its list and kanban views reload by themselves."
+msgstr ""
+"Retirez le filtre, puis indiquez un nombre de secondes (au moins 10) sur une"
+" action de fenêtre pour que ses vues liste et kanban se rechargent d'elles-"
+"mêmes."
+
+#. module: oski_web_auto_refresh
+#. odoo-python
+#: code:addons/oski_web_auto_refresh/models/ir_actions_act_window.py:0
+msgid ""
+"The auto refresh interval must be 0 (no refresh) or at least %(min)s "
+"seconds."
+msgstr ""
+"L'intervalle d'actualisation automatique doit être 0 (aucune actualisation) "
+"ou d'au moins %(min)s secondes."

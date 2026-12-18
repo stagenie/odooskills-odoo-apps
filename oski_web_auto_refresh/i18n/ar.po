@@ -1,0 +1,80 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_web_auto_refresh
+#: model:ir.model,name:oski_web_auto_refresh.model_ir_actions_act_window
+msgid "Action Window"
+msgstr "نافذة الإجراء"
+
+#. module: oski_web_auto_refresh
+#: model:ir.model.fields,field_description:oski_web_auto_refresh.field_ir_actions_act_window__oski_auto_refresh_seconds
+msgid "Auto refresh (seconds)"
+msgstr "التحديث التلقائي (بالثواني)"
+
+#. module: oski_web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:oski_web_auto_refresh.view_oski_auto_refresh_search
+msgid "Auto-refreshed"
+msgstr "محدّثة تلقائيًا"
+
+#. module: oski_web_auto_refresh
+#: model:ir.actions.act_window,name:oski_web_auto_refresh.action_oski_auto_refresh
+#: model:ir.ui.menu,name:oski_web_auto_refresh.menu_oski_auto_refresh
+#: model_terms:ir.ui.view,arch_db:oski_web_auto_refresh.view_oski_auto_refresh_list
+msgid "Auto-refreshed views"
+msgstr "العروض المحدّثة تلقائيًا"
+
+#. module: oski_web_auto_refresh
+#: model:ir.model.fields,field_description:oski_web_auto_refresh.field_ir_actions_act_window__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_web_auto_refresh
+#: model:ir.model.fields,field_description:oski_web_auto_refresh.field_ir_actions_act_window__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: oski_web_auto_refresh
+#: model:ir.model.fields,help:oski_web_auto_refresh.field_ir_actions_act_window__oski_auto_refresh_seconds
+msgid ""
+"List and kanban views of this action reload by themselves at this interval. "
+"0 means no refresh, otherwise at least 10 seconds. The reload is skipped "
+"while the tab is hidden, a record is being edited or records are selected."
+msgstr ""
+"تُعاد تحميل عروض القائمة والكانبان لهذا الإجراء تلقائيًا بهذه الفترة. تعني 0"
+" عدم التحديث، وإلا فلا تقل عن 10 ثوانٍ. يُتخطى إعادة التحميل أثناء إخفاء "
+"علامة التبويب أو تعديل سجل أو تحديد سجلات."
+
+#. module: oski_web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:oski_web_auto_refresh.view_oski_auto_refresh_list
+msgid "Model"
+msgstr "النموذج"
+
+#. module: oski_web_auto_refresh
+#: model_terms:ir.actions.act_window,help:oski_web_auto_refresh.action_oski_auto_refresh
+msgid "No auto-refreshed view yet"
+msgstr "لا توجد عروض محدّثة تلقائيًا بعد"
+
+#. module: oski_web_auto_refresh
+#: model_terms:ir.actions.act_window,help:oski_web_auto_refresh.action_oski_auto_refresh
+msgid ""
+"Remove the filter, then set a number of seconds (at least 10) on a window "
+"action to make its list and kanban views reload by themselves."
+msgstr ""
+"أزل عامل التصفية، ثم حدّد عددًا من الثواني (10 على الأقل) في إجراء نافذة لكي"
+" تُعاد تحميل عروض القائمة والكانبان الخاصة به تلقائيًا."
+
+#. module: oski_web_auto_refresh
+#. odoo-python
+#: code:addons/oski_web_auto_refresh/models/ir_actions_act_window.py:0
+msgid ""
+"The auto refresh interval must be 0 (no refresh) or at least %(min)s "
+"seconds."
+msgstr ""
+"يجب أن تكون فترة التحديث التلقائي 0 (بدون تحديث) أو %(min)s ثوانٍ على الأقل."
