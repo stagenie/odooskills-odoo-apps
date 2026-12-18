@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_order_form_oski_weight_volume" model="ir.ui.view">
+        <field name="name">sale.order.form.oski.weight.volume</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='sale_total']" position="after">
+                <group name="oski_weight_volume" colspan="2" class="oe_subtotal_footer order-2">
+                    <label for="oski_total_weight"/>
+                    <div class="text-end">
+                        <field name="oski_total_weight" class="oe_inline"/>
+                        <field name="oski_weight_uom_name" class="oe_inline ms-1" nolabel="1"/>
+                    </div>
+                    <label for="oski_total_volume"/>
+                    <div class="text-end">
+                        <field name="oski_total_volume" class="oe_inline"/>
+                        <field name="oski_volume_uom_name" class="oe_inline ms-1" nolabel="1"/>
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_quotation_tree_oski_weight_volume" model="ir.ui.view">
+        <field name="name">sale.order.list.oski.weight.volume</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <field name="amount_total" position="after">
+                <field name="oski_total_weight" optional="hide"/>
+                <field name="oski_total_volume" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>
