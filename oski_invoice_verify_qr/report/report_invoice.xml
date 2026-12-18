@@ -3,7 +3,7 @@
     <template id="report_invoice_document_oski_verify_qr" inherit_id="account.report_invoice_document">
         <xpath expr="//div[@id='payment_term']" position="before">
             <div t-if="o.state == 'posted' and o.move_type in ('out_invoice', 'out_refund') and o.company_id.oski_invoice_verify_qr and o.oski_verify_qr_image"
-                 id="oski_verify_qr" class="d-flex mb-3 avoid-page-break-inside">
+                 id="oski_verify_qr" class="d-flex mt-3 mb-3 avoid-page-break-inside">
                 <div class="qrcode me-3">
                     <img t-att-src="o.oski_verify_qr_image" alt="QR"/>
                 </div>

@@ -111,7 +111,7 @@ msgstr "QR"
 #. module: oski_invoice_verify_qr
 #: model_terms:ir.ui.view,arch_db:oski_invoice_verify_qr.verify_page
 msgid "State"
-msgstr "الولاية"
+msgstr "الحالة"
 
 #. module: oski_invoice_verify_qr
 #: model:ir.model.constraint,message:oski_invoice_verify_qr.constraint_account_move_oski_verify_token_uniq
