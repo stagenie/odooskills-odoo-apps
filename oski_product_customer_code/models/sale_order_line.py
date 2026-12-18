@@ -30,7 +30,7 @@ class SaleOrderLine(models.Model):
         description = super()._get_sale_order_line_multiline_description_sale()
         if self.env.context.get("oski_no_customer_code") or not self.product_id:
             return description
-        row = self.env.context.get("oski_customer_code_row") or self._oski_code_row()
+        row = self._oski_code_row()
         if not row:
             return description
         return self._oski_apply_code(description, row)

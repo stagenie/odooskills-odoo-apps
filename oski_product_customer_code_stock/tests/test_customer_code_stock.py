@@ -87,3 +87,21 @@ class TestOskiCustomerCodeStock(TransactionCase):
         doc = self._doc("stock.action_report_picking", picking)
         self.assertCountEqual(
             self._cells(doc, None, "th_oski_customer_code"), ["CUST-STK-1", ""])
+
+    def test_no_column_when_no_code(self):
+        order = self.env["sale.order"].create({
+            "partner_id": self.customer.id,
+            "order_line": [Command.create({"product_id": self.plain.id, "product_uom_qty": 1})],
+        })
+        order.action_confirm()
+        picking = order.picking_ids
+        picking.action_assign()
+        for report in ("stock.action_report_delivery", "stock.action_report_picking"):
+            doc = self._doc(report, picking)
+            self.assertFalse(doc.xpath("//th[@name='th_oski_customer_code']"), report)
+            self.assertFalse(doc.xpath("//td[@name='td_oski_customer_code']"), report)
+        picking.move_ids.picked = True
+        picking._action_done()
+        doc = self._doc("stock.action_report_delivery", picking)
+        self.assertFalse(doc.xpath("//th[@name='th_oski_customer_code']"))
+        self.assertFalse(doc.xpath("//td[@name='td_oski_customer_code']"))

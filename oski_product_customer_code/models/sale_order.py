@@ -6,13 +6,17 @@ class SaleOrder(models.Model):
     _inherit = "sale.order"
 
     def write(self, vals):
-        refresh = self.env["sale.order.line"]
+        refresh = {}
         if "partner_id" in vals:
             for order in self.filtered(lambda o: o.state in ("draft", "sent")):
-                refresh |= order.order_line._oski_untouched()
+                for line in order.order_line._oski_untouched():
+                    refresh[line] = line.name
         res = super().write(vals)
-        if refresh:
-            refresh._oski_refresh_names()
+        # a name typed in the same save (order_line commands) is kept
+        lines = self.env["sale.order.line"].union(
+            *[l for l, old in refresh.items() if l.name == old])
+        if lines:
+            lines._oski_refresh_names()
         return res
 
     @api.onchange("partner_id")

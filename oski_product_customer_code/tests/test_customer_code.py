@@ -148,3 +148,28 @@ class TestOskiCustomerCode(TransactionCase):
         order._onchange_partner_id_oski_customer_code()
         self.assertTrue(untouched.name.startswith("[CUST-006] Customer Widget"))
         self.assertEqual(edited.name, "Hand written description")
+
+    def test_hand_edit_saved_with_customer_change_is_kept(self):
+        self._code(self.other_customer, self.template, "OTH-007", "Other Widget")
+        order = self._order(products=self.product + self.product)
+        first, second = order.order_line
+        order.write({
+            "partner_id": self.other_customer.id,
+            "order_line": [Command.update(first.id, {"name": "Typed in the same save"})],
+        })
+        self.assertEqual(first.name, "Typed in the same save")
+        self.assertTrue(second.name.startswith("[OTH-007] Other Widget"))
+
+    def test_code_on_child_contact_is_stored_on_commercial_partner(self):
+        code = self._code(self.child, self.template, "CHILD-1", "Child Name")
+        self.assertEqual(code.partner_id, self.customer)
+        code.write({"partner_id": self.child.id})
+        self.assertEqual(code.partner_id, self.customer)
+        line = self._order(partner=self.child).order_line
+        self.assertEqual(line.oski_customer_code, "CHILD-1")
+        self.child.invalidate_recordset()
+        self.assertEqual(self.child.oski_customer_code_count, 1)
+        self.assertEqual(self.customer.oski_customer_code_count, 1)
+        action = self.child.action_view_oski_customer_codes()
+        self.assertEqual(self.Code.search(action["domain"]), code)
+        self.assertEqual(action["context"]["default_partner_id"], self.customer.id)

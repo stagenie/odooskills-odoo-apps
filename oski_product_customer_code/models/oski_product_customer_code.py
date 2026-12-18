@@ -23,6 +23,23 @@ class OskiProductCustomerCode(models.Model):
     company_id = fields.Many2one(
         "res.company", string="Company", default=lambda self: self.env.company, index=True)
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            self._oski_normalize_partner(vals)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        self._oski_normalize_partner(vals)
+        return super().write(vals)
+
+    @api.model
+    def _oski_normalize_partner(self, vals):
+        """A code belongs to the commercial entity, never to a contact."""
+        if vals.get("partner_id"):
+            partner = self.env["res.partner"].browse(vals["partner_id"])
+            vals["partner_id"] = partner.commercial_partner_id.id
+
     @api.constrains("product_id", "product_tmpl_id")
     def _check_variant_belongs_to_template(self):
         for rec in self:
