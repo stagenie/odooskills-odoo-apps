@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oski_db_size_report_view_form" model="ir.ui.view">
+        <field name="name">oski.db.size.report.form</field>
+        <field name="model">oski.db.size.report</field>
+        <field name="arch" type="xml">
+            <form string="Database Size" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="db_size_mb"/>
+                            <field name="attachment_size_mb"/>
+                            <field name="attachment_count"/>
+                        </group>
+                    </group>
+                    <group string="Biggest Tables">
+                        <field name="table_ids" nolabel="1" colspan="2">
+                            <list>
+                                <field name="table_name"/>
+                                <field name="model_name"/>
+                                <field name="size_mb"/>
+                                <field name="row_estimate"/>
+                            </list>
+                        </field>
+                    </group>
+                    <group string="Attachments by Model">
+                        <field name="attachment_ids" nolabel="1" colspan="2">
+                            <list>
+                                <field name="res_model"/>
+                                <field name="attachment_count"/>
+                                <field name="size_mb"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="oski_db_size_snapshot_view_list" model="ir.ui.view">
+        <field name="name">oski.db.size.snapshot.list</field>
+        <field name="model">oski.db.size.snapshot</field>
+        <field name="arch" type="xml">
+            <list string="Database Size History" create="false" edit="false">
+                <field name="date"/>
+                <field name="db_size_mb" sum="Total"/>
+                <field name="attachment_size_mb"/>
+                <field name="attachment_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oski_db_size_snapshot_view_form" model="ir.ui.view">
+        <field name="name">oski.db.size.snapshot.form</field>
+        <field name="model">oski.db.size.snapshot</field>
+        <field name="arch" type="xml">
+            <form string="Database Size Snapshot" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <field name="date"/>
+                        <field name="db_size_mb"/>
+                        <field name="attachment_size_mb"/>
+                        <field name="attachment_count"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="oski_db_size_snapshot_view_graph" model="ir.ui.view">
+        <field name="name">oski.db.size.snapshot.graph</field>
+        <field name="model">oski.db.size.snapshot</field>
+        <field name="arch" type="xml">
+            <graph string="Database Size History" type="line">
+                <field name="date" interval="day"/>
+                <field name="db_size_mb" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="oski_db_size_snapshot_action" model="ir.actions.act_window">
+        <field name="name">Size History</field>
+        <field name="res_model">oski.db.size.snapshot</field>
+        <field name="view_mode">graph,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No snapshot yet</p>
+            <p>The daily scheduled action records the size of the database here.</p>
+        </field>
+    </record>
+
+    <record id="oski_db_size_report_server_action" model="ir.actions.server">
+        <field name="name">Database Size</field>
+        <field name="model_id" ref="model_oski_db_size_report"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_report()</field>
+    </record>
+
+    <menuitem id="oski_db_size_menu_root" name="Database Size"
+              parent="base.menu_custom" sequence="30" groups="base.group_system"/>
+    <menuitem id="oski_db_size_menu_report" name="Current Size"
+              parent="oski_db_size_menu_root" action="oski_db_size_report_server_action"
+              sequence="10" groups="base.group_system"/>
+    <menuitem id="oski_db_size_menu_history" name="Size History"
+              parent="oski_db_size_menu_root" action="oski_db_size_snapshot_action"
+              sequence="20" groups="base.group_system"/>
+</odoo>
