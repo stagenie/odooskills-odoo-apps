@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:05+0000\n"
-"PO-Revision-Date: 2026-12-18 14:05+0000\n"
+"POT-Creation-Date: 2026-12-18 15:37+0000\n"
+"PO-Revision-Date: 2026-12-18 15:37+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -72,6 +72,16 @@ msgstr ""
 #. module: oski_sale_quotation_followup
 #: model:oski.quotation.followup.step,name:oski_sale_quotation_followup.oski_quotation_followup_step_1
 msgid "First follow-up"
+msgstr ""
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_sale_order__oski_followup_message_ids
+msgid "Follow-up Messages"
+msgstr ""
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,field_description:oski_sale_quotation_followup.field_sale_order__oski_followup_pending
+msgid "Follow-up Pending"
 msgstr ""
 
 #. module: oski_sale_quotation_followup
@@ -169,6 +179,13 @@ msgstr ""
 #. module: oski_sale_quotation_followup
 #: model:oski.quotation.followup.step,name:oski_sale_quotation_followup.oski_quotation_followup_step_2
 msgid "Second follow-up"
+msgstr ""
+
+#. module: oski_sale_quotation_followup
+#: model:ir.model.fields,help:oski_sale_quotation_followup.field_sale_order__oski_followup_pending
+msgid ""
+"Sent quotation, not expired, not flagged \"No follow-up\", with follow-up "
+"steps left to send."
 msgstr ""
 
 #. module: oski_sale_quotation_followup

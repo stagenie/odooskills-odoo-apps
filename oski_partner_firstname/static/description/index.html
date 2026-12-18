@@ -7,16 +7,16 @@
   </div>
 
   <!-- 2. THE PROBLEM -->
-  <p style="line-height: 1.6; color: #374151;">In standard Odoo a person has a single Name field. Sorting a customer list by family name, searching for a first name or writing a letter to Mr Smith means retyping or guessing where the name stops. Here an individual contact gets a Given Name and a Family Name, and the full name is built from them in the order set in the general settings (Contact Name Order). A contact created with a full name only, by an import, the portal sign-up or a script, is split by itself; the contacts you already have are split when the module is installed. Companies are left alone.</p>
+  <p style="line-height: 1.6; color: #374151;">In standard Odoo a person has a single Name field. Sorting a customer list by family name, searching for a first name or writing a letter to Mr Smith means retyping or guessing where the name stops. Here an individual contact gets a Given Name and a Family Name, and the full name is built from them in the order set in the general settings (Contact Name Order). The contacts of a company and the partners of users created with a full name only, by an import, the portal sign-up or a script, are split by themselves, and the ones you already have are split when the module is installed. A standalone person gets a given and a family name when you type them. Company names are never touched: a partner quick-created without a company, such as a new customer typed on a quotation, keeps its name as typed.</p>
 
   <!-- 3. FEATURES -->
   <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">What it does</h2>
   <ul style="padding-left: 20px;">
     <li style="line-height: 1.6; color: #374151;">&#129489; <strong>Given name and family name</strong> &#8212; two fields under the name of an individual contact, shown for persons only.</li>
     <li style="line-height: 1.6; color: #374151;">&#128256; <strong>Name order</strong> &#8212; First Last, Last First or Last, First, chosen once in the general settings.</li>
-    <li style="line-height: 1.6; color: #374151;">&#9986;&#65039; <strong>Full name split by itself</strong> &#8212; a contact created with a name only gets its given and family names; a single word becomes the family name.</li>
-    <li style="line-height: 1.6; color: #374151;">&#128229; <strong>Existing contacts split at install</strong> &#8212; the individuals you already have are split when the module is installed.</li>
-    <li style="line-height: 1.6; color: #374151;">&#128257; <strong>Changing the order rebuilds the names</strong> &#8212; all the individuals are renamed in the new order in one go.</li>
+    <li style="line-height: 1.6; color: #374151;">&#9986;&#65039; <strong>Full name split by itself</strong> &#8212; a contact of a company or the partner of a user created with a name only gets its given and family names; a single word becomes the family name.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128229; <strong>Existing contacts split at install</strong> &#8212; the contacts of companies and the partners of users you already have are split when the module is installed.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128257; <strong>Changing the order rebuilds the names</strong> &#8212; the names still in the module&#x27;s format are rebuilt in the new order in one go.</li>
     <li style="line-height: 1.6; color: #374151;">&#128270; <strong>Search on both fields</strong> &#8212; find a contact by its given name or its family name.</li>
   </ul>
 
@@ -28,18 +28,18 @@
   <p><img src="screenshot_01_form.png" alt="Contact form with given name and family name" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
 
   <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">2. The order of the name</h3>
-  <p style="line-height: 1.6; color: #374151;">In the general settings, Contacts block: Contact Name Order. First Last is the default; Last First and Last, First are available. Saving a new order renames every individual.</p>
+  <p style="line-height: 1.6; color: #374151;">In the general settings, Contacts block: Contact Name Order. First Last is the default; Last First and Last, First are available. Saving a new order renames the persons whose name is still in the module&#x27;s format.</p>
   <p><img src="screenshot_02_settings.png" alt="Contact Name Order in the general settings" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
 
   <!-- 5. VALUE -->
   <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Good to know before you install</h2>
   <p style="line-height: 1.6; color: #374151; margin-bottom: 4px;"><strong>What it does not do</strong></p>
   <ul style="padding-left: 20px;">
-    <li style="line-height: 1.6; color: #374151;">Individuals only: companies keep their single name, and nothing is split or composed for them.</li>
+    <li style="line-height: 1.6; color: #374151;">Company names are never touched, nor the partners of your own companies. A contact without a company and without a user is not split on its own: type its given and family names once.</li>
     <li style="line-height: 1.6; color: #374151;">The split goes by word position, not by meaning: in First Last order the last word is the family name, so a compound family name such as de la Tour has to be corrected by hand. In Last, First order the comma tells where the family name ends; without a comma the whole name is the family name.</li>
     <li style="line-height: 1.6; color: #374151;">No middle name, no title and no suffix: only a given name and a family name.</li>
     <li style="line-height: 1.6; color: #374151;">Once a given or family name is filled in, the full name is no longer typed on the form: edit the two fields.</li>
-    <li style="line-height: 1.6; color: #374151;">Changing the order rewrites the name of every individual, archived ones included: the names already printed on sent documents do not change.</li>
+    <li style="line-height: 1.6; color: #374151;">Changing the order rewrites only the names still in the module&#x27;s format, archived ones included; a name changed by other means is left as it is. The names already printed on sent documents do not change.</li>
   </ul>
 
   <!-- 6. GOING FURTHER -->

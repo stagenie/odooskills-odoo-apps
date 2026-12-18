@@ -49,3 +49,13 @@ class TestAutoRefresh(TransactionCase):
         self.assertEqual(menu.parent_id, self.env.ref("base.menu_administration"))
         self.assertEqual(menu.groups_id, self.env.ref("base.group_system"))
         self.assertEqual(menu.action._name, "ir.actions.act_window")
+
+    def test_admin_list_only_sets_seconds(self):
+        from lxml import etree
+        view = self.env.ref("oski_web_auto_refresh.view_oski_auto_refresh_list")
+        arch = etree.fromstring(view.arch_db)
+        self.assertEqual(arch.get("create"), "0")
+        self.assertEqual(arch.get("delete"), "0")
+        for name in ("name", "res_model"):
+            self.assertEqual(arch.find(f"field[@name='{name}']").get("readonly"), "1", name)
+        self.assertIsNone(arch.find("field[@name='oski_auto_refresh_seconds']").get("readonly"))

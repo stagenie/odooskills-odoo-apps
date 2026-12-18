@@ -41,6 +41,11 @@ msgid "ID"
 msgstr "ID"
 
 #. module: oski_web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:oski_web_auto_refresh.view_oski_auto_refresh_list
+msgid "Interval (s)"
+msgstr "Intervalle (s)"
+
+#. module: oski_web_auto_refresh
 #: model:ir.model.fields,help:oski_web_auto_refresh.field_ir_actions_act_window__oski_auto_refresh_seconds
 msgid ""
 "List and kanban views of this action reload by themselves at this interval. "
@@ -63,16 +68,6 @@ msgid "No auto-refreshed view yet"
 msgstr "Aucune vue actualisée automatiquement pour le moment"
 
 #. module: oski_web_auto_refresh
-#: model_terms:ir.actions.act_window,help:oski_web_auto_refresh.action_oski_auto_refresh
-msgid ""
-"Remove the filter, then set a number of seconds (at least 10) on a window "
-"action to make its list and kanban views reload by themselves."
-msgstr ""
-"Retirez le filtre, puis indiquez un nombre de secondes (au moins 10) sur une"
-" action de fenêtre pour que ses vues liste et kanban se rechargent d'elles-"
-"mêmes."
-
-#. module: oski_web_auto_refresh
 #. odoo-python
 #: code:addons/oski_web_auto_refresh/models/ir_actions_act_window.py:0
 msgid ""
@@ -81,3 +76,14 @@ msgid ""
 msgstr ""
 "L'intervalle d'actualisation automatique doit être 0 (aucune actualisation) "
 "ou d'au moins %(min)s secondes."
+
+#. module: oski_web_auto_refresh
+#: model_terms:ir.actions.act_window,help:oski_web_auto_refresh.action_oski_auto_refresh
+msgid ""
+"To refresh a view, remove the filter, find its window action and set a "
+"number of seconds (at least 10) on its line: its list and kanban views then "
+"reload by themselves."
+msgstr ""
+"Pour actualiser une vue, retirez le filtre, trouvez son action de fenêtre et"
+" indiquez un nombre de secondes (au moins 10) sur sa ligne : ses vues liste "
+"et kanban se rechargent alors d'elles-mêmes."

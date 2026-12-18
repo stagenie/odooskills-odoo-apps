@@ -3,6 +3,7 @@ import logging
 from markupsafe import Markup
 
 from odoo import api, fields, models
+from odoo.osv import expression
 
 _logger = logging.getLogger(__name__)
 
@@ -24,6 +25,15 @@ class SaleOrder(models.Model):
         help="Tick to stop the automatic customer follow-up of this quotation.")
     oski_no_email_noted = fields.Boolean(
         string="No-Email Note Posted", copy=False, readonly=True)
+    oski_followup_message_ids = fields.Many2many(
+        "mail.message", "oski_sale_order_followup_message_rel",
+        "order_id", "message_id", string="Follow-up Messages",
+        readonly=True, copy=False)
+    oski_followup_pending = fields.Boolean(
+        string="Follow-up Pending", compute="_compute_oski_followup_pending",
+        search="_search_oski_followup_pending",
+        help="Sent quotation, not expired, not flagged \"No follow-up\", with "
+             "follow-up steps left to send.")
 
     # -- Sent / re-sent detection ------------------------------------------
 
@@ -66,6 +76,54 @@ class SaleOrder(models.Model):
             "oski_last_followup_date": False,
             "oski_no_email_noted": False,
         })
+
+    # -- "To follow up" ----------------------------------------------------
+
+    @api.model
+    def _oski_steps_count_by_company(self):
+        steps = self.env["oski.quotation.followup.step"].sudo().search([])
+        shared = len(steps.filtered(lambda step: not step.company_id))
+        counts = {}
+        for company in self.env["res.company"].sudo().search([]):
+            counts[company.id] = shared + len(
+                steps.filtered(lambda step: step.company_id == company))
+        return counts
+
+    @api.depends("state", "oski_no_followup", "oski_sent_date",
+                 "validity_date", "oski_followup_level", "company_id")
+    def _compute_oski_followup_pending(self):
+        today = fields.Date.context_today(self)
+        counts = self._oski_steps_count_by_company()
+        for order in self:
+            order.oski_followup_pending = bool(
+                order.state == "sent" and not order.oski_no_followup
+                and order.oski_sent_date
+                and (not order.validity_date or order.validity_date >= today)
+                and order.oski_followup_level < counts.get(order.company_id.id, 0))
+
+    def _search_oski_followup_pending(self, operator, value):
+        if operator not in ("=", "!=", "in", "not in"):
+            return NotImplemented
+        values = [value] if value is None or isinstance(value, (bool, int, str)) else list(value)
+        wanted = {bool(v) for v in values}
+        if operator in ("!=", "not in"):
+            wanted = {True, False} - wanted
+        if wanted == {True, False}:
+            return expression.TRUE_DOMAIN
+        if not wanted:
+            return expression.FALSE_DOMAIN
+        today = fields.Date.context_today(self)
+        by_company = expression.OR([
+            [("company_id", "=", company_id), ("oski_followup_level", "<", count)]
+            for company_id, count in self._oski_steps_count_by_company().items() if count
+        ])
+        pending = expression.AND([[
+            ("state", "=", "sent"),
+            ("oski_no_followup", "=", False),
+            ("oski_sent_date", "!=", False),
+            "|", ("validity_date", "=", False), ("validity_date", ">=", today),
+        ], by_company])
+        return pending if True in wanted else ["!"] + pending
 
     # -- Scheduled action ---------------------------------------------------
 
@@ -131,25 +189,41 @@ class SaleOrder(models.Model):
         return True
 
     def _oski_customer_replied(self):
-        """An incoming message from someone who is not an internal user,
-        posted since the quotation was sent."""
+        """A message from the customer posted since the quotation was sent:
+        an incoming email, or a message written by a contact of the customer's
+        company. Never the follow-ups sent by this module, nor messages written
+        by an internal user or in the name of a company of the database."""
         self.ensure_one()
+        customer = self.partner_id.commercial_partner_id
+        company_partners = self.env["res.company"].sudo().with_context(
+            active_test=False).search([]).partner_id
         messages = self.env["mail.message"].sudo().search([
             ("model", "=", "sale.order"),
             ("res_id", "=", self.id),
-            ("message_type", "in", ("email", "comment")),
             ("date", ">=", self.oski_sent_date),
+            ("id", "not in", self.sudo().oski_followup_message_ids.ids),
+            "|", ("message_type", "=", "email"),
+            "&", ("message_type", "=", "comment"),
+            ("author_id", "child_of", customer.id),
         ])
         for message in messages:
-            users = message.author_id.with_context(active_test=False).user_ids
-            if not users.filtered(lambda user: not user.share):
-                return True
+            author = message.author_id
+            if author and author in company_partners:
+                continue
+            users = author.with_context(active_test=False).user_ids
+            if users.filtered(lambda user: not user.share):
+                continue
+            return True
         return False
 
     def _oski_send_followup(self, step):
         self.ensure_one()
-        return self.message_post_with_source(
+        messages = self.message_post_with_source(
             step.mail_template_id,
             message_type="comment",
             subtype_xmlid="mail.mt_comment",
         )
+        if messages:
+            self.sudo().oski_followup_message_ids = [
+                fields.Command.link(message.id) for message in messages]
+        return messages
