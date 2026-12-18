@@ -52,6 +52,12 @@ class ResPartner(models.Model):
             return " ".join(words[1:]), words[0]
         return " ".join(words[:-1]), words[-1]
 
+    @api.onchange("oski_firstname", "oski_lastname")
+    def _onchange_oski_names(self):
+        for partner in self:
+            if not partner.is_company and (partner.oski_firstname or partner.oski_lastname):
+                partner.name = self._oski_compose_name(partner.oski_firstname, partner.oski_lastname)
+
     # ------------------------------------------------------------------
     # ORM
     # ------------------------------------------------------------------

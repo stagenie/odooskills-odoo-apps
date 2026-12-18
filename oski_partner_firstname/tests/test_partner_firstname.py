@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 
 PARAM = "oski_partner_firstname.order"
 
@@ -104,3 +104,19 @@ class TestPartnerFirstname(TransactionCase):
         q = p.copy()
         self.assertEqual(q.oski_lastname, "Lovelace (copy)")
         self.assertEqual(q.name, "Ada Lovelace (copy)")
+
+    def test_form_onchange_composes_name(self):
+        self._order("first_last")
+        form = Form(self.Partner)
+        form.oski_firstname = "Grace"
+        form.oski_lastname = "Hopper"
+        self.assertEqual(form.name, "Grace Hopper")
+        p = form.save()
+        self.assertEqual(p.name, "Grace Hopper")
+
+    def test_user_copy(self):
+        self._order("first_last")
+        user = self.env["res.users"].create({"name": "Paul Walker", "login": "oski_pw_copy"})
+        copy = user.copy({"login": "oski_pw_copy2"})
+        self.assertEqual(copy.name, "Paul Walker (copy)")
+        self.assertEqual(copy.partner_id.oski_lastname, "Walker (copy)")

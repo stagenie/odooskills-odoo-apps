@@ -8,6 +8,7 @@
             <!-- the full name is built from the two fields as soon as one is set -->
             <xpath expr="(//h1//field[@name='name'])[2]" position="attributes">
                 <attribute name="readonly">oski_firstname or oski_lastname</attribute>
+                <attribute name="required">type == 'contact' and not (oski_firstname or oski_lastname)</attribute>
             </xpath>
             <xpath expr="//h1" position="after">
                 <div class="d-flex gap-2 w-md-75" invisible="is_company">
