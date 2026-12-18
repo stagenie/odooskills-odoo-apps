@@ -30,6 +30,7 @@
     <menuitem id="oski_partner_role_menu"
         name="Contact Roles"
         action="oski_partner_role_action"
-        parent="contacts.res_partner_menu_config"
-        sequence="2"/>
+        parent="contacts.menu_contacts"
+        groups="base.group_partner_manager"
+        sequence="30"/>
 </odoo>

@@ -20,7 +20,7 @@ class OskiPartnerRole(models.Model):
     @api.constrains("name")
     def _check_name_unique_in_language(self):
         for role in self:
-            domain = [("id", "!=", role.id), ("name", "=ilike", role.name),
-                      ("active", "in", (True, False))]
-            if self.with_context(active_test=False).search_count(domain):
+            name = (role.name or "").strip().casefold()
+            others = self.with_context(active_test=False).search([("id", "!=", role.id)])
+            if any((other.name or "").strip().casefold() == name for other in others):
                 raise ValidationError(self.env._("A contact role with this name already exists."))

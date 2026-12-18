@@ -37,6 +37,10 @@ class TestPartnerContactRole(TransactionCase):
     def test_unique_name(self):
         with self.assertRaises(ValidationError):
             self.Role.create({"name": "billing"})
+        self.Role.create({"name": "Sales_Ops"})
+        self.assertTrue(self.Role.create({"name": "SalesXOps"}))
+        with self.assertRaises(ValidationError):
+            self.Role.create({"name": "sales_ops"})
 
     def test_filter_by_role(self):
         found = self.Partner.search([("oski_role_ids", "in", self.billing.ids),
@@ -51,8 +55,8 @@ class TestPartnerContactRole(TransactionCase):
         self.assertEqual(self.alice.oski_role_ids, self.billing)
         selectable = self.Role.search([])
         self.assertNotIn(self.billing, selectable)
-        # the selector domain used by the form view hides it as well
-        self.assertNotIn(self.billing, self.Role.search([("active", "=", True)]))
+        arch = self.Partner.get_views([(False, "form")])["views"]["form"]["arch"]
+        self.assertIn("[('active', '=', True)]", arch)
 
     def test_plain_user_reads_not_creates(self):
         Role = self.Role.with_user(self.plain_user)
@@ -78,3 +82,31 @@ class TestPartnerContactRole(TransactionCase):
             data = Partner.browse(partner.id).read(["name", "oski_role_ids", "child_ids"])
             self.assertTrue(data)
         self.assertEqual(Partner.browse(self.alice.id).oski_role_ids.mapped("name"), ["Billing"])
+
+    def test_role_deleted_while_used(self):
+        manager = self.env["res.users"].with_context(no_reset_password=True).create({
+            "name": "Contact Manager 2", "login": "contact_role_mgr2",
+            "email": "mgr2_role@example.com",
+            "group_ids": [(6, 0, [self.env.ref("base.group_user").id,
+                                  self.env.ref("base.group_partner_manager").id])],
+        })
+        self.billing.with_user(manager).unlink()
+        self.assertFalse(self.alice.oski_role_ids)
+        self.assertEqual(self.bob.oski_role_ids, self.buyer)
+
+    def test_menu_for_partner_manager(self):
+        manager = self.env["res.users"].with_context(no_reset_password=True).create({
+            "name": "Contact Manager 3", "login": "contact_role_mgr3",
+            "email": "mgr3_role@example.com",
+            "group_ids": [(6, 0, [self.env.ref("base.group_user").id,
+                                  self.env.ref("base.group_partner_manager").id])],
+        })
+        menu = self.env.ref("oski_partner_contact_role.oski_partner_role_menu")
+        visible = self.env["ir.ui.menu"].with_user(manager)._visible_menu_ids()
+        self.assertIn(menu.id, visible)
+        self.assertNotIn(menu.id, self.env["ir.ui.menu"].with_user(self.plain_user)._visible_menu_ids())
+        action = self.env.ref("oski_partner_contact_role.oski_partner_role_action")
+        self.assertEqual(action.res_model, "oski.partner.role")
+        self.assertEqual(menu.action, action)
+        self.assertTrue(self.Role.with_user(manager).get_views([(False, "list")]))
+        self.assertTrue(self.Role.with_user(manager).search([]))
