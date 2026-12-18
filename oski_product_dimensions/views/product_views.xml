@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_oski_dimensions" model="ir.ui.view">
+        <field name="name">product.template.form.oski.dimensions</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group_lots_and_weight']" position="inside">
+                <label for="oski_length" invisible="product_variant_count &gt; 1 and not is_product_variant"/>
+                <div class="o_row" name="oski_dimensions" invisible="product_variant_count &gt; 1 and not is_product_variant">
+                    <field name="oski_length" class="oe_inline" style="width: 6.5rem; min-width: 6.5rem; flex: 0 0 auto;" placeholder="Length"/>
+                    <span>x</span>
+                    <field name="oski_width" class="oe_inline" style="width: 6.5rem; min-width: 6.5rem; flex: 0 0 auto;" placeholder="Width"/>
+                    <span>x</span>
+                    <field name="oski_height" class="oe_inline" style="width: 6.5rem; min-width: 6.5rem; flex: 0 0 auto;" placeholder="Height"/>
+                    <field name="oski_length_uom_name"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_variant_easy_edit_view_oski_dimensions" model="ir.ui.view">
+        <field name="name">product.product.easy.edit.oski.dimensions</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_variant_easy_edit_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='weight']" position="inside">
+                <label for="oski_length"/>
+                <div class="d-flex">
+                    <field name="oski_length" class="oe_inline" style="width: 6.5rem; min-width: 6.5rem; flex: 0 0 auto;" placeholder="Length"/>
+                    <span class="px-1">x</span>
+                    <field name="oski_width" class="oe_inline" style="width: 6.5rem; min-width: 6.5rem; flex: 0 0 auto;" placeholder="Width"/>
+                    <span class="px-1">x</span>
+                    <field name="oski_height" class="oe_inline" style="width: 6.5rem; min-width: 6.5rem; flex: 0 0 auto;" placeholder="Height"/>
+                    <field name="oski_length_uom_name" class="ms-1"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

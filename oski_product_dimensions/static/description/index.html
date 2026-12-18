@@ -1,0 +1,54 @@
+<section style="max-width: 860px; margin: 0 auto; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; color: #111827;">
+
+  <!-- 1. HERO -->
+  <div style="text-align: center; padding: 28px 16px;">
+    <h1 style="font-size: 30px; font-weight: 700; margin-bottom: 8px;">Product Dimensions</h1>
+    <p style="color: #6b7280; font-size: 17px;">Length, width and height on the product form, with the volume computed from them.</p>
+  </div>
+
+  <!-- 2. THE PROBLEM -->
+  <p style="line-height: 1.6; color: #374151;">Odoo keeps a weight and a volume on the product but no dimensions: the volume is typed by hand, usually after a calculator. Here three fields, Product Length, Product Width and Product Height, sit in the Inventory tab next to weight and volume. When all three are filled the volume is computed for you. Lengths are in the length unit of the Odoo settings: millimeters (volume in cubic meters), or feet when the settings use cubic feet.</p>
+
+  <!-- 3. FEATURES -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">What it does</h2>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">&#128207; <strong>Three dimension fields</strong> &#8212; Product Length, Product Width and Product Height in the Logistics group of the Inventory tab, with the unit written next to them.</li>
+    <li style="line-height: 1.6; color: #374151;">&#129518; <strong>Volume computed</strong> &#8212; as soon as the three are above zero: length x width x height, in cubic meters (cubic feet in the imperial setting).</li>
+    <li style="line-height: 1.6; color: #374151;">&#9997;&#65039; <strong>Volume still editable</strong> &#8212; while one dimension is missing, the volume stays as you typed it.</li>
+    <li style="line-height: 1.6; color: #374151;">&#127912; <strong>Variants too</strong> &#8212; the dimensions are also on the variant form, for products with variants.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128279; <strong>The standard volume</strong> &#8212; the volume is Odoo&#x27;s own field, so reports and modules that read it follow.</li>
+  </ul>
+
+  <!-- 4. REAL SCREENSHOTS -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">In screenshots</h2>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">1. Dimensions on the product</h3>
+  <p style="line-height: 1.6; color: #374151;">The Inventory tab of a pallet of tubes: 1200 x 800 x 1000 mm typed once, the volume 0.96 m3 filled in next to the weight.</p>
+  <p><img src="screenshot_01_product.png" alt="Product form with its dimensions" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <!-- 5. VALUE -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Good to know before you install</h2>
+  <p style="line-height: 1.6; color: #374151; margin-bottom: 4px;"><strong>What it does not do</strong></p>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">The length unit is millimeters, or feet when the Odoo settings use cubic feet: there is no unit per product.</li>
+    <li style="line-height: 1.6; color: #374151;">Changing the unit in the settings later does not recompute the volumes already computed, and the dimensions are not converted.</li>
+    <li style="line-height: 1.6; color: #374151;">Clearing a dimension keeps the last computed volume: clear or retype the volume yourself.</li>
+    <li style="line-height: 1.6; color: #374151;">On install the module raises the standard Volume decimal accuracy to 4 digits, so small products are not rounded to zero; you can change it in Decimal Accuracy.</li>
+    <li style="line-height: 1.6; color: #374151;">Information on the product only: the module does not compute packaging, freight or shipping costs.</li>
+  </ul>
+
+  <!-- 6. GOING FURTHER -->
+  <div style="background: #f8f9fb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; margin: 28px 0;">
+    <h3 style="font-size: 17px; font-weight: 700; margin: 0 0 8px; color: #714B67;">Going further with OdooSkills</h3>
+    <ul style="padding-left: 20px; margin: 8px 0 0;">
+      <li style="line-height: 1.6; color: #374151;"><strong>Inventory Tools &#8212; Complete Suite</strong> (oski_inventory_suite) &#8212; stock ageing, rotation and dormant stock, reasons for inventory gaps and count campaigns.</li>
+      <li style="line-height: 1.6; color: #374151;"><strong>Road Transport Suite</strong> (oski_transport_suite) &#8212; road haulage for third parties: orders, trips, waybill, freight rates and invoicing, trip costs and margin.</li>
+      <li style="line-height: 1.6; color: #374151;"><strong>Sale Weight and Volume</strong> (oski_sale_weight_volume) &#8212; free: the total weight and volume of a quotation or a sales order.</li>
+    </ul>
+  </div>
+
+  <!-- 7. COMPATIBILITY -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Compatibility and license</h2>
+  <p style="line-height: 1.6; color: #374151;">Odoo 18, Community and Enterprise. Free and open source, LGPL-3 license. Interface available in English, French and Arabic. Questions or a specific need: apps@odooskills.com.</p>
+
+</section>
