@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="oski_announcement.Banner">
+        <div t-if="this.state.announcements.length" class="o_oski_announcement_stack" t-ref="this.root">
+            <div t-foreach="this.state.announcements" t-as="announcement" t-key="announcement.id"
+                 t-attf-class="o_oski_announcement o_oski_announcement_{{ announcement.color }}"
+                 role="alert">
+                <div class="o_oski_announcement_content">
+                    <strong class="o_oski_announcement_title" t-out="announcement.name"/>
+                    <div class="o_oski_announcement_body" t-out="announcement.html"/>
+                </div>
+                <button type="button" class="o_oski_announcement_close btn-close"
+                        aria-label="Close" t-on-click="() => this.close(announcement)"/>
+            </div>
+        </div>
+    </t>
+</templates>

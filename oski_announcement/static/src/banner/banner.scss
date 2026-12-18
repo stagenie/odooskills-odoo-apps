@@ -1,0 +1,49 @@
+// Fixed at the top of the window, above the navbar; the web client is padded by the
+// banner height (see banner.js). Mirrored for RTL by the asset bundler.
+.o_oski_announcement_stack {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    // Below dropdowns (1000+), modals and their backdrop (1050+).
+    z-index: 990;
+}
+
+.o_oski_announcement {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 6px 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, .15);
+    color: #fff;
+
+    &.o_oski_announcement_info { background-color: #0d6efd; }
+    &.o_oski_announcement_warning { background-color: #f0ad4e; color: #212529; }
+    &.o_oski_announcement_danger { background-color: #c0392b; }
+
+    .o_oski_announcement_content {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .o_oski_announcement_title {
+        margin-inline-end: 8px;
+    }
+
+    .o_oski_announcement_body {
+        display: inline;
+
+        p, ul, ol { display: inline; margin: 0; }
+        a { color: inherit; text-decoration: underline; }
+    }
+
+    .o_oski_announcement_close {
+        flex: 0 0 auto;
+        margin-top: 4px;
+    }
+
+    &:not(.o_oski_announcement_warning) .o_oski_announcement_close {
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+}

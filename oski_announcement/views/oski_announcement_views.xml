@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oski_announcement_view_list" model="ir.ui.view">
+        <field name="name">oski.announcement.list</field>
+        <field name="model">oski.announcement</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="color"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="group_ids" widget="many2many_tags" optional="show"/>
+                <field name="company_ids" widget="many2many_tags" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="oski_announcement_view_form" model="ir.ui.view">
+        <field name="name">oski.announcement.form</field>
+        <field name="model">oski.announcement</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="color"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="group_ids" widget="many2many_tags"/>
+                            <field name="company_ids" widget="many2many_tags" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="body" placeholder="Write the announcement here..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="oski_announcement_view_search" model="ir.ui.view">
+        <field name="name">oski.announcement.search</field>
+        <field name="model">oski.announcement</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="oski_announcement_action" model="ir.actions.act_window">
+        <field name="name">Announcements</field>
+        <field name="res_model">oski.announcement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="oski_announcement_menu" name="Announcements"
+              parent="base.menu_users" action="oski_announcement_action"
+              groups="base.group_system" sequence="50"/>
+</odoo>
