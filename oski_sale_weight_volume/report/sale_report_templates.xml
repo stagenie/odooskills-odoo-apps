@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_saleorder_document_oski_weight_volume"
+              inherit_id="sale.report_saleorder_document">
+        <xpath expr="//div[@name='so_total_summary']" position="after">
+            <div t-if="doc.oski_total_weight or doc.oski_total_volume"
+                 id="oski_total_weight_volume" class="clearfix mb-3">
+                <div class="row">
+                    <div t-attf-class="#{'col-6' if report_type != 'html' else 'col-sm-7 col-md-6'} ms-auto">
+                        <table class="table table-sm table-borderless">
+                            <tr t-if="doc.oski_total_weight">
+                                <td>Total Weight</td>
+                                <td class="text-end">
+                                    <span t-out="doc.oski_total_weight" t-options="{'widget': 'float', 'precision': 2}"/>
+                                    <span t-out="doc.oski_weight_uom_name"/>
+                                </td>
+                            </tr>
+                            <tr t-if="doc.oski_total_volume">
+                                <td>Total Volume</td>
+                                <td class="text-end">
+                                    <span t-out="doc.oski_total_volume" t-options="{'widget': 'float', 'precision': 3}"/>
+                                    <span t-out="doc.oski_volume_uom_name"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>
