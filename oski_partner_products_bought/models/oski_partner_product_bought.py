@@ -17,7 +17,7 @@ class OskiPartnerProductBought(models.TransientModel):
     amount = fields.Monetary(string="Amount Bought", currency_field="currency_id", readonly=True)
     order_count = fields.Integer(string="Number of Orders", readonly=True)
     last_date = fields.Datetime(string="Last Order Date", readonly=True)
-    last_price = fields.Monetary(string="Last Unit Price", currency_field="currency_id", readonly=True)
+    last_price = fields.Monetary(string="Last Net Price", currency_field="currency_id", readonly=True)
 
     @api.model
     def _lines_domain(self, partner):
@@ -59,7 +59,7 @@ class OskiPartnerProductBought(models.TransientModel):
             amount = line_currency._convert(
                 line.price_subtotal, company_currency, company, to_date)
             price = line_currency._convert(
-                line.price_unit, company_currency, company, to_date)
+                line.price_reduce_taxexcl, company_currency, company, to_date)
             row = data.setdefault(product, {
                 "qty": 0.0, "amount": 0.0, "orders": set(),
                 "last_key": None, "last_date": False, "last_price": 0.0,

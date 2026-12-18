@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from datetime import datetime
 
+from odoo.exceptions import AccessError
 from odoo.tests.common import TransactionCase, tagged
 
 
@@ -22,7 +23,7 @@ class TestOskiProductsBought(TransactionCase):
             "name": "Contact PB", "parent_id": cls.company_partner.id, "type": "contact"})
         cls.other = cls.env["res.partner"].create({"name": "Other PB"})
 
-    def _order(self, partner, lines, date=None, confirm=True, user=None, company=None):
+    def _order(self, partner, lines, date=None, confirm=True, user=None, company=None, extra=None):
         vals = {
             "partner_id": partner.id,
             "order_line": [(0, 0, dict(vals, name="x")) for vals in lines],
@@ -31,6 +32,7 @@ class TestOskiProductsBought(TransactionCase):
             vals["user_id"] = user.id
         if company:
             vals["company_id"] = company.id
+        vals.update(extra or {})
         order = self.env["sale.order"].with_company(company or self.company).create(vals)
         if confirm:
             order.action_confirm()
@@ -63,7 +65,7 @@ class TestOskiProductsBought(TransactionCase):
         self.assertEqual(self.company_partner.oski_products_bought_count, 2)
 
     def test_last_price_is_most_recent_line(self):
-        # the most recent order is created first: id order must not decide
+        # the most recent order is created first: id order must not decide (dates, not ids)
         self._order(self.company_partner, [
             {"product_id": self.prod_a.id, "product_uom_qty": 1, "price_unit": 15.0}],
             date=datetime(2026, 3, 1))
@@ -159,23 +161,27 @@ class TestOskiProductsBought(TransactionCase):
             "name": "Company B PB", "currency_id": self.env.ref("base.EUR").id})
         usd = self.env.ref("base.USD")
         eur = self.env.ref("base.EUR")
-        # make sure the main company is neither EUR nor rateless
+        # rates are read on the order company (B): 1 EUR = 2 USD
+        self.env["res.currency.rate"].search([("company_id", "=", company_b.id)]).unlink()
+        for cur, rate in ((eur, 1.0), (usd, 2.0)):
+            self.env["res.currency.rate"].create({
+                "currency_id": cur.id, "name": "2020-01-01", "rate": rate, "company_id": company_b.id})
         self.company.currency_id = usd
-        self.env["res.currency.rate"].search([("currency_id", "=", eur.id)]).unlink()
-        self.env["res.currency.rate"].create({
-            "currency_id": eur.id, "name": "2025-01-01", "rate": 0.5, "company_id": self.company.id})
         group = self.env.ref("sales_team.group_sale_salesman")
         user = self.env["res.users"].with_context(no_reset_password=True).create({
             "name": "Multi PB", "login": "multi_pb",
             "company_id": self.company.id,
             "company_ids": [(6, 0, [self.company.id, company_b.id])],
             "group_ids": [(6, 0, [self.env.ref("base.group_user").id, group.id])]})
+        pricelist_b = self.env["product.pricelist"].create({
+            "name": "EUR PB", "currency_id": eur.id, "company_id": company_b.id})
         self._order(self.company_partner, [
             {"product_id": self.prod_a.id, "product_uom_qty": 1, "price_unit": 10.0}], user=user)
         order_b = self._order(self.company_partner, [
             {"product_id": self.prod_a.id, "product_uom_qty": 2, "price_unit": 10.0}],
-            company=company_b, user=user)
+            company=company_b, user=user, extra={"pricelist_id": pricelist_b.id})
         self.assertEqual(order_b.state, "sale")
+        self.assertEqual(order_b.currency_id, eur)
         env_a = self.env(user=user, context=dict(self.env.context, allowed_company_ids=[self.company.id]))
         env_both = self.env(user=user, context=dict(
             self.env.context, allowed_company_ids=[self.company.id, company_b.id]))
@@ -183,8 +189,32 @@ class TestOskiProductsBought(TransactionCase):
         rows = self._rows(self.company_partner, env=env_both)
         self.assertEqual(rows.qty, 3)
         self.assertEqual(rows.currency_id, usd)
-        # company B sells in EUR at 0.5 rate: 20 EUR -> 40 USD, plus 10 USD
-        order_b_cur = order_b.currency_id
-        expected = 10.0 + order_b_cur._convert(
-            20.0, usd, company_b, order_b.date_order.date())
-        self.assertAlmostEqual(rows.amount, expected)
+        # 2 x 10 EUR = 20 EUR = 40 USD, plus 10 USD from company A
+        self.assertAlmostEqual(rows.amount, 50.0)
+
+    def test_last_price_is_net_of_discount(self):
+        self._order(self.company_partner, [
+            {"product_id": self.prod_a.id, "product_uom_qty": 4, "price_unit": 10.0, "discount": 50.0}])
+        row = self._rows(self.company_partner)
+        self.assertAlmostEqual(row.amount, 20.0)
+        self.assertAlmostEqual(row.last_price, 5.0)
+
+    def test_rows_private_to_creator(self):
+        group = self.env.ref("sales_team.group_sale_salesman")
+        Users = self.env["res.users"].with_context(no_reset_password=True)
+        base = [self.env.ref("base.group_user").id, group.id]
+        user_a = Users.create({"name": "A PB", "login": "a_pb", "group_ids": [(6, 0, base)]})
+        user_b = Users.create({"name": "B PB", "login": "b_pb", "group_ids": [(6, 0, base)]})
+        order = self._order(self.company_partner, [
+            {"product_id": self.prod_a.id, "product_uom_qty": 1, "price_unit": 10.0}], user=user_a)
+        rows = self._rows(self.company_partner, env=self.env(user=user_a))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(order.user_id, user_a)
+        env_b = self.env(user=user_b)
+        self.assertFalse(env_b["oski.partner.product.bought"].search([]))
+        rows_b = rows.with_env(env_b)
+        with self.assertRaises(AccessError):
+            rows_b.write({"qty": 99})
+        with self.assertRaises(AccessError):
+            rows_b.unlink()
+        self.assertEqual(rows.with_env(self.env(user=user_a)).qty, 1)

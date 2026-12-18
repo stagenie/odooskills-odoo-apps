@@ -10,7 +10,7 @@ Products bought by a customer
 
 Adds a "Products Bought" smart button on the customer form. It opens one
 line per product with the total quantity, the amount, the number of orders,
-the date of the last order and the last unit price.
+the date of the last order and the last net unit price (after discount).
 
 - Only confirmed sales orders count (quotations and cancelled orders are ignored).
 - The contacts of a company are included: the figures are those of the whole commercial entity.
@@ -29,6 +29,7 @@ the date of the last order and the last unit price.
     "depends": ["sale"],
     "data": [
         "security/ir.model.access.csv",
+        "security/ir_rules.xml",
         "views/oski_partner_product_bought_views.xml",
         "views/res_partner_views.xml",
     ],

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 
 
 class ResPartner(models.Model):
@@ -10,6 +10,7 @@ class ResPartner(models.Model):
         compute="_compute_oski_products_bought_count",
     )
 
+    @api.depends_context("uid", "allowed_company_ids")
     def _compute_oski_products_bought_count(self):
         Bought = self.env["oski.partner.product.bought"]
         allowed = self.env.user.has_group("sales_team.group_sale_salesman")
