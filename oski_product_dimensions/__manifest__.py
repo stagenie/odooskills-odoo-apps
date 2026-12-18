@@ -21,6 +21,10 @@ adds a length, a width and a height next to them.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_product.png",
+    ],
     "depends": ["product"],
     "data": [
         "views/product_views.xml",

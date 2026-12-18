@@ -25,6 +25,12 @@ module keeps the history.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_revisions.png",
+        "static/description/screenshot_02_version.png",
+        "static/description/screenshot_03_pdf.png",
+    ],
     "depends": ["sale"],
     "data": [
         "security/ir.model.access.csv",

@@ -26,6 +26,11 @@ the date of the last order and the last net unit price (after discount).
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_customer.png",
+        "static/description/screenshot_02_products.png",
+    ],
     "depends": ["sale"],
     "data": [
         "security/ir.model.access.csv",

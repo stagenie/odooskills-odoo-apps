@@ -26,6 +26,12 @@ Many customers order with their own reference. This module keeps them.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_codes.png",
+        "static/description/screenshot_02_quotation.png",
+        "static/description/screenshot_03_product.png",
+    ],
     "depends": ["sale"],
     "data": [
         "security/ir.model.access.csv",

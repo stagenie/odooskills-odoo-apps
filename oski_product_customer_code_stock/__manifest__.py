@@ -17,6 +17,10 @@ line of each move. Nothing to configure.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_slip.png",
+    ],
     "depends": ["oski_product_customer_code", "sale_stock"],
     "data": [
         "report/stock_report_templates.xml",
