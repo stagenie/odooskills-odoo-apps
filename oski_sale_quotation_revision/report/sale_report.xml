@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_saleorder_document_oski_revision"
+              inherit_id="sale.report_saleorder_document">
+        <xpath expr="//t[@t-set='layout_document_title']/span[@t-field='doc.name']" position="after">
+            <span t-if="doc.oski_revision_number &gt; 0"> - Rev. <t t-out="doc.oski_revision_number"/></span>
+        </xpath>
+    </template>
+</odoo>

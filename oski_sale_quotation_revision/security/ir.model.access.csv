@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_oski_sale_order_revision_salesman,oski.sale.order.revision salesman,model_oski_sale_order_revision,sales_team.group_sale_salesman,1,0,1,0
+access_oski_sale_order_revision_manager,oski.sale.order.revision manager,model_oski_sale_order_revision,sales_team.group_sale_manager,1,0,1,1
+access_oski_sale_order_revision_line_salesman,oski.sale.order.revision.line salesman,model_oski_sale_order_revision_line,sales_team.group_sale_salesman,1,0,1,0
+access_oski_sale_order_revision_line_manager,oski.sale.order.revision.line manager,model_oski_sale_order_revision_line,sales_team.group_sale_manager,1,0,1,1
