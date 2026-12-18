@@ -109,9 +109,16 @@ class ResPartner(models.Model):
 
     def copy_data(self, default=None):
         vals_list = super().copy_data(default=default)
+        default = default or {}
+        explicit_oski = "oski_firstname" in default or "oski_lastname" in default
         for partner, vals in zip(self, vals_list):
-            if not partner.is_company and partner.oski_lastname and "oski_lastname" in vals \
-                    and not (default and "name" in default):
+            if partner.is_company or explicit_oski or "oski_lastname" not in vals:
+                continue
+            if "name" in default:
+                # explicit name wins: create splits it again
+                vals.pop("oski_firstname", None)
+                vals.pop("oski_lastname", None)
+            elif partner.oski_lastname:
                 vals["oski_lastname"] = self.env._("%s (copy)", partner.oski_lastname)
                 vals.pop("name", None)
         return vals_list

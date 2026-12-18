@@ -120,3 +120,17 @@ class TestPartnerFirstname(TransactionCase):
         copy = user.copy({"login": "oski_pw_copy2"})
         self.assertEqual(copy.name, "Paul Walker (copy)")
         self.assertEqual(copy.partner_id.oski_lastname, "Walker (copy)")
+
+    def test_copy_explicit_name(self):
+        self._order("first_last")
+        p = self.Partner.create({"name": "Ada Byron"})
+        q = p.copy({"name": "Ada Lovelace"})
+        self.assertEqual(q.name, "Ada Lovelace")
+        self.assertEqual((q.oski_firstname, q.oski_lastname), ("Ada", "Lovelace"))
+
+    def test_user_copy_explicit_name(self):
+        self._order("first_last")
+        user = self.env["res.users"].create({"name": "Paul Walker", "login": "oski_pw_c3"})
+        copy = user.copy({"name": "Mary Jones", "login": "oski_pw_c4"})
+        self.assertEqual(copy.name, "Mary Jones")
+        self.assertEqual((copy.partner_id.oski_firstname, copy.partner_id.oski_lastname), ("Mary", "Jones"))
