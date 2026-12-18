@@ -78,6 +78,13 @@ class TestInvoiceVerifyQr(AccountTestInvoicingHttpCommon):
         self._invoice()
         self.assertEqual(self.url_open("/invoice/verify/nope").status_code, 404)
 
+    def test_nul_or_long_token_404(self):
+        move = self._invoice()
+        token = move.oski_verify_token
+        self.assertEqual(self.url_open("/invoice/verify/abc%00def").status_code, 404)
+        self.assertEqual(self.url_open("/invoice/verify/" + token + "%00").status_code, 404)
+        self.assertEqual(self.url_open("/invoice/verify/" + "a" * 65).status_code, 404)
+
     def test_cancelled_shows_cancelled(self):
         move = self._invoice()
         token = move.oski_verify_token
