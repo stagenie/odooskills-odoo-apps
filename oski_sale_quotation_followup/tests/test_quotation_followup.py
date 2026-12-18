@@ -58,6 +58,16 @@ class TestQuotationFollowup(TransactionCase):
         self.assertEqual(len(self._followups(due)), 1)
         self.assertEqual(due.oski_followup_level, 1)
         self.assertEqual(due.oski_last_followup_date, self.today)
+        message = self._followups(due)
+        self.assertEqual(message.partner_ids, self.customer)
+        self.assertEqual(message.message_type, "comment")
+        self.assertEqual(
+            message.subtype_id, self.env.ref("mail.mt_comment"))
+        mail = self.env["mail.mail"].search(
+            [("mail_message_id", "=", message.id)])
+        self.assertTrue(mail)
+        self.assertIn(self.customer.email, mail.mapped("email_to")
+                      + mail.recipient_ids.mapped("email"))
         self.assertEqual(early.oski_followup_level, 0)
 
     def test_second_step_after_7_days(self):
@@ -101,15 +111,20 @@ class TestQuotationFollowup(TransactionCase):
             days_ago=5, validity_date=self.today - timedelta(days=1))
         draft = self._order(days_ago=5)
         draft.action_draft()
+        control = self._order(days_ago=5)
+        self.assertEqual(expired.state, "sent")
         self._run()
         for order in (confirmed, cancelled, expired, draft):
             self.assertFalse(self._followups(order), order.state)
+        self.assertEqual(len(self._followups(control)), 1)
 
     def test_stops_when_customer_replied(self):
         order = self._order(days_ago=5)
         self._customer_message(order)
+        control = self._order(days_ago=5)
         self._run()
         self.assertFalse(self._followups(order))
+        self.assertEqual(len(self._followups(control)), 1)
 
     def test_internal_message_does_not_stop(self):
         order = self._order(days_ago=5)
@@ -131,8 +146,10 @@ class TestQuotationFollowup(TransactionCase):
 
     def test_no_followup_flag(self):
         order = self._order(days_ago=5, oski_no_followup=True)
+        control = self._order(days_ago=5)
         self._run()
         self.assertFalse(self._followups(order))
+        self.assertEqual(len(self._followups(control)), 1)
         self.assertFalse(order.copy().oski_no_followup)
 
     def test_resend_resets_level(self):
