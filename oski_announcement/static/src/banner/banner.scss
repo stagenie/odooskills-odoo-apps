@@ -5,7 +5,8 @@
     top: 0;
     left: 0;
     right: 0;
-    z-index: 1100;
+    // Below dropdowns (1000+), modals and their backdrop (1050+).
+    z-index: 990;
 }
 
 .o_oski_announcement {

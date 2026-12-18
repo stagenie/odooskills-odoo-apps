@@ -2,14 +2,18 @@ import { Component, markup, onMounted, onPatched, onWillUnmount, useRef, useStat
 import { browser } from "@web/core/browser/browser";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
+import { session } from "@web/session";
 import { user } from "@web/core/user";
 
-const KEY_PREFIX = "oski_announcement.closed.";
+// Dismissal lives in this browser only: one key per database, user, announcement id and
+// write_date, so an edited announcement is shown again and users or databases sharing a
+// browser never hide each other's banners. Nothing is sent to the server.
+function userPrefix() {
+    return `oski_announcement:${session.db}:${user.userId}:`;
+}
 
-// Dismissal lives in this browser only: one key per announcement id + write_date,
-// so an edited announcement is shown again. Nothing is sent to the server.
 function dismissKey(announcement) {
-    return `${KEY_PREFIX}${announcement.id}.${announcement.write_date}`;
+    return `${userPrefix()}${announcement.id}:${announcement.write_date}`;
 }
 
 export class AnnouncementBanner extends Component {
@@ -35,8 +39,13 @@ export class AnnouncementBanner extends Component {
                 .map((a) => ({ ...a, html: markup(a.body) }));
             this.forgetStaleKeys(announcements);
         });
-        onPatched(() => this.syncOffset());
-        onWillUnmount(() => this.setOffset(0));
+        this.observer = new ResizeObserver(() => this.syncOffset());
+        this.observed = null;
+        onPatched(() => this.observe());
+        onWillUnmount(() => {
+            this.observer.disconnect();
+            this.setOffset(0);
+        });
     }
 
     isClosed(announcement) {
@@ -48,12 +57,19 @@ export class AnnouncementBanner extends Component {
     }
 
     forgetStaleKeys(announcements) {
-        // Drop the keys of announcements that are gone or were edited since.
+        // Only drop the keys superseded by an edit (same announcement, older write_date) of
+        // this db and user. A key whose announcement is merely out of the current company
+        // list is kept, so switching company never brings a closed banner back.
         try {
-            const alive = new Set(announcements.map(dismissKey));
+            const prefix = userPrefix();
+            const current = new Map(announcements.map((a) => [`${prefix}${a.id}:`, dismissKey(a)]));
             for (let i = browser.localStorage.length - 1; i >= 0; i--) {
                 const key = browser.localStorage.key(i);
-                if (key && key.startsWith(KEY_PREFIX) && !alive.has(key)) {
+                if (!key || !key.startsWith(prefix)) {
+                    continue;
+                }
+                const idPrefix = key.slice(0, key.indexOf(":", prefix.length) + 1);
+                if (current.has(idPrefix) && current.get(idPrefix) !== key) {
                     browser.localStorage.removeItem(key);
                 }
             }
@@ -69,6 +85,20 @@ export class AnnouncementBanner extends Component {
             // Private mode: the banner is still hidden until the next page load.
         }
         this.state.announcements = this.state.announcements.filter((a) => a.id !== announcement.id);
+    }
+
+    // The banner element appears and disappears with the list: follow it, and re-measure
+    // on any size change (window resize, text rewrap, image or font load).
+    observe() {
+        const el = this.root.el;
+        if (el !== this.observed) {
+            this.observer.disconnect();
+            this.observed = el;
+            if (el) {
+                this.observer.observe(el);
+            }
+        }
+        this.syncOffset();
     }
 
     syncOffset() {
