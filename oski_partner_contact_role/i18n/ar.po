@@ -1,0 +1,135 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_partner_contact_role
+#. odoo-python
+#: code:addons/oski_partner_contact_role/models/oski_partner_role.py:0
+#: model:ir.model.constraint,message:oski_partner_contact_role.constraint_oski_partner_role_name_uniq
+msgid "A contact role with this name already exists."
+msgstr "يوجد بالفعل دور جهة اتصال بهذا الاسم."
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: oski_partner_contact_role
+#: model_terms:ir.ui.view,arch_db:oski_partner_contact_role.oski_partner_role_view_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: oski_partner_contact_role
+#: model:oski.partner.role,name:oski_partner_contact_role.role_billing
+msgid "Billing"
+msgstr "الفوترة"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__color
+msgid "Colour"
+msgstr "اللون"
+
+#. module: oski_partner_contact_role
+#: model:ir.model,name:oski_partner_contact_role.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: oski_partner_contact_role
+#: model:ir.model,name:oski_partner_contact_role.model_oski_partner_role
+msgid "Contact Role"
+msgstr "دور جهة الاتصال"
+
+#. module: oski_partner_contact_role
+#: model:ir.actions.act_window,name:oski_partner_contact_role.oski_partner_role_action
+#: model:ir.ui.menu,name:oski_partner_contact_role.oski_partner_role_menu
+#: model_terms:ir.ui.view,arch_db:oski_partner_contact_role.oski_partner_role_view_list
+msgid "Contact Roles"
+msgstr "أدوار جهات الاتصال"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_res_partner__oski_role_ids
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_res_users__oski_role_ids
+#: model_terms:ir.ui.view,arch_db:oski_partner_contact_role.view_res_partner_filter_oski_roles
+msgid "Contact roles"
+msgstr "أدوار جهات الاتصال"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_partner_contact_role
+#: model:oski.partner.role,name:oski_partner_contact_role.role_decision_maker
+msgid "Decision maker"
+msgstr "صاحب القرار"
+
+#. module: oski_partner_contact_role
+#: model:oski.partner.role,name:oski_partner_contact_role.role_delivery
+msgid "Delivery"
+msgstr "التوصيل"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__display_name
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_res_partner__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__id
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_res_partner__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_partner_contact_role
+#: model:oski.partner.role,name:oski_partner_contact_role.role_purchasing
+msgid "Purchasing"
+msgstr "المشتريات"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__name
+msgid "Role"
+msgstr "الدور"
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,help:oski_partner_contact_role.field_res_partner__oski_role_ids
+#: model:ir.model.fields,help:oski_partner_contact_role.field_res_users__oski_role_ids
+msgid ""
+"Roles this contact plays for the company, such as decision maker or billing."
+msgstr ""
+"الأدوار التي تؤديها جهة الاتصال هذه للشركة، مثل صاحب القرار أو الفوترة."
+
+#. module: oski_partner_contact_role
+#: model:ir.model.fields,field_description:oski_partner_contact_role.field_oski_partner_role__sequence
+msgid "Sequence"
+msgstr "تسلسل"
+
+#. module: oski_partner_contact_role
+#: model:oski.partner.role,name:oski_partner_contact_role.role_technical
+msgid "Technical"
+msgstr "تقني"
+
+#. module: oski_partner_contact_role
+#: model_terms:ir.ui.view,arch_db:oski_partner_contact_role.view_partner_form_oski_roles
+msgid "e.g. \"Billing\", \"Decision maker\", ..."
+msgstr "مثال: «الفوترة»، «صاحب القرار»، ..."

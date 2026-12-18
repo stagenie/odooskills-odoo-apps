@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oski_partner_role_view_list" model="ir.ui.view">
+        <field name="name">oski.partner.role.list</field>
+        <field name="model">oski.partner.role</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" string="Contact Roles">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="oski_partner_role_view_search" model="ir.ui.view">
+        <field name="name">oski.partner.role.search</field>
+        <field name="model">oski.partner.role</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="oski_partner_role_action" model="ir.actions.act_window">
+        <field name="name">Contact Roles</field>
+        <field name="res_model">oski.partner.role</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="oski_partner_role_menu"
+        name="Contact Roles"
+        action="oski_partner_role_action"
+        parent="contacts.menu_contacts"
+        groups="base.group_partner_manager"
+        sequence="30"/>
+</odoo>
