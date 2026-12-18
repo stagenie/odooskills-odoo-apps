@@ -1,0 +1,24 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: oski_crm_lead_product_sale
+#: model:ir.model.fields,field_description:oski_crm_lead_product_sale.field_crm_lead__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: oski_crm_lead_product_sale
+#: model:ir.model.fields,field_description:oski_crm_lead_product_sale.field_crm_lead__id
+msgid "ID"
+msgstr "ID"
+
+#. module: oski_crm_lead_product_sale
+#: model:ir.model,name:oski_crm_lead_product_sale.model_crm_lead
+msgid "Lead"
+msgstr "Piste"
