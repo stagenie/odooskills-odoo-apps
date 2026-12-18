@@ -2,7 +2,7 @@
 <odoo>
     <template id="verify_page" name="Invoice verification page">
         <t t-out="doctype"/>
-        <html>
+        <html t-att-dir="lang_dir">
             <head>
                 <meta charset="utf-8"/>
                 <meta name="viewport" content="width=device-width, initial-scale=1"/>

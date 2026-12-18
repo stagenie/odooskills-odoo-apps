@@ -65,6 +65,15 @@ class TestInvoiceVerifyQr(AccountTestInvoicingHttpCommon):
         self.assertNotIn("/my/invoices", body)
         self.assertNotIn(move.access_token or "no-token", body)
 
+    def test_verify_page_follows_the_reading_direction(self):
+        self.env["res.lang"]._activate_lang("ar_001")
+        move = self._invoice()
+        url = "/invoice/verify/" + move.oski_verify_token
+        rtl = self.url_open(url, headers={"Accept-Language": "ar-001"})
+        self.assertIn('dir="rtl"', rtl.text)
+        ltr = self.url_open(url, headers=EN)
+        self.assertIn('dir="ltr"', ltr.text)
+
     def test_wrong_token_404(self):
         self._invoice()
         self.assertEqual(self.url_open("/invoice/verify/nope").status_code, 404)

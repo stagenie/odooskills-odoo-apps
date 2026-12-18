@@ -31,6 +31,7 @@ class InvoiceVerify(http.Controller):
             "amount": move.amount_total,
             "currency": move.currency_id,
             "state": state,
+            "lang_dir": request.env["res.lang"]._lang_get(request.env.lang).direction or "ltr",
         }
         response = request.render("oski_invoice_verify_qr.verify_page", values)
         response.headers["X-Robots-Tag"] = "noindex"
