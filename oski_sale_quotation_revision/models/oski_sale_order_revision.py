@@ -74,6 +74,14 @@ class OskiSaleOrderRevision(models.Model):
         new_by_rev = dict(zip(rev_lines.ids, new_lines))
         for line, new in zip(rev_lines, new_lines):
             if line.linked_line_id:
-                new.linked_line_id = new_by_rev[line.linked_line_id.id]
-                new.combo_item_id = line.combo_item_id
+                # one write, name included: linking must not recompute the
+                # saved description
+                new.write({
+                    "linked_line_id": new_by_rev[line.linked_line_id.id].id,
+                    "combo_item_id": line.combo_item_id.id,
+                    "name": line.name,
+                })
+        for line, new in zip(rev_lines, new_lines):
+            if new.name != line.name:  # linking may recompute descriptions
+                new.name = line.name
         return True

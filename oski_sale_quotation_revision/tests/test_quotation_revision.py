@@ -198,6 +198,8 @@ class TestQuotationRevision(TransactionCase):
             "product_uom_qty": 2, "linked_line_id": parent.id,
             "combo_item_id": self.combo.combo_item_ids.id})
         total = order.amount_total
+        names = {l.product_id: l.name for l in order.order_line}
+        self.assertEqual(len(names), 2)
         order.action_oski_new_revision()
         order.order_line.unlink()
         self.assertFalse(order.order_line)
@@ -209,3 +211,5 @@ class TestQuotationRevision(TransactionCase):
         self.assertEqual(item.linked_line_id, parent)
         self.assertEqual(item.combo_item_id, self.combo.combo_item_ids)
         self.assertEqual(order.amount_total, total)
+        for line in order.order_line:
+            self.assertEqual(line.name, names[line.product_id])
