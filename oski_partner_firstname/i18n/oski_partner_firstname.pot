@@ -1,0 +1,109 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* oski_partner_firstname
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 14:05+0000\n"
+"PO-Revision-Date: 2026-12-18 14:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: oski_partner_firstname
+#. odoo-python
+#: code:addons/oski_partner_firstname/models/res_partner.py:0
+#: code:addons/oski_partner_firstname/models/res_users.py:0
+msgid "%s (copy)"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model:ir.model,name:oski_partner_firstname.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model:ir.model,name:oski_partner_firstname.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_config_settings__oski_partner_name_order
+#: model_terms:ir.ui.view,arch_db:oski_partner_firstname.res_config_settings_view_form_oski_firstname
+msgid "Contact Name Order"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_partner__display_name
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_users__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_partner__oski_lastname
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_users__oski_lastname
+msgid "Family Name"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model_terms:ir.ui.view,arch_db:oski_partner_firstname.view_partner_form_oski_firstname
+msgid "Family name"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields.selection,name:oski_partner_firstname.selection__res_config_settings__oski_partner_name_order__first_last
+msgid "First Last (John Smith)"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_partner__oski_firstname
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_users__oski_firstname
+msgid "Given Name"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model_terms:ir.ui.view,arch_db:oski_partner_firstname.view_partner_form_oski_firstname
+msgid "Given name"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model_terms:ir.ui.view,arch_db:oski_partner_firstname.res_config_settings_view_form_oski_firstname
+msgid ""
+"How the name of an individual contact is built from its given and family "
+"names"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_config_settings__id
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_partner__id
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_users__id
+msgid "ID"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields.selection,name:oski_partner_firstname.selection__res_config_settings__oski_partner_name_order__last_first
+msgid "Last First (Smith John)"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields.selection,name:oski_partner_firstname.selection__res_config_settings__oski_partner_name_order__last_comma_first
+msgid "Last, First (Smith, John)"
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields,help:oski_partner_firstname.field_res_config_settings__oski_partner_name_order
+msgid ""
+"Order used to build the name of an individual contact from its given and "
+"family names, and to split a name typed in one piece."
+msgstr ""
+
+#. module: oski_partner_firstname
+#: model:ir.model,name:oski_partner_firstname.model_res_users
+msgid "User"
+msgstr ""

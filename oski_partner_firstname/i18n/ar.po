@@ -1,0 +1,104 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_partner_firstname
+#. odoo-python
+#: code:addons/oski_partner_firstname/models/res_partner.py:0
+#: code:addons/oski_partner_firstname/models/res_users.py:0
+msgid "%s (copy)"
+msgstr "%s (نسخة)"
+
+#. module: oski_partner_firstname
+#: model:ir.model,name:oski_partner_firstname.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات"
+
+#. module: oski_partner_firstname
+#: model:ir.model,name:oski_partner_firstname.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_config_settings__oski_partner_name_order
+#: model_terms:ir.ui.view,arch_db:oski_partner_firstname.res_config_settings_view_form_oski_firstname
+msgid "Contact Name Order"
+msgstr "ترتيب اسم جهة الاتصال"
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_partner__display_name
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_users__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_partner__oski_lastname
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_users__oski_lastname
+msgid "Family Name"
+msgstr "اسم العائلة"
+
+#. module: oski_partner_firstname
+#: model_terms:ir.ui.view,arch_db:oski_partner_firstname.view_partner_form_oski_firstname
+msgid "Family name"
+msgstr "اسم العائلة"
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields.selection,name:oski_partner_firstname.selection__res_config_settings__oski_partner_name_order__first_last
+msgid "First Last (John Smith)"
+msgstr "الاسم الأول ثم اسم العائلة (أحمد سمير)"
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_partner__oski_firstname
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_users__oski_firstname
+msgid "Given Name"
+msgstr "الاسم الأول"
+
+#. module: oski_partner_firstname
+#: model_terms:ir.ui.view,arch_db:oski_partner_firstname.view_partner_form_oski_firstname
+msgid "Given name"
+msgstr "الاسم الأول"
+
+#. module: oski_partner_firstname
+#: model_terms:ir.ui.view,arch_db:oski_partner_firstname.res_config_settings_view_form_oski_firstname
+msgid ""
+"How the name of an individual contact is built from its given and family "
+"names"
+msgstr "كيفية تكوين اسم جهة اتصال فردية من اسمها الأول واسم عائلتها"
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_config_settings__id
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_partner__id
+#: model:ir.model.fields,field_description:oski_partner_firstname.field_res_users__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields.selection,name:oski_partner_firstname.selection__res_config_settings__oski_partner_name_order__last_first
+msgid "Last First (Smith John)"
+msgstr "اسم العائلة ثم الاسم الأول (سمير أحمد)"
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields.selection,name:oski_partner_firstname.selection__res_config_settings__oski_partner_name_order__last_comma_first
+msgid "Last, First (Smith, John)"
+msgstr "اسم العائلة، الاسم الأول (سمير، أحمد)"
+
+#. module: oski_partner_firstname
+#: model:ir.model.fields,help:oski_partner_firstname.field_res_config_settings__oski_partner_name_order
+msgid ""
+"Order used to build the name of an individual contact from its given and "
+"family names, and to split a name typed in one piece."
+msgstr ""
+"الترتيب المستخدم لتكوين اسم جهة اتصال فردية من اسمها الأول واسم عائلتها، "
+"ولتقسيم اسم أُدخل في خانة واحدة."
+
+#. module: oski_partner_firstname
+#: model:ir.model,name:oski_partner_firstname.model_res_users
+msgid "User"
+msgstr "المستخدم"
