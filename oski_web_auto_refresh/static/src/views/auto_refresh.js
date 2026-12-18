@@ -21,6 +21,7 @@ export function useAutoRefresh(controller) {
     const actionService = useService("action");
     let intervalId = null;
     let destroyed = false;
+    let loading = false;
 
     function isBusy() {
         const root = controller.model.root;
@@ -34,14 +35,35 @@ export function useAutoRefresh(controller) {
         if (records.some((record) => record.dirty)) {
             return true;
         }
-        return Boolean(root.groups?.some((group) => group.list?.records?.some((r) => r.dirty)));
+        if (root.groups?.some((group) => group.list?.records?.some((r) => r.dirty))) {
+            return true;
+        }
+        // Kanban: a quick-create form is open (its record is not in root.records),
+        // the column quick-create is unfolded, or a card / column is being dragged.
+        if (controller.quickCreateState?.groupId) {
+            return true;
+        }
+        const el = controller.rootRef?.el;
+        return Boolean(
+            el?.querySelector(".o_column_quick_create.o_quick_create_unfolded, .o_dragged")
+        );
     }
 
-    function tick() {
-        if (document.visibilityState !== "visible" || isBusy()) {
+    async function tick() {
+        if (loading || document.visibilityState !== "visible" || isBusy()) {
             return;
         }
-        controller.model.load();
+        loading = true;
+        try {
+            await controller.model.load();
+        } catch (error) {
+            // Server unreachable, session expired...: stop quietly instead of
+            // raising an error dialog at every tick.
+            console.warn("Auto refresh stopped:", error);
+            stop();
+        } finally {
+            loading = false;
+        }
     }
 
     function stop() {
