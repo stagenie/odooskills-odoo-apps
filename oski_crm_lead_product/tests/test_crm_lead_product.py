@@ -66,6 +66,17 @@ class TestOskiCrmLeadProduct(TransactionCase):
         })
         self.assertAlmostEqual(lead.expected_revenue, 200.0)
 
+    def test_merge_keeps_all_product_lines(self):
+        lead_b = self.env["crm.lead"].create({
+            "name": "Lead CLP merge", "type": "opportunity", "expected_revenue": 5.0})
+        self._line(price_unit=100.0)
+        self._line(self.prod_b, lead=lead_b, price_unit=40.0)
+        kept = (self.lead | lead_b)._merge_opportunity(auto_unlink=True)
+        self.assertFalse(((self.lead | lead_b) - kept).exists())
+        self.assertEqual(len(kept.oski_line_ids), 2)
+        self.assertEqual(kept.oski_line_ids.mapped("product_id"), self.prod_a | self.prod_b)
+        self.assertAlmostEqual(kept.expected_revenue, 140.0)
+
     def test_uom_category_check(self):
         uom_box = self.env["uom.uom"].create({
             "name": "Box CLP", "category_id": self.prod_a.uom_id.category_id.id,

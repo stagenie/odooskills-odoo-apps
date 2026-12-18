@@ -9,7 +9,7 @@ class AccountMove(models.Model):
     _inherit = "account.move"
 
     oski_verify_token = fields.Char(
-        string="Verification token", copy=False, readonly=True, index="btree_not_null",
+        string="Verification token", copy=False, readonly=True,
         groups="account.group_account_invoice,account.group_account_readonly")
     oski_verify_url = fields.Char(
         string="Verification link", compute="_compute_oski_verify_url")

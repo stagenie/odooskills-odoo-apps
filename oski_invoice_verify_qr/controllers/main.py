@@ -9,11 +9,14 @@ class InvoiceVerify(http.Controller):
     @http.route("/invoice/verify/<string:token>", type="http", auth="public",
                 website=False, sitemap=False, readonly=True)
     def invoice_verify(self, token, **kwargs):
+        # a real token is 32 url-safe characters: anything with NUL or far too long is unknown
+        if not token or "\x00" in token or len(token) > 64:
+            raise request.not_found()
         move = request.env["account.move"].sudo().search([
             ("oski_verify_token", "=", token),
             ("move_type", "in", ("out_invoice", "out_refund")),
             ("state", "in", ("posted", "cancel")),
-        ], limit=1) if token else request.env["account.move"]
+        ], limit=1)
         if not move:
             raise request.not_found()
         if move.state == "cancel":

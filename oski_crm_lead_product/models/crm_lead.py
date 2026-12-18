@@ -31,3 +31,15 @@ class CrmLead(models.Model):
         # lines given at creation win over the amount typed in the same request
         leads.filtered("oski_line_ids")._compute_expected_revenue_from_lines()
         return leads
+
+    def _merge_data(self, fnames=None):
+        data = super()._merge_data(fnames)
+        # with product lines the merged amount is their total, not the first lead's amount
+        if self.oski_line_ids:
+            data.pop("expected_revenue", None)
+        return data
+
+    def _merge_dependences(self, opportunities):
+        # the merged leads are deleted afterwards: their product lines move to the kept lead
+        opportunities.oski_line_ids.write({"lead_id": self.id})
+        return super()._merge_dependences(opportunities)

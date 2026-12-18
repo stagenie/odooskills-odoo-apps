@@ -13,7 +13,7 @@ opportunity now fills the quotation with the product lines of the opportunity:
 product, description, quantity, unit of measure, unit price and discount.
 
 - An opportunity without lines behaves as in standard Odoo.
-- Prices are copied as entered on the opportunity (company currency); they are not recomputed from a pricelist.
+- Prices are copied as entered on the opportunity, converted to the currency of the quotation; they are not recomputed from a pricelist.
 - Taxes follow the product and the fiscal position of the quotation, as for any quotation line.
 """,
     "author": "OdooSkills",
