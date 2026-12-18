@@ -22,6 +22,7 @@ product, description, quantity, unit of measure, unit price and discount.
     "license": "LGPL-3",
     "images": [
         "static/description/banner.png",
+        "static/description/screenshot_01_quotation.png",
     ],
     "depends": ["oski_crm_lead_product", "sale_crm"],
     "data": [],

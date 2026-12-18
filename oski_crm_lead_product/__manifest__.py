@@ -25,6 +25,7 @@ subtotal.
     "license": "LGPL-3",
     "images": [
         "static/description/banner.png",
+        "static/description/screenshot_01_products.png",
     ],
     "depends": ["crm", "product"],
     "data": [

@@ -22,6 +22,11 @@ purchase order, under the totals on screen and on the printed PDF.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_rfq.png",
+        "static/description/screenshot_02_pdf.png",
+    ],
     "depends": ["purchase"],
     "data": [
         "views/purchase_order_views.xml",

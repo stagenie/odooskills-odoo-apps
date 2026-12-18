@@ -19,6 +19,12 @@ tables and the attachments per model.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_size.png",
+        "static/description/screenshot_02_history.png",
+        "static/description/screenshot_03_attachments.png",
+    ],
     "depends": ["base", "base_setup", "mail"],
     "data": [
         "security/ir.model.access.csv",

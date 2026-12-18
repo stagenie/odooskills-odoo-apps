@@ -1,0 +1,57 @@
+<section style="max-width: 860px; margin: 0 auto; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; color: #111827;">
+
+  <!-- 1. HERO -->
+  <div style="text-align: center; padding: 28px 16px;">
+    <h1 style="font-size: 30px; font-weight: 700; margin-bottom: 8px;">Invoice Verification QR</h1>
+    <p style="color: #6b7280; font-size: 17px;">A QR code on posted invoices and credit notes that opens a public page confirming the document: company, number, date, customer, total and state.</p>
+  </div>
+
+  <!-- 2. THE PROBLEM -->
+  <p style="line-height: 1.6; color: #374151;">A customer, a bank or an auditor holds a paper invoice and wants to know that it is real. Phoning the accounting office takes time, and sending the whole document by link would show more than needed. Here a QR code is printed on the customer invoice and credit note once they are posted. Scanning it opens a small public page with the company, the number, the date, the name of the customer, the total amount and the state: Posted, Paid or Cancelled. The link carries a random token of its own, not the portal token that opens the whole document.</p>
+
+  <!-- 3. FEATURES -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">What it does</h2>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">&#128307; <strong>QR on the PDF</strong> &#8212; printed on the customer invoice and credit note once posted, with the line Scan to verify this invoice.</li>
+    <li style="line-height: 1.6; color: #374151;">&#127760; <strong>Public verification page</strong> &#8212; company, number, date, customer name, total amount and state; nothing else.</li>
+    <li style="line-height: 1.6; color: #374151;">&#127991;&#65039; <strong>State shown</strong> &#8212; Posted, Paid or Cancelled.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128273; <strong>Token of its own</strong> &#8212; random, generated when the document is posted; not the portal access token.</li>
+    <li style="line-height: 1.6; color: #374151;">&#127970; <strong>Option per company</strong> &#8212; Verification QR on invoices, in Settings &gt; Invoicing, on by default.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128374;&#65039; <strong>Discreet page</strong> &#8212; no address, no lines, no link to the portal, and search engines are asked not to index it.</li>
+  </ul>
+
+  <!-- 4. REAL SCREENSHOTS -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">In screenshots</h2>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">1. The QR on the invoice</h3>
+  <p style="line-height: 1.6; color: #374151;">The printed invoice: the QR code sits under the lines, next to the line Scan to verify this invoice.</p>
+  <p><img src="screenshot_01_pdf.png" alt="Invoice PDF with the verification QR" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">2. The page the QR opens</h3>
+  <p style="line-height: 1.6; color: #374151;">The public verification page on a phone, for an invoice still to be paid (Posted) and for a paid one (Paid): company, number, date, customer, total amount and state.</p>
+  <p><img src="screenshot_02_verify.png" alt="Public invoice verification page on a phone" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <!-- 5. VALUE -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Good to know before you install</h2>
+  <p style="line-height: 1.6; color: #374151; margin-bottom: 4px;"><strong>What it does not do</strong></p>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">Not a signature: the page confirms that the invoice exists in your Odoo with these figures, it does not sign the document or give it a legal value.</li>
+    <li style="line-height: 1.6; color: #374151;">Not a payment QR: it is separate from the payment QR code of Odoo and does not carry the bank details.</li>
+    <li style="line-height: 1.6; color: #374151;">Documents posted before the module was installed have no token and no QR; they get one when they are posted again.</li>
+    <li style="line-height: 1.6; color: #374151;">The page shows only the listed fields: no lines, no address, no payment detail. Anyone who holds the link can read them, so share the printed QR only with the customer.</li>
+    <li style="line-height: 1.6; color: #374151;">Customer invoices and credit notes only, not vendor bills, and nothing on a draft.</li>
+  </ul>
+
+  <!-- 6. GOING FURTHER -->
+  <div style="background: #f8f9fb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; margin: 28px 0;">
+    <h3 style="font-size: 17px; font-weight: 700; margin: 0 0 8px; color: #714B67;">Going further with OdooSkills</h3>
+    <ul style="padding-left: 20px; margin: 8px 0 0;">
+      <li style="line-height: 1.6; color: #374151;"><strong>Partner Balance Suite</strong> (oski_partner_balance_suite) &#8212; statements, aged balance, follow-up levels and the customer balance recalled on invoices and quotations.</li>
+    </ul>
+  </div>
+
+  <!-- 7. COMPATIBILITY -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Compatibility and license</h2>
+  <p style="line-height: 1.6; color: #374151;">Odoo 19, Community and Enterprise. Free and open source, LGPL-3 license. Interface available in English, French and Arabic. Questions or a specific need: apps@odooskills.com.</p>
+
+</section>

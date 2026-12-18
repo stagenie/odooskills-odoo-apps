@@ -24,6 +24,8 @@ Scanning it opens a minimal public page confirming that the document exists.
     "license": "LGPL-3",
     "images": [
         "static/description/banner.png",
+        "static/description/screenshot_01_pdf.png",
+        "static/description/screenshot_02_verify.png",
     ],
     "depends": ["account"],
     "data": [
