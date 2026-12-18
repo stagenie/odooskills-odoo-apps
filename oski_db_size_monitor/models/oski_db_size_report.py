@@ -13,6 +13,8 @@ class OskiDbSizeReport(models.TransientModel):
     db_size_mb = fields.Float(string="Database (MB)", digits=(16, 2), readonly=True)
     attachment_size_mb = fields.Float(string="Attachments (MB)", digits=(16, 2), readonly=True)
     attachment_count = fields.Integer(string="Attachment Files", readonly=True)
+    attachment_other_count = fields.Integer(string="Files in Other Models", readonly=True)
+    attachment_other_mb = fields.Float(string="Other Models (MB)", digits=(16, 2), readonly=True)
     table_ids = fields.One2many("oski.db.size.report.table", "report_id",
                                 string="Biggest Tables", readonly=True)
     attachment_ids = fields.One2many("oski.db.size.report.attachment", "report_id",
@@ -71,6 +73,11 @@ class OskiDbSizeReport(models.TransientModel):
         values = self.env["oski.db.size.snapshot"]._measure()
         values["table_ids"] = self._top_tables()
         values["attachment_ids"] = self._attachments_by_model()
+        listed = [c[2] for c in values["attachment_ids"]]
+        values["attachment_other_count"] = max(
+            values["attachment_count"] - sum(v["attachment_count"] for v in listed), 0)
+        values["attachment_other_mb"] = round(max(
+            values["attachment_size_mb"] - sum(v["size_mb"] for v in listed), 0.0), 2)
         return self.create(values)
 
     @api.model

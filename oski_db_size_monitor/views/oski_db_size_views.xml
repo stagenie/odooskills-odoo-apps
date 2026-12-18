@@ -24,6 +24,10 @@
                         </field>
                     </group>
                     <group string="Attachments by Model">
+                        <group invisible="attachment_other_count == 0">
+                            <field name="attachment_other_count"/>
+                            <field name="attachment_other_mb"/>
+                        </group>
                         <field name="attachment_ids" nolabel="1" colspan="2">
                             <list>
                                 <field name="res_model"/>
@@ -97,7 +101,7 @@
     </record>
 
     <menuitem id="oski_db_size_menu_root" name="Database Size"
-              parent="base.menu_custom" sequence="30" groups="base.group_system"/>
+              parent="base.menu_administration" sequence="90" groups="base.group_system"/>
     <menuitem id="oski_db_size_menu_report" name="Current Size"
               parent="oski_db_size_menu_root" action="oski_db_size_report_server_action"
               sequence="10" groups="base.group_system"/>

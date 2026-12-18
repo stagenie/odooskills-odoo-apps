@@ -7,7 +7,7 @@
 Database Size Monitor
 =====================
 
-An administrators-only screen (Settings > Technical > Database Size) with the
+An administrators-only screen (Settings > Database Size) with the
 size of the PostgreSQL database, the size of the attachments, the 20 biggest
 tables and the attachments per model.
 

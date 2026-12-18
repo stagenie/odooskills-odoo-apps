@@ -134,3 +134,69 @@ class TestDbSizeMonitor(TransactionCase):
             self.Snapshot._cron_snapshot()
         dates = set(self.Snapshot.search([]).mapped("date"))
         self.assertEqual(dates, {self.today - timedelta(days=d) for d in (365, 1, 0)})
+
+    def test_daily_create_is_quiet(self):
+        with patch(MEASURE, return_value=self._measure_stub(5.0)):
+            snapshot = self.Snapshot._cron_snapshot()
+        self.assertFalse(snapshot.message_ids)
+        self.assertFalse(snapshot.message_follower_ids)
+
+    def test_alert_failure_keeps_snapshot(self):
+        self.env["ir.config_parameter"].set_param("oski_db_size_monitor.threshold_mb", "1")
+        schedule = "odoo.addons.mail.models.mail_activity_mixin.MailActivityMixin.activity_schedule"
+        with patch(MEASURE, return_value=self._measure_stub(50.0)), \
+                patch(schedule, side_effect=ValueError("boom")), \
+                mute_logger("odoo.addons.oski_db_size_monitor.models.oski_db_size_snapshot"):
+            self.Snapshot._cron_snapshot()
+        self.assertEqual(len(self.Snapshot.search([])), 1)
+        self.assertFalse(self._open_activities())
+
+    def test_alert_recipient_is_an_active_admin(self):
+        admin = self.env.ref("base.user_admin")
+        other = self.env["res.users"].create({
+            "name": "Second admin", "login": "oski_dbsize_second",
+            "group_ids": [Command.set([self.env.ref("base.group_system").id])],
+        })
+        self.env["ir.config_parameter"].set_param("oski_db_size_monitor.threshold_mb", "1")
+        admin.write({"group_ids": [Command.unlink(self.env.ref("base.group_system").id)]})
+        self.assertNotIn(self.env.ref("base.group_system"), admin.all_group_ids)
+        with patch(MEASURE, return_value=self._measure_stub(50.0)):
+            self.Snapshot._cron_snapshot()
+        activity = self._open_activities()
+        self.assertEqual(len(activity), 1)
+        self.assertTrue(activity.user_id.has_group("base.group_system"))
+        self.assertNotEqual(activity.user_id, admin)
+        self.assertTrue(activity.user_id.active)
+        self.assertIn(activity.user_id, other | self.env["res.users"].search(
+            [("all_group_ids", "in", self.env.ref("base.group_system").ids)]))
+
+    def test_no_new_alert_within_seven_days_of_done(self):
+        self.env["ir.config_parameter"].set_param("oski_db_size_monitor.threshold_mb", "1")
+        with patch(MEASURE, return_value=self._measure_stub(50.0)):
+            self.Snapshot._cron_snapshot()
+            self._open_activities().action_feedback(feedback="seen")
+            self.assertFalse(self._open_activities())
+            self.Snapshot._cron_snapshot()
+            self.assertFalse(self._open_activities(), "done less than 7 days ago")
+            self.env["mail.message"].search(
+                [("model", "=", SNAPSHOT), ("mail_activity_type_id", "!=", False)]
+            ).write({"date": fields.Datetime.now() - timedelta(days=8)})
+            self.Snapshot._cron_snapshot()
+            self.assertEqual(len(self._open_activities()), 1)
+
+    def test_other_models_total(self):
+        Attachment = self.env["ir.attachment"]
+        for model in ("res.partner", "res.users"):
+            Attachment.create({"name": "a.bin", "res_model": model, "res_id": 1, "raw": b"x" * (1024 * 1024)})
+        with patch("odoo.addons.oski_db_size_monitor.models.oski_db_size_report.TOP_MODELS", 1):
+            report = self.Report.action_create_report()
+        self.assertEqual(len(report.attachment_ids), 1)
+        listed = report.attachment_ids
+        self.assertGreater(report.attachment_other_count, 0)
+        self.assertEqual(listed.attachment_count + report.attachment_other_count, report.attachment_count)
+        self.assertAlmostEqual(listed.size_mb + report.attachment_other_mb, report.attachment_size_mb, delta=0.02)
+
+    def test_menu_not_in_debug_only_tree(self):
+        menu = self.env.ref("oski_db_size_monitor.oski_db_size_menu_root")
+        self.assertEqual(menu.parent_id, self.env.ref("base.menu_administration"))
+        self.assertEqual(menu.group_ids, self.env.ref("base.group_system"))

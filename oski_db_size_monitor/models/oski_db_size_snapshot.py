@@ -1,9 +1,12 @@
+import logging
 from datetime import timedelta
 
 from odoo import api, fields, models
 
 PARAM_THRESHOLD = "oski_db_size_monitor.threshold_mb"
+_logger = logging.getLogger(__name__)
 RETENTION_DAYS = 365
+REALERT_DAYS = 7
 MB = 1024.0 * 1024.0
 
 
@@ -45,9 +48,15 @@ class OskiDbSizeSnapshot(models.Model):
         if snapshot:
             snapshot.write(values)
         else:
-            snapshot = self.create(dict(values, date=today))
+            snapshot = self.with_context(
+                mail_create_nolog=True, mail_create_nosubscribe=True,
+            ).create(dict(values, date=today))
         self.search([("date", "<", today - timedelta(days=RETENTION_DAYS))]).unlink()
-        self._check_threshold(snapshot)
+        try:
+            with self.env.cr.savepoint():
+                self._check_threshold(snapshot)
+        except Exception:
+            _logger.exception("Database size alert could not be created")
         return snapshot
 
     @api.model
@@ -61,11 +70,19 @@ class OskiDbSizeSnapshot(models.Model):
             return False
         if self.env["mail.activity"].search_count([("res_model", "=", self._name)]):
             return False
+        done = self.env["mail.message"].search([
+            ("model", "=", self._name),
+            ("mail_activity_type_id", "!=", False),
+            ("date", ">", fields.Datetime.now() - timedelta(days=REALERT_DAYS)),
+        ], limit=1)
+        if done:
+            return False
+        group = self.env.ref("base.group_system")
+        users = self.env["res.users"].search(
+            [("all_group_ids", "in", group.ids)], order="id")
         user = self.env.ref("base.user_admin", raise_if_not_found=False)
-        if not user or not user.active:
-            user = self.env["res.users"].search(
-                [("all_group_ids", "in", self.env.ref("base.group_system").ids)],
-                order="id", limit=1)
+        if not user or user not in users:
+            user = users[:1]
         if not user:
             return False
         snapshot.activity_schedule(
