@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_window_action_form_oski_auto_refresh" model="ir.ui.view">
+        <field name="name">ir.actions.windows.form.oski.auto.refresh</field>
+        <field name="model">ir.actions.act_window</field>
+        <field name="inherit_id" ref="base.view_window_action_form"/>
+        <field name="arch" type="xml">
+            <field name="limit" position="after">
+                <field name="oski_auto_refresh_seconds"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_oski_auto_refresh_list" model="ir.ui.view">
+        <field name="name">ir.actions.act_window.oski.auto.refresh.list</field>
+        <field name="model">ir.actions.act_window</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" string="Auto-refreshed views">
+                <field name="name"/>
+                <field name="res_model" string="Model"/>
+                <field name="oski_auto_refresh_seconds"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_oski_auto_refresh_search" model="ir.ui.view">
+        <field name="name">ir.actions.act_window.oski.auto.refresh.search</field>
+        <field name="model">ir.actions.act_window</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="res_model"/>
+                <filter name="refreshed" string="Auto-refreshed"
+                        domain="[('oski_auto_refresh_seconds', '&gt;', 0)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_oski_auto_refresh" model="ir.actions.act_window">
+        <field name="name">Auto-refreshed views</field>
+        <field name="res_model">ir.actions.act_window</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_oski_auto_refresh_list"/>
+        <field name="search_view_id" ref="view_oski_auto_refresh_search"/>
+        <field name="domain">[]</field>
+        <field name="context">{'search_default_refreshed': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No auto-refreshed view yet</p>
+            <p>Remove the filter, then set a number of seconds (at least 10) on a window action to make its list and kanban views reload by themselves.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_oski_auto_refresh"
+              name="Auto-refreshed views"
+              parent="base.menu_administration"
+              action="action_oski_auto_refresh"
+              sequence="90"
+              groups="base.group_system"/>
+</odoo>
