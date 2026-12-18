@@ -20,6 +20,11 @@ grouping and the page.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_views.png",
+        "static/description/screenshot_02_action.png",
+    ],
     "depends": ["web"],
     "data": [
         "views/ir_actions_act_window_views.xml",

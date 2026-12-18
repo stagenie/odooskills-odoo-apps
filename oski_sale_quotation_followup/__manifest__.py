@@ -17,6 +17,11 @@ date, use the separate quotation auto-expiry module: the two coexist.
     "website": "https://apps.odooskills.com",
     "support": "apps@odooskills.com",
     "license": "LGPL-3",
+    "images": [
+        "static/description/banner.png",
+        "static/description/screenshot_01_chatter.png",
+        "static/description/screenshot_02_steps.png",
+    ],
     "depends": ["sale_management"],
     "data": [
         "security/ir.model.access.csv",
