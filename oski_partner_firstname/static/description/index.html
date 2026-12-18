@@ -1,0 +1,57 @@
+<section style="max-width: 860px; margin: 0 auto; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; color: #111827;">
+
+  <!-- 1. HERO -->
+  <div style="text-align: center; padding: 28px 16px;">
+    <h1 style="font-size: 30px; font-weight: 700; margin-bottom: 8px;">Contact First/Last Name</h1>
+    <p style="color: #6b7280; font-size: 17px;">A given name and a family name on individual contacts, with a name order you choose: First Last, Last First or Last, First.</p>
+  </div>
+
+  <!-- 2. THE PROBLEM -->
+  <p style="line-height: 1.6; color: #374151;">In standard Odoo a person has a single Name field. Sorting a customer list by family name, searching for a first name or writing a letter to Mr Smith means retyping or guessing where the name stops. Here an individual contact gets a Given Name and a Family Name, and the full name is built from them in the order set in the general settings (Contact Name Order). A contact created with a full name only, by an import, the portal sign-up or a script, is split by itself; the contacts you already have are split when the module is installed. Companies are left alone.</p>
+
+  <!-- 3. FEATURES -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">What it does</h2>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">&#129489; <strong>Given name and family name</strong> &#8212; two fields under the name of an individual contact, shown for persons only.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128256; <strong>Name order</strong> &#8212; First Last, Last First or Last, First, chosen once in the general settings.</li>
+    <li style="line-height: 1.6; color: #374151;">&#9986;&#65039; <strong>Full name split by itself</strong> &#8212; a contact created with a name only gets its given and family names; a single word becomes the family name.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128229; <strong>Existing contacts split at install</strong> &#8212; the individuals you already have are split when the module is installed.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128257; <strong>Changing the order rebuilds the names</strong> &#8212; all the individuals are renamed in the new order in one go.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128270; <strong>Search on both fields</strong> &#8212; find a contact by its given name or its family name.</li>
+  </ul>
+
+  <!-- 4. REAL SCREENSHOTS -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">In screenshots</h2>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">1. The given name and the family name</h3>
+  <p style="line-height: 1.6; color: #374151;">An individual contact: the Given Name and the Family Name sit under the full name, which is built from them. To rename the person, edit the two fields.</p>
+  <p><img src="screenshot_01_form.png" alt="Contact form with given name and family name" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">2. The order of the name</h3>
+  <p style="line-height: 1.6; color: #374151;">In the general settings, Contacts block: Contact Name Order. First Last is the default; Last First and Last, First are available. Saving a new order renames every individual.</p>
+  <p><img src="screenshot_02_settings.png" alt="Contact Name Order in the general settings" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <!-- 5. VALUE -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Good to know before you install</h2>
+  <p style="line-height: 1.6; color: #374151; margin-bottom: 4px;"><strong>What it does not do</strong></p>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">Individuals only: companies keep their single name, and nothing is split or composed for them.</li>
+    <li style="line-height: 1.6; color: #374151;">The split goes by word position, not by meaning: in First Last order the last word is the family name, so a compound family name such as de la Tour has to be corrected by hand. In Last, First order the comma tells where the family name ends; without a comma the whole name is the family name.</li>
+    <li style="line-height: 1.6; color: #374151;">No middle name, no title and no suffix: only a given name and a family name.</li>
+    <li style="line-height: 1.6; color: #374151;">Once a given or family name is filled in, the full name is no longer typed on the form: edit the two fields.</li>
+    <li style="line-height: 1.6; color: #374151;">Changing the order rewrites the name of every individual, archived ones included: the names already printed on sent documents do not change.</li>
+  </ul>
+
+  <!-- 6. GOING FURTHER -->
+  <div style="background: #f8f9fb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; margin: 28px 0;">
+    <h3 style="font-size: 17px; font-weight: 700; margin: 0 0 8px; color: #714B67;">Going further with OdooSkills</h3>
+    <ul style="padding-left: 20px; margin: 8px 0 0;">
+      <li style="line-height: 1.6; color: #374151;"><strong>Partner Balance Suite</strong> (oski_partner_balance_suite) &#8212; statements, aged balance, follow-up levels and the customer balance recalled on invoices and quotations.</li>
+    </ul>
+  </div>
+
+  <!-- 7. COMPATIBILITY -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Compatibility and license</h2>
+  <p style="line-height: 1.6; color: #374151;">Odoo 19, Community and Enterprise. Free and open source, LGPL-3 license. Interface available in English, French and Arabic. Questions or a specific need: apps@odooskills.com.</p>
+
+</section>
