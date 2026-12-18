@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_oski_db_size_snapshot_admin,Database size snapshot: administrators,oski.db.size.snapshot,base.group_system,crud,
+access_oski_db_size_report_admin,Database size report: administrators,oski.db.size.report,base.group_system,crud,
+access_oski_db_size_report_table_admin,Database size report tables: administrators,oski.db.size.report.table,base.group_system,crud,
+access_oski_db_size_report_attachment_admin,Database size report attachments: administrators,oski.db.size.report.attachment,base.group_system,crud,
+rule_oski_db_size_report_creator,Database size report: creator only,oski.db.size.report,,crud,"[('create_uid', '=', user.id)]"
+rule_oski_db_size_report_table_creator,Database size report tables: creator only,oski.db.size.report.table,,crud,"[('create_uid', '=', user.id)]"
+rule_oski_db_size_report_attachment_creator,Database size report attachments: creator only,oski.db.size.report.attachment,,crud,"[('create_uid', '=', user.id)]"

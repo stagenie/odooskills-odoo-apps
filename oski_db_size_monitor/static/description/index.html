@@ -1,0 +1,62 @@
+<section style="max-width: 860px; margin: 0 auto; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; color: #111827;">
+
+  <!-- 1. HERO -->
+  <div style="text-align: center; padding: 28px 16px;">
+    <h1 style="font-size: 30px; font-weight: 700; margin-bottom: 8px;">Database Size Monitor</h1>
+    <p style="color: #6b7280; font-size: 17px;">How big is your database, which tables weigh the most, and how is it growing: a screen, a daily history and an alert threshold.</p>
+  </div>
+
+  <!-- 2. THE PROBLEM -->
+  <p style="line-height: 1.6; color: #374151;">The database grows quietly, until the backup takes hours or the server disk is full. Odoo does not tell the administrator how big it is or what takes the room. Here a Database Size screen, for administrators, shows the PostgreSQL size, the size and the number of the attachments, the 20 biggest tables and the attachments by model. A scheduled action records the figures once a day, a Size History graph draws the growth, and a threshold in the settings creates an activity for the administrator when the database goes over it.</p>
+
+  <!-- 3. FEATURES -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">What it does</h2>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">&#128207; <strong>Current size</strong> &#8212; the PostgreSQL size of the database, the size of the attachments and the number of files, measured when you open the screen.</li>
+    <li style="line-height: 1.6; color: #374151;">&#129521; <strong>20 biggest tables</strong> &#8212; table, Odoo model, total size with indexes, and estimated number of rows.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128206; <strong>Attachments by model</strong> &#8212; number of files and size for each model they are attached to.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128197; <strong>Daily snapshot</strong> &#8212; a scheduled action keeps one line per day for 365 days; a second run in the same day updates it.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128200; <strong>Size History</strong> &#8212; a graph and a list of the snapshots.</li>
+    <li style="line-height: 1.6; color: #374151;">&#128680; <strong>Alert threshold</strong> &#8212; in MB, in the general settings: over it, an activity is created for the administrator, once, and again no sooner than a week after it is done.</li>
+  </ul>
+
+  <!-- 4. REAL SCREENSHOTS -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">In screenshots</h2>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">1. The size of the database</h3>
+  <p style="line-height: 1.6; color: #374151;">The Database Size screen: the size of the database, the size and number of the attachments, then the biggest tables with their total size and estimated rows.</p>
+  <p><img src="screenshot_01_size.png" alt="Database Size screen" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">2. The growth over three months</h3>
+  <p style="line-height: 1.6; color: #374151;">The Size History graph: one point per day, taken by the scheduled action.</p>
+  <p><img src="screenshot_02_history.png" alt="Size History graph" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <h3 style="font-size: 18px; font-weight: 600; margin: 20px 0 8px; color: #374151;">3. The attachments by model</h3>
+  <p style="line-height: 1.6; color: #374151;">Further down the same screen: number of files and size for each model the attachments belong to.</p>
+  <p><img src="screenshot_03_attachments.png" alt="Attachments by model" style="max-width: 100%; border-radius: 8px; border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,.07); margin: 10px 0;"/></p>
+
+  <!-- 5. VALUE -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Good to know before you install</h2>
+  <p style="line-height: 1.6; color: #374151; margin-bottom: 4px;"><strong>What it does not do</strong></p>
+  <ul style="padding-left: 20px;">
+    <li style="line-height: 1.6; color: #374151;">Measure only: nothing is deleted or compressed. To purge attachments, use the free Attachment Cleaner.</li>
+    <li style="line-height: 1.6; color: #374151;">The size of the attachments is the size recorded by Odoo for each file, not the size of the filestore folder on the disk of the server, which also holds other files.</li>
+    <li style="line-height: 1.6; color: #374151;">The size of a table includes its indexes; the number of rows is an estimate from the PostgreSQL statistics, and the measure reads the database you are connected to.</li>
+    <li style="line-height: 1.6; color: #374151;">Administrators only (Settings access); the alert is an activity for the administrator, not an email or a message sent elsewhere.</li>
+    <li style="line-height: 1.6; color: #374151;">History and graph are for the whole database: no history per table or per model, and no forecast. For failing scheduled actions, see the free Scheduled Action Monitor.</li>
+  </ul>
+
+  <!-- 6. GOING FURTHER -->
+  <div style="background: #f8f9fb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; margin: 28px 0;">
+    <h3 style="font-size: 17px; font-weight: 700; margin: 0 0 8px; color: #714B67;">Going further with OdooSkills</h3>
+    <ul style="padding-left: 20px; margin: 8px 0 0;">
+      <li style="line-height: 1.6; color: #374151;"><strong>Attachment Cleaner</strong> (oski_attachment_cleaner) &#8212; free: find orphan attachments and redundant copies, measure them and purge them under control.</li>
+      <li style="line-height: 1.6; color: #374151;"><strong>Scheduled Action Monitor</strong> (oski_cron_monitor) &#8212; free: see which scheduled actions are late or failing.</li>
+    </ul>
+  </div>
+
+  <!-- 7. COMPATIBILITY -->
+  <h2 style="font-size: 22px; font-weight: 700; margin: 28px 0 12px; color: #714B67;">Compatibility and license</h2>
+  <p style="line-height: 1.6; color: #374151;">Odoo 20, Community and Enterprise. Free and open source, LGPL-3 license. Interface available in English, French and Arabic. Questions or a specific need: apps@odooskills.com.</p>
+
+</section>
