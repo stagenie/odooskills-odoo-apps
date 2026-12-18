@@ -25,6 +25,7 @@ adds a length, a width and a height next to them.
     "data": [
         "views/product_views.xml",
     ],
+    "post_init_hook": "post_init_hook",
     "installable": True,
     "application": False,
 }

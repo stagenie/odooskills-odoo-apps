@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+from odoo.addons.oski_product_dimensions.hooks import post_init_hook
 from odoo.tests.common import TransactionCase, tagged
 
 
@@ -88,3 +89,19 @@ class TestOskiProductDimensions(TransactionCase):
             for name in ("oski_length", "oski_width", "oski_height",
                          "oski_length_uom_name"):
                 self.assertIn('name="%s"' % name, view["arch"], (model, name))
+
+    def test_small_product_volume_not_rounded_to_zero(self):
+        tmpl = self.Template.create({
+            "name": "Oski Small", "oski_length": 100, "oski_width": 50,
+            "oski_height": 20})
+        self.assertEqual(tmpl.volume, 0.0001)
+        self.assertEqual(tmpl.product_variant_id.volume, 0.0001)
+
+    def test_precision_hook_never_lowers(self):
+        precision = self.env.ref("product.decimal_volume")
+        precision.digits = 6
+        post_init_hook(self.env)
+        self.assertEqual(precision.digits, 6)
+        precision.digits = 2
+        post_init_hook(self.env)
+        self.assertEqual(precision.digits, 4)
