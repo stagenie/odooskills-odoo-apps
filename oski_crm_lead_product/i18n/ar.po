@@ -1,0 +1,137 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__allowed_uom_ids
+msgid "Allowed Uom"
+msgstr "الوحدات المسموح بها"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__discount
+msgid "Discount (%)"
+msgstr "الخصم (%)"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_crm_lead__expected_revenue
+msgid "Expected Revenue"
+msgstr "الإيرادات المتوقعة"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_crm_lead__id
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__product_id
+msgid "Item"
+msgstr "الصنف"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: oski_crm_lead_product
+#: model:ir.model,name:oski_crm_lead_product.model_crm_lead
+msgid "Lead"
+msgstr "العميل المحتمل"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__company_id
+msgid "Lead company"
+msgstr "شركة العميل المحتمل"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__currency_id
+msgid "Line currency"
+msgstr "عملة البند"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__name
+msgid "Line description"
+msgstr "وصف البند"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__price_subtotal
+msgid "Line total"
+msgstr "إجمالي البند"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__product_uom_id
+msgid "Measure unit"
+msgstr "وحدة القياس"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__lead_id
+msgid "Opportunity"
+msgstr "الفرصة"
+
+#. module: oski_crm_lead_product
+#: model:ir.model,name:oski_crm_lead_product.model_oski_crm_lead_line
+msgid "Opportunity product line"
+msgstr "بند منتج الفرصة"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__sequence
+msgid "Order"
+msgstr "الترتيب"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__product_uom_qty
+msgid "Ordered quantity"
+msgstr "الكمية المطلوبة"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_oski_crm_lead_line__price_unit
+msgid "Price per unit"
+msgstr "السعر للوحدة"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_crm_lead__oski_line_count
+msgid "Product lines"
+msgstr "بنود المنتجات"
+
+#. module: oski_crm_lead_product
+#: model:ir.model.fields,field_description:oski_crm_lead_product.field_crm_lead__oski_line_ids
+#: model_terms:ir.ui.view,arch_db:oski_crm_lead_product.crm_lead_view_form_oski_lead_product
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: oski_crm_lead_product
+#. odoo-python
+#: code:addons/oski_crm_lead_product/models/oski_crm_lead_line.py:0
+msgid ""
+"The unit %(uom)s cannot be used for %(product)s: choose a unit of the same "
+"family."
+msgstr ""
+"لا يمكن استخدام الوحدة %(uom)s للمنتج %(product)s: اختر وحدة من العائلة "
+"نفسها."
