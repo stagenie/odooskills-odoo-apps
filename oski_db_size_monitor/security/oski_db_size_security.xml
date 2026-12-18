@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="oski_db_size_report_rule" model="ir.rule">
+        <field name="name">Database size report: creator only</field>
+        <field name="model_id" ref="model_oski_db_size_report"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+    <record id="oski_db_size_report_table_rule" model="ir.rule">
+        <field name="name">Database size report tables: creator only</field>
+        <field name="model_id" ref="model_oski_db_size_report_table"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+    <record id="oski_db_size_report_attachment_rule" model="ir.rule">
+        <field name="name">Database size report attachments: creator only</field>
+        <field name="model_id" ref="model_oski_db_size_report_attachment"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+</odoo>

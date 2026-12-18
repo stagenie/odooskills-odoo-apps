@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_oski_db_size" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.oski.db.size</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='user_default_rights']" position="after">
+                <block title="Database Size" id="oski_db_size_block" groups="base.group_system">
+                    <setting id="oski_db_size_threshold_setting"
+                             help="Create an activity for the administrator when the daily snapshot exceeds this size. 0 switches the alert off.">
+                        <field name="oski_db_size_threshold_mb"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

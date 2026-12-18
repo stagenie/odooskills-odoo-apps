@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_oski_db_size_snapshot_admin,oski.db.size.snapshot.admin,model_oski_db_size_snapshot,base.group_system,1,1,1,1
+access_oski_db_size_report_admin,oski.db.size.report.admin,model_oski_db_size_report,base.group_system,1,1,1,1
+access_oski_db_size_report_table_admin,oski.db.size.report.table.admin,model_oski_db_size_report_table,base.group_system,1,1,1,1
+access_oski_db_size_report_attachment_admin,oski.db.size.report.attachment.admin,model_oski_db_size_report_attachment,base.group_system,1,1,1,1
