@@ -173,3 +173,14 @@ class TestOskiCustomerCode(TransactionCase):
         action = self.child.action_view_oski_customer_codes()
         self.assertEqual(self.Code.search(action["domain"]), code)
         self.assertEqual(action["context"]["default_partner_id"], self.customer.id)
+
+    def test_customer_change_with_deleted_line(self):
+        self._code(self.other_customer, self.template, "OTH-008", "Other Widget")
+        order = self._order(products=self.product + self.product)
+        first, second = order.order_line
+        order.write({
+            "partner_id": self.other_customer.id,
+            "order_line": [Command.delete(first.id)],
+        })
+        self.assertFalse(first.exists())
+        self.assertTrue(second.name.startswith("[OTH-008] Other Widget"))

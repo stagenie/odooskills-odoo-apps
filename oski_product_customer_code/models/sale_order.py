@@ -14,7 +14,7 @@ class SaleOrder(models.Model):
         res = super().write(vals)
         # a name typed in the same save (order_line commands) is kept
         lines = self.env["sale.order.line"].union(
-            *[l for l, old in refresh.items() if l.name == old])
+            *[l for l, old in refresh.items() if l.exists() and l.name == old])
         if lines:
             lines._oski_refresh_names()
         return res
