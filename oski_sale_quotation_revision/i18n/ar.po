@@ -216,6 +216,11 @@ msgid "Saved Combo Item"
 msgstr "عنصر الحزمة المحفوظ"
 
 #. module: oski_sale_quotation_revision
+#: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision_line__technical_price_unit
+msgid "Saved Computed Price"
+msgstr "السعر المحسوب المحفوظ"
+
+#. module: oski_sale_quotation_revision
 #: model:ir.model.fields,field_description:oski_sale_quotation_revision.field_oski_sale_order_revision__line_ids
 msgid "Saved Lines"
 msgstr "البنود المحفوظة"

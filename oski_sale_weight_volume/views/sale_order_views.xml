@@ -7,7 +7,8 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//group[@name='sale_total']" position="after">
-                <group name="oski_weight_volume" colspan="2" class="oe_subtotal_footer order-2">
+                <group name="oski_weight_volume" colspan="2" class="oe_subtotal_footer order-2"
+                       invisible="not oski_total_weight and not oski_total_volume">
                     <label for="oski_total_weight"/>
                     <div class="text-end">
                         <field name="oski_total_weight" class="oe_inline"/>
