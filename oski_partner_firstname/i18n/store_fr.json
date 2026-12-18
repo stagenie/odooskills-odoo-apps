@@ -1,0 +1,5 @@
+{
+ "name": "Prénom et nom des contacts",
+ "summary": "Prénom et nom de famille sur les contacts individuels, avec un ordre d'affichage du nom configurable.",
+ "description": "Ajoute un prénom et un nom de famille aux contacts individuels. Le nom du contact est composé à partir d'eux dans l'ordre choisi dans les réglages (Prénom Nom, Nom Prénom ou Nom, Prénom). Un contact créé avec un nom seul est découpé automatiquement, les sociétés ne sont pas touchées et les contacts existants sont découpés à l'installation."
+}
