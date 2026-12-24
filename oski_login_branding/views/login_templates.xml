@@ -20,4 +20,29 @@
             <attribute name="t-att-src">('data:image;base64,%s' % oski_logo.decode()) if oski_logo else ('/web/binary/company_logo' + ('?dbname=' + db if db else ''))</attribute>
         </xpath>
     </template>
+
+    <!-- Avec un site web, la page de connexion devient une page du site : sa mise en page remplace celle
+         ci-dessus (priorité 20). Les couleurs et le logo entourent alors le formulaire ; l'en-tête, le menu
+         et le pied de page du site gardent leur apparence. -->
+    <template id="oski_login_branding_website" inherit_id="web.login_layout"
+              name="OdooSkills Login Branding (Website)" priority="90">
+        <xpath expr="//*[@t-out='0']" position="before">
+            <t t-if="website">
+                <t t-set="oski_bg"
+                   t-value="request.env['ir.config_parameter'].sudo().get_param('oski_login.bg_color')"/>
+                <t t-set="oski_accent"
+                   t-value="request.env['ir.config_parameter'].sudo().get_param('oski_login.accent_color')"/>
+                <t t-set="oski_logo" t-value="website.sudo().company_id.oski_login_logo"/>
+                <style t-if="oski_bg or oski_accent">
+                    <t t-if="oski_bg">#wrapwrap main { background-color: <t t-out="oski_bg"/> !important; }</t>
+                    <t t-if="oski_accent">#wrapwrap main .btn-primary { background-color: <t t-out="oski_accent"/> !important; border-color: <t t-out="oski_accent"/> !important; }
+                    #wrapwrap main a:not(.btn) { color: <t t-out="oski_accent"/>; }</t>
+                </style>
+                <div t-if="oski_logo" class="text-center pt-5">
+                    <img t-att-src="'data:image;base64,%s' % oski_logo.decode()" alt="Logo"
+                         style="max-height:120px; max-width: 100%; width:auto"/>
+                </div>
+            </t>
+        </xpath>
+    </template>
 </odoo>
