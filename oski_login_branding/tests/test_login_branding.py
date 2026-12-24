@@ -46,6 +46,10 @@ class TestLoginPageRendering(HttpCase):
             cls.company = cls.env["website"].search([], limit=1).company_id
         else:
             cls.company = cls.env["res.company"].search([], limit=1)
+        # Les tests partent d'une page sans réglage, quel que soit le contenu de la base.
+        cls.env["ir.config_parameter"].sudo().set_param("oski_login.bg_color", "")
+        cls.env["ir.config_parameter"].sudo().set_param("oski_login.accent_color", "")
+        cls.env["res.company"].with_context(active_test=False).search([]).oski_login_logo = False
 
     def test_login_page_shows_branding(self):
         icp = self.env["ir.config_parameter"].sudo()
@@ -85,3 +89,23 @@ class TestLoginPageRendering(HttpCase):
         logo = page.xpath("//img[starts-with(@src, 'data:image')]")
         self.assertEqual(len(logo), 1)
         self.assertTrue(logo[0].xpath("following::div[contains(@class, 'oe_website_login_container')]//form"))
+
+    def test_customised_website_layout(self):
+        """Une mise en page de connexion changée sur le site : la page s'affiche toujours, sans erreur."""
+        if not self.with_website:
+            self.skipTest("website is not installed")
+        self.env["ir.config_parameter"].sudo().set_param("oski_login.accent_color", "#445566")
+        website = self.env["website"].search([], limit=1)
+        layout = self.env.ref("website.login_layout").with_context(website_id=website.id)
+        original = layout.arch_db
+        # la dernière n'affiche pas le formulaire, avec ou sans le module ; elle ne doit pas donner d'erreur
+        for content, shown in (("t-raw=\"0\"", True), ("t-esc=\"0\"", True), ("t-out=\"0 or None\"", False)):
+            with self.subTest(content=content):
+                arch = original.replace('t-out="0"', content)
+                self.assertNotEqual(arch, original)
+                layout.write({"arch": arch})
+                response = self.url_open("/web/login")
+                self.assertEqual(response.status_code, 200)
+                self.assertTrue(html.fromstring(response.content).xpath("//header[@id='top']"))
+                self.assertEqual("#445566" in response.text, shown)
+                self.assertEqual("oe_login_form" in response.text, shown)
