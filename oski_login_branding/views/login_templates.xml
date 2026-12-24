@@ -31,7 +31,10 @@
          et le pied de page du site gardent leur apparence. -->
     <template id="oski_login_branding_website" inherit_id="web.login_layout"
               name="OdooSkills Login Branding (Website)" priority="90">
-        <xpath expr="//*[@t-out='0']" position="before">
+        <!-- Une mise en page de site changée ne doit jamais empêcher la connexion : l'écriture plus ancienne est
+             acceptée, et un repère jamais affiché, en fin de page, est trouvé quand celui d'Odoo a disparu. -->
+        <xpath expr="/*" position="inside"><t t-if="False"><t t-out="0"/></t></xpath>
+        <xpath expr="//*[@t-out='0' or @t-raw='0' or @t-esc='0']" position="before">
             <t t-if="website">
                 <t t-set="oski_bg"
                    t-value="request.env['ir.config_parameter'].sudo().get_str('oski_login.bg_color')"/>
