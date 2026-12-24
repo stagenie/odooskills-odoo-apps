@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import Command
+from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, TransactionCase, new_test_user, tagged
 
@@ -381,6 +381,16 @@ class TestPurchaseRequest(TransactionCase):
         request.with_user(self.user_a).action_submit()
         request.action_approve()
         self.assertEqual(request.state, "ordered")
+
+    def test_old_time_zone_name(self):
+        """Chrome says Asia/Calcutta for India, recent servers only know Asia/Kolkata. NZ was a day too late."""
+        wanted = fields.Date.to_date("2027-01-15")
+        for tz in ("Asia/Calcutta", "NZ"):
+            self.user_a.tz = tz
+            request = self._request([{"product_id": self.p_1.id, "product_qty": 1}])
+            local = fields.Datetime.context_timestamp(
+                request.with_context(tz=tz), request._oski_planned_datetime(wanted))
+            self.assertEqual((local.date(), local.hour), (wanted, 12), tz)
 
     # fix round 2 ----------------------------------------------------------
     def test_date_planned_requester_timezone(self):
