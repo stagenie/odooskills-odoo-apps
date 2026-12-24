@@ -1,6 +1,6 @@
 {
     "name": "Login Page Branding",
-    "version": "18.0.1.0.1",
+    "version": "18.0.1.0.2",
     "category": "Technical",
     "summary": "Show your brand from the login screen: custom background color, accent color and logo, without code.",
     "description": """
