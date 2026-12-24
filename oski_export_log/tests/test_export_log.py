@@ -8,6 +8,7 @@ class TestExportLog(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.Log = cls.env["oski.export.log"]
+        cls.before = cls.Log.search([]).ids  # les lignes déjà dans la base ne comptent pas
         cls.partners = cls.env["res.partner"].create([
             {"name": "Export A", "ref": "EA"},
             {"name": "Export B", "ref": "EB"},
@@ -21,7 +22,7 @@ class TestExportLog(TransactionCase):
         })
 
     def _logs(self, model_name="res.partner"):
-        return self.Log.search([("model_name", "=", model_name)])
+        return self.Log.search([("model_name", "=", model_name), ("id", "not in", self.before)])
 
     def test_export_leaves_a_trace(self):
         self.partners.with_user(self.exporter).export_data(["name", "ref"])
@@ -61,7 +62,7 @@ class TestExportLog(TransactionCase):
         self.partners.with_user(self.exporter).export_data(["name"])
         self._logs().with_user(self.exporter).export_data(["model_name"])
         self.assertFalse(
-            self.Log.search([("model_name", "=", "oski.export.log")]),
+            self._logs("oski.export.log"),
             "Exporter le journal ne doit pas produire de ligne de journal.",
         )
 
