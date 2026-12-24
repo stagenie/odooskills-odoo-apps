@@ -1,6 +1,6 @@
 {
     "name": "Export Log",
-    "version": "18.0.1.0.1",
+    "version": "18.0.1.0.2",
     "category": "Technical",
     "summary": "Know who takes which data out of your database: model, fields, number of rows, date.",
     "description": """
@@ -26,6 +26,7 @@ actually left the database.
     ],
     "data": [
         "security/ir.model.access.csv",
+        "security/oski_export_log_rules.xml",
         "views/oski_export_log_views.xml",
     ],
     "installable": True,
