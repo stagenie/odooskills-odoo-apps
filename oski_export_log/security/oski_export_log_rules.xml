@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="rule_oski_export_log_user" model="ir.rule">
+        <field name="name">Export log: own lines</field>
+        <field name="model_id" ref="model_oski_export_log"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_oski_export_log_admin" model="ir.rule">
+        <field name="name">Export log: administrators read all lines</field>
+        <field name="model_id" ref="model_oski_export_log"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+</odoo>

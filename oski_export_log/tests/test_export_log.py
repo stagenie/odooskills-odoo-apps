@@ -1,4 +1,4 @@
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests.common import TransactionCase
 
 
@@ -71,3 +71,25 @@ class TestExportLog(TransactionCase):
         log = self._logs()
         self.assertEqual(log.field_count, 900)
         self.assertLessEqual(len(log.field_names), 2000)
+
+    def test_each_user_reads_their_own_lines(self):
+        """Chacun lit ses propres lignes, un administrateur les lit toutes."""
+        users = self.exporter
+        for login, group in (("autre@example.com", "base.group_user"), ("chef@example.com", "base.group_system")):
+            users += self.env["res.users"].create({
+                "name": login, "login": login,
+                "groups_id": [(6, 0, [self.env.ref(group).id, self.env.ref("base.group_allow_export").id])],
+            })
+        exporter, other, admin = users
+        self.partners.with_user(exporter).export_data(["name"])
+        self.partners.with_user(other).export_data(["ref"])
+        logs = self._logs()
+        self.assertEqual(len(logs), 2)
+        for user in (exporter, other):
+            own = self.Log.with_user(user).search([("model_name", "=", "res.partner")])
+            self.assertEqual(own.user_id, user)
+            self.assertEqual(self.Log.with_user(user).search_count([("id", "in", logs.ids)]), 1)
+            own.read(["field_names"])
+            with self.assertRaises(AccessError):
+                (logs - own).with_user(user).read(["field_names"])
+        self.assertEqual(self.Log.with_user(admin).search([("id", "in", logs.ids)]), logs)
