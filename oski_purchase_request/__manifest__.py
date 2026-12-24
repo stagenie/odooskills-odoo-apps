@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "Internal Purchase Request",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Inventory/Purchase",
     "summary": "Employees request purchases, an approver validates, buyers turn them into RFQs grouped by vendor.",
     "description": """
