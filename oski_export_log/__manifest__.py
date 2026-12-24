@@ -1,6 +1,6 @@
 {
     "name": "Export Log",
-    "version": "20.0.1.0.1",
+    "version": "20.0.1.0.2",
     "category": "Technical",
     "summary": "Know who takes which data out of your database: model, fields, number of rows, date.",
     "description": """
