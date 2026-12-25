@@ -95,7 +95,7 @@ rows of the companies selected in the company switcher.
 
 ## Compatibility
 
-Odoo 19.0 Community and Enterprise. Depends on `purchase_stock`.
+Tested on Odoo 19.0, Community edition. Depends on `purchase_stock`.
 
 ## License
 

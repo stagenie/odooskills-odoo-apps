@@ -38,7 +38,7 @@ installation.
 
 ## Compatibilité
 
-Compatible Odoo 15.0 → 19.0 (Community et Enterprise).
+Testé sur Odoo 18, 19 et 20, édition Community.
 
 ## Licence
 

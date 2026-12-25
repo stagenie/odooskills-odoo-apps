@@ -7,7 +7,7 @@
 Spot your urgent orders, overdue invoices or critical products at a glance.
 Define a Python condition (e.g. state == 'done'), pick a color (red, green,
 orange…) and the module automatically generates the inherited list view — no XML to edit.
-Works on any Odoo model, Community or Enterprise.
+Works on any Odoo model.
 """,
     "author": "OdooSkills",
     "website": "https://apps.odooskills.com",
