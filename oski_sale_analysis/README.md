@@ -74,7 +74,7 @@ of the companies selected in the company switcher.
 
 ## Compatibility
 
-Odoo 18.0 Community and Enterprise. Depends on `sale_management`.
+Tested on Odoo 18.0, Community edition. Depends on `sale_management`.
 
 ## License
 
