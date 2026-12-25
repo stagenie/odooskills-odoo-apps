@@ -65,7 +65,7 @@ copy to an SFTP server. Administrators only.
 
 ## Compatibility
 
-Odoo 20.0 (Community and Enterprise).
+Tested on Odoo 20.0, Community edition.
 
 ## License
 
