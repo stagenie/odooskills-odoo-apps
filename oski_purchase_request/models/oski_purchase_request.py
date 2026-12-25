@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
+from contextlib import suppress
 from datetime import datetime, time
+from functools import lru_cache
 from zoneinfo import ZoneInfo
+
+import pytz
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError
@@ -12,6 +16,26 @@ SEQUENCE_CODE = "oski.purchase.request"
 PROTECTED_FIELDS = {"state", "approver_id", "approval_date", "refuse_reason"}
 # set at creation (current user, sequence); only approvers may change them
 OWNER_FIELDS = {"requested_by_id", "name"}
+
+
+@lru_cache
+def _zone(name):
+    """The time zone ``name``. An old name (Asia/Calcutta, US/Eastern) gives the same zone under its current one:
+    recent servers and PostgreSQL only know that one, pytz reads both."""
+    with suppress(KeyError, ValueError, OSError):
+        return ZoneInfo(name)
+
+    def data(zone):
+        with pytz.open_resource(zone) as file:
+            return file.read()
+
+    with suppress(KeyError, ValueError, OSError):
+        old = data(pytz.timezone(name).zone)
+        for current in pytz.common_timezones:
+            if data(current) == old:
+                with suppress(KeyError, ValueError, OSError):
+                    return ZoneInfo(current)
+    return ZoneInfo("UTC")
 
 
 class OskiPurchaseRequest(models.Model):
@@ -350,11 +374,7 @@ class OskiPurchaseRequest(models.Model):
         """Noon of the wanted date in the requester's time zone, as naive UTC,
         so that the date shown on the RFQ stays the wanted date everywhere."""
         self.ensure_one()
-        tz_name = self.requested_by_id.tz or self.company_id.partner_id.tz or "UTC"
-        try:
-            tz = ZoneInfo(tz_name)
-        except (KeyError, ValueError):
-            tz = ZoneInfo("UTC")
+        tz = _zone(self.requested_by_id.tz or self.company_id.partner_id.tz or "UTC")
         local = datetime.combine(wanted, time(12, 0), tzinfo=tz)
         return local.astimezone(ZoneInfo("UTC")).replace(tzinfo=None)
 
