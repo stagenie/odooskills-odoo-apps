@@ -130,6 +130,19 @@ class TestShopFloorServer(TransactionCase):
         self.assertEqual(finished['state'], 'done')
         self.assertIn('next_order_id', finished)
 
+    def test_pause_shows_paused_then_resume(self):
+        # Après Pause l'OT reste « progress » : l'écran doit le savoir
+        # pour afficher « En pause » et « Reprendre ».
+        self.assertFalse(self.wo.sf_start()['paused'])
+        paused = self.wo.sf_pause()
+        self.assertEqual(paused['state'], 'progress')
+        self.assertTrue(paused['paused'])
+        orders = self.env['mrp.workorder'].sf_get_orders(self.wc.id)
+        self.assertTrue(next(o for o in orders if o['id'] == self.wo.id)['paused'])
+        resumed = self.wo.sf_start()
+        self.assertFalse(resumed['paused'])
+        self.assertTrue(resumed['running'])
+
     def test_finish_before_start_raises(self):
         from odoo.exceptions import UserError
         with self.assertRaises(UserError):

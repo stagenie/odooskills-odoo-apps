@@ -48,6 +48,10 @@ class MrpWorkorder(models.Model):
             # tourner les secondes lui-même à partir de ces deux valeurs.
             'elapsed': self.get_duration(),
             'running': bool(self.time_ids.filtered(lambda time: not time.date_end)),
+            # Après Pause, Odoo laisse l'OT « en cours » mais sans pointage
+            # ouvert : l'écran affiche « En pause » et « Reprendre ».
+            'paused': self.state == 'progress' and not self.time_ids.filtered(
+                lambda time: not time.date_end),
         }
 
     def sf_get_detail(self):

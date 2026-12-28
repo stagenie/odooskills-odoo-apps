@@ -51,7 +51,8 @@
                         <span class="o_sf_row_name" t-out="o.name"/>
                         <span class="o_sf_row_sub" t-out="o.product_name"/>
                     </span>
-                    <span class="o_sf_row_state" t-if="o.state === 'progress'">In Progress</span>
+                    <span class="o_sf_row_state" t-if="o.paused">Paused</span>
+                    <span class="o_sf_row_state" t-elif="o.state === 'progress'">In Progress</span>
                     <span class="o_sf_row_state" t-else="">To Do</span>
                 </button>
                 <div class="o_sf_empty" t-if="!props.orders.length">No work order on this work center.</div>
@@ -78,7 +79,7 @@
 
             <div class="o_sf_actions">
                 <button class="o_sf_btn o_sf_start" t-if="!wo.is_user_working and wo.state !== 'done' and wo.state !== 'cancel'"
-                        t-on-click="() => this.start()">Start Work</button>
+                        t-on-click="() => this.start()"><t t-if="wo.state === 'progress'">Resume</t><t t-else="">Start Work</t></button>
                 <button class="o_sf_btn o_sf_pause" t-if="wo.state === 'progress' and wo.is_user_working"
                         t-on-click="() => this.pause()">Pause</button>
                 <button class="o_sf_btn o_sf_finish" t-if="wo.state === 'progress'"

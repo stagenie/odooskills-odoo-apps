@@ -54,6 +54,9 @@ export class ScreenDetail extends Component {
             pending: _t("Waiting"),
             waiting: _t("Waiting"),
         };
+        if (this.wo.paused) {
+            return _t("Paused");
+        }
         return labels[this.wo.state] || this.wo.state;
     }
 
