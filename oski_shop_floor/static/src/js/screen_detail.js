@@ -57,6 +57,9 @@ export class ScreenDetail extends Component {
             cancel: _t("Cancelled"),
             blocked: _t("Blocked"),
         };
+        if (this.wo.paused) {
+            return _t("Paused");
+        }
         return labels[this.wo.state] || this.wo.state;
     }
 
