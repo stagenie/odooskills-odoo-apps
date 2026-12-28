@@ -5,12 +5,14 @@ import { useService } from "@web/core/utils/hooks";
 import { useShopFloorScan } from "./use_shop_floor_scan";
 import { scanFeedback } from "./scan_feedback";
 import { _t } from "@web/core/l10n/translation";
+import { fmtQty, parseQty } from "./qty_format";
 
 export class ScreenDetail extends Component {
     static template = "oski_shop_floor.ScreenDetail";
     static props = { detail: Object, orderId: [Number, Boolean], onBack: Function };
 
     setup() {
+        this.fmtQty = fmtQty;
         this.orm = useService("orm");
         this.notification = useService("notification");
         this.state = useState({ detail: this._stamp(this.props.detail), now: Date.now() });
@@ -101,11 +103,19 @@ export class ScreenDetail extends Component {
             this.notification.add(e.data?.message || e.message || _t("Error"), { type: "danger" });
         }
     }
-    setQty(ev) { return this._call("sf_set_qty", [parseFloat(ev.target.value) || 0]); }
+    setQty(ev) {
+        const qty = parseQty(ev.target.value);
+        if (isNaN(qty)) {
+            // saisie illisible : on remet la quantité actuelle
+            ev.target.value = fmtQty(this.wo.qty_producing);
+            return;
+        }
+        return this._call("sf_set_qty", [qty]);
+    }
     consume(moveId, qty) { return this._call("sf_consume", [moveId, qty]); }
 
     incComponent(comp) {
-        return this.consume(comp.move_id, (comp.qty_done || 0) + 1);
+        return this.consume(comp.move_id, Number(((comp.qty_done || 0) + 1).toFixed(6)));
     }
 
     async onScan(code) {

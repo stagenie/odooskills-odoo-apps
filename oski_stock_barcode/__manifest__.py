@@ -1,6 +1,6 @@
 {
     'name': "Stock Barcode",
-    'version': '18.0.1.0.2',
+    'version': '18.0.1.0.3',
     'category': 'Inventory/Stock',
     'summary': "Touch barcode scanning interface for stock operations: receipt, delivery, inventory count, transfer, lookup",
     'description': """Mobile-first touch barcode scanning app for Odoo 18 CE.
@@ -34,6 +34,7 @@ Works with any keyboard-wedge scanner (USB/Bluetooth) or the camera.""",
             'oski_stock_barcode/static/src/xml/barcode_templates.xml',
             'oski_stock_barcode/static/src/js/barcode_rpc.js',
             'oski_stock_barcode/static/src/js/scan_feedback.js',
+            'oski_stock_barcode/static/src/js/qty_format.js',
             'oski_stock_barcode/static/src/js/qty_stepper.js',
             'oski_stock_barcode/static/src/js/product_search.js',
             'oski_stock_barcode/static/src/js/scan_banner.js',

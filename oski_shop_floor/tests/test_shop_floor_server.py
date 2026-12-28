@@ -143,6 +143,11 @@ class TestShopFloorServer(TransactionCase):
         self.assertFalse(resumed['paused'])
         self.assertTrue(resumed['running'])
 
+    def test_decimal_produced_quantity(self):
+        self.wo.sf_start()
+        detail = self.wo.sf_set_qty(0.5)
+        self.assertEqual(detail['qty_producing'], 0.5)
+
     def test_finish_before_start_raises(self):
         from odoo.exceptions import UserError
         with self.assertRaises(UserError):
