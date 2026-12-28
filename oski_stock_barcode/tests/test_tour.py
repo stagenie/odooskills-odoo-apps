@@ -33,6 +33,38 @@ class TestBarcodeTour(HttpCase):
         self.assertEqual(picking.state, 'done')
         self.assertEqual(picking.move_ids.quantity, 2)
 
+    def test_decimal_quantity_typed_with_comma(self):
+        """Quantité saisie « 2,5 » (virgule) sur un article au kilo : 2,5 kg
+        livrés (avant : lecture en entier, 2 kg et un reliquat de 0,5)."""
+        stock = self.env.ref('stock.stock_location_stock')
+        customers = self.env.ref('stock.stock_location_customers')
+        kg = self.env.ref('uom.product_uom_kgm')
+        product = self.env['product.product'].create({
+            'name': 'Article au kilo', 'is_storable': True,
+            'uom_id': kg.id, 'barcode': 'OSKIDEC01'})
+        self.env['stock.quant']._update_available_quantity(product, stock, 10)
+        picking = self.env['stock.picking'].create({
+            'picking_type_id': self.env.ref('stock.picking_type_out').id,
+            'location_id': stock.id, 'location_dest_id': customers.id,
+            'origin': 'OSKI-DEC',
+            'move_ids': [(0, 0, {
+                'product_id': product.id, 'product_uom_qty': 2.5,
+                'uom_id': kg.id,
+                'location_id': stock.id, 'location_dest_id': customers.id})],
+        })
+        picking.action_confirm()
+        picking.action_assign()
+        new_test_user(self.env, login='oski_dec_op', password='oski_dec_op',
+                      groups='stock.group_stock_user')
+        action = self.env.ref('oski_stock_barcode.action_barcode_operations')
+        self.start_tour(f'/odoo/action-{action.id}',
+                        'oski_stock_barcode_decimal_tour',
+                        login='oski_dec_op')
+        self.assertEqual(picking.state, 'done')
+        self.assertEqual(picking.move_ids.quantity, 2.5)
+        self.assertFalse(self.env['stock.picking'].search(
+            [('backorder_id', '=', picking.id)]))
+
     def test_delivery_in_checked_company(self):
         """Opérateur A + B, seule B cochée dans le sélecteur (cookie ``cids``) :
         l'écran ne propose que le bon de B et le valide (avant : bons de A

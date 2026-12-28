@@ -10,6 +10,7 @@ import { QtyStepper } from "./qty_stepper";
 import { ScanBanner } from "./scan_banner";
 import { ScanFeedback } from "./scan_feedback";
 import { _t } from "@web/core/l10n/translation";
+import { fmtQty } from "./qty_format";
 
 export class BarcodeTransfer extends Component {
     static template = "oski_stock_barcode.BarcodeTransfer";
@@ -17,6 +18,7 @@ export class BarcodeTransfer extends Component {
     props = useProps({ onBack: t.function() });
 
     setup() {
+        this.fmtQty = fmtQty;
         this.notification = usePlugin(NotificationPlugin);
         const barcodeService = usePlugin(BarcodePlugin);
         useBus(barcodeService.bus, "barcode_scanned", (ev) => this._onBarcodeScan(ev));
@@ -84,6 +86,7 @@ export class BarcodeTransfer extends Component {
             product_id: product.id,
             product_name: product.name,
             qty: 1,
+            uom_rounding: product.uom_rounding,
             available_qty: quantInfo.available_quantity,
         });
     }

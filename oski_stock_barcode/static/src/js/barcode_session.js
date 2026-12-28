@@ -4,12 +4,14 @@ import { Component, onMounted, proxy, usePlugin, useProps, t } from "@odoo/owl";
 import { NotificationPlugin } from "@web/core/notifications/notification_plugin";
 import { barcodeRpc } from "./barcode_rpc";
 import { _t } from "@web/core/l10n/translation";
+import { fmtQty } from "./qty_format";
 
 export class BarcodeSession extends Component {
     static template = "oski_stock_barcode.BarcodeSession";
     props = useProps({ onBack: t.function() });
 
     setup() {
+        this.fmtQty = fmtQty;
         this.notification = usePlugin(NotificationPlugin);
         this.state = proxy({ lines: [], summary: {}, loading: true });
         onMounted(() => this._load());

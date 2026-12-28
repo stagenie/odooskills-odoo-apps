@@ -1,6 +1,6 @@
 {
     'name': "Work Order Tablet",
-    'version': '20.0.1.0.4',
+    'version': '20.0.1.0.5',
     'category': 'Manufacturing',
     'summary': "Touch-friendly, responsive shop floor execution for work orders — built to be used at the work center.",
     'description': """
@@ -22,6 +22,7 @@ consumption. Requires only the standard Manufacturing app.
             'oski_shop_floor/static/src/scss/shop_floor.scss',
             'oski_shop_floor/static/src/xml/shop_floor_templates.xml',
             'oski_shop_floor/static/src/js/scan_feedback.js',
+            'oski_shop_floor/static/src/js/qty_format.js',
             'oski_shop_floor/static/src/js/use_shop_floor_scan.js',
             'oski_shop_floor/static/src/js/screen_workcenter.js',
             'oski_shop_floor/static/src/js/screen_orders.js',
