@@ -67,6 +67,19 @@ class TestControllerGuards(HttpCase):
         self.assertTrue(res.get('success'), res)
         self.assertEqual(picking.state, 'done')
 
+    def test_lines_carry_quantity_rounding(self):
+        """L'écran reçoit le pas d'arrondi de la quantité pour accepter les
+        décimales (« 2,5 ») au lieu de tronquer à l'entier."""
+        picking = self._delivery(4)
+        self.authenticate('oski_bc_op', 'oski_bc_op')
+        line = self._call('get_picking_lines', picking_id=picking.id)['lines'][0]
+        self.assertGreater(line['uom_rounding'], 0)
+        self.assertLess(line['uom_rounding'], 1)
+        res = self._call('update_line_qty', picking_id=picking.id,
+                         product_id=self.product.id, qty=2.5)
+        self.assertTrue(res.get('success'), res)
+        self.assertEqual(picking.move_ids.quantity, 2.5)
+
     def test_validate_twice_is_refused(self):
         picking = self._delivery(4)
         self.authenticate('oski_bc_op', 'oski_bc_op')

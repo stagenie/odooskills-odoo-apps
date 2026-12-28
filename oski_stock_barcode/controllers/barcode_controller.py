@@ -7,6 +7,17 @@ from odoo.tools.misc import format_date, format_datetime
 _logger = logging.getLogger(__name__)
 
 
+
+def _qty_rounding(uom):
+    """Pas d'arrondi des quantités pour l'écran : celui de l'unité (Odoo 18),
+    sinon la précision « Product Unit » (Odoo 19/20, plus d'arrondi par unité)."""
+    rounding = uom and 'rounding' in uom._fields and uom.rounding
+    if rounding:
+        return rounding
+    env = uom.env if uom else request.env
+    return 10 ** -env['decimal.precision'].precision_get('Product Unit')
+
+
 class AdiStockBarcodeController(http.Controller):
 
     # ══════════════════════════════════════════════════════════════
@@ -174,6 +185,7 @@ class AdiStockBarcodeController(http.Controller):
             'reserved_qty': move.product_uom_qty if move.state == 'assigned' else 0,
             'available_qty': available_qty,
             'uom_name': move.product_uom.name if move.product_uom else '',
+            'uom_rounding': _qty_rounding(move.product_uom),
         }
 
     @http.route('/oski_stock_barcode/get_picking_lines', type='jsonrpc', auth='user')
@@ -341,6 +353,7 @@ class AdiStockBarcodeController(http.Controller):
             'barcode': product.barcode,
             'default_code': product.default_code or '',
             'uom_name': product.uom_id.name if product.uom_id else '',
+            'uom_rounding': _qty_rounding(product.uom_id),
             'is_storable': product.is_storable,
         }
 
@@ -418,6 +431,7 @@ class AdiStockBarcodeController(http.Controller):
             'list_price': product.list_price,
             'standard_price': product.standard_price,
             'uom_name': product.uom_id.name if product.uom_id else '',
+            'uom_rounding': _qty_rounding(product.uom_id),
             'categ_name': product.categ_id.name if product.categ_id else '',
             'is_storable': product.is_storable,
             'has_image': bool(product.image_128),
@@ -561,6 +575,7 @@ class AdiStockBarcodeController(http.Controller):
                     'reserved_quantity': q.reserved_quantity,
                     'available_quantity': q.available_quantity,
                     'counted_qty': False,
+                    'uom_rounding': _qty_rounding(q.product_id.uom_id),
                 }
         return list(grouped.values())
 

@@ -6,6 +6,7 @@ import { useBus } from "@web/core/utils/hooks";
 import { barcodeRpc } from "./barcode_rpc";
 import { ScanFeedback } from "./scan_feedback";
 import { _t } from "@web/core/l10n/translation";
+import { fmtQty } from "./qty_format";
 
 export class PickingList extends Component {
     static template = "oski_stock_barcode.PickingList";
@@ -17,6 +18,7 @@ export class PickingList extends Component {
     };
 
     setup() {
+        this.fmtQty = fmtQty;
         this.notification = useService("notification");
         const barcodeService = useService("barcode");
         useBus(barcodeService.bus, "barcode_scanned", (ev) => this._onBarcodeScan(ev));

@@ -88,9 +88,9 @@
 
             <div class="o_sf_qty">
                 <label>Produced Quantity</label>
-                <input type="number" step="1" min="0" t-att-value="wo.qty_producing"
+                <input type="text" inputmode="decimal" t-att-value="fmtQty(wo.qty_producing)"
                        t-on-change="(ev) => this.setQty(ev)"/>
-                <span class="o_sf_qty_target">/ <t t-out="wo.qty_production"/></span>
+                <span class="o_sf_qty_target">/ <t t-out="fmtQty(wo.qty_production)"/></span>
             </div>
 
             <div class="o_sf_scanbox">
@@ -102,7 +102,7 @@
                 <h2 t-if="wo.components.length">Components</h2>
                 <div class="o_sf_comp_row" t-foreach="wo.components" t-as="comp" t-key="comp.move_id">
                     <span class="o_sf_comp_name" t-out="comp.product_name"/>
-                    <span class="o_sf_comp_qty"><t t-out="comp.qty_done"/> / <t t-out="comp.qty_demand"/></span>
+                    <span class="o_sf_comp_qty"><t t-out="fmtQty(comp.qty_done)"/> / <t t-out="fmtQty(comp.qty_demand)"/></span>
                     <button class="o_sf_comp_add" t-on-click="() => this.incComponent(comp)">+1</button>
                 </div>
             </div>

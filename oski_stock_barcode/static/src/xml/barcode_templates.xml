@@ -151,7 +151,7 @@
                                     <t t-out="p.done_lines"/>/<t t-out="p.total_lines"/> lines
                                 </span>
                                 <span class="o_picking_qty_text text-muted ms-2" t-if="p.total_qty_demand > 0">
-                                    (<t t-out="p.total_qty_done"/>/<t t-out="p.total_qty_demand"/> units)
+                                    (<t t-out="fmtQty(p.total_qty_done)"/>/<t t-out="fmtQty(p.total_qty_demand)"/> units)
                                 </span>
                             </div>
                             <span class="o_picking_date text-muted" t-if="p.scheduled_date"
@@ -212,8 +212,8 @@
                     t-on-mousedown="_onMinusDown" t-on-mouseup="_onPointerUp"
                     t-on-mouseleave="_onPointerUp" t-on-touchstart="_onMinusDown"
                     t-on-touchend="_onPointerUp">-</button>
-            <input class="o_qty_input" type="text" inputmode="numeric" pattern="[0-9]*"
-                   t-att-value="props.value" t-on-change="_onInputChange"/>
+            <input class="o_qty_input" type="text" inputmode="decimal"
+                   t-att-value="display" t-on-change="_onInputChange"/>
             <button class="o_qty_btn o_qty_plus"
                     t-on-mousedown="_onPlusDown" t-on-mouseup="_onPointerUp"
                     t-on-mouseleave="_onPointerUp" t-on-touchstart="_onPlusDown"
@@ -273,7 +273,7 @@
                 <t t-out="state.lines.length"/> item(s)
                 <t t-if="hasAnyQty"> — <strong><t t-out="state.lines.filter(l => l.done_qty >= l.demand_qty).length"/>/<t t-out="state.lines.length"/> complete</strong></t>
                 <span class="ms-2 badge text-bg-info">
-                    Total: <t t-out="totalDone"/>/<t t-out="totalDemand"/> unit(s)
+                    Total: <t t-out="fmtQty(totalDone)"/>/<t t-out="fmtQty(totalDemand)"/> unit(s)
                 </span>
             </div>
 
@@ -288,10 +288,10 @@
                         <t t-foreach="state.lines" t-as="line" t-key="line.move_id">
                             <tr t-att-class="_lineClass(line)">
                                 <td><t t-out="line.product_name"/></td>
-                                <td><t t-out="line.demand_qty"/></td>
-                                <td><QtyStepper value="line.done_qty"
+                                <td><t t-out="fmtQty(line.demand_qty)"/></td>
+                                <td><QtyStepper value="line.done_qty" rounding="line.uom_rounding"
                                     onChange.bind="(qty) => this._onQtyChange(line, qty)" min="0"/></td>
-                                <td><t t-out="Math.max(0, line.demand_qty - line.done_qty)"/></td>
+                                <td><t t-out="fmtQty(Math.max(0, line.demand_qty - line.done_qty))"/></td>
                             </tr>
                         </t>
                     </tbody>
@@ -304,12 +304,12 @@
                     <div t-att-class="'o_barcode_line_card ' + _lineClass(line)">
                         <div class="o_card_product_name" t-out="line.product_name"/>
                         <div class="o_card_progress">
-                            <span><t t-out="line.done_qty"/>/<t t-out="line.demand_qty"/></span>
+                            <span><t t-out="fmtQty(line.done_qty)"/>/<t t-out="fmtQty(line.demand_qty)"/></span>
                             <span t-if="line.done_qty >= line.demand_qty and line.demand_qty > 0"
                                   class="text-success fw-bold">OK</span>
                         </div>
                         <div class="o_card_stepper_row">
-                            <QtyStepper value="line.done_qty"
+                            <QtyStepper value="line.done_qty" rounding="line.uom_rounding"
                                 onChange.bind="(qty) => this._onQtyChange(line, qty)" min="0"/>
                         </div>
                     </div>
@@ -370,7 +370,7 @@
                 <t t-out="state.lines.length"/> item(s)
                 <t t-if="hasAnyQty"> — <strong><t t-out="state.lines.filter(l => l.done_qty >= l.demand_qty).length"/>/<t t-out="state.lines.length"/> complete</strong></t>
                 <span class="ms-2 badge text-bg-info">
-                    Total: <t t-out="totalDone"/>/<t t-out="totalDemand"/> unit(s)
+                    Total: <t t-out="fmtQty(totalDone)"/>/<t t-out="fmtQty(totalDemand)"/> unit(s)
                 </span>
             </div>
 
@@ -387,12 +387,12 @@
                         <t t-foreach="state.lines" t-as="line" t-key="line.move_id">
                             <tr t-att-class="_lineClass(line)">
                                 <td><t t-out="line.product_name"/></td>
-                                <td><t t-out="line.demand_qty"/></td>
-                                <td t-att-class="_availClass(line)"><t t-out="line.available_qty"/></td>
-                                <td><QtyStepper value="line.done_qty"
+                                <td><t t-out="fmtQty(line.demand_qty)"/></td>
+                                <td t-att-class="_availClass(line)"><t t-out="fmtQty(line.available_qty)"/></td>
+                                <td><QtyStepper value="line.done_qty" rounding="line.uom_rounding"
                                     onChange.bind="(qty) => this._onQtyChange(line, qty)"
                                     min="0" max="_lineMaxQty(line)"/></td>
-                                <td><t t-out="Math.max(0, line.demand_qty - line.done_qty)"/></td>
+                                <td><t t-out="fmtQty(Math.max(0, line.demand_qty - line.done_qty))"/></td>
                                 <td>
                                     <span t-if="line.done_qty >= line.demand_qty and line.demand_qty > 0"
                                           class="badge text-bg-success">OK</span>
@@ -412,14 +412,14 @@
                     <div t-att-class="'o_barcode_line_card ' + _lineClass(line)">
                         <div class="o_card_product_name" t-out="line.product_name"/>
                         <div class="o_card_progress">
-                            <span>Delivered: <t t-out="line.done_qty"/>/<t t-out="line.demand_qty"/></span>
-                            <span class="text-muted ms-2">Avail.: <t t-out="line.available_qty"/></span>
+                            <span>Delivered: <t t-out="fmtQty(line.done_qty)"/>/<t t-out="fmtQty(line.demand_qty)"/></span>
+                            <span class="text-muted ms-2">Avail.: <t t-out="fmtQty(line.available_qty)"/></span>
                             <span class="ms-2" t-if="line.demand_qty - line.done_qty > 0">
-                                Remaining: <strong><t t-out="line.demand_qty - line.done_qty"/></strong>
+                                Remaining: <strong><t t-out="fmtQty(line.demand_qty - line.done_qty)"/></strong>
                             </span>
                         </div>
                         <div class="o_card_stepper_row">
-                            <QtyStepper value="line.done_qty"
+                            <QtyStepper value="line.done_qty" rounding="line.uom_rounding"
                                 onChange.bind="(qty) => this._onQtyChange(line, qty)"
                                 min="0" max="_lineMaxQty(line)"/>
                         </div>
@@ -579,9 +579,9 @@
                                         <span class="text-muted ms-1" t-if="item.default_code"
                                               t-out="'[' + item.default_code + ']'"/>
                                     </td>
-                                    <td><t t-out="item.quantity"/></td>
+                                    <td><t t-out="fmtQty(item.quantity)"/></td>
                                     <td>
-                                        <QtyStepper value="item.counted_qty"
+                                        <QtyStepper value="item.counted_qty" rounding="item.uom_rounding"
                                             onChange.bind="(qty) => this._onQtyChange(item, qty)" min="0"/>
                                     </td>
                                     <td t-att-class="_ecartClass(item)">
@@ -613,7 +613,7 @@
                             </div>
                             <div class="o_card_product_name" t-out="item.product_name"/>
                             <div class="d-flex justify-content-between align-items-center">
-                                <span>System: <t t-out="item.quantity"/></span>
+                                <span>System: <t t-out="fmtQty(item.quantity)"/></span>
                                 <button class="btn btn-sm btn-outline-success"
                                         t-att-disabled="!item.touched"
                                         t-on-click="() => this._applyLine(item)">
@@ -621,7 +621,7 @@
                                 </button>
                             </div>
                             <div class="o_card_stepper_row">
-                                <QtyStepper value="item.counted_qty"
+                                <QtyStepper value="item.counted_qty" rounding="item.uom_rounding"
                                     onChange.bind="(qty) => this._onQtyChange(item, qty)" min="0"/>
                             </div>
                         </div>
@@ -697,10 +697,10 @@
                             <t t-foreach="state.items" t-as="item" t-key="item.product_id">
                                 <tr>
                                     <td><t t-out="item.product_name"/></td>
-                                    <td><QtyStepper value="item.qty"
+                                    <td><QtyStepper value="item.qty" rounding="item.uom_rounding"
                                         onChange.bind="(qty) => this._onQtyChange(item, qty)"
                                         min="1" max="item.available_qty"/></td>
-                                    <td class="text-muted"><t t-out="item.available_qty"/> avail.</td>
+                                    <td class="text-muted"><t t-out="fmtQty(item.available_qty)"/> avail.</td>
                                     <td><button class="btn btn-sm btn-outline-danger"
                                         t-on-click="() => this._removeItem(item_index)">
                                         <i class="fa fa-trash"/></button></td>
@@ -719,9 +719,9 @@
                                     t-on-click="() => this._removeItem(item_index)">
                                     <i class="fa fa-trash"/></button>
                             </div>
-                            <div class="o_card_progress text-muted"><t t-out="item.available_qty"/> available</div>
+                            <div class="o_card_progress text-muted"><t t-out="fmtQty(item.available_qty)"/> available</div>
                             <div class="o_card_stepper_row">
-                                <QtyStepper value="item.qty"
+                                <QtyStepper value="item.qty" rounding="item.uom_rounding"
                                     onChange.bind="(qty) => this._onQtyChange(item, qty)"
                                     min="1" max="item.available_qty"/>
                             </div>
@@ -757,7 +757,7 @@
                 <div class="o_barcode_list_count" t-if="state.lines.length > 0">
                     <t t-out="state.lines.length"/> item(s)
                     <span class="ms-2 badge text-bg-info">
-                        Total: <t t-out="totalDone"/>/<t t-out="totalDemand"/> unit(s)
+                        Total: <t t-out="fmtQty(totalDone)"/>/<t t-out="fmtQty(totalDemand)"/> unit(s)
                     </span>
                 </div>
 
@@ -773,12 +773,12 @@
                             <t t-foreach="state.lines" t-as="line" t-key="line.move_id">
                                 <tr t-att-class="_lineClass(line)">
                                     <td><t t-out="line.product_name"/></td>
-                                    <td><t t-out="line.demand_qty"/></td>
-                                    <td class="text-muted"><t t-out="line.available_qty"/></td>
-                                    <td><QtyStepper value="line.done_qty"
+                                    <td><t t-out="fmtQty(line.demand_qty)"/></td>
+                                    <td class="text-muted"><t t-out="fmtQty(line.available_qty)"/></td>
+                                    <td><QtyStepper value="line.done_qty" rounding="line.uom_rounding"
                                         onChange.bind="(qty) => this._onLineQtyChange(line, qty)"
                                         min="0" max="Math.min(line.demand_qty, line.available_qty)"/></td>
-                                    <td><t t-out="Math.max(0, line.demand_qty - line.done_qty)"/></td>
+                                    <td><t t-out="fmtQty(Math.max(0, line.demand_qty - line.done_qty))"/></td>
                                 </tr>
                             </t>
                         </tbody>
@@ -791,11 +791,11 @@
                         <div t-att-class="'o_barcode_line_card ' + _lineClass(line)">
                             <div class="o_card_product_name" t-out="line.product_name"/>
                             <div class="o_card_progress">
-                                <span>Transferred: <t t-out="line.done_qty"/>/<t t-out="line.demand_qty"/></span>
-                                <span class="text-muted ms-2">Avail.: <t t-out="line.available_qty"/></span>
+                                <span>Transferred: <t t-out="fmtQty(line.done_qty)"/>/<t t-out="fmtQty(line.demand_qty)"/></span>
+                                <span class="text-muted ms-2">Avail.: <t t-out="fmtQty(line.available_qty)"/></span>
                             </div>
                             <div class="o_card_stepper_row">
-                                <QtyStepper value="line.done_qty"
+                                <QtyStepper value="line.done_qty" rounding="line.uom_rounding"
                                     onChange.bind="(qty) => this._onLineQtyChange(line, qty)"
                                     min="0" max="Math.min(line.demand_qty, line.available_qty)"/>
                             </div>
@@ -904,7 +904,7 @@
                     <div class="o_consult_stock_summary">
                         <div class="o_consult_stock_item">
                             <span class="o_consult_stock_label">In Stock</span>
-                            <span class="o_consult_stock_value" t-out="state.product.total_qty"/>
+                            <span class="o_consult_stock_value" t-out="fmtQty(state.product.total_qty)"/>
                         </div>
                         <div class="o_consult_stock_item">
                             <span class="o_consult_stock_label">Reserved</span>
@@ -930,10 +930,10 @@
                                 <t t-foreach="state.product.locations" t-as="loc" t-key="loc.location_id">
                                     <tr>
                                         <td><t t-out="loc.location_name"/></td>
-                                        <td class="text-end"><t t-out="loc.quantity"/></td>
-                                        <td class="text-end text-muted"><t t-out="loc.reserved_quantity"/></td>
+                                        <td class="text-end"><t t-out="fmtQty(loc.quantity)"/></td>
+                                        <td class="text-end text-muted"><t t-out="fmtQty(loc.reserved_quantity)"/></td>
                                         <td t-att-class="'text-end ' + _stockClass(loc.available_quantity)">
-                                            <t t-out="loc.available_quantity"/>
+                                            <t t-out="fmtQty(loc.available_quantity)"/>
                                         </td>
                                     </tr>
                                 </t>
@@ -958,7 +958,7 @@
                                         <td><t t-out="mv.date"/></td>
                                         <td><t t-out="mv.location"/></td>
                                         <td><t t-out="mv.location_dest"/></td>
-                                        <td class="text-end"><t t-out="mv.quantity"/></td>
+                                        <td class="text-end"><t t-out="fmtQty(mv.quantity)"/></td>
                                         <td><t t-out="mv.lot_name"/></td>
                                     </tr>
                                 </t>
@@ -992,7 +992,7 @@
                         </div>
                         <div class="o_consult_stock_item">
                             <span class="o_consult_stock_label">Total Qty</span>
-                            <span class="o_consult_stock_value" t-out="state.location.total_qty"/>
+                            <span class="o_consult_stock_value" t-out="fmtQty(state.location.total_qty)"/>
                         </div>
                         <div class="o_consult_stock_item">
                             <span class="o_consult_stock_label">Available</span>
@@ -1018,10 +1018,10 @@
                                             <span class="text-muted ms-1" t-if="p.default_code"
                                                   t-out="'[' + p.default_code + ']'"/>
                                         </td>
-                                        <td class="text-end"><t t-out="p.quantity"/></td>
-                                        <td class="text-end text-muted"><t t-out="p.reserved_quantity"/></td>
+                                        <td class="text-end"><t t-out="fmtQty(p.quantity)"/></td>
+                                        <td class="text-end text-muted"><t t-out="fmtQty(p.reserved_quantity)"/></td>
                                         <td t-att-class="'text-end ' + _stockClass(p.available_quantity)">
-                                            <t t-out="p.available_quantity"/>
+                                            <t t-out="fmtQty(p.available_quantity)"/>
                                         </td>
                                     </tr>
                                 </t>
@@ -1059,7 +1059,7 @@
                     <t t-foreach="summaryList" t-as="s" t-key="s.key">
                         <span class="badge text-bg-primary p-2">
                             <t t-out="s.label"/> : <t t-out="s.count"/>
-                            <t t-if="s.total_qty"> (<t t-out="s.total_qty"/>)</t>
+                            <t t-if="s.total_qty"> (<t t-out="fmtQty(s.total_qty)"/>)</t>
                         </span>
                     </t>
                 </div>
@@ -1078,7 +1078,7 @@
                                 <td><t t-out="l.action_label"/></td>
                                 <td><t t-out="l.product_name"/></td>
                                 <td><t t-out="l.lot_name"/></td>
-                                <td class="text-end"><t t-out="l.quantity"/></td>
+                                <td class="text-end"><t t-out="fmtQty(l.quantity)"/></td>
                             </tr>
                         </t>
                     </tbody>

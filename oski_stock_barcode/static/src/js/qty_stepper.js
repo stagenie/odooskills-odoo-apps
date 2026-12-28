@@ -2,6 +2,8 @@
 
 import { Component, useState } from "@odoo/owl";
 
+import { fmtQty, parseQty, roundQty } from "./qty_format";
+
 export class QtyStepper extends Component {
     static template = "oski_stock_barcode.QtyStepper";
     static props = {
@@ -9,6 +11,7 @@ export class QtyStepper extends Component {
         onChange: Function,
         min: { type: Number, optional: true },
         max: { type: Number, optional: true },
+        rounding: { type: Number, optional: true },
     };
 
     setup() {
@@ -21,22 +24,32 @@ export class QtyStepper extends Component {
     }
 
     _increment() {
-        const next = this.props.value + 1;
+        const next = Number((this.props.value + 1).toFixed(6));
         if (this.props.max !== undefined && next > this.props.max) return;
         this.props.onChange(next);
     }
 
     _decrement() {
-        const next = this.props.value - 1;
+        const next = Number((this.props.value - 1).toFixed(6));
         if (next < this.minVal) return;
         this.props.onChange(next);
     }
 
+    get display() {
+        return fmtQty(this.props.value);
+    }
+
     _onInputChange(ev) {
-        let val = parseInt(ev.target.value, 10);
-        if (isNaN(val)) val = this.minVal;
+        let val = parseQty(ev.target.value);
+        if (isNaN(val)) {
+            // saisie illisible : on garde la quantité actuelle
+            ev.target.value = this.display;
+            return;
+        }
+        val = roundQty(val, this.props.rounding);
         if (val < this.minVal) val = this.minVal;
         if (this.props.max !== undefined && val > this.props.max) val = this.props.max;
+        ev.target.value = fmtQty(val);
         this.props.onChange(val);
     }
 
